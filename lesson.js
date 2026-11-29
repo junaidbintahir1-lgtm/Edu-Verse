@@ -179,11 +179,11 @@
       "<div class='klHead'><div class='klTutor'><span class='klAvatar' id='klAvatar'>✦<i class='klWave'><b></b><b></b><b></b></i></span><span class='klWho'><b>Knovo · Live Tutor</b><i id='klStatus'>waiting for your topic</i></span></div><h3 id='klTitle'>✨ Live Lesson</h3><span class='klStepPill' id='klStepPill'>New lesson</span><span class='klBadge' id='klBadge'>"+(ownerUnlimited()?"👑 Owner · Unlimited":isPro()?"Knovo Plus ✨":"✨ 10 credits per lesson")+"</span><span class='klTimer' id='klTimer'>60:00</span><button class='klIconBtn' id='klNewTopic' title='Start a lesson on a different topic' hidden>✎ New topic</button><button class='klIconBtn' id='klNotesBtn' title='Show or hide lesson notes' aria-pressed='true'>📝 Notes</button><button class='klIconBtn' id='klVoiceBtn' title='Voice and speed' aria-expanded='false'>🔊 Voice</button><button class='klClose' id='klClose'>✕ Close</button></div>"+
       "<div class='klVoicePanel' id='klVoicePanel' hidden><label>Voice <select id='klVoiceSel'></select></label><label>Speed <input type='range' id='klRate' min='0.75' max='1.35' step='0.05'><span id='klRateVal'></span></label><label class='klMute'><input type='checkbox' id='klMute'> Captions only (mute)</label><button id='klVoiceTest'>▶ Test voice</button></div>"+
       "<div class='klBoardbar'><span class='klBoardLabel'>Board tools</span><button id='klZoomOut' title='Zoom out'>−</button><button id='klZoomReset' title='Reset zoom'><span class='klZoomValue' id='klZoomValue'>100%</span></button><button id='klZoomIn' title='Zoom in'>+</button><button id='klEraser' title='Click board items to erase them'>Eraser: Off</button><button id='klClearBoard' title='Clear the current board'>Clear Board</button><button class='klClean' id='klCleanLayout'>Clean Layout</button><button id='klUndo'>↶ Undo</button><button id='klExport'>Export SVG</button></div>"+
-      "<div class='klMain'><div class='klStage' id='klStage'><svg class='klCanvas' id='klSvg' viewBox='0 0 800 500' preserveAspectRatio='xMidYMid meet'><g id='klSteps'></g><g class='klPen' id='klPen' transform='translate(60,440)' style='opacity:0'><circle r='9' fill='#38bdf8' opacity='.35'/><circle r='4' fill='#7dd3fc'/><text x='6' y='-8' font-size='26'>✍️</text></g></svg><div class='klStart' id='klStart'><span class='klStartIcon'>✦</span><h4>What would you like to learn?</h4><p>Type a topic or question. Your lesson starts only when you tap <b>Start lesson</b>.</p><textarea id='klTopicIn' rows='3' maxlength='300' placeholder='e.g. Explain photosynthesis for O Level Biology, with a labelled diagram' aria-label='What would you like to learn?'></textarea><div class='klStartChips' id='klStartChips'><button>Photosynthesis step by step</button><button>Solving simultaneous equations</button><button>Supply and demand with a diagram</button><button>How to prepare a trial balance</button></div><button class='klStartBtn' id='klStartBtn'>✨ Start lesson</button><small class='klStartErr' id='klStartErr'></small></div><div class='klLoading' id='klLoading' style='display:none'><span class='klSpinner'></span><b>Knovo is planning your lesson…</b><small id='klLoadingTip'>Sketching the board and choosing a worked example.</small></div></div>"+
+      "<div class='klMain'><div class='klStage' id='klStage'><svg class='klCanvas' id='klSvg' viewBox='0 0 800 500' preserveAspectRatio='xMidYMid meet'><g id='klSteps'></g><g class='klPen' id='klPen' transform='translate(60,440)' style='opacity:0'><circle r='9' fill='#38bdf8' opacity='.35'/><circle r='4' fill='#7dd3fc'/><text x='6' y='-8' font-size='26'>✍️</text></g></svg><button type='button' class='klAttView' id='klAttView' hidden>📎 Your question</button><div class='klAttPop' id='klAttPop' hidden></div><div class='klStart' id='klStart'><span class='klStartIcon'>✦</span><h4>What would you like to learn?</h4><p>Type a topic or question. Your lesson starts only when you tap <b>Start lesson</b>.</p><textarea id='klTopicIn' rows='3' maxlength='300' placeholder='e.g. Explain photosynthesis for O Level Biology, with a labelled diagram. Or add a photo of a question below.' aria-label='What would you like to learn?'></textarea><div class='klAtt'><button type='button' class='klAttBtn' id='klAttBtn'>📎 Add a photo or file of your question</button><input type='file' id='klAttIn' accept='image/*,.txt,.md,.csv,.json,.zip' multiple hidden><div class='klAttStrip' id='klAttStrip'></div><small class='klAttHint' id='klAttHint'>Knovo reads the words in your photo, then teaches that question. Up to 5 photos, 10 MB.</small></div><div class='klStartChips' id='klStartChips'><button>Photosynthesis step by step</button><button>Solving simultaneous equations</button><button>Supply and demand with a diagram</button><button>How to prepare a trial balance</button></div><button class='klStartBtn' id='klStartBtn'>✨ Start lesson</button><small class='klStartErr' id='klStartErr'></small></div><div class='klLoading' id='klLoading' style='display:none'><span class='klSpinner'></span><b>Knovo is planning your lesson…</b><small id='klLoadingTip'>Sketching the board and choosing a worked example.</small></div></div>"+
       "<aside class='klSide' id='klSide'><div class='klSideHead'>Lesson plan</div><ol class='klPlan' id='klPlan'><li class='klPlanGhost'>Your lesson plan appears here once you start.</li></ol><div class='klSideHead'>Questions &amp; answers</div><div class='klLog' id='klLog'><p class='klLogHint'>✋ Interrupt any time — Knovo pauses, answers, remembers what you asked, and carries on from the same spot.</p></div></aside></div>"+
       "<div class='klSub' id='klSub' aria-live='polite'><b>Knovo:</b> Hi! Tell me what you'd like to learn and I'll teach it on the board.</div>"+
       "<div class='klControls'><button id='klPrev' title='Previous step'>⏮</button><button id='klPlayPause' class='klPrimary'>⏸ Pause</button><button id='klNext' title='Next step'>⏭</button><button id='klReplay'>↺ Replay Step</button><button class='klRewind klBack5' id='klBack5' title='Rewind 5 seconds'>−5s</button><button class='klRewind' id='klBack10' title='Rewind 10 seconds'>−10s</button><div class='klReplayMeter'><input class='klReplayTrack' id='klReplayTrack' type='range' min='0' max='0' step='0.1' value='0' aria-label='Lesson replay position'><span class='klReplayTime' id='klReplayTime'>0:00 / 0:00</span></div>"+
-      "<div class='klAsk'><input id='klQ' maxlength='500' autocomplete='off' placeholder='✋ Ask a question — Knovo pauses and answers' aria-label='Ask Knovo a question'><button id='klMic' class='klMicBtn' title='Ask with your voice'>🎤</button><button id='klAskBtn'>Ask</button></div><button class='klResume' id='klResume' style='display:none'>▶ Continue lesson</button></div>";
+      "<div class='klAsk'><input id='klQ' maxlength='500' autocomplete='off' placeholder='✋ Ask a question — Knovo pauses and answers' aria-label='Ask Knovo a question'><button id='klQAtt' class='klMicBtn' title='Add a photo of a question' aria-label='Add a photo of a question'>📎</button><input type='file' id='klQAttIn' accept='image/*' hidden><button id='klMic' class='klMicBtn' title='Ask with your voice'>🎤</button><button id='klAskBtn'>Ask</button></div><button class='klResume' id='klResume' style='display:none'>▶ Continue lesson</button></div>";
     document.body.appendChild(modal);
     L={step:0,steps:[],state:"setup",run:0,askSeq:0,sentence:0,stepSpoken:false,seconds:3600,groups:[],topic:topic,context:liveChatContext(topic),chat:[],
        timeline:[],totalTime:0,replayTime:0,needsResume:false,seekSentence:0,zoom:1,eraseMode:false,history:[],title:topic};
@@ -216,6 +216,30 @@
     document.addEventListener("visibilitychange",liveVisibility);
     L.clockInt=setInterval(replayClock,200);
     $("klStartBtn").onclick=beginFromStart;
+    /* attach a photo or file of the question (start screen) */
+    L.att={images:[],texts:[]};L.attText="";
+    $("klAttBtn").onclick=function(){$("klAttIn").click();};
+    $("klAttIn").onchange=function(){var inp=this,er=$("klStartErr");
+      if(!EV||!EV.readAttachments){if(er)er.textContent="Attachments are not available here. Type your question instead.";return;}
+      EV.readAttachments(inp.files,L.att).then(function(o){if(!L)return;L.att={images:o.images,texts:o.texts};paintAtt(o.notes);if(er)er.textContent="";},
+        function(e){if(er)er.textContent=e&&e.message||"That file could not be added.";}).then(function(){inp.value="";});};
+    /* the same from the ask bar: before the lesson it adds to the start screen, during it asks about the photo */
+    $("klQAtt").onclick=function(){if(L&&L.state==="setup"){$("klAttIn").click();return;}$("klQAttIn").click();};
+    $("klQAttIn").onchange=function(){var inp=this,f=inp.files&&inp.files[0];inp.value="";if(!f||!L)return;
+      if(f.size>10*1024*1024){if(window.toast)toast("That photo is larger than 10 MB.");return;}
+      if(!L.steps.length){if(window.toast)toast("One moment — Knovo is still preparing the board.");return;}
+      if(!LV||!LV.ocr){if(window.toast)toast("The photo reader is not available. Type your question instead.");return;}
+      setStatus("reading your photo…");
+      LV.ocr(f).then(function(t){if(!L)return;t=String(t||"").replace(/\s+/g," ").trim();
+          if(t.length<3){if(window.toast)toast("Knovo could not read any words in that photo. Try a clearer photo, or type the question.");setStatus("ready");return;}
+          var typed=String($("klQ").value||"").replace(/\s+/g," ").trim();$("klQ").value="";
+          askQuestion((typed?typed+" ":"Please explain this question from my photo. ")+"Text read from my photo (the scanner can misread a few characters): "+t,true);},
+        function(){if(L&&window.toast)toast("The photo reader could not load. Check your internet, or type the question.");if(L)setStatus("ready");});};
+    $("klAttView").onclick=function(){var p=$("klAttPop");if(!p)return;if(!p.hidden){p.hidden=true;return;}
+      p.innerHTML="";var x=document.createElement("button");x.type="button";x.className="klAttPopX";x.textContent="×";x.setAttribute("aria-label","Close");x.onclick=function(){p.hidden=true;};p.appendChild(x);
+      (L.att.images||[]).forEach(function(f,i){var im=document.createElement("img");im.alt="Your question, photo "+(i+1);im.src=URL.createObjectURL(f);p.appendChild(im);});
+      if(L.attText){var pre=document.createElement("pre");pre.textContent=L.attText;p.appendChild(pre);}
+      p.hidden=false;};
     $("klNewTopic").onclick=newTopic;
     $("klTopicIn").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();beginFromStart();}});
     $("klTopicIn").addEventListener("input",function(){var er=$("klStartErr");if(er)er.textContent="";});
@@ -234,18 +258,47 @@
     var pill=document.getElementById("klStepPill");if(pill)pill.textContent="New lesson";
     var nt=document.getElementById("klNewTopic");if(nt)nt.hidden=true;
   }
+  /* thumbnails of what the student attached, each with a remove button */
+  function paintAtt(notes){
+    var s=document.getElementById("klAttStrip");if(!s||!L)return;s.innerHTML="";
+    function item(node,label,drop){var w=document.createElement("span");w.className="klAttItem";w.appendChild(node);
+      var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Remove "+label);x.onclick=function(){drop();paintAtt();};w.appendChild(x);s.appendChild(w);}
+    L.att.images.forEach(function(f,i){var im=document.createElement("img");im.alt="Your photo "+(i+1);im.src=URL.createObjectURL(f);item(im,"photo "+(i+1),function(){L.att.images.splice(i,1);});});
+    L.att.texts.forEach(function(t,i){var c=document.createElement("span");c.className="klAttChip";c.textContent="📄 "+t.name;item(c,t.name,function(){L.att.texts.splice(i,1);});});
+    var h=document.getElementById("klAttHint");if(h)h.textContent=notes&&notes.length?notes.join(" "):"Knovo reads the words in your photo, then teaches that question. Up to 5 photos, 10 MB.";
+  }
+  /* read the words out of every attached photo and file; resolves one block of text (may be empty) */
+  function readAtt(){
+    var parts=[],N=L.att.images.length,tip=document.getElementById("klLoadingTip"),chain=Promise.resolve();
+    L.att.images.forEach(function(f,ix){chain=chain.then(function(){
+      if(!LV||!LV.ocr){var e=new Error("scanner");e.code="scanner";throw e;}
+      return LV.ocr(f,function(p){if(tip)tip.textContent="Reading photo "+(ix+1)+" of "+N+"… "+p+"%";}).then(function(t){if(t)parts.push((N>1?"Photo "+(ix+1)+" of "+N+":\n":"")+t);});});});
+    return chain.then(function(){L.att.texts.forEach(function(t){parts.push('File "'+t.name+'":\n'+t.text);});
+      var all=parts.join("\n\n");return all.length>3500?all.slice(0,3500)+"\n[The rest was too long and was left out.]":all;});
+  }
   function beginFromStart(){
     if(!L||(L.state!=="setup"&&L.state!=="error"))return;
     var inp=document.getElementById("klTopicIn"),er=document.getElementById("klStartErr");
     var t=String(inp&&inp.value||"").replace(/\s+/g," ").trim().slice(0,300);
-    if(t.length<3){if(er)er.textContent="Please type what you'd like to learn first.";if(inp)inp.focus();return;}
+    var hasAtt=!!(L.att&&(L.att.images.length||L.att.texts.length)),typed=t.length>=3;
+    if(!typed&&!hasAtt){if(er)er.textContent="Please type what you'd like to learn first, or add a photo of the question.";if(inp)inp.focus();return;}
+    if(!typed)t="Explain the question in my photo";
     KV.unlock(); /* inside the tap, so speech is allowed on iPhone/iPad */
-    L.topic=t;L.title=t;L.context=liveChatContext(t);
+    L.topic=t;L.title=typed?t:"Your question";L.context=liveChatContext(t);L.attText="";
     var st=document.getElementById("klStart");if(st)st.style.display="none";
     document.getElementById("klTitle").textContent="✨ "+t;
     if(!L.timerInt)L.timerInt=setInterval(tick,1000); /* the 60-minute clock starts with the lesson */
     var sub=document.getElementById("klSub");if(sub)sub.innerHTML="<b>Knovo:</b> setting up the board and sketching a plan for your lesson…";
-    loadLesson();
+    if(!hasAtt){loadLesson();return;}
+    /* read the attached question first, then plan the lesson around it */
+    L.state="loading";updateControls();setStatus("reading your photo…");
+    var ld=document.getElementById("klLoading"),tip=document.getElementById("klLoadingTip");if(ld)ld.style.display="";if(tip)tip.textContent="Reading your question…";
+    function back(msg){if(!L)return;showStart(typed?t:"");var e2=document.getElementById("klStartErr");if(e2)e2.textContent=msg;document.getElementById("klTitle").textContent="✨ Live Lesson";}
+    readAtt().then(function(txt){if(!L)return;
+        if(!txt&&!typed){back("Knovo could not read any words in that photo. Try a clearer photo, or type the question as well.");return;}
+        L.attText=txt;var v=document.getElementById("klAttView");if(v)v.hidden=!txt&&!L.att.images.length;loadLesson();},
+      function(){if(!L)return;if(typed){L.attText="";if(window.toast)toast("The photo could not be read, so the lesson uses what you typed.");loadLesson();}
+        else back("The photo reader could not load. Check your internet, or type the question.");});
   }
   function newTopic(){
     if(!L)return;
@@ -256,6 +309,7 @@
     document.getElementById("klTitle").textContent="✨ Live Lesson";
     var sub=document.getElementById("klSub");if(sub)sub.innerHTML="<b>Knovo:</b> Sure — what would you like to learn next?";
     logLine("sys","Choosing a new topic…");
+    L.att={images:[],texts:[]};L.attText="";paintAtt();var av=document.getElementById("klAttView"),ap=document.getElementById("klAttPop");if(av)av.hidden=true;if(ap)ap.hidden=true;
     showStart("");
   }
   window.knovoLiveLesson=startLive;
@@ -313,7 +367,8 @@
     for(var attempt=0;attempt<2&&L&&!lesson;attempt++){
       if(attempt)setStatus("tidying up the board…");
       /* The deployed server owns the system prompt. Keep the structured lesson contract in user content. */
-      var prompt="Create a visual lesson about: "+L.topic+"\n\n"+LESSON_SYS+(attempt?LESSON_COMPACT:"")+(L.context?"\n\nThe student was just discussing this in chat — tailor the lesson to it and build on it:\n"+L.context.slice(0,600):"");
+      var prompt="Create a visual lesson about: "+L.topic+"\n\n"+LESSON_SYS+(attempt?LESSON_COMPACT:"")+(L.context?"\n\nThe student was just discussing this in chat — tailor the lesson to it and build on it:\n"+L.context.slice(0,600):"")
+        +(L.attText?"\n\nThe student attached their own question. Teach THIS question: write it on the board first, say what it is asking, then work through the full answer step by step, showing the method and where the marks come from. Text read from their photo or file (a scanner can misread a few characters, so correct obvious misreads sensibly; if a diagram is mentioned you cannot see it, so say what you are assuming):\n"+L.attText:"");
       var res=await liveFetch({mode:"whiteboard",contents:[{role:"user",parts:[{text:prompt}]}]},140000);
       if(!L){clearInterval(tipInt);return;}
       if(res.auth){clearInterval(tipInt);sessionExpired();return;}
@@ -1257,10 +1312,10 @@
     Array.prototype.slice.call(g.children).forEach(function(el){el.style.opacity="0";el.__klFullText=el.textContent||"";klEnableDrag(el);});
     root.appendChild(g);placeGroup(g,null);animateGroup(g,L.run,true);
   }
-  async function askQuestion(override){
+  async function askQuestion(override,fromPhoto){
     if(!L)return;
     var inp=document.getElementById("klQ");
-    var q=String(override!=null?override:(inp?inp.value:"")).replace(/\s+/g," ").trim().slice(0,500);
+    var q=String(override!=null?override:(inp?inp.value:"")).replace(/\s+/g," ").trim().slice(0,fromPhoto?1500:500); /* a question read from a photo may be longer */
     if(!q)return;
     if(L.state==="setup"){var ti=document.getElementById("klTopicIn");if(ti)ti.value=q;if(inp)inp.value="";beginFromStart();return;}
     if(!L.steps.length){if(window.toast)toast(L.state==="error"?"The lesson didn't start — tap ↻ Try again first.":"One moment — Knovo is still preparing the board.");return;}
@@ -1277,7 +1332,7 @@
     var wasDone=st==="done"||(L.wasDone&&(st==="answering"||st==="waiting"));
     clearTimeout(L.advT);clearTimeout(L.autoT);KV.stop(); /* raise hand: freeze the lesson where it is */
     L.wasDone=wasDone;L.state="answering";L.afterQ=true;updateControls();
-    logLine("you",q);
+    logLine("you",fromPhoto&&q.length>180?q.slice(0,180)+"…":q);
     var ask=++L.askSeq,tagged=(wasDone?"Student (after the lesson): ":"Student (raising hand at step "+(L.step+1)+"): ")+q;
     showThinking(q);setStatus("thinking about your question…");
     var sub=document.getElementById("klSub");if(sub)sub.innerHTML="<b>Knovo:</b> ✋ Good question — give me a second…";
