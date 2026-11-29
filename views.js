@@ -274,7 +274,7 @@ TAB.overview=function(o,b){
 };
 TAB.notes=function(o,b){
   var notes=EV.notesOf(o),openI=EV.openNote!=null?EV.openNote:0;EV.openNote=null;
-  var h='<div class="hd"><div><h2 class="h2" style="margin:0;font-size:1.7rem">'+esc(o.s.name)+' notes</h2><p class="sub" style="margin-top:6px">'+(o.deep?'Expanded edition: '+notes.length+' detailed sections.':notes.length+' short-note sections covering the syllabus.')+' Mark a section as learned when you could teach it back from memory.</p></div><span class="pill ok">Free</span></div>';
+  var h='<div class="hd"><div><h2 class="h2" style="margin:0;font-size:1.7rem">'+esc(o.s.name)+' notes</h2><p class="sub" style="margin-top:6px">'+(o.papersN?'Paper by paper: '+notes.length+' detailed sections across '+o.papersN.length+' papers.':o.deep?'Expanded edition: '+notes.length+' detailed sections.':notes.length+' short-note sections covering the syllabus.')+' Mark a section as learned when you could teach it back from memory.</p></div><span class="pill ok">Free</span></div>';
   if(o.res&&o.res.detailed)h+='<div class="libGroup" style="margin-top:18px"><h3>📚 Full study book <span class="pill ok">Free</span></h3>'+o.res.detailed.map(EV.pdfRow).join('')+'</div>';
   /* Premium notes sit directly under the free study book. Shown only when a subject has some. */
   var prem=o.res&&o.res.premium&&o.res.premium.length?o.res.premium:null;
@@ -283,10 +283,13 @@ TAB.notes=function(o,b){
       (pro?'':'<p class="premSay">These are for plan holders. Plans are not on sale yet, so nothing can be bought here. Everything above and below stays free.</p>')+
       prem.map(function(it){return pro||EVLive.canOpenPaid(it.f)?EV.pdfRow(it):EV.pdfLockRow(it);}).join('')+
       (pro?'':'<div class="row"><button class="btn sm" type="button" data-plans>See the plans</button></div>')+'</div>';}
-  h+='<div class="stack" style="margin-top:20px">'+notes.map(function(nt,i){var k=o.ref+'#n'+i,dn=ST.topicsDone.indexOf(k)>=0;return '<details class="note'+(dn?' done':'')+'" data-n="'+i+'"'+(i===openI?' open':'')+'><summary><span class="nn">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(EV.strip(nt.t))+'</b>'+(dn?'<span class="pill ok">Learned</span>':'')+'<span class="chev" aria-hidden="true">›</span></summary><div class="nb"><div class="rich">'+nt.b+'</div><div class="row"><button class="btn sm '+(dn?'ok':'gold')+'" type="button" data-learn="'+i+'">'+(dn?'✓ Learned':'Mark as learned')+'</button><button class="btn sm teal" type="button" data-nask="'+i+'">Ask Knovo about this section</button></div></div></details>';}).join('')+'</div>';
+  /* notes split paper by paper: a row of jump buttons, then one heading per paper */
+  if(o.papersN)h+='<nav class="paperJump" aria-label="Jump to a paper">'+o.papersN.map(function(p,pi){return '<a href="#" data-pjump="'+pi+'"><b>'+esc(p.g)+'</b><span>'+esc(p.n)+' · '+p.count+' section'+(p.count===1?'':'s')+'</span></a>';}).join('')+'</nav>';
+  h+='<div class="stack" style="margin-top:20px">'+notes.map(function(nt,i){var k=o.ref+'#n'+i,dn=ST.topicsDone.indexOf(k)>=0;return (nt.g&&(i===0||notes[i-1].g!==nt.g)?'<h3 class="paperHead" id="paper-'+nt.gi+'"><span>'+esc(nt.g)+'</span>'+esc(nt.gn||'')+'</h3>':'')+'<details class="note'+(dn?' done':'')+'" data-n="'+i+'"'+(i===openI?' open':'')+'><summary><span class="nn">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(EV.strip(nt.t))+'</b>'+(dn?'<span class="pill ok">Learned</span>':'')+'<span class="chev" aria-hidden="true">›</span></summary><div class="nb"><div class="rich">'+nt.b+'</div><div class="row"><button class="btn sm '+(dn?'ok':'gold')+'" type="button" data-learn="'+i+'">'+(dn?'✓ Learned':'Mark as learned')+'</button><button class="btn sm teal" type="button" data-nask="'+i+'">Ask Knovo about this section</button></div></div></details>';}).join('')+'</div>';
   b.innerHTML=h;
   function seen(i){var k=o.ref+'#n'+i;if(ST.notesSeen.indexOf(k)<0){ST.notesSeen.push(k);EV.save();}}
   seen(openI);
+  b.addEventListener('click',function(e){var a=e.target.closest('[data-pjump]');if(!a)return;e.preventDefault();var hd=$('#paper-'+a.dataset.pjump);if(hd)hd.scrollIntoView({behavior:EV.reduce?'auto':'smooth',block:'start'});});
   $$('.note',b).forEach(function(d){d.addEventListener('toggle',function(){if(d.open){seen(+d.dataset.n);EV.ctxExtra='Reading notes section: '+EV.strip(notes[+d.dataset.n].t);}});});
   if(openI>0){var t=$('.note[data-n="'+openI+'"]',b);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},60);}
   b.addEventListener('click',function(e){

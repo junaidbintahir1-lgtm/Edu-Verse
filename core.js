@@ -216,6 +216,10 @@ EV.load=function(){
         var ref=lk+'/'+s.id,slug=slugify(lk)+slugify(s.id);
         var o={ref:ref,slug:slug,lk:lk,s:s,level:lv,soon:!!s.comingSoon};
         o.deep=EV.D.deep[ref]||null;
+        /* paper-by-paper notes (data/notes-*.js) replace the short list: one flat list, each section tagged with its paper */
+        var pn=(window.EV_PAPER_NOTES||{})[ref];
+        if(pn&&pn.length){o.deep=[];o.papersN=pn.map(function(p){return {g:p.g,n:p.n,count:(p.s||[]).length};});
+          pn.forEach(function(p,pi){(p.s||[]).forEach(function(x){o.deep.push({t:x.t,b:x.b,g:p.g,gn:p.n,gi:pi});});});}
         o.res=EV.D.resources[ref]||null;
         EV.SUBJ.push(o);EV.BYREF[ref]=o;EV.BYSLUG[slug]=o;lv.subjects.push(o);
       });

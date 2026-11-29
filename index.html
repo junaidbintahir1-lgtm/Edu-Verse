@@ -109,6 +109,27 @@ input,select,textarea{font:inherit;color:var(--ivory)}
 .rich li{margin:4px 0}
 .rich b,.rich strong{color:#fff}
 .rich p{margin:6px 0}
+/* paper-by-paper notes: fractions, diagrams and the small boxes */
+.frc{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:.9em;line-height:1.15;margin:0 2px}
+.frc i{font-style:normal;padding:0 3px}.frc i:first-child{border-bottom:1px solid currentColor}
+.fig{margin:12px 0;display:grid;justify-items:center;gap:6px}
+.fig svg{width:100%;max-width:440px;height:auto;color:var(--ivory);background:rgba(255,255,255,.025);border:1px solid var(--rim);border-radius:12px}
+.fig svg line,.fig svg path,.fig svg circle,.fig svg rect{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fig svg .g{stroke:var(--gold);stroke-width:2.2}.fig svg .d{stroke:#6f7480;stroke-width:1.2}.fig svg .b{stroke:#7db4ff;stroke-width:2}
+.fig svg .dash{stroke-dasharray:5 4}.fig svg .fill{fill:rgba(240,180,41,.16)}.fig svg .fillb{fill:rgba(125,180,255,.16)}
+.fig svg .dot{fill:currentColor;stroke:none}.fig svg .dot.g{fill:var(--gold)}.fig svg .head{fill:currentColor;stroke:none}.fig svg .head.g{fill:var(--gold)}.fig svg .head.d{fill:#6f7480}.fig svg .head.b{fill:#7db4ff}
+.fig svg text,.fig svg text.g,.fig svg text.b,.fig svg text.d,.fig svg text.sm{fill:currentColor;stroke:none;stroke-width:0;font:13px system-ui,Arial,sans-serif}.fig svg text.sm{font-size:11px;fill:#a9adb8}.fig svg text.g{fill:var(--gold);font-weight:600}.fig svg text.b{fill:#9cc6ff}
+.fig figcaption{font-size:.76rem;color:var(--dim);text-align:center;max-width:52ch}
+.nbx{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--rim);background:rgba(255,255,255,.03)}
+.nbx>b{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.nbx.ex{border-color:var(--goldline)}.nbx.ex>b{color:var(--gold)}
+.nbx.tip{border-color:rgba(125,180,255,.4)}.nbx.tip>b{color:#9cc6ff}
+.nbx.trap{border-color:rgba(255,120,120,.4)}.nbx.trap>b{color:#ff9c9c}
+.paperJump{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:18px}
+.paperJump a{display:grid;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--rim);background:var(--deck);text-decoration:none}
+.paperJump a:hover{border-color:var(--goldline)}.paperJump b{color:var(--gold);font-size:.86rem}.paperJump span{font-size:.72rem;color:var(--dim)}
+.paperHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:18px 0 0;font-size:1.05rem;scroll-margin-top:84px}
+.paperHead span{font:700 .78rem var(--mono);color:#111;background:var(--gold);border-radius:8px;padding:3px 9px}
 .rich table{border-collapse:collapse;width:100%;font-size:.85rem;margin:8px 0}
 .rich td,.rich th{border:1px solid var(--rim2);padding:6px 8px}
 .rich code{font-family:var(--mono);font-size:.85em;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
@@ -1046,6 +1067,10 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
 <script src="vendor/three-r128.min.js"></script>
 <script src="data/site-data.js"></script>
 <script src="data/pastpapers.js"></script>
+<script src="data/notes-kit.js"></script>
+<script src="data/notes-maths.js"></script>
+<script src="data/notes-physics.js"></script>
+<script src="data/notes-chemistry.js"></script>
 <script src="data/extra.js"></script>
 <script src="live.js"></script>
 <script src="core.js"></script>
