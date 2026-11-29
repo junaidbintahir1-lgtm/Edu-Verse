@@ -70,9 +70,15 @@ EV.weekXP=function(){return LV.xpWeek();};
 /* shown XP: this device's ledger, or the account total from the server when that is higher (e.g. a new device) */
 EV.shownXP=function(){var X=LV.XP,srv=X&&X.status==='ready'&&X.me?Number(X.me.total_xp)||0:0;return Math.max(ST.xp,srv);};
 EV.paintXP=function(){var n=$('#xpNum'),x=EV.shownXP();if(n)n.textContent=x+' XP · Lv '+EV.level(x);};
+EV.STREAK_MISS=["🥺 Your {n}-day streak slipped away… but it left a note: \"come back, I miss you\".","🌱 Streaks are like plants. This one got thirsty. Water it today!","🐢 Slow and steady still wins. Day 1 starts right now.","🫶 No guilt here. Rest counts too. Ready for round two?","🔥 The flame went out, but you still have the matches. Light it again!","🐣 Fresh start hatched! A brand-new streak is waiting for you.","😴 Your streak took a little nap. Wake it up with one question.","🚀 Even rockets refuel. Countdown restarted: 3… 2… 1…","🧸 Your books missed you. They saved your seat.","🌈 Bad days end. Streaks restart. You've got this.","🍪 One question today and the streak cookie is yours again.","🐱 Knovo looked for you yesterday. Knovo is very happy you're back.","⭐ Stars skip a night behind the clouds too. Shine again today.","🎮 Game over? No. Press START to continue.","🌙 You missed a day, not your goal. Keep going.","🦋 Every comeback starts with one small flap. Try one flashcard.","🧩 One piece went missing. Put today's piece in and keep building.","☕ Break time is over, champion. Let's get back to it.","🐧 Penguins slip on ice and keep waddling. Waddle on!","💛 {n} days was amazing. Let's beat it this time.","🏃 You paused the race, you didn't quit it. On your marks…","🌻 Sunflowers turn back to the sun every morning. So can you.","🧠 Your brain kept everything you learned. Only the counter reset.","🎈 Oops, the streak balloon floated off. Let's blow up a new one.","🐼 Even pandas take lazy days. Today is a bamboo-and-books day.","📚 Missed one day? The A* is still on the table.","🛠️ Streak broken? Good news: you are the repair team.","🌊 Waves go out and come back in. Welcome back.","🍀 Lucky you: today is a perfect day to start again.","🦁 Champions miss days too. They just don't miss two.","🎯 You missed yesterday. Hit today.","🐝 The hive got quiet without you. Buzz back in!","🍫 Sweet news: a new streak starts with just one question.","🚲 You wobbled, you didn't fall. Keep pedalling.","🌟 Your record was {n} days. Records are made to be broken.","🧃 Juice break finished. Back to being brilliant.","🐶 Wag wag! Someone is back! Let's fetch that streak.","⏰ Yesterday is gone, today is yours.","🎒 Bag packed, pencils ready. Day 1, take two.","🦉 A wise owl once said: start again, hoot hoot.","🍕 Nobody stays cross with you for long. Not even your streak.","🏔️ Climbers rest at base camp. Time to climb again.","💪 One missed day doesn't undo {n} days of hard work.","🎵 The music paused. Press play.","🌤️ Little clouds pass. Here comes your sunny study day.","🧁 Fresh day, fresh streak, fresh start. Yum.","🐠 Just keep swimming, just keep studying.","✨ Plot twist: the comeback is always better than the streak."];
+/* today's kind message after a missed day, or '' */
+EV.streakMiss=function(){var m=ST.streak&&ST.streak.miss;return m&&m.d===today()?m.m:'';};
 function touchStreak(){
   var t=today();if(ST.streak.last===t)return;
-  if(ST.streak.last&&dayDiff(ST.streak.last,t)===1)ST.streak.count++;else ST.streak.count=1;
+  if(ST.streak.last&&dayDiff(ST.streak.last,t)===1)ST.streak.count++;
+  else{ /* a missed day: pick one kind message at random and keep it for today */
+    if(ST.streak.last&&dayDiff(ST.streak.last,t)>1){var M=EV.STREAK_MISS,was=ST.streak.count||1;ST.streak.miss={d:t,m:M[Math.floor(Math.random()*M.length)].replace('{n}',was),fresh:1};}
+    ST.streak.count=1;}
   ST.streak.last=t;ST.streak.days.push(t);if(ST.streak.days.length>60)ST.streak.days=ST.streak.days.slice(-60);
   EV.save(); /* streaks are tracked for motivation; visiting alone earns no XP */
 }
@@ -266,7 +272,10 @@ EV.workshopOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref]||{},teacher=(v.
   var d=new Date(w.date+'T00:00:00');if(isNaN(d))return null;var dd=Math.round((d-n)/864e5);if(dd<0)return null;
   return {date:w.date,days:dd,time:w.time||'',title:w.title||'Workshop day',where:w.where||'',teacher:teacher,
     when:d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),inWords:words(dd)};};
-EV.workshopsSoon=function(){return (EV.SUBJ||[]).map(function(o){var w=EV.workshopOf(o);return w&&w.days<=7?{o:o,w:w}:null;}).filter(Boolean);};
+/* the bell shows a workshop from one week before, or straight away for a student who asked for early notice */
+EV.wsBell=function(ref){return !!(ST.wsBell&&ST.wsBell[ref]);};
+EV.setWsBell=function(ref,on){ST.wsBell=ST.wsBell||{};if(on)ST.wsBell[ref]=1;else delete ST.wsBell[ref];EV.save();if(EV.paintBell)EV.paintBell();};
+EV.workshopsSoon=function(){return (EV.SUBJ||[]).map(function(o){var w=EV.workshopOf(o);return w&&(w.days<=7||EV.wsBell(o.ref))?{o:o,w:w}:null;}).filter(Boolean);};
 EV.classOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref];return v&&((v.free||[]).length||(v.paid||[]).length)?v:null;};
 EV.route={name:'home'};
 EV.parse=function(){

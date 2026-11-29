@@ -99,10 +99,10 @@ V.home=function(el){
     '<div class="cell quizCell"><div class="hd"><h3>Daily quiz</h3><span class="pill gold" id="qCount">1 of '+quiz.length+'</span></div><p class="small muted" style="margin-top:-8px">3 questions from 2 different subjects, drawn from every subject on EduVerse.</p><div class="qstack" id="qstack">'+
     quiz.map(function(q,i){var o=EV.BYREF[q.ref];QREG[q.id]=q;return '<div class="qc" data-pos="'+Math.min(i,2)+'" data-qi="'+i+'" tabindex="'+(i?-1:0)+'" role="button" aria-label="Question '+(i+1)+'. Press to flip"><div class="fc"><span class="pill gold" style="width:max-content">'+o.s.icon+' '+esc(o.s.name)+' <span class="code">'+esc(o.s.code)+'</span></span><p>'+esc(q.q)+'</p><div class="foot"><span>Tap to flip</span><span>'+esc(q.kind)+'</span></div></div><div class="bc"><span class="pill gold" style="width:max-content">Answer</span>'+(q.steps.length?'<ol class="small" style="margin:0;padding-left:18px">'+q.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>':'')+'<p><b>'+esc(q.a)+'</b></p></div></div>';}).join('')+
     '</div><div class="quizCtl"><button type="button" id="qGot">✓ I got it</button><button type="button" id="qMiss">✗ Missed it</button><button type="button" class="k" id="qWhy">Ask Knovo why</button></div></div>'+
-    '<div class="cell"><div class="hd"><h3>Streak</h3><span class="pill gold">streaks keep you going</span></div><div class="big">'+ST.streak.count+' <small>day'+(ST.streak.count===1?'':'s')+'</small></div><div class="week" id="week"></div></div>'+
+    '<div class="cell"><div class="hd"><h3>Streak</h3><span class="pill gold">streaks keep you going</span></div><div class="big">'+ST.streak.count+' <small>day'+(ST.streak.count===1?'':'s')+'</small></div>'+(EV.streakMiss()?'<p class="streakMiss" id="streakMiss">'+esc(EV.streakMiss())+'</p>':'')+'<div class="week" id="week"></div></div>'+
     '<div class="cell"><div class="hd"><h3>Daily goal</h3><a class="small muted" href="#dashboard">Change</a></div><div class="big">'+Math.min(ST.today.d===EV.today()?ST.today.q:0,999)+'<small> / '+ST.goal+' questions</small></div><div class="bar"><i style="width:'+Math.min(100,Math.round(100*(ST.today.d===EV.today()?ST.today.q:0)/ST.goal))+'%"></i></div></div>'+
     '<div class="cell"><div class="hd"><h3>Exam countdown</h3></div><div class="count"><div><b id="cD">0</b><span>days</span></div><div><b id="cH">0</b><span>hours</span></div><div><b id="cM">0</b><span>mins</span></div></div><label class="field" for="exDate">Your first paper<input type="date" id="exDate" value="'+esc(ST.exam._global||'')+'"></label></div>'+
-    '<div class="cell"><div class="hd"><h3>Focus session</h3><span class="tag">New idea</span></div><div class="timer"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#12171d" stroke-width="8"/><circle id="tArc" cx="50" cy="50" r="44" fill="none" stroke="#f0b429" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="tTxt">25:00</b></div><div class="btns"><button class="btn gold sm" type="button" id="tGo">Start focus</button><button class="btn sm" type="button" id="tReset">Reset</button></div></div></div>'+
+    '<div class="cell"><div class="hd"><h3>Focus session</h3><span class="tag">Set any time</span></div><div class="timer"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#12171d" stroke-width="8"/><circle id="tArc" cx="50" cy="50" r="44" fill="none" stroke="#f0b429" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="tTxt">25:00</b></div><div class="btns"><button class="btn gold sm" type="button" id="tGo">Start focus</button><button class="btn sm" type="button" id="tReset">Reset</button></div></div><div class="tSet"><label for="tMin">Minutes<input class="inp" id="tMin" type="number" inputmode="numeric" min="0" max="999" step="1"></label><label for="tSec">Seconds<input class="inp" id="tSec" type="number" inputmode="numeric" min="0" max="59" step="1"></label><label class="tSnd" for="tSnd"><input type="checkbox" id="tSnd"> Sound</label></div></div>'+
     '</div></section>';
 
 
@@ -172,9 +172,17 @@ V.home=function(el){
   $('#exDate').addEventListener('change',function(){ST.exam._global=this.value;EV.save();tick();EV.toast('Exam date saved');});
   tick();var ci=setInterval(tick,30000);
   /* focus timer */
-  var T=1500,left=T,run=null,C=276.5;
-  function draw(){var m=Math.floor(left/60),s=left%60;$('#tTxt').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;$('#tArc').style.strokeDashoffset=String(C*(1-left/T));}
-  $('#tGo').addEventListener('click',function(){if(run){clearInterval(run);run=null;this.textContent='Resume';return;}this.textContent='Pause';run=setInterval(function(){left--;if(left<=0){left=0;clearInterval(run);run=null;$('#tGo').textContent='Session done';EV.toast('Focus session complete. Take a 5-minute break.');}draw();},1000);});
+  var T=Math.max(1,Math.min(59999,Number(ST.focusSecs)||1500)),left=T,run=null,C=276.5,AC=null;
+  if(ST.streak.miss&&ST.streak.miss.fresh&&EV.streakMiss()){delete ST.streak.miss.fresh;EV.save();EV.toast(EV.streakMiss());}
+  $('#tMin').value=Math.floor(T/60);$('#tSec').value=T%60;$('#tSnd').checked=ST.focusSound!==false;
+  /* a soft four-note chime, made in the browser (no sound file) */
+  function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){AC=null;}}
+  function chime(){if(ST.focusSound===false||!AC)return;try{[[523.25,0],[659.25,.22],[783.99,.44],[1046.5,.7]].forEach(function(n){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+n[1];o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+.03);g.gain.exponentialRampToValueAtTime(0.0001,t+1.3);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.4);});}catch(e){}}
+  function setT(){var m=Math.max(0,Math.min(999,Math.floor(Number($('#tMin').value)||0))),s=Math.max(0,Math.min(59,Math.floor(Number($('#tSec').value)||0)));$('#tMin').value=m;$('#tSec').value=s;T=m*60+s;if(T>0){ST.focusSecs=T;EV.save();}clearInterval(run);run=null;left=T;$('#tGo').textContent='Start focus';draw();}
+  $('#tMin').addEventListener('change',setT);$('#tSec').addEventListener('change',setT);
+  $('#tSnd').addEventListener('change',function(){ST.focusSound=this.checked;EV.save();if(this.checked){audio();chime();}});
+  function draw(){var m=Math.floor(left/60),s=left%60;$('#tTxt').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;$('#tArc').style.strokeDashoffset=String(T>0?C*(1-left/T):0);}
+  $('#tGo').addEventListener('click',function(){if(T<1){EV.toast('Choose a time first: type the minutes or seconds.');return;}audio();if(run){clearInterval(run);run=null;this.textContent='Resume';return;}if(left<=0)left=T;this.textContent='Pause';run=setInterval(function(){if(!$('#tTxt')){clearInterval(run);run=null;return;}left--;if(left<=0){left=0;clearInterval(run);run=null;$('#tGo').textContent='Start again';chime();EV.toast('🎉 Focus session complete. Take a short break.');}draw();},1000);});
   $('#tReset').addEventListener('click',function(){clearInterval(run);run=null;left=T;$('#tGo').textContent='Start focus';draw();});
   draw();
   EV.cleanup=function(){if(stop)stop();clearInterval(ci);clearInterval(run);};
@@ -371,7 +379,8 @@ TAB.classroom=function(o,b){
   if('workshop' in vd||EV.workshopOf(o)){var ws=EV.workshopOf(o);
     h+='<div class="wsCard'+(ws&&ws.days<=7?' soon':'')+'" id="wsCard"><span class="wsIc" aria-hidden="true">📅</span><div><small>Workshop day <span class="pill ok">Free accounts can join</span></small>'+
       (ws?'<b>'+esc(ws.title)+' · '+esc(ws.when)+'</b><span>'+esc([ws.time,ws.where].filter(Boolean).join(' · '))+(ws.time||ws.where?' · ':'')+'<em>'+esc(ws.inWords)+'</em></span>'
-         :'<b>The date is not fixed yet</b><span>It will be shown here and in the 🔔 bell at the top one week before.</span>')+'</div></div>';}
+         :'<b>The date is not fixed yet</b><span>It will be shown here and in the 🔔 bell at the top one week before.</span>')+'</div>'+
+      (ws&&ws.days<=7?'':'<button class="btn sm wsBell'+(EV.wsBell(o.ref)?' on':'')+'" type="button" id="wsBell" data-ref="'+esc(o.ref)+'" aria-pressed="'+EV.wsBell(o.ref)+'">'+(EV.wsBell(o.ref)?'🔔 Early notice on ✓':'🔔 Notify me early')+'</button>')+'</div>';}
   if(free.length)h+='<div class="libGroup" style="margin-top:18px"><h3>🎓 Free notes and lessons <span class="pill ok">Free</span></h3>'+free.map(function(it){return row(it,false);}).join('')+'</div>';
   if(paid.length)h+='<div class="libGroup premBox" id="paidClass" style="margin-top:18px"><h3>⭐ Full course: notes and recordings <span class="pill">'+paid.length+'</span></h3>'+
     (pro?'':'<p class="premSay">'+(paid.some(function(it){return it.price})?'Prices are in US dollars. Nothing is on sale yet, so nothing can be bought here.':'These are for plan holders. Plans are not on sale yet, so nothing can be bought here.')+'</p>')+
@@ -451,3 +460,6 @@ V.topic=function(el,r){
   $('#tDone').addEventListener('click',function(){var on=EV.completeTopic(key,o.ref);this.className='btn '+(on?'ok':'gold');this.textContent=on?'✓ Topic complete':'Mark topic complete';var a=$('.tside a.on');if(a)a.classList.toggle('dn',on);});
 };
 })();
+
+/* workshop card: early notice in the bell */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#wsBell');if(!b||!window.EV)return;var on=!EV.wsBell(b.dataset.ref);EV.setWsBell(b.dataset.ref,on);EV.toast(on?'🔔 Early notice is on. Check the bell at the top.':'Early notice turned off');EV.render();});

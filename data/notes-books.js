@@ -5,7 +5,7 @@
  "alevel_edx/edx_maths_yma01": [
   {
    "t": "Complete study book — detailed notes, all papers",
-   "d": "15 pages · 8 papers, 31 sections · 14 diagrams · worked examples, exam tips and common mistakes",
+   "d": "24 pages · 11 papers, 46 sections · 21 diagrams · worked examples, exam tips and common mistakes",
    "f": "notes/alevel/Edexcel-IAL-Mathematics-Complete-Detailed-Notes.pdf"
   },
   {
@@ -49,8 +49,23 @@
    "f": "notes/alevel/Edexcel-IAL-Mathematics-S2-WST02-Statistics-2.pdf"
   },
   {
+   "t": "M3 · WME03 · Mechanics 3 — detailed notes",
+   "d": "4 pages · 5 sections for this paper only",
+   "f": "notes/alevel/Edexcel-IAL-Mathematics-M3-WME03-Mechanics-3.pdf"
+  },
+  {
+   "t": "S3 · WST03 · Statistics 3 — detailed notes",
+   "d": "3 pages · 5 sections for this paper only",
+   "f": "notes/alevel/Edexcel-IAL-Mathematics-S3-WST03-Statistics-3.pdf"
+  },
+  {
+   "t": "D1 · WDM11 · Decision Mathematics 1 — detailed notes",
+   "d": "4 pages · 5 sections for this paper only",
+   "f": "notes/alevel/Edexcel-IAL-Mathematics-D1-WDM11-Decision-Mathematics-1.pdf"
+  },
+  {
    "t": "Formula sheet",
-   "d": "3 pages · every formula for the course on its own sheet",
+   "d": "4 pages · every formula for the course on its own sheet",
    "f": "notes/alevel/Edexcel-IAL-Mathematics-Formula-Sheet.pdf"
   }
  ],
