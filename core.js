@@ -364,7 +364,7 @@ EV.knovoAsk=function(turns,opts){
   for(var i=list.length-1;i>=0;i--){total+=String(list[i].content).length;if(total>30000-notes.length){list=list.slice(i+1);break;}}
   while(list.length&&list[0].role!=='user')list.shift();
   var contents=list.map(function(t,i){var txt=String(t.content).slice(0,7000);if(i===0&&notes)txt=notes+'\n---\nStudent: '+txt;return {role:t.role==='assistant'?'model':'user',parts:[{text:txt.slice(0,7900)}]};});
-  return LV.askKnovo({system:rules.system,contents:contents,signal:opts.signal,mode:opts.edgeMode||'chat'}).then(function(r){
+  return LV.askKnovo({system:rules.system,contents:contents,signal:opts.signal,mode:opts.edgeMode||'chat',images:opts.images}).then(function(r){
     if(opts.onText)try{opts.onText({text:r.text});}catch(e){}
     if(EV.onKnovoUsage)try{EV.onKnovoUsage(r.usage);}catch(e){}
     return {text:r.text};
@@ -505,13 +505,17 @@ EV.kSend=function(conv,text,att){
   conv.busy=true;conv.ctl=new AbortController();if(conv.onBusy)conv.onBusy(true);
   var prep=Promise.resolve(text);
   if(att){
-    var parts=[],N=att.images.length,chainO=Promise.resolve();
+    var parts=[],N=att.images.length,chainO=Promise.resolve(),pics=[];
+    /* the pictures themselves, for the AI to look at (diagrams, graphs, handwriting) */
+    var picJob=Promise.all(att.images.slice(0,LV.MAX_AI_IMAGES).map(function(f){return LV.imageForAI(f).then(function(im){pics.push(im);},function(){});}));
     att.images.forEach(function(f,ix){chainO=chainO.then(function(){
       return LV.ocr(f,function(p){var sm=md.querySelector('.small');if(sm)sm.textContent='Reading photo '+(ix+1)+' of '+N+'… '+p+'%';}).then(function(t){if(t)parts.push((N>1?'Text read from photo '+(ix+1)+' of '+N:'Question text read from my photo')+' (the scanner can misread a few characters):\n'+t);},
-        function(e){if(e&&e.code)throw e;var x=new Error('scanner');x.code='scanner';throw x;});});});
-    prep=chainO.then(function(){
+        function(e){/* the word reader failed: the picture itself is still sent */});});});
+    prep=chainO.then(function(){return picJob;}).then(function(){
       att.texts.forEach(function(t){parts.push('File "'+t.name+'":\n'+t.text);});
-      if(!parts.length){var e=new Error('nothing read');e.code='noText';throw e;}
+      conv.pics=pics;
+      if(!parts.length&&!pics.length){var e=new Error('nothing read');e.code='noText';throw e;}
+      if(!parts.length){md.innerHTML='<span class="typing"><i></i><i></i><i></i></span> <span class="small muted">Looking at your photo…</span>';return text||'Please look at my photo and help me with it.';}
       md.innerHTML='<span class="typing"><i></i><i></i><i></i></span> <span class="small muted">Thinking…</span>';
       var body=(text?text+'\n\n':'')+parts.join('\n\n');
       if(body.length>EV.ATT.maxChars)body=body.slice(0,EV.ATT.maxChars)+'\n\n[The rest was too long and was left out.]';
@@ -520,7 +524,8 @@ EV.kSend=function(conv,text,att){
   var asked=false;
   return prep.then(function(content){
     conv.turns.push({role:'user',content:content});asked=true;
-    return EV.knovoAsk(conv.turns,{mode:conv.mode,ctx:conv.ctx,signal:conv.ctl.signal,onText:function(e){md.innerHTML=EV.md(e.text);conv.log.scrollTop=conv.log.scrollHeight;}});
+    var sendPics=conv.pics;conv.pics=null;
+    return EV.knovoAsk(conv.turns,{mode:conv.mode,ctx:conv.ctx,signal:conv.ctl.signal,images:sendPics,onText:function(e){md.innerHTML=EV.md(e.text);conv.log.scrollTop=conv.log.scrollHeight;}});
   }).then(function(r){md.innerHTML=EV.md(r.text);conv.turns.push({role:'assistant',content:r.text});
     var acts=document.createElement('div');acts.className='acts';
     var asked='';for(var qi=conv.turns.length-2;qi>=0;qi--)if(conv.turns[qi].role==='user'){asked=String(conv.turns[qi].content).split('\n')[0].slice(0,160);break;}

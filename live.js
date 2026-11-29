@@ -394,7 +394,7 @@ L.chatBlockedFor=function(){if(L.isOwner())return 0;return Math.max(0,Number(lsG
                   poolLeft, poolSize, poolResetsAt, topupLeft}} from the server's last reply or from loadCredits(). */
 L.lastUsage=null;
 L.CREDIT_COSTS={chat:1,lesson_qa:1,whiteboard:10,image:3,photo:1,pdfSmall:3,pdfLarge:5};
-L.PDF_SMALL_PAGES=10;L.PDF_MAX_PAGES=20;
+L.PDF_SMALL_PAGES=10;L.PDF_MAX_PAGES=20; /* the most pages of one PDF that can be used in a lesson */
 /* extra credits for what is attached to a Live Lesson: each photo 1; a PDF 3 (up to 10 pages) or 5 (up to 20) */
 L.attachCost=function(images,pdfPages){return (images||0)*L.CREDIT_COSTS.photo+(pdfPages?(pdfPages<=L.PDF_SMALL_PAGES?L.CREDIT_COSTS.pdfSmall:L.CREDIT_COSTS.pdfLarge):0);};
 L.DAILY_CREDITS=20;
@@ -425,7 +425,9 @@ L.askKnovo=function(opts){
     if(!s)throw kErr("auth");
     var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort();},opts.timeout||90000);
     if(opts.signal){if(opts.signal.aborted)ctrl.abort();else opts.signal.addEventListener("abort",function(){ctrl.abort();});}
-    var body=JSON.stringify({mode:opts.mode||"chat",systemInstruction:{parts:[{text:opts.system||""}]},contents:opts.contents});
+    var payload={mode:opts.mode||"chat",systemInstruction:{parts:[{text:opts.system||""}]},contents:opts.contents};
+    if(opts.images&&opts.images.length)payload.images=opts.images.slice(0,L.MAX_AI_IMAGES); /* pictures for the AI to look at */
+    var body=JSON.stringify(payload);
     var H=function(t){return {"Content-Type":"application/json",apikey:SUPA_KEY,Authorization:"Bearer "+t};};
     return fetch(EDGE,{method:"POST",headers:H(s.access_token),body:body,signal:ctrl.signal}).then(function(r){
       if(r.status!==401)return r;
@@ -465,28 +467,46 @@ L.ocr=function(file,onProgress){
   }).then(function(r){return String(r&&r.data&&r.data.text||"").replace(/\n{3,}/g,"\n\n").trim();});
 };
 
-/* Read the words out of a PDF on the student's own device. Resolves {pages, text}.
-   Rejects with code "pages" (more than 20), or "pdf" (could not be opened). A scanned page with no text layer is read with the photo reader. */
+/* A picture made small enough to send to the AI: longest side 1400 px, JPEG. src = a File/Blob or a canvas. Resolves {mime, data}. */
+L.MAX_AI_IMAGES=6;
+L.imageForAI=function(src){
+  function shrink(draw,w,h){var k=Math.min(1,1400/Math.max(w,h)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
+    var g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);draw(g,cv.width,cv.height);
+    var q=0.82,u=cv.toDataURL("image/jpeg",q);while(u.length>1500000&&q>0.4){q-=0.14;u=cv.toDataURL("image/jpeg",q);}
+    return {mime:"image/jpeg",data:u.slice(u.indexOf(",")+1)};}
+  if(src&&src.getContext)return Promise.resolve(shrink(function(g,w,h){g.drawImage(src,0,0,w,h);},src.width,src.height));
+  /* the plain <img> route also handles files that createImageBitmap refuses */
+  function viaImg(){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(src);im.onload=function(){try{ok(shrink(function(g,w,h){g.drawImage(im,0,0,w,h);},im.naturalWidth,im.naturalHeight));}catch(e){no(e);}URL.revokeObjectURL(u);};im.onerror=function(){URL.revokeObjectURL(u);no(new Error("image"));};im.src=u;});}
+  if(window.createImageBitmap)return createImageBitmap(src).then(function(bm){return shrink(function(g,w,h){g.drawImage(bm,0,0,w,h);},bm.width,bm.height);}).catch(viaImg);
+  return viaImg();
+};
+/* Open a PDF on the student's own device. Resolves {pages, read(list, onProgress, wantPictures)}.
+   read() resolves {text, images}: the words of the chosen pages, and pictures of up to wantPictures of them for the AI to look at.
+   A page with no text layer (a scan) is read with the photo reader. Rejects with code "pdf" if the file cannot be opened. */
 var pdfLoading=null,PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
-L.pdfText=function(file,onProgress){
-  function fail(c,extra){var e=new Error(c);e.code=c;if(extra)for(var k in extra)e[k]=extra[k];return e;}
+L.pdfOpen=function(file){
+  function fail(c){var e=new Error(c);e.code=c;return e;}
   if(!pdfLoading)pdfLoading=window.pdfjsLib?Promise.resolve():new Promise(function(ok,no){var sc=document.createElement("script");sc.src=PDFJS+"pdf.min.js";
     sc.onload=function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";}catch(e){}ok();};sc.onerror=function(){pdfLoading=null;no(fail("pdf"));};document.head.appendChild(sc);});
-  return pdfLoading.then(function(){return file.arrayBuffer();}).then(function(buf){return window.pdfjsLib.getDocument({data:buf}).promise;},function(e){throw e&&e.code?e:fail("pdf");})
-   .then(function(doc){var n=doc.numPages,out=[],chain=Promise.resolve();
-    if(n>L.PDF_MAX_PAGES)throw fail("pages",{pages:n});
-    function one(i){return doc.getPage(i).then(function(pg){return pg.getTextContent().then(function(tc){
-        var t=(tc.items||[]).map(function(x){return x.str||"";}).join(" ").replace(/\s+/g," ").trim();
-        if(t.length>=30||!pg.render||!document.createElement("canvas").getContext)return t;
-        /* no text layer: draw the page and read it like a photo */
-        var vp=pg.getViewport({scale:1.6}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
-        return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){return new Promise(function(r){cv.toBlob(r,"image/png");});})
-          .then(function(b){return b?L.ocr(b):"";}).then(function(o){return o||t;},function(){return t;});});})
-      .then(function(t){if(onProgress)onProgress(i,n);if(t)out.push((n>1?"Page "+i+": ":"")+t);});}
-    for(var i=1;i<=n;i++)(function(k){chain=chain.then(function(){return one(k);});})(i);
-    return chain.then(function(){return {pages:n,text:out.join("\n\n")};});
-   },function(e){throw e&&e.code?e:fail("pdf");});
+  return pdfLoading.then(function(){return file.arrayBuffer();}).then(function(buf){return window.pdfjsLib.getDocument({data:buf}).promise;}).then(function(doc){
+    return {pages:doc.numPages,read:function(list,onProgress,wantPictures){var out=[],images=[],chain=Promise.resolve(),many=list.length>1;
+      function one(k,idx){return doc.getPage(k).then(function(pg){return pg.getTextContent().then(function(tc){
+          var t=(tc.items||[]).map(function(x){return x.str||"";}).join(" ").replace(/\s+/g," ").trim(),needPic=images.length<(wantPictures||0),scan=t.length<30;
+          if(!needPic&&!scan)return t;
+          var v1=pg.getViewport({scale:1}),sc=Math.min(2,1400/Math.max(v1.width,v1.height)),vp=pg.getViewport({scale:sc}),cv=document.createElement("canvas");cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+          return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){
+            var jobs=[];if(needPic)jobs.push(L.imageForAI(cv).then(function(im){images.push(im);},function(){}));
+            if(scan)jobs.push(new Promise(function(r){cv.toBlob(r,"image/png");}).then(function(b){return b?L.ocr(b):"";}).then(function(o){if(o)t=o;},function(){}));
+            return Promise.all(jobs).then(function(){return t;});},function(){return t;});});})
+        .then(function(t){if(onProgress)onProgress(idx+1,list.length);if(t)out.push((many?"Page "+k+": ":"")+t);});}
+      list.forEach(function(k,idx){chain=chain.then(function(){return one(k,idx);});});
+      return chain.then(function(){return {text:out.join("\n\n"),images:images};});}};
+  },function(e){throw e&&e.code?e:fail("pdf");});
 };
+/* "1-3, 7" → [1,2,3,7], kept inside 1..total, in order, no repeats. Returns null if nothing usable was typed. */
+L.pageList=function(text,total){var out=[],seen={},ok=true;String(text||"").split(/[,;\s]+/).forEach(function(part){if(!part)return;var m=/^(\d+)(?:\s*[-–]\s*(\d+))?$/.exec(part);if(!m){ok=false;return;}
+    var a=+m[1],b=m[2]?+m[2]:a;if(a>b){var x=a;a=b;b=x;}for(var k=a;k<=b&&k<=total;k++)if(k>=1&&!seen[k]){seen[k]=1;out.push(k);}});
+  return ok&&out.length?out.sort(function(a,b){return a-b;}):null;};
 
 /* anonymous usage count for the owner dashboard, as the live site does */
 L.logUsage=function(kind){L.getSession().then(function(s){if(!s)return;fetch(SUPA_URL+"/rest/v1/rpc/eduverse_log_usage",{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPA_KEY,Authorization:"Bearer "+s.access_token},body:JSON.stringify({p_kind:kind})}).catch(function(){});});};

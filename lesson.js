@@ -226,12 +226,12 @@
       var job=Promise.resolve();
       if(pdfs.length){var pf=pdfs[0];if(pdfs.length>1)notes.push("Only one PDF can be added to a lesson, so the first one was used.");
         if(pf.size>10*1024*1024){if(er)er.textContent="That PDF is larger than 10 MB. Please use a smaller one.";}
-        else if(!LV||!LV.pdfText){if(er)er.textContent="The PDF reader is not available here.";}
-        else{var hint=$("klAttHint");if(hint)hint.textContent="Reading the PDF…";$("klAttBtn").disabled=true;
-          job=LV.pdfText(pf,function(i,n){if(hint)hint.textContent="Reading the PDF… page "+i+" of "+n;}).then(function(r){if(!L)return;
-              if(!r.text||r.text.length<10){if(er)er.textContent="Knovo could not read any words in that PDF.";return;}
-              L.att.pdf={name:pf.name,pages:r.pages,text:r.text};},
-            function(e){if(!L||!er)return;er.textContent=e&&e.code==="pages"?"That PDF has "+e.pages+" pages. The most Knovo can read for a lesson is 20 pages.":"That PDF could not be read. Check your internet, or try a photo of the page.";})
+        else if(!LV||!LV.pdfOpen){if(er)er.textContent="The PDF reader is not available here.";}
+        else{var hint=$("klAttHint");if(hint)hint.textContent="Opening the PDF…";$("klAttBtn").disabled=true;
+          job=LV.pdfOpen(pf).then(function(h){if(!L)return;var n=h.pages,to=Math.min(n,LV.PDF_SMALL_PAGES||10);
+              L.att.pdf={name:pf.name,total:n,pick:n===1?"1":"1-"+to,doc:h};
+              if(n>(LV.PDF_MAX_PAGES||20))notes.push("This PDF has "+n+" pages. Choose up to 20 of them below.");},
+            function(){if(L&&er)er.textContent="That PDF could not be opened. Check your internet, or try a photo of the page.";})
             .then(function(){var b=$("klAttBtn");if(b)b.disabled=false;});}}
       job.then(function(){if(!L)return;if(!rest.length){paintAtt(notes);return;}
         return EV.readAttachments(rest,L.att).then(function(o){if(!L)return;L.att.images=o.images;L.att.texts=o.texts;paintAtt(notes.concat(o.notes));},
@@ -243,12 +243,12 @@
       if(!L.steps.length){if(window.toast)toast("One moment — Knovo is still preparing the board.");return;}
       if(!LV||!LV.ocr){if(window.toast)toast("The photo reader is not available. Type your question instead.");return;}
       setStatus("reading your photo…");
-      LV.ocr(f).then(function(t){if(!L)return;t=String(t||"").replace(/\s+/g," ").trim();
-          if(t.length<3){if(window.toast)toast("Knovo could not read any words in that photo. Try a clearer photo, or type the question.");setStatus("ready");return;}
-          var typed=String($("klQ").value||"").replace(/\s+/g," ").trim();$("klQ").value="";
-          L.qAttach={images:1};
-          askQuestion((typed?typed+" ":"Please explain this question from my photo. ")+"Text read from my photo (the scanner can misread a few characters): "+t,true);},
-        function(){if(L&&window.toast)toast("The photo reader could not load. Check your internet, or type the question.");if(L)setStatus("ready");});};
+      var pic=null,see=LV.imageForAI?LV.imageForAI(f).then(function(im){pic=im;},function(){}):Promise.resolve();
+      see.then(function(){return LV.ocr(f).then(function(t){return String(t||"").replace(/\s+/g," ").trim();},function(){return "";});}).then(function(t){if(!L)return;
+        if(t.length<3&&!pic){if(window.toast)toast("Knovo could not read that photo. Try a clearer photo, or type the question.");setStatus("ready");return;}
+        var typed=String($("klQ").value||"").replace(/\s+/g," ").trim();$("klQ").value="";
+        L.qAttach={images:1};L.qImages=pic?[pic]:null;
+        askQuestion((typed?typed+" ":"Please explain this question from my photo. ")+(t.length>=3?"Text read from my photo (the scanner can misread a few characters): "+t:"(Look at the attached picture.)"),true);});};
     $("klAttView").onclick=function(){var p=$("klAttPop");if(!p)return;if(!p.hidden){p.hidden=true;return;}
       p.innerHTML="";var x=document.createElement("button");x.type="button";x.className="klAttPopX";x.textContent="×";x.setAttribute("aria-label","Close");x.onclick=function(){p.hidden=true;};p.appendChild(x);
       (L.att.images||[]).forEach(function(f,i){var im=document.createElement("img");im.alt="Your question, photo "+(i+1);im.src=URL.createObjectURL(f);p.appendChild(im);});
@@ -273,7 +273,12 @@
     var nt=document.getElementById("klNewTopic");if(nt)nt.hidden=true;
   }
   /* extra credits for the attachments on the start screen */
-  function attCredits(){if(!L||!L.att)return 0;var n=L.att.images.length,p=L.att.pdf?L.att.pdf.pages:0;return LV&&LV.attachCost?LV.attachCost(n,p):n+(p?(p<=10?3:5):0);}
+  function pdfPages(){var pd=L&&L.att&&L.att.pdf;if(!pd)return [];return (LV.pageList?LV.pageList(pd.total===1?"1":pd.pick,pd.total):null)||[];}
+  function attCredits(){if(!L||!L.att)return 0;var n=L.att.images.length,p=pdfPages().length;return LV&&LV.attachCost?LV.attachCost(n,p):n+(p?(p<=10?3:5):0);}
+  function paintCost(){var cs=document.getElementById("klAttCost");if(!cs||!L)return;var pd=L.att.pdf,list=pdfPages(),extra=attCredits();
+    if(pd&&!list.length){cs.textContent="Type which pages to use, for example 1-3, 7.";return;}
+    if(pd&&list.length>(LV.PDF_MAX_PAGES||20)){cs.textContent="That is "+list.length+" pages. Choose 20 pages or fewer.";return;}
+    cs.textContent=extra?"This lesson: 10 credits + "+extra+" for what you attached"+(pd&&pd.total>1?" ("+list.length+" PDF page"+(list.length===1?"":"s")+")":"")+" = "+(10+extra)+" credits.":"";}
   /* thumbnails of what the student attached, each with a remove button */
   function paintAtt(notes){
     var s=document.getElementById("klAttStrip");if(!s||!L)return;s.innerHTML="";
@@ -281,20 +286,25 @@
       var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Remove "+label);x.onclick=function(){drop();paintAtt();};w.appendChild(x);s.appendChild(w);}
     L.att.images.forEach(function(f,i){var im=document.createElement("img");im.alt="Your photo "+(i+1);im.src=URL.createObjectURL(f);item(im,"photo "+(i+1),function(){L.att.images.splice(i,1);});});
     L.att.texts.forEach(function(t,i){var c=document.createElement("span");c.className="klAttChip";c.textContent="📄 "+t.name;item(c,t.name,function(){L.att.texts.splice(i,1);});});
-    if(L.att.pdf){var pc=document.createElement("span");pc.className="klAttChip";pc.textContent="📕 "+L.att.pdf.name+" · "+L.att.pdf.pages+" page"+(L.att.pdf.pages===1?"":"s");item(pc,"the PDF",function(){L.att.pdf=null;});}
-    var h=document.getElementById("klAttHint");if(h)h.textContent=notes&&notes.length?notes.join(" "):"Knovo reads the words in your photo or PDF, then teaches that question. A photo adds 1 credit. A PDF adds 3 credits (up to 10 pages) or 5 credits (up to 20 pages).";
+    if(L.att.pdf){var pd=L.att.pdf,pc=document.createElement("span");pc.className="klAttChip";pc.textContent="📕 "+pd.name+" · "+pd.total+" page"+(pd.total===1?"":"s");item(pc,"the PDF",function(){L.att.pdf=null;});
+      if(pd.total>1){var lab=document.createElement("label");lab.className="klPages";lab.appendChild(document.createTextNode("Pages to use "));
+        var pin=document.createElement("input");pin.id="klPagesIn";pin.type="text";pin.inputMode="text";pin.value=pd.pick;pin.setAttribute("aria-label","Pages of the PDF to use, for example 1-3, 7");pin.placeholder="e.g. 1-3, 7";
+        pin.oninput=function(){pd.pick=pin.value;paintCost();};lab.appendChild(pin);s.appendChild(lab);}}
+    var h=document.getElementById("klAttHint");if(h)h.textContent=notes&&notes.length?notes.join(" "):"Knovo looks at your photo or PDF pages, diagrams and graphs included, then teaches that question. A photo adds 1 credit. A PDF adds 3 credits (up to 10 pages) or 5 credits (up to 20 pages).";
     var stEl=document.getElementById("klStart");if(stEl)stEl.classList.toggle("hasAtt",!!(L.att.images.length||L.att.texts.length||L.att.pdf)); /* the example topics step aside so Start stays in view */
-    var extra=attCredits(),cs=document.getElementById("klAttCost");
-    if(cs)cs.textContent=extra?"This lesson: 10 credits + "+extra+" for what you attached = "+(10+extra)+" credits.":"";
+    paintCost();
   }
-  /* read the words out of every attached photo and file; resolves one block of text (may be empty) */
+  /* read every attached photo, file and PDF page: resolves the words as one block (may be empty) and leaves the pictures in L.attImages */
   function readAtt(){
-    var parts=[],N=L.att.images.length,tip=document.getElementById("klLoadingTip"),chain=Promise.resolve();
+    var parts=[],pics=[],N=L.att.images.length,tip=document.getElementById("klLoadingTip"),chain=Promise.resolve(),MAXP=(LV&&LV.MAX_AI_IMAGES)||6;
     L.att.images.forEach(function(f,ix){chain=chain.then(function(){
-      if(!LV||!LV.ocr){var e=new Error("scanner");e.code="scanner";throw e;}
-      return LV.ocr(f,function(p){if(tip)tip.textContent="Reading photo "+(ix+1)+" of "+N+"… "+p+"%";}).then(function(t){if(t)parts.push((N>1?"Photo "+(ix+1)+" of "+N+":\n":"")+t);});});});
-    return chain.then(function(){L.att.texts.forEach(function(t){parts.push('File "'+t.name+'":\n'+t.text);});
-      if(L.att.pdf)parts.push('PDF "'+L.att.pdf.name+'" ('+L.att.pdf.pages+' page'+(L.att.pdf.pages===1?'':'s')+'):\n'+L.att.pdf.text);
+      var see=LV&&LV.imageForAI&&pics.length<MAXP?LV.imageForAI(f).then(function(im){pics.push(im);},function(){}):Promise.resolve();
+      return see.then(function(){if(!LV||!LV.ocr)return;
+        return LV.ocr(f,function(p){if(tip)tip.textContent="Reading photo "+(ix+1)+" of "+N+"… "+p+"%";}).then(function(t){if(t)parts.push((N>1?"Photo "+(ix+1)+" of "+N+":\n":"")+t);},function(){});});});});
+    return chain.then(function(){var pd=L.att.pdf;if(!pd)return;var list=pdfPages();
+      return pd.doc.read(list,function(i,n){if(tip)tip.textContent="Reading the PDF… page "+i+" of "+n;},Math.max(0,MAXP-pics.length)).then(function(r){
+        if(r.text)parts.push('PDF "'+pd.name+'" ('+list.length+' page'+(list.length===1?'':'s')+'):\n'+r.text);(r.images||[]).forEach(function(im){if(pics.length<MAXP)pics.push(im);});});
+    }).then(function(){L.att.texts.forEach(function(t){parts.push('File "'+t.name+'":\n'+t.text);});L.attImages=pics;
       var all=parts.join("\n\n");return all.length>12000?all.slice(0,12000)+"\n[The rest was too long and was left out.]":all;});
   }
   function beginFromStart(){
@@ -303,6 +313,8 @@
     var t=String(inp&&inp.value||"").replace(/\s+/g," ").trim().slice(0,300);
     var hasAtt=!!(L.att&&(L.att.images.length||L.att.texts.length||L.att.pdf)),typed=t.length>=3;
     if(!typed&&!hasAtt){if(er)er.textContent="Please type what you'd like to learn first, or add a photo of the question.";if(inp)inp.focus();return;}
+    if(L.att.pdf){var pl=pdfPages();if(!pl.length){if(er)er.textContent="Type which pages of the PDF to use, for example 1-3, 7.";return;}
+      if(pl.length>((LV&&LV.PDF_MAX_PAGES)||20)){if(er)er.textContent="Choose 20 pages or fewer from the PDF.";return;}}
     if(!typed)t=L.att.pdf&&!L.att.images.length?"Teach me what is in my PDF":"Explain the question in my photo";
     KV.unlock(); /* inside the tap, so speech is allowed on iPhone/iPad */
     L.topic=t;L.title=typed?t:"Your question";L.context=liveChatContext(t);L.attText="";
@@ -310,16 +322,16 @@
     document.getElementById("klTitle").textContent="✨ "+t;
     if(!L.timerInt)L.timerInt=setInterval(tick,1000); /* the 60-minute clock starts with the lesson */
     var sub=document.getElementById("klSub");if(sub)sub.innerHTML="<b>Knovo:</b> setting up the board and sketching a plan for your lesson…";
-    L.attSend=null;
+    L.attSend=null;L.attImages=[];
     if(!hasAtt){loadLesson();return;}
     /* read the attached question first, then plan the lesson around it */
     L.state="loading";updateControls();setStatus("reading your photo…");
     var ld=document.getElementById("klLoading"),tip=document.getElementById("klLoadingTip");if(ld)ld.style.display="";if(tip)tip.textContent="Reading your question…";
     function back(msg){if(!L)return;showStart(typed?t:"");var e2=document.getElementById("klStartErr");if(e2)e2.textContent=msg;document.getElementById("klTitle").textContent="✨ Live Lesson";}
     readAtt().then(function(txt){if(!L)return;
-        if(!txt&&!typed){back("Knovo could not read any words in that photo. Try a clearer photo, or type the question as well.");return;}
-        L.attText=txt;L.attSend={images:L.att.images.length,pdfPages:L.att.pdf?L.att.pdf.pages:0};var v=document.getElementById("klAttView");if(v)v.hidden=!txt&&!L.att.images.length;loadLesson();},
-      function(){if(!L)return;if(typed){L.attText="";L.attSend=null;if(window.toast)toast("The photo could not be read, so the lesson uses what you typed.");loadLesson();}
+        if(!txt&&!(L.attImages&&L.attImages.length)&&!typed){back("Knovo could not read that photo. Try a clearer photo, or type the question as well.");return;}
+        L.attText=txt;L.attSend={images:L.att.images.length,pdfPages:pdfPages().length};var v=document.getElementById("klAttView");if(v)v.hidden=!txt&&!L.att.images.length;loadLesson();},
+      function(){if(!L)return;if(typed){L.attText="";L.attSend=null;L.attImages=[];if(window.toast)toast("The photo could not be read, so the lesson uses what you typed.");loadLesson();}
         else back("The photo reader could not load. Check your internet, or type the question.");});
   }
   function newTopic(){
@@ -331,7 +343,7 @@
     document.getElementById("klTitle").textContent="✨ Live Lesson";
     var sub=document.getElementById("klSub");if(sub)sub.innerHTML="<b>Knovo:</b> Sure — what would you like to learn next?";
     logLine("sys","Choosing a new topic…");
-    L.att={images:[],texts:[],pdf:null};L.attText="";L.attSend=null;paintAtt();var av=document.getElementById("klAttView"),ap=document.getElementById("klAttPop");if(av)av.hidden=true;if(ap)ap.hidden=true;
+    L.att={images:[],texts:[],pdf:null};L.attText="";L.attSend=null;L.attImages=[];paintAtt();var av=document.getElementById("klAttView"),ap=document.getElementById("klAttPop");if(av)av.hidden=true;if(ap)ap.hidden=true;
     showStart("");
   }
   window.knovoLiveLesson=startLive;
@@ -391,8 +403,12 @@
       /* The deployed server owns the system prompt. Keep the structured lesson contract in user content. */
       var prompt="Create a visual lesson about: "+L.topic+"\n\n"+LESSON_SYS+(attempt?LESSON_COMPACT:"")+(L.context?"\n\nThe student was just discussing this in chat — tailor the lesson to it and build on it:\n"+L.context.slice(0,600):"")
         +(L.attText?"\n\nThe student attached their own question. Teach THIS question: write it on the board first, say what it is asking, then work through the full answer step by step, showing the method and where the marks come from. Text read from their photo or file (a scanner can misread a few characters, so correct obvious misreads sensibly; if a diagram is mentioned you cannot see it, so say what you are assuming):\n[[ATTACHED]]"+L.attText.slice(0,2900)+"[[/ATTACHED]]":"");
+      var nPic=(L.attImages||[]).length;
+      if(nPic)prompt+="\n\nThe student attached "+nPic+" picture"+(nPic>1?"s":"")+" of their own question (photos or PDF pages). Look at "+(nPic>1?"them":"it")+" directly, including any diagram, graph or table, and teach THAT question: write it on the board first, redraw any diagram that matters, then work through the full answer step by step.";
       var req={mode:"whiteboard",contents:[{role:"user",parts:[{text:prompt}]}]};
-      if(L.attText){req.attachment=L.attText;if(L.attSend&&(L.attSend.images||L.attSend.pdfPages))req.attach=L.attSend;}
+      if(L.attText)req.attachment=L.attText;
+      if(nPic)req.images=L.attImages;
+      if(L.attSend&&(L.attSend.images||L.attSend.pdfPages))req.attach=L.attSend;
       var res=await liveFetch(req,140000);
       if(!L){clearInterval(tipInt);return;}
       if(res.auth){clearInterval(tipInt);sessionExpired();return;}
@@ -1287,6 +1303,7 @@
     /* "lesson_qa" counts against the chat allowance; the updated server also asks Gemini for strict JSON */
     var out={mode:"lesson_qa",systemInstruction:{parts:[{text:TUTOR_SYS}]},contents:contents};
     if(L.qAttach){out.attach=L.qAttach;L.qAttach=null;} /* a question read from a photo: 1 extra credit */
+    if(L.qImages){out.images=L.qImages;L.qImages=null;} /* the photo itself, for the AI to look at */
     return out;
   }
   function cleanSay(s){
