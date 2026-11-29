@@ -94,5 +94,20 @@ window.EV_NOTES2 = {
   ],
   "chapters": 38,
   "sections": 103
+ },
+ "alevel_edx/edx_maths_yma01": {
+  "files": [
+   "edxmaths-1.js",
+   "edxmaths-2.js",
+   "edxmaths-3.js",
+   "edxmaths-4.js",
+   "edxmaths-5.js",
+   "edxmaths-6.js",
+   "edxmaths-7.js",
+   "edxmaths-8.js",
+   "edxmaths-9.js"
+  ],
+  "chapters": 62,
+  "sections": 146
  }
 };

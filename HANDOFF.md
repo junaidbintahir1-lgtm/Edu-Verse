@@ -243,3 +243,12 @@ season-end test with the clock set to August 2027 and the gift functions (give, 
 - **Early workshop notice:** button `#wsBell` on the Classroom workshop card. `EV.wsBell(ref)` / `EV.setWsBell(ref,on)` store `ST.wsBell`. A student who asked sees the workshop in the bell straight away, not only from one week before.
 - **Owner site (zip v13):** categories bar `.admTabs` (Give, People, Plans and money, Seasons and messages, Setup, Show all; remembered in `localStorage.ev_admin_tab`). Owner-only cards carry class `own`, stay `display:none` until the server RPC `eduverse_is_owner` says yes, and are removed from the page for a developer. No "Owner only" labels remain.
 - **Edexcel IAL Maths notes:** added M3 (WME03), S3 (WST03) and D1 (WDM11): 46 sections across 11 units, 13 study-book PDFs, formula sheet extended. M3 and S3 are normally used for Further Mathematics.
+
+## 29–30 Nov 2026: big detailed A Level notes (8 courses)
+
+- **Content:** `data/notes2/<prefix>-<k>.js` part files, each calling `EVN.part(ref, k, chapters)` (notes-kit.js). Prefixes: `ph9702`, `edxphys`, `ch9701`, `edxchem`, `bio9700`, `edxbio`, `m9709`, `edxmaths`. About 52,000–75,000 words per course, 103–146 sections, chapter by chapter (Cambridge: `g` = `AS · n` / `A2 · n`; Edexcel: `g` = unit and code). Written from knowledge of the syllabuses, NOT from the official documents: **a subject teacher must check them before launch.** Each writer's list of doubtful points is in the session notes given to the owner.
+- **Loading:** `data/notes2/index.js` (made by a script) lists the files per subject in `window.EV_NOTES2`. They are fetched only when that subject is opened: `EV.bigPending(o)`, `EV.loadBig(o)`, `EV.attachPapers(o)` in core.js; `V.subject` starts the load and re-renders. The older short notes in `data/notes-*.js` stay as the fallback if a file fails to load.
+- **Notes tab:** Short notes = the first `<ul>` of each section; Detailed = everything. One heading per chapter (`gi`), jump bar, "Print this chapter".
+- **Overview tab:** subjects with more than 50 sections show a chapter list with progress bars (`#chapList`) instead of the star map.
+- **Printing / PDF:** for a big subject the printout is a book: contents page, part dividers (AS, A2 or each unit), chapters. One main PDF per course in `notes/alevel/*-Complete-Detailed-Notes.pdf` (151–187+ pages), listed by `data/notes-books.js`. If notes change, rebuild the PDFs.
+- **Checker for new notes files:** each section must start with a key-points `<ul>` of 3–8 bullets; diagrams use only the `EVN` helpers.

@@ -4,64 +4,9 @@
 (function () { var R = window.EV_RESOURCES = window.EV_RESOURCES || {}, B = {
  "alevel_edx/edx_maths_yma01": [
   {
-   "t": "Complete study book — detailed notes, all papers",
-   "d": "24 pages · 11 papers, 46 sections · 21 diagrams · worked examples, exam tips and common mistakes",
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "230 pages · 62 chapters, 146 sections · 61 diagrams · 553 worked examples · exam tips and common mistakes · unit by unit",
    "f": "notes/alevel/Edexcel-IAL-Mathematics-Complete-Detailed-Notes.pdf"
-  },
-  {
-   "t": "P1 · WMA11 · Pure Mathematics 1 — detailed notes",
-   "d": "3 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-P1-WMA11-Pure-Mathematics-1.pdf"
-  },
-  {
-   "t": "P2 · WMA12 · Pure Mathematics 2 — detailed notes",
-   "d": "2 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-P2-WMA12-Pure-Mathematics-2.pdf"
-  },
-  {
-   "t": "P3 · WMA13 · Pure Mathematics 3 — detailed notes",
-   "d": "2 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-P3-WMA13-Pure-Mathematics-3.pdf"
-  },
-  {
-   "t": "P4 · WMA14 · Pure Mathematics 4 — detailed notes",
-   "d": "2 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-P4-WMA14-Pure-Mathematics-4.pdf"
-  },
-  {
-   "t": "M1 · WME01 · Mechanics 1 — detailed notes",
-   "d": "3 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-M1-WME01-Mechanics-1.pdf"
-  },
-  {
-   "t": "S1 · WST01 · Statistics 1 — detailed notes",
-   "d": "2 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-S1-WST01-Statistics-1.pdf"
-  },
-  {
-   "t": "M2 · WME02 · Mechanics 2 — detailed notes",
-   "d": "3 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-M2-WME02-Mechanics-2.pdf"
-  },
-  {
-   "t": "S2 · WST02 · Statistics 2 — detailed notes",
-   "d": "2 pages · 3 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-S2-WST02-Statistics-2.pdf"
-  },
-  {
-   "t": "M3 · WME03 · Mechanics 3 — detailed notes",
-   "d": "4 pages · 5 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-M3-WME03-Mechanics-3.pdf"
-  },
-  {
-   "t": "S3 · WST03 · Statistics 3 — detailed notes",
-   "d": "3 pages · 5 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-S3-WST03-Statistics-3.pdf"
-  },
-  {
-   "t": "D1 · WDM11 · Decision Mathematics 1 — detailed notes",
-   "d": "4 pages · 5 sections for this paper only",
-   "f": "notes/alevel/Edexcel-IAL-Mathematics-D1-WDM11-Decision-Mathematics-1.pdf"
   },
   {
    "t": "Formula sheet",
