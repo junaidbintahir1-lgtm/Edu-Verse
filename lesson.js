@@ -283,6 +283,7 @@
     L.att.texts.forEach(function(t,i){var c=document.createElement("span");c.className="klAttChip";c.textContent="📄 "+t.name;item(c,t.name,function(){L.att.texts.splice(i,1);});});
     if(L.att.pdf){var pc=document.createElement("span");pc.className="klAttChip";pc.textContent="📕 "+L.att.pdf.name+" · "+L.att.pdf.pages+" page"+(L.att.pdf.pages===1?"":"s");item(pc,"the PDF",function(){L.att.pdf=null;});}
     var h=document.getElementById("klAttHint");if(h)h.textContent=notes&&notes.length?notes.join(" "):"Knovo reads the words in your photo or PDF, then teaches that question. A photo adds 1 credit. A PDF adds 3 credits (up to 10 pages) or 5 credits (up to 20 pages).";
+    var stEl=document.getElementById("klStart");if(stEl)stEl.classList.toggle("hasAtt",!!(L.att.images.length||L.att.texts.length||L.att.pdf)); /* the example topics step aside so Start stays in view */
     var extra=attCredits(),cs=document.getElementById("klAttCost");
     if(cs)cs.textContent=extra?"This lesson: 10 credits + "+extra+" for what you attached = "+(10+extra)+" credits.":"";
   }

@@ -149,3 +149,9 @@
 #knovoLiveModal .klAttCost{font-size:.76rem;color:#fde68a;font-weight:600}
 #knovoLiveModal .klAttCost:empty{display:none}
 #knovoLiveModal .klAttBtn:disabled{opacity:.6;cursor:progress}
+
+/* the start screen never squashes the typing box: it scrolls when the attachments make it tall */
+#knovoLiveModal .klStart{justify-content:safe center}
+#knovoLiveModal .klStart>*{flex:0 0 auto}
+#knovoLiveModal .klStart textarea{min-height:76px}
+#knovoLiveModal .klStart.hasAtt .klStartChips{display:none}
