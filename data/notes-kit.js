@@ -7,6 +7,9 @@
   var N = window.EVN = {};
   window.EV_PAPER_NOTES = window.EV_PAPER_NOTES || {};
   N.add = function (ref, papers) { window.EV_PAPER_NOTES[ref] = papers; };
+  /* big subjects are written in numbered part files; the parts are joined in order and replace any earlier notes */
+  var PARTS = {};
+  N.part = function (ref, i, papers) { var p = PARTS[ref] = PARTS[ref] || []; p[i] = papers; window.EV_PAPER_NOTES[ref] = [].concat.apply([], p.filter(Boolean)); };
   /* a stacked fraction */
   N.f = function (a, b) { return '<span class="frc"><i>' + a + '</i><i>' + b + '</i></span>'; };
   /* drawing pieces: c = "" (white line), "g" (gold), "d" (dim), "b" (blue); add " dash" for a dashed line */
