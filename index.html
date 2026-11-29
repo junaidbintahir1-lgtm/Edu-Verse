@@ -130,6 +130,46 @@ input,select,textarea{font:inherit;color:var(--ivory)}
 .paperJump a:hover{border-color:var(--goldline)}.paperJump b{color:var(--gold);font-size:.86rem}.paperJump span{font-size:.72rem;color:var(--dim)}
 .paperHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:18px 0 0;font-size:1.05rem;scroll-margin-top:84px}
 .paperHead span{font:700 .78rem var(--mono);color:#111;background:var(--gold);border-radius:8px;padding:3px 9px}
+.paperHead .btn{margin-left:auto}
+.notesTools{align-items:center;gap:8px}
+.fsBox{margin-top:16px;border-color:var(--goldline)}
+.fsGroup{margin:10px 0 14px}.fsGroup h4{margin:0 0 6px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.fsTable{width:100%;border-collapse:collapse;font-size:.88rem}.fsTable th{width:34%;text-align:left;font-weight:600;color:var(--dim);vertical-align:middle}
+.fsTable th,.fsTable td{border:1px solid var(--rim2);padding:8px 10px}
+@media(max-width:560px){.fsTable th{width:auto}.fsTable,.fsTable tbody,.fsTable tr,.fsTable th,.fsTable td{display:block}.fsTable th{border-bottom:0;padding-bottom:2px}.fsTable td{border-top:0;padding-top:2px;margin-bottom:6px}}
+/* ---------- printing: white paper, black ink ---------- */
+#printSheet{display:none}
+@media print{
+  @page{margin:14mm 13mm}
+  html,body{background:#fff!important;color:#111!important}
+  body.printing>*:not(#printSheet){display:none!important}
+  body.printing #printSheet{display:block!important;font:11pt/1.5 Georgia,"Times New Roman",serif;color:#111}
+  #printSheet .psHead{display:flex;align-items:center;gap:12px;border-bottom:2px solid #b8860b;padding-bottom:8px;margin-bottom:12px}
+  #printSheet .psHead img{width:44px;height:44px;border-radius:50%}
+  #printSheet h1{font:700 18pt/1.2 Arial,Helvetica,sans-serif;margin:0;color:#111}
+  #printSheet .psHead p{margin:2px 0 0;font:10pt Arial,Helvetica,sans-serif;color:#444}
+  #printSheet h2{font:700 13pt Arial,Helvetica,sans-serif;margin:16px 0 4px;padding:4px 8px;background:#f3e7c2;border-left:4px solid #b8860b;break-after:avoid}
+  #printSheet h3{font:700 11.5pt Arial,Helvetica,sans-serif;margin:12px 0 4px;break-after:avoid}
+  #printSheet h4{font:700 9pt Arial,Helvetica,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a5a00;margin:10px 0 4px;break-after:avoid}
+  #printSheet .rich,#printSheet .rich b,#printSheet .rich strong,#printSheet .rich li{color:#111!important}
+  #printSheet .rich ul{margin:4px 0;padding-left:18px}#printSheet .rich li{margin:2px 0}
+  #printSheet .rich code{background:#eee;color:#111}
+  #printSheet .rich table{width:100%;border-collapse:collapse;font-size:10pt}#printSheet .rich td,#printSheet .rich th{border:1px solid #999;padding:4px 6px;color:#111}
+  #printSheet .fsTable th{width:32%;color:#333;background:#f7f7f7}
+  #printSheet .nbx{border:1px solid #999;background:#fafafa;border-radius:6px;padding:6px 9px;margin:8px 0;break-inside:avoid}
+  #printSheet .nbx>b{color:#7a5a00}#printSheet .nbx.tip>b{color:#1f4f99}#printSheet .nbx.trap>b{color:#a11}
+  #printSheet .fig{break-inside:avoid;margin:8px 0}
+  #printSheet .fig svg{max-width:105mm;color:#111;background:#fff;border:1px solid #999;border-radius:6px}
+  #printSheet .fig svg .g{stroke:#b07a00}#printSheet .fig svg .b{stroke:#1f5fbf}#printSheet .fig svg .d{stroke:#777}
+  #printSheet .fig svg .fill{fill:rgba(176,122,0,.18)}#printSheet .fig svg .fillb{fill:rgba(31,95,191,.15)}
+  #printSheet .fig svg .dot{fill:#111}#printSheet .fig svg .dot.g,#printSheet .fig svg .head.g{fill:#b07a00}#printSheet .fig svg .head{fill:#111}#printSheet .fig svg .head.d{fill:#777}#printSheet .fig svg .head.b{fill:#1f5fbf}
+  #printSheet .fig svg text{fill:#111}#printSheet .fig svg text.sm{fill:#444}#printSheet .fig svg text.g{fill:#7a5a00}#printSheet .fig svg text.b{fill:#1f4f99}
+  #printSheet .fig figcaption{color:#444;font:9pt Arial,Helvetica,sans-serif}
+  #printSheet .frc i:first-child{border-bottom:1px solid #111}
+  #printSheet .psPart{break-inside:auto}#printSheet .psNote,#printSheet .psFoot{font:8.5pt Arial,Helvetica,sans-serif;color:#555}
+  #printSheet .psFoot{margin-top:14px;border-top:1px solid #bbb;padding-top:5px}
+  #printSheet a{color:#111;text-decoration:none}#printSheet .pill,#printSheet .btn{display:none!important}
+}
 .rich table{border-collapse:collapse;width:100%;font-size:.85rem;margin:8px 0}
 .rich td,.rich th{border:1px solid var(--rim2);padding:6px 8px}
 .rich code{font-family:var(--mono);font-size:.85em;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
@@ -1071,6 +1111,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
 <script src="data/notes-maths.js"></script>
 <script src="data/notes-physics.js"></script>
 <script src="data/notes-chemistry.js"></script>
+<script src="data/formulas.js"></script>
 <script src="data/extra.js"></script>
 <script src="live.js"></script>
 <script src="core.js"></script>

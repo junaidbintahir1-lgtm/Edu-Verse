@@ -555,6 +555,22 @@ EV.inPakistan=function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().time
 /* Prices are in US dollars for everyone by default. Rupees show only if paintPrices(true) is called. */
 EV.paintPrices=function(pk){pk=pk===true;$$('[data-pkr]').forEach(function(e){e.textContent=pk?e.dataset.pkr:e.dataset.usd;});var c=$('#plansCur');if(c)c.textContent=pk?'Prices in Pakistani rupees':'Prices in US dollars';
   $$('[data-cur]').forEach(function(b){b.classList.toggle('on',(b.dataset.cur==='pkr')===pk);});};
+/* Print something on clean white paper: builds a print-only sheet, opens the print window, then removes it.
+   parts = [{h: heading or '', html: content}] */
+EV.printSheet=function(title,sub,parts){
+  var old=$('#printSheet');if(old)old.remove();
+  var s=document.createElement('div');s.id='printSheet';
+  s.innerHTML='<header class="psHead"><img src="assets/eduverse-logo.png" alt=""><div><h1>'+esc(title)+'</h1><p>'+esc(sub||'')+'</p></div></header>'+
+    parts.map(function(p){return '<section class="psPart">'+(p.h?'<h2>'+esc(p.h)+'</h2>':'')+p.html+'</section>';}).join('')+
+    '<footer class="psFoot">EduVerse · original revision notes · not an official examination board publication</footer>';
+  document.body.appendChild(s);document.body.classList.add('printing');
+  function done(){document.body.classList.remove('printing');var x=$('#printSheet');if(x)x.remove();window.removeEventListener('afterprint',done);}
+  window.addEventListener('afterprint',done);
+  setTimeout(function(){try{window.print();}catch(e){done();EV.toast('Printing is not available in this browser.');}},60);
+};
+/* the table for a subject's formula sheet */
+EV.formulaHTML=function(o){var F=(window.EV_FORMULAS||{})[o.ref];if(!F)return '';
+  return F.map(function(g){return '<div class="fsGroup"><h4>'+esc(g.h)+'</h4><table class="fsTable"><tbody>'+g.r.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join('')+'</tbody></table></div>';}).join('');};
 /* A small pop-up for extra details. Closes with the X, the Close button, Escape or a click outside. */
 EV.info=function(title,html){
   var m=$('#infoPop'),from=document.activeElement;
