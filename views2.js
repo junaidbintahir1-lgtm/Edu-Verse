@@ -172,12 +172,12 @@ function mockResult(el){
 /* =================== PAPERS =================== */
 /* Papers: same structure as the live site (search → O Level / A Level groups → subject paper page) */
 function ppLevel(o){return o.lk.indexOf('alevel')===0?'A Level':'O Level';}
-function topicalN(o){return o.res&&o.res.compiled?o.res.compiled.length:0;}
+function topicalN(o){return o.res&&o.res.compiled?o.res.compiled.filter(function(it){return EVLive.canOpenPaid(it.f);}).length:0;}
 EV.ppQ='';
 /* The Papers section (topical past papers) is a Pro area: only the owner and Pro accounts can open it.
    Nothing is on sale: Pro can only be given by the owner (Admin → Gift EduVerse Pro). */
 function papersLocked(el){
-  if(EVLive.isPro())return false;
+  if(EVLive.isPro()||EVLive.hasPaperAccess())return false; /* a plan, or at least one paper the owner opened for this account */
   el.innerHTML='<div class="in page"><div class="pageHead"><span class="eyebrow">📄 Past papers · <b>EduVerse Pro</b></span><h1>Past papers</h1><p class="sub">Topical past papers for every subject, organised topic by topic.</p></div>'+
   '<div class="empty" style="margin-top:10px;padding:48px 24px"><div style="font-size:2.6rem" aria-hidden="true">🔒</div><b>Topical past papers are part of EduVerse Pro</b><span style="max-width:56ch">EduVerse Pro is not on sale yet and nothing can be bought on this site, so this section is locked for now. Mock papers, timed mocks, notes, study books, flashcards, question practice and Knovo all stay free with your account.</span><div class="row" style="justify-content:center"><a class="btn gold" href="#mock">Open the free mock papers</a><a class="btn" href="#qualifications">Keep studying</a></div></div></div>';
   return true;
@@ -188,7 +188,7 @@ V.papers=function(el){
   el.innerHTML='<div class="in page"><div class="pageHead"><span class="eyebrow">📄 Past papers</span><h1>Past papers</h1><p class="sub">Find your subject and open its topical past papers, organised topic by topic. Full mock papers are free in the <a href="#mock">Mock area</a>.</p></div>'+
     '<form class="ppSearch" role="search" id="ppF"><label class="field" for="ppQ">Find a subject<input id="ppQ" type="search" autocomplete="off" placeholder="Search Mathematics, 0580, Cambridge, O Level…" value="'+esc(EV.ppQ)+'"></label><button class="btn gold" type="submit">Search</button><button class="btn" type="button" id="ppClear">Clear</button></form>'+
     '<div class="ppMeta" id="ppMeta" aria-live="polite"></div>'+
-    '<div class="ppIntro"><b>⭐ EduVerse Pro area</b><span>Only you (the owner) and accounts you have given Pro can open this section. Nothing is on sale and the site takes no payments.</span></div><div id="ppRes"></div></div>';
+    '<div class="ppIntro"><b>⭐ Plan holders area</b><span>'+(EVLive.isPro()?'Your account can open every paper here.':'Your account has been given access to particular papers. Only those are shown as available.')+' Nothing is on sale and the site takes no payments.</span></div><div id="ppRes"></div></div>';
   function match(o,q){return !q||(o.s.name+' '+o.s.code+' '+o.s.board+' '+ppLevel(o)+' '+(o.lk==='alevel_edx'?'pearson edexcel':'cambridge')).toLowerCase().indexOf(q)>=0;}
   function card(o){var n=topicalN(o);return '<a class="ppCard" href="#papers-'+o.slug+'"><div class="row" style="gap:6px"><span class="pill">'+esc(o.s.board)+'</span><span class="pill gold code">'+esc(o.s.code)+'</span></div><div class="t"><span>'+o.s.icon+'</span><b>'+esc(o.s.name)+'</b></div><div class="foot"><span>'+(n?n+' topical paper'+(n>1?'s':'')+' available':'Topical papers being prepared')+'</span><span>→</span></div></a>';}
   function paint(){var q=EV.ppQ.trim().toLowerCase(),f=subs.filter(function(o){return match(o,q)}),out='';
@@ -207,10 +207,11 @@ V.paperSubj=function(el,r){
   var o=r.o,s=o.s,res=o.res||{},pay='';
   var h='<div class="in page"><a class="crumb" href="#papers">← All subjects</a><div class="pageHead" style="margin-top:10px"><span class="eyebrow">📄 Past papers · '+esc(s.board)+'</span><h1 style="font-size:clamp(1.9rem,4.4vw,3rem)">'+s.icon+' '+esc(s.name)+' <span class="code" style="font-size:.45em;color:var(--gold)">'+esc(s.code)+'</span></h1><p class="sub">Topical past papers, topic by topic. Attempt first, then check the mark scheme and self-mark honestly.</p></div>'+pay+
     '<div class="noteBox">🎯 <b>Mark schemes are deliberately kept one step away.</b> Practice only works when you commit to an answer first. Attempt each question honestly, then reveal the worked solution and marking guidance afterwards.</div>';
-  var hasPdf=!!(res.compiled&&res.compiled.length),freeN=mockPdfN(o);
-  if(res.compiled&&res.compiled.length)h+='<section class="sect" style="padding-top:28px"><div class="libGroup"><h3>📑 Compiled topical papers (PDF) <span class="pill">Topic by topic</span></h3>'+res.compiled.map(EV.pdfRow).join('')+'</div></section>';
+  var comp=(res.compiled||[]).filter(function(it){return EVLive.canOpenPaid(it.f);}),hidden=(res.compiled||[]).length-comp.length;
+  var hasPdf=!!comp.length,freeN=mockPdfN(o);
+  if(comp.length)h+='<section class="sect" style="padding-top:28px"><div class="libGroup"><h3>📑 Compiled topical papers (PDF) <span class="pill">Topic by topic</span></h3>'+comp.map(EV.pdfRow).join('')+(hidden?'<p class="small muted" style="margin:0">'+hidden+' more paper'+(hidden>1?'s':'')+' in this subject '+(hidden>1?'are':'is')+' for plan holders.</p>':'')+'</div></section>';
   if(hasPdf)h+='<div class="noteBox" style="margin-top:22px"><b>'+(freeN?freeN+' full mock paper PDF'+(freeN>1?'s':'')+' for this subject '+(freeN>1?'are':'is')+' free in the Mock area.':'Want a full paper under exam conditions?')+'</b><br>The topical papers above are ready to use now.<div class="row" style="margin-top:12px"><a class="btn gold sm" href="#mock">⏱ Open the Mock area</a><a class="btn sm" href="#overview-'+o.slug+'">📖 Open the '+esc(s.name)+' hub</a></div></div>';
-  else h+='<div class="empty" style="margin-top:28px"><span style="font-size:2.4rem">📄</span><b>No topical past papers added yet for this subject. They will be added soon.</b><span>'+(freeN?freeN+' full mock paper PDF'+(freeN>1?'s are':' is')+' ready now, free, in the Mock area.':'Topical papers for '+esc(s.name)+' ('+esc(s.code)+') will appear here once they are added.')+'</span><div class="row" style="justify-content:center"><a class="btn gold sm" href="#mock">⏱ Sit a timed mock instead</a><a class="btn sm" href="#overview-'+o.slug+'">📖 Open the '+esc(s.name)+' hub</a></div></div>';
+  else h+='<div class="empty" style="margin-top:28px"><span style="font-size:2.4rem">📄</span><b>'+(hidden?'The topical papers for this subject are for plan holders.':'No topical past papers added yet for this subject. They will be added soon.')+'</b><span>'+(freeN?freeN+' full mock paper PDF'+(freeN>1?'s are':' is')+' ready now, free, in the Mock area.':'Topical papers for '+esc(s.name)+' ('+esc(s.code)+') will appear here once they are added.')+'</span><div class="row" style="justify-content:center"><a class="btn gold sm" href="#mock">⏱ Sit a timed mock instead</a><a class="btn sm" href="#overview-'+o.slug+'">📖 Open the '+esc(s.name)+' hub</a></div></div>';
   h+='<div style="margin-top:22px"><a class="btn" href="#papers">← All subjects</a></div></div>';
   el.innerHTML=h;
 };

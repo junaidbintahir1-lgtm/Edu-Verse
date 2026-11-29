@@ -131,6 +131,16 @@ L.updatePassword=function(pw){
 L.PAPERS_FN=SUPA_URL+"/functions/v1/smooth-processor";
 L.PAID_BUCKET="paid-papers";
 L.isPaidPath=function(p){return /^paid\//.test(String(p||""));};
+/* Papers the owner opened for this account one by one (a file, or a folder ending in "/"), without a plan. */
+function accCache(){var c=jsonGet("ev_paper_access",null),u=L.user();if(!c||!u||c.email!==u.email||!Array.isArray(c.paths))return [];return c.paths;}
+L.paperAccess=function(){return accCache();};
+L.loadPaperAccess=function(){var u=L.user();if(!u||!L.hasSession())return Promise.resolve([]);
+  return rpc("eduverse_my_paper_access",{}).then(function(r){var p=(r||[]).map(function(x){return typeof x==="string"?x:(x&&(x.eduverse_my_paper_access||x.path))||"";}).filter(Boolean);
+    lsSet("ev_paper_access",JSON.stringify({email:u.email||"",paths:p}));return p;}).catch(function(){return accCache();});};
+/* May this account open this paid file? A plan opens everything; otherwise only what the owner gave. */
+L.canOpenPaid=function(path){if(L.isPro())return true;var rel=String(path||"").replace(/^paid\//,"");
+  return accCache().some(function(a){return a===rel||(a.charAt(a.length-1)==="/"&&rel.indexOf(a)===0);});};
+L.hasPaperAccess=function(){return accCache().length>0;};
 L.paidBlob=function(path){
   var rel=String(path).replace(/^paid\//,""),key=rel.split("/").map(encodeURIComponent).join("/");
   function err(c){var e=new Error(c);e.code=c;return e;}
