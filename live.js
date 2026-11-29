@@ -141,6 +141,16 @@ L.loadPaperAccess=function(){var u=L.user();if(!u||!L.hasSession())return Promis
 L.canOpenPaid=function(path){if(L.isPro())return true;var rel=String(path||"").replace(/^paid\//,"");
   return accCache().some(function(a){return a===rel||(a.charAt(a.length-1)==="/"&&rel.indexOf(a)===0);});};
 L.hasPaperAccess=function(){return accCache().length>0;};
+/* Workshops set by partners (teachers), and the subjects this account is a partner for. */
+L.workshops=function(){var c=jsonGet("ev_workshops",null);return c&&Array.isArray(c.list)?c.list:[];};
+L.loadWorkshops=function(){if(!L.hasSession())return Promise.resolve([]);
+  return rpc("eduverse_workshops",{}).then(function(r){r=(r||[]).filter(function(x){return x&&x.subject_ref&&x.starts_at;});lsSet("ev_workshops",JSON.stringify({list:r}));return r;}).catch(function(){return L.workshops();});};
+L.partnerSubjects=function(){var c=jsonGet("ev_partner",null),u=L.user();return c&&u&&c.email===u.email&&Array.isArray(c.refs)?c.refs:[];};
+L.loadPartner=function(){var u=L.user();if(!u||!L.hasSession())return Promise.resolve([]);
+  return rpc("eduverse_my_partner_subjects",{}).then(function(r){var refs=(r||[]).map(function(x){return typeof x==="string"?x:(x&&(x.eduverse_my_partner_subjects||x.subject_ref))||"";}).filter(Boolean);
+    lsSet("ev_partner",JSON.stringify({email:u.email||"",refs:refs}));return refs;}).catch(function(){return L.partnerSubjects();});};
+L.setWorkshop=function(ref,startsAt,tz,title,place){return rpc("eduverse_partner_set_workshop",{p_subject:ref,p_starts_at:startsAt,p_tz:tz,p_title:title||"",p_place:place||""});};
+L.clearWorkshop=function(ref){return rpc("eduverse_partner_clear_workshop",{p_subject:ref});};
 L.paidBlob=function(path){
   var rel=String(path).replace(/^paid\//,""),key=rel.split("/").map(encodeURIComponent).join("/");
   function err(c){var e=new Error(c);e.code=c;return e;}

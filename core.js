@@ -245,10 +245,27 @@ EV.allQuestions=function(o){
 EV.TABS=['overview','notes','topics','questions','cards','technique','library','tools','classroom'];
 /* Workshop days. A classroom may carry  workshop: {date:"2027-01-20", time:"6:00 pm (Pakistan time)", title:"…", where:"…"}
    or  workshop: null  while the date is not fixed. A workshop is announced from 7 days before until the day itself. */
-EV.workshopOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref],w=v&&v.workshop;if(!w||!/^\d{4}-\d{2}-\d{2}$/.test(w.date||''))return null;
-  var d=new Date(w.date+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);if(isNaN(d))return null;var days=Math.round((d-n)/864e5);if(days<0)return null;
-  return {date:w.date,days:days,time:w.time||'',title:w.title||'Workshop day',where:w.where||'',teacher:(v.teacher||{}).name||'',
-    when:d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),inWords:days===0?'today':days===1?'tomorrow':'in '+days+' days'};};
+/* minutes that a time zone is ahead of UTC at a given moment */
+function tzOffsetMin(ts,tz){try{var o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ts)).forEach(function(x){o[x.type]=+x.value;});
+  return (Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second)-Math.floor(ts/1000)*1000)/60000;}catch(e){return 0;}}
+/* a clock date and time in a named time zone ("2027-01-20", "18:00", "Asia/Karachi") as one exact moment */
+EV.zonedToUtc=function(d,t,tz){var a=String(d).split('-'),b=String(t).split(':'),guess=Date.UTC(+a[0],+a[1]-1,+a[2],+b[0],+b[1]||0),ts=guess-tzOffsetMin(guess,tz)*60000;return new Date(guess-tzOffsetMin(ts,tz)*60000);};
+EV.ZONES=[['Asia/Karachi','Pakistan'],['Asia/Riyadh','Saudi Arabia'],['Asia/Dubai','UAE'],['Asia/Qatar','Qatar'],['Asia/Kolkata','India'],['Asia/Dhaka','Bangladesh'],['Asia/Kuala_Lumpur','Malaysia'],['Africa/Cairo','Egypt'],['Europe/London','United Kingdom'],['America/New_York','USA (Eastern)'],['UTC','UTC']];
+EV.zoneName=function(tz){var z=EV.ZONES.filter(function(x){return x[0]===tz})[0];return z?z[1]:String(tz||'').replace(/_/g,' ');};
+EV.workshopOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref]||{},teacher=(v.teacher||{}).name||'',n=new Date();n.setHours(0,0,0,0);
+  function words(days){return days===0?'today':days===1?'tomorrow':'in '+days+' days';}
+  /* 1. set by the partner from the Partner area (an exact moment, shown in the reader's own time) */
+  var row=LV.workshops().filter(function(x){return x.subject_ref===o.ref})[0];
+  if(row){var at=new Date(row.starts_at);if(!isNaN(at)&&at.getTime()>Date.now()-6*36e5){var day=new Date(at);day.setHours(0,0,0,0);var days=Math.max(0,Math.round((day-n)/864e5)),local='',theirs='';
+      try{local=at.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});theirs=at.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',timeZone:row.tz});}catch(e){}
+      return {date:row.starts_at,days:days,title:row.title||'Workshop day',where:row.place||'',teacher:teacher,fromPartner:true,
+        when:at.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
+        time:local+' your time'+(theirs&&theirs!==local?' ('+theirs+' '+EV.zoneName(row.tz)+' time)':''),inWords:words(days)};}}
+  /* 2. typed into data/extra.js by hand */
+  var w=v.workshop;if(!w||!/^\d{4}-\d{2}-\d{2}$/.test(w.date||''))return null;
+  var d=new Date(w.date+'T00:00:00');if(isNaN(d))return null;var dd=Math.round((d-n)/864e5);if(dd<0)return null;
+  return {date:w.date,days:dd,time:w.time||'',title:w.title||'Workshop day',where:w.where||'',teacher:teacher,
+    when:d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),inWords:words(dd)};};
 EV.workshopsSoon=function(){return (EV.SUBJ||[]).map(function(o){var w=EV.workshopOf(o);return w&&w.days<=7?{o:o,w:w}:null;}).filter(Boolean);};
 EV.classOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref];return v&&((v.free||[]).length||(v.paid||[]).length)?v:null;};
 EV.route={name:'home'};
@@ -625,6 +642,8 @@ EV.boot=function(){
       LV.checkOwner().then(function(){EV.paintProfile();if(/^(subject|knovo|papers|paperSubj|admin)$/.test(EV.route.name))EV.render();EV.refreshPlan();});
       /* a suspended account is signed out wherever it is still open */
       LV.accountState().then(function(st){if(st&&st.banned){EV.banMsg=LV.banText(st.reason);LV.signOut();ST.profile=null;EV.save();EV.paintProfile();EV.render();}});
+      LV.loadWorkshops().then(function(w){EV.paintBell();if(w.length&&EV.route.name==='subject')EV.render();});
+      LV.loadPartner().then(function(p){if(p.length){if(EV.paintDrawer)EV.paintDrawer();if(EV.route.name==='partner')EV.render();}});
       LV.loadPaperAccess().then(function(p){if(p.length&&/^(papers|paperSubj|subject)$/.test(EV.route.name))EV.render();});
       var eu=LV.user();if(eu&&eu.role==='teacher')LV.educatorStatus().then(function(){EV.paintEdu(true);LV.educatorSeen();if(EV.route.name==='educator')EV.render();}).catch(function(){});
     });

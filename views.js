@@ -362,7 +362,7 @@ TAB.classroom=function(o,b){
   }
   var h='<h2 class="h2" style="margin:0;font-size:1.7rem">'+esc(o.s.name)+' classroom</h2><p class="sub">Notes and recorded lessons from your teacher for '+esc(o.s.name)+' '+esc(o.s.code)+'.</p>';
   if(t.name)h+='<div class="teach"><img src="'+esc(t.photo||'')+'" alt="'+esc(t.name)+'" width="72" height="72"><div><small>Your teacher</small><b>'+esc(t.name)+'</b><span>'+esc(t.line||'')+'</span></div>'+(t.whatsapp?'<a class="teachWa" href="https://wa.me/'+esc(String(t.whatsapp).replace(/\D/g,''))+'" target="_blank" rel="noopener"><small>For further details</small><b>WhatsApp '+esc(t.whatsapp)+'</b></a>':'')+'</div>';
-  if('workshop' in vd){var ws=EV.workshopOf(o);
+  if('workshop' in vd||EV.workshopOf(o)){var ws=EV.workshopOf(o);
     h+='<div class="wsCard'+(ws&&ws.days<=7?' soon':'')+'" id="wsCard"><span class="wsIc" aria-hidden="true">📅</span><div><small>Workshop day <span class="pill ok">Free accounts can join</span></small>'+
       (ws?'<b>'+esc(ws.title)+' · '+esc(ws.when)+'</b><span>'+esc([ws.time,ws.where].filter(Boolean).join(' · '))+(ws.time||ws.where?' · ':'')+'<em>'+esc(ws.inWords)+'</em></span>'
          :'<b>The date is not fixed yet</b><span>It will be shown here and in the 🔔 bell at the top one week before.</span>')+'</div></div>';}

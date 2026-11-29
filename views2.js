@@ -395,6 +395,39 @@ function eduNotify(t,who){try{var d=new FormData();d.append('_subject','New educ
   d.append('What to do','Open your owner site → Educator requests → Approve or Reject.');
   fetch('https://formsubmit.co/ajax/'+EVLive.SUPPORT_EMAIL,{method:'POST',body:d,headers:{Accept:'application/json'}}).catch(function(){});}catch(e){}}
 function eduCheck(t){return t.school.length<3?'Please enter the name of your school or institute.':t.subjects.length<2?'Please enter the subjects you teach.':(t.schoolEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t.schoolEmail))?'That school email address does not look right.':t.contact.length<5?'Please give someone at your school we can confirm with (their official email or phone).':'';}
+/* =================== PARTNER AREA ===================
+   A partner (a teacher the owner has named for a subject) sets the date, time and time zone of their workshop here. */
+V.partner=function(el){
+  var refs=EVLive.partnerSubjects(),owner=EVLive.isOwner();
+  var subs=EV.SUBJ.filter(function(o){return !o.soon&&(refs.indexOf(o.ref)>=0||(owner&&EV.classOf(o)));});
+  var h='<div class="in page"><div class="pageHead"><span class="eyebrow">🤝 Partner area</span><h1>Your workshops</h1><p class="sub">Set the day and time of your workshop in your own country\'s time. Students everywhere see it in their own local time, on your Classroom page and in the 🔔 bell from one week before.</p></div>';
+  if(!subs.length){el.innerHTML=h+'<div class="empty" style="margin-top:10px"><b>This area is for EduVerse partners</b><span>If you teach with EduVerse and expected to see your subject here, ask the EduVerse owner to add your account as a partner, then sign out and in again.</span><a class="btn gold sm" href="#home">Back to EduVerse</a></div></div>';return;}
+  var myTz='UTC';try{myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';}catch(e){}
+  var zones=EV.ZONES.slice();if(!zones.some(function(z){return z[0]===myTz}))zones.unshift([myTz,myTz.replace(/_/g,' ')+' (this device)']);
+  function pad(n){return String(n).padStart(2,'0');}
+  h+='<div class="stack" style="gap:16px">'+subs.map(function(o,i){var row=EVLive.workshops().filter(function(x){return x.subject_ref===o.ref})[0],ws=EV.workshopOf(o),tz=row?row.tz:(zones.some(function(z){return z[0]===myTz})?myTz:'Asia/Karachi'),dv='',tv='18:00';
+    if(row){try{var p={};new Intl.DateTimeFormat('en-CA',{timeZone:row.tz,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(row.starts_at)).forEach(function(x){p[x.type]=x.value;});dv=p.year+'-'+p.month+'-'+p.day;tv=pad(+p.hour%24)+':'+p.minute;}catch(e){}}
+    return '<form class="card stack wsForm" data-ws="'+esc(o.ref)+'" novalidate><h3 style="margin:0">'+o.s.icon+' '+esc(o.s.name)+' <span class="code" style="color:var(--gold);font-size:.8em">'+esc(o.s.code)+'</span></h3>'+
+      '<p class="small muted" style="margin:0" data-wsnow>'+(ws&&ws.fromPartner?'Now showing: <b style="color:var(--ivory)">'+esc(ws.title)+'</b> · '+esc(ws.when)+' · '+esc(ws.time)+(ws.where?' · '+esc(ws.where):''):'No workshop is set for this subject yet.')+'</p>'+
+      '<div class="wsGrid"><label class="field">Workshop name<input name="title" maxlength="80" value="'+esc(row?row.title:'Exam workshop')+'"></label>'+
+      '<label class="field">Date<input name="date" type="date" value="'+esc(dv)+'" required></label>'+
+      '<label class="field">Start time<input name="time" type="time" value="'+esc(tv)+'" required></label>'+
+      '<label class="field">Your time zone<select name="tz">'+zones.map(function(z){return '<option value="'+esc(z[0])+'"'+(z[0]===tz?' selected':'')+'>'+esc(z[1])+'</option>';}).join('')+'</select></label>'+
+      '<label class="field wsWide">Where or how to join<input name="place" maxlength="160" placeholder="e.g. Online: the link is sent on WhatsApp" value="'+esc(row?row.place:'')+'"></label></div>'+
+      '<div class="row"><button class="btn gold" type="submit">Save workshop</button>'+(row?'<button class="btn" type="button" data-wsclear>Remove it</button>':'')+'<a class="btn" href="#classroom-'+o.slug+'">Open the Classroom page</a></div><p class="small" data-wsnote role="status" aria-live="polite"></p></form>';}).join('')+'</div></div>';
+  el.innerHTML=h;
+  $$('.wsForm',el).forEach(function(f){var ref=f.dataset.ws,note=f.querySelector('[data-wsnote]');
+    function say(m,bad){note.style.color=bad?'var(--warn)':'var(--teal)';note.textContent=m;}
+    f.addEventListener('submit',function(e){e.preventDefault();var d=f.date.value,t=f.time.value,tz=f.tz.value;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return say('Choose the date of the workshop.',true);
+      if(!/^\d{2}:\d{2}/.test(t))return say('Choose the start time.',true);
+      var at=EV.zonedToUtc(d,t,tz);if(isNaN(at)||at.getTime()<Date.now())return say('That date and time has already passed. Choose one in the future.',true);
+      var btn=f.querySelector('[type=submit]');btn.disabled=true;say('Saving…');
+      EVLive.setWorkshop(ref,at.toISOString(),tz,f.title.value.trim(),f.place.value.trim()).then(function(){return EVLive.loadWorkshops();}).then(function(){EV.paintBell();EV.toast('Workshop saved');EV.render();})
+        .catch(function(x){btn.disabled=false;say(x.status===404||x.code==='PGRST202'?'The workshop tool is not switched on yet. Ask the EduVerse owner to run the database update.':(x.message||'Could not save. Try again.'),true);});});
+    var cl=f.querySelector('[data-wsclear]');if(cl)cl.addEventListener('click',function(){if(!confirm('Remove this workshop? Students will no longer see it.'))return;cl.disabled=true;
+      EVLive.clearWorkshop(ref).then(function(){return EVLive.loadWorkshops();}).then(function(){EV.paintBell();EV.toast('Workshop removed');EV.render();}).catch(function(x){cl.disabled=false;say(x.message||'Could not remove it.',true);});});});
+};
 V.educator=function(el){
   var u=EVLive.user()||{};
   el.innerHTML='<div class="in page"><div class="pageHead"><span class="eyebrow"><b>EduVerse</b> · for teachers</span><h1>Educator verification</h1><p class="sub">Verified educators get a badge on their account and any educator offer EduVerse is running. Every request is checked by a person, usually in about 24 hours.</p></div><div id="eduHost"><p class="small muted">Checking your request…</p></div></div>';

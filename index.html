@@ -736,6 +736,8 @@ footer nav a:hover{color:var(--ivory)}
 .teach small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .teach b{display:block;font-size:1.1rem}.teach span{display:block;font-size:.8rem;color:var(--dim)}
 .teach>div{flex:1;min-width:0}
+.wsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.wsGrid .wsWide{grid-column:1/-1}.wsGrid .field{min-width:0}.wsGrid input,.wsGrid select{width:100%;min-width:0}
+@media(max-width:820px){.wsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.wsGrid{grid-template-columns:minmax(0,1fr)}}
 .wsCard{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--deck);border:1px solid var(--rim)}
 .wsCard.soon{border-color:var(--gold);background:linear-gradient(160deg,rgba(240,180,41,.10),transparent 70%),var(--deck)}
 .wsCard .wsIc{font-size:1.6rem;line-height:1}.wsCard>div{min-width:0}
