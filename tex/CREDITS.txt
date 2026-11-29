@@ -1,0 +1,10 @@
+Where the globe pictures come from (29 November 2026)
+
+earth_day.jpg     NASA "Blue Marble" (Land_ocean_ice, 2048 x 1024). NASA imagery is in the public domain.
+                  Downloaded from Wikimedia Commons: Land_ocean_ice_2048.jpg
+earth_water.jpg   Worked out from earth_day.jpg by EduVerse (sea = white, land and ice = black).
+earth_clouds.jpg  Drawn by EduVerse from random noise. It is not a photograph and uses no outside source.
+earth_lights.jpg  Plain black for now, so the night side shows no city lights.
+                  A NASA "Black Marble" night picture can replace it later (same size, greyscale).
+
+No credit line is required on the website for these files.
