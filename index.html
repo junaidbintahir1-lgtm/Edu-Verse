@@ -132,6 +132,10 @@ input,select,textarea{font:inherit;color:var(--ivory)}
 .paperHead span{font:700 .78rem var(--mono);color:#111;background:var(--gold);border-radius:8px;padding:3px 9px}
 .paperHead .btn{margin-left:auto}
 .notesTools{align-items:center;gap:8px}
+.notesMode{display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px;padding:5px;border-radius:14px;border:1px solid var(--rim);background:var(--deck)}
+.notesMode button{display:grid;gap:1px;text-align:left;padding:8px 14px;border-radius:10px;border:0;background:transparent;color:var(--dim);font:inherit;font-weight:700;font-size:.86rem;cursor:pointer}
+.notesMode button small{font-weight:500;font-size:.68rem}.notesMode button.on{background:var(--gold);color:#111}
+@media(max-width:420px){.notesMode{display:grid}}
 .fsBox{margin-top:16px;border-color:var(--goldline)}
 .fsGroup{margin:10px 0 14px}.fsGroup h4{margin:0 0 6px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .fsTable{width:100%;border-collapse:collapse;font-size:.88rem}.fsTable th{width:34%;text-align:left;font-weight:600;color:var(--dim);vertical-align:middle}
@@ -1114,6 +1118,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
 <script src="data/notes-physics.js"></script>
 <script src="data/notes-chemistry.js"></script>
 <script src="data/formulas.js"></script>
+<script src="data/notes-books.js"></script>
 <script src="data/extra.js"></script>
 <script src="live.js"></script>
 <script src="core.js"></script>
