@@ -393,7 +393,10 @@ L.chatBlockedFor=function(){if(L.isOwner())return 0;return Math.max(0,Number(lsG
    L.lastUsage = {plan, remaining, credits:{plan:"free"|"monthly"|"season"|"annual", left, daily, cost, resetMs,
                   poolLeft, poolSize, poolResetsAt, topupLeft}} from the server's last reply or from loadCredits(). */
 L.lastUsage=null;
-L.CREDIT_COSTS={chat:1,lesson_qa:1,whiteboard:10,image:3};
+L.CREDIT_COSTS={chat:1,lesson_qa:1,whiteboard:10,image:3,photo:1,pdfSmall:3,pdfLarge:5};
+L.PDF_SMALL_PAGES=10;L.PDF_MAX_PAGES=20;
+/* extra credits for what is attached to a Live Lesson: each photo 1; a PDF 3 (up to 10 pages) or 5 (up to 20) */
+L.attachCost=function(images,pdfPages){return (images||0)*L.CREDIT_COSTS.photo+(pdfPages?(pdfPages<=L.PDF_SMALL_PAGES?L.CREDIT_COSTS.pdfSmall:L.CREDIT_COSTS.pdfLarge):0);};
 L.DAILY_CREDITS=20;
 L.PLAN_POOL={monthly:1500,annual:1500,season:5000};
 L.PLAN_NAMES={monthly:"Knovo Plus Monthly",season:"Exam Season Pass",annual:"Knovo Plus Annual"};
@@ -460,6 +463,29 @@ L.ocr=function(file,onProgress){
   return tessLoading.then(function(){
     return window.Tesseract.recognize(file,"eng",{logger:function(m){if(onProgress&&m&&m.status==="recognizing text")onProgress(Math.round((m.progress||0)*100));}});
   }).then(function(r){return String(r&&r.data&&r.data.text||"").replace(/\n{3,}/g,"\n\n").trim();});
+};
+
+/* Read the words out of a PDF on the student's own device. Resolves {pages, text}.
+   Rejects with code "pages" (more than 20), or "pdf" (could not be opened). A scanned page with no text layer is read with the photo reader. */
+var pdfLoading=null,PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+L.pdfText=function(file,onProgress){
+  function fail(c,extra){var e=new Error(c);e.code=c;if(extra)for(var k in extra)e[k]=extra[k];return e;}
+  if(!pdfLoading)pdfLoading=window.pdfjsLib?Promise.resolve():new Promise(function(ok,no){var sc=document.createElement("script");sc.src=PDFJS+"pdf.min.js";
+    sc.onload=function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";}catch(e){}ok();};sc.onerror=function(){pdfLoading=null;no(fail("pdf"));};document.head.appendChild(sc);});
+  return pdfLoading.then(function(){return file.arrayBuffer();}).then(function(buf){return window.pdfjsLib.getDocument({data:buf}).promise;},function(e){throw e&&e.code?e:fail("pdf");})
+   .then(function(doc){var n=doc.numPages,out=[],chain=Promise.resolve();
+    if(n>L.PDF_MAX_PAGES)throw fail("pages",{pages:n});
+    function one(i){return doc.getPage(i).then(function(pg){return pg.getTextContent().then(function(tc){
+        var t=(tc.items||[]).map(function(x){return x.str||"";}).join(" ").replace(/\s+/g," ").trim();
+        if(t.length>=30||!pg.render||!document.createElement("canvas").getContext)return t;
+        /* no text layer: draw the page and read it like a photo */
+        var vp=pg.getViewport({scale:1.6}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
+        return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){return new Promise(function(r){cv.toBlob(r,"image/png");});})
+          .then(function(b){return b?L.ocr(b):"";}).then(function(o){return o||t;},function(){return t;});});})
+      .then(function(t){if(onProgress)onProgress(i,n);if(t)out.push((n>1?"Page "+i+": ":"")+t);});}
+    for(var i=1;i<=n;i++)(function(k){chain=chain.then(function(){return one(k);});})(i);
+    return chain.then(function(){return {pages:n,text:out.join("\n\n")};});
+   },function(e){throw e&&e.code?e:fail("pdf");});
 };
 
 /* anonymous usage count for the owner dashboard, as the live site does */
