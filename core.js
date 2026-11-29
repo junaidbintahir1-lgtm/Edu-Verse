@@ -223,9 +223,7 @@ EV.load=function(){
         var o={ref:ref,slug:slug,lk:lk,s:s,level:lv,soon:!!s.comingSoon};
         o.deep=EV.D.deep[ref]||null;
         /* paper-by-paper notes (data/notes-*.js) replace the short list: one flat list, each section tagged with its paper */
-        var pn=(window.EV_PAPER_NOTES||{})[ref];
-        if(pn&&pn.length){o.deep=[];o.papersN=pn.map(function(p){return {g:p.g,n:p.n,count:(p.s||[]).length};});
-          pn.forEach(function(p,pi){(p.s||[]).forEach(function(x){o.deep.push({t:x.t,b:x.b,g:p.g,gn:p.n,gi:pi});});});}
+        EV.attachPapers(o);
         o.res=EV.D.resources[ref]||null;
         EV.SUBJ.push(o);EV.BYREF[ref]=o;EV.BYSLUG[slug]=o;lv.subjects.push(o);
       });
@@ -275,6 +273,17 @@ EV.workshopOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref]||{},teacher=(v.
 /* the bell shows a workshop from one week before, or straight away for a student who asked for early notice */
 EV.wsBell=function(ref){return !!(ST.wsBell&&ST.wsBell[ref]);};
 EV.setWsBell=function(ref,on){ST.wsBell=ST.wsBell||{};if(on)ST.wsBell[ref]=1;else delete ST.wsBell[ref];EV.save();if(EV.paintBell)EV.paintBell();};
+/* paper-by-paper notes: one flat list, each section tagged with its paper or chapter */
+EV.attachPapers=function(o){var pn=(window.EV_PAPER_NOTES||{})[o.ref];if(!pn||!pn.length)return;
+  o.deep=[];o.papersN=pn.map(function(p){return {g:p.g,n:p.n,count:(p.s||[]).length};});
+  pn.forEach(function(p,pi){(p.s||[]).forEach(function(x){o.deep.push({t:x.t,b:x.b,g:p.g,gn:p.n,gi:pi});});});};
+/* the big detailed notes (data/notes2/) are large, so a subject's files are fetched only when that subject is opened */
+EV.bigNotes=function(o){return (window.EV_NOTES2||{})[o.ref]||null;};
+EV.bigPending=function(o){return !!(EV.bigNotes(o)&&!o.bigDone);};
+EV.loadBig=function(o){if(o.bigP)return o.bigP;var files=(EV.bigNotes(o)||{}).files||[];
+  o.bigP=files.reduce(function(p,f){return p.then(function(){return new Promise(function(ok,no){var sc=document.createElement('script');sc.src='data/notes2/'+f;sc.onload=ok;sc.onerror=function(){no(new Error('notes file'));};document.head.appendChild(sc);});});},Promise.resolve())
+    .then(function(){EV.attachPapers(o);o.big=true;o.bigDone=true;}).catch(function(){o.bigDone=true;o.bigFailed=true;});
+  return o.bigP;};
 EV.workshopsSoon=function(){return (EV.SUBJ||[]).map(function(o){var w=EV.workshopOf(o);return w&&(w.days<=7||EV.wsBell(o.ref))?{o:o,w:w}:null;}).filter(Boolean);};
 EV.classOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref];return v&&((v.free||[]).length||(v.paid||[]).length)?v:null;};
 EV.route={name:'home'};

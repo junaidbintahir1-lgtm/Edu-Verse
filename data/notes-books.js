@@ -1,5 +1,5 @@
-/* EduVerse — A Level study books: the detailed notes as printable PDFs, one per paper and one for the whole subject.
-   This file is written by a script from the notes in notes-maths.js, notes-physics.js and notes-chemistry.js.
+/* EduVerse — A Level study books: the detailed notes as printable PDFs.
+   This file is written by a script from the notes in data/notes-*.js and data/notes2/.
    If those notes change, the PDFs in notes/alevel/ need making again. */
 (function () { var R = window.EV_RESOURCES = window.EV_RESOURCES || {}, B = {
  "alevel_edx/edx_maths_yma01": [
@@ -155,29 +155,9 @@
  ],
  "alevel/ph9702": [
   {
-   "t": "Complete study book — detailed notes, all papers",
-   "d": "7 pages · 4 papers, 10 sections · 11 diagrams · worked examples, exam tips and common mistakes",
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "158 pages · 27 chapters, 117 sections · 66 diagrams · 337 worked examples · exam tips and common mistakes · AS first, then A2",
    "f": "notes/alevel/Cambridge-9702-Physics-Complete-Detailed-Notes.pdf"
-  },
-  {
-   "t": "Papers 1 & 2 · AS Level content — detailed notes",
-   "d": "3 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Cambridge-9702-Physics-Papers-1-and-2-AS-Level-content.pdf"
-  },
-  {
-   "t": "Paper 3 · Advanced practical skills — detailed notes",
-   "d": "2 pages · 1 section for this paper only",
-   "f": "notes/alevel/Cambridge-9702-Physics-Paper-3-Advanced-practical-skills.pdf"
-  },
-  {
-   "t": "Paper 4 · A Level content — detailed notes",
-   "d": "3 pages · 4 sections for this paper only",
-   "f": "notes/alevel/Cambridge-9702-Physics-Paper-4-A-Level-content.pdf"
-  },
-  {
-   "t": "Paper 5 · Planning, analysis and evaluation — detailed notes",
-   "d": "2 pages · 1 section for this paper only",
-   "f": "notes/alevel/Cambridge-9702-Physics-Paper-5-Planning-analysis-and-evaluation.pdf"
   },
   {
    "t": "Formula sheet",

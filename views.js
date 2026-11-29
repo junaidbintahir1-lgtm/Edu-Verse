@@ -235,6 +235,7 @@ var RESCAT=[['detailed','Study books · detailed notes'],['premium','Premium not
 V.subject=function(el,r){
   var o=r.o,s=o.s,tab=r.tab;
   if(o.soon){EV.go('level-'+o.level.slug);return;}
+  if(EV.bigPending(o))EV.loadBig(o).then(function(){if(EV.route.name==='subject'&&EV.route.o===o)EV.render();});
   if(tab==='topics'&&!o.db)tab='overview';
   EV.touchRecent(o.ref);
   var fav=ST.favs.indexOf(o.ref)>=0;
@@ -266,6 +267,11 @@ TAB.overview=function(o,b){
   b.innerHTML=h;
   /* constellation of notes sections */
   var n=notes.length,pts=[],sky=$('#skyIn');
+  /* a big subject has too many sections for the star map: show one bar per chapter instead */
+  if(o.papersN&&n>50){var first={},tot={},done={};notes.forEach(function(nt,i){if(first[nt.gi]==null)first[nt.gi]=i;tot[nt.gi]=(tot[nt.gi]||0)+1;if(ST.topicsDone.indexOf(o.ref+'#n'+i)>=0)done[nt.gi]=(done[nt.gi]||0)+1;});
+    var box=$('#sky');box.classList.add('chapSky');
+    box.innerHTML='<div class="chapList" id="chapList">'+o.papersN.map(function(p,pi){var d=done[pi]||0,t=tot[pi]||1;return '<a class="chap'+(d>=t?' done':'')+'" href="#notes-'+o.slug+'" data-open="'+first[pi]+'"><small>'+esc(p.g)+'</small><b>'+esc(p.n)+'</b><span class="chapBar"><i style="width:'+Math.round(100*d/t)+'%"></i></span><em>'+d+' / '+t+'</em></a>';}).join('')+'</div>';
+    return;}
   /* Two arcs: the first half of the sections runs down the left, the rest down the right.
      Every section gets its own row, so labels can never sit on top of each other. */
   var nL=Math.ceil(n/2),nR=n-nL,rows=Math.max(nL,nR,1),skyH=Math.max(400,rows*36+110);
@@ -281,8 +287,9 @@ TAB.overview=function(o,b){
   var skyB=$('#sky');if(EV.fine&&!EV.reduce){skyB.addEventListener('mousemove',function(e){var r=skyB.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sky.style.transform='rotateY('+(x*8)+'deg) rotateX('+(-y*6)+'deg)';});skyB.addEventListener('mouseleave',function(){sky.style.transform='';});}
 };
 TAB.notes=function(o,b){
+  if(EV.bigPending(o)){b.innerHTML='<div class="empty" id="notesLoading"><b>Opening the notes…</b><span>This subject has a full set of detailed notes. One moment.</span></div>';return;}
   var notes=EV.notesOf(o),openI=EV.openNote!=null?EV.openNote:0;EV.openNote=null;
-  var h='<div class="hd"><div><h2 class="h2" style="margin:0;font-size:1.7rem">'+esc(o.s.name)+' notes</h2><p class="sub" style="margin-top:6px">'+(o.papersN?'Paper by paper: '+notes.length+' sections across '+o.papersN.length+' papers. Short notes give the key points; detailed notes add diagrams, worked examples and exam tips, and are also in the study books below.':o.deep?'Expanded edition: '+notes.length+' detailed sections.':notes.length+' short-note sections covering the syllabus.')+' Mark a section as learned when you could teach it back from memory.</p></div><span class="pill ok">Free</span></div>';
+  var h='<div class="hd"><div><h2 class="h2" style="margin:0;font-size:1.7rem">'+esc(o.s.name)+' notes</h2><p class="sub" style="margin-top:6px">'+(o.papersN?(o.big?'Chapter by chapter: '+notes.length+' sections in '+o.papersN.length+' chapters. Short notes give the key points; detailed notes add full explanations, diagrams, worked examples, exam tips and common mistakes, and are in the study book below as one PDF.':'Paper by paper: '+notes.length+' sections across '+o.papersN.length+' papers. Short notes give the key points; detailed notes add diagrams, worked examples and exam tips, and are also in the study books below.'):o.deep?'Expanded edition: '+notes.length+' detailed sections.':notes.length+' short-note sections covering the syllabus.')+' Mark a section as learned when you could teach it back from memory.</p></div><span class="pill ok">Free</span></div>';
   if(o.res&&o.res.detailed)h+='<div class="libGroup" style="margin-top:18px"><h3>📚 Full study book <span class="pill ok">Free</span></h3>'+o.res.detailed.map(EV.pdfRow).join('')+'</div>';
   /* Premium notes sit directly under the free study book. Shown only when a subject has some. */
   var prem=o.res&&o.res.premium&&o.res.premium.length?o.res.premium:null;
@@ -301,12 +308,19 @@ TAB.notes=function(o,b){
   if(hasF)h+='<details class="note fsBox" id="formulaSheet"><summary><span class="nn">ƒ</span><b>Formula sheet</b><span class="pill gold">Separate sheet</span><span class="chev" aria-hidden="true">›</span></summary><div class="nb"><div class="rich">'+EV.formulaHTML(o)+'<p class="small muted">In the exam, use the official formula list or data booklet you are given.</p></div></div></details>';
   /* notes split paper by paper: a row of jump buttons, then one heading per paper */
   if(o.papersN)h+='<nav class="paperJump" aria-label="Jump to a paper">'+o.papersN.map(function(p,pi){return '<a href="#" data-pjump="'+pi+'"><b>'+esc(p.g)+'</b><span>'+esc(p.n)+' · '+p.count+' section'+(p.count===1?'':'s')+'</span></a>';}).join('')+'</nav>';
-  h+='<div class="stack" style="margin-top:20px">'+notes.map(function(nt,i){var k=o.ref+'#n'+i,dn=ST.topicsDone.indexOf(k)>=0;return (nt.g&&(i===0||notes[i-1].g!==nt.g)?'<h3 class="paperHead" id="paper-'+nt.gi+'"><span>'+esc(nt.g)+'</span>'+esc(nt.gn||'')+'<button class="btn sm" type="button" data-pprint="'+nt.gi+'">🖨 Print this paper</button></h3>':'')+'<details class="note'+(dn?' done':'')+'" data-n="'+i+'"'+(i===openI?' open':'')+'><summary><span class="nn">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(EV.strip(nt.t))+'</b>'+(dn?'<span class="pill ok">Learned</span>':'')+'<span class="chev" aria-hidden="true">›</span></summary><div class="nb"><div class="rich">'+bodyOf(nt)+'</div><div class="row"><button class="btn sm '+(dn?'ok':'gold')+'" type="button" data-learn="'+i+'">'+(dn?'✓ Learned':'Mark as learned')+'</button><button class="btn sm teal" type="button" data-nask="'+i+'">Ask Knovo about this section</button></div></div></details>';}).join('')+'</div>';
+  h+='<div class="stack" style="margin-top:20px">'+notes.map(function(nt,i){var k=o.ref+'#n'+i,dn=ST.topicsDone.indexOf(k)>=0;return (nt.g&&(i===0||notes[i-1].gi!==nt.gi)?'<h3 class="paperHead" id="paper-'+nt.gi+'"><span>'+esc(nt.g)+'</span>'+esc(nt.gn||'')+'<button class="btn sm" type="button" data-pprint="'+nt.gi+'">🖨 Print this paper</button></h3>':'')+'<details class="note'+(dn?' done':'')+'" data-n="'+i+'"'+(i===openI?' open':'')+'><summary><span class="nn">'+String(i+1).padStart(2,'0')+'</span><b>'+esc(EV.strip(nt.t))+'</b>'+(dn?'<span class="pill ok">Learned</span>':'')+'<span class="chev" aria-hidden="true">›</span></summary><div class="nb"><div class="rich">'+bodyOf(nt)+'</div><div class="row"><button class="btn sm '+(dn?'ok':'gold')+'" type="button" data-learn="'+i+'">'+(dn?'✓ Learned':'Mark as learned')+'</button><button class="btn sm teal" type="button" data-nask="'+i+'">Ask Knovo about this section</button></div></div></details>';}).join('')+'</div>';
   b.innerHTML=h;
   function seen(i){var k=o.ref+'#n'+i;if(ST.notesSeen.indexOf(k)<0){ST.notesSeen.push(k);EV.save();}}
   seen(openI);
-  function partsFor(gi){var out=[],last=null;notes.forEach(function(nt){if(gi!=null&&nt.gi!==gi)return;
-      if(nt.g&&nt.g!==last){out.push({h:nt.g+(nt.gn?' · '+nt.gn:''),html:''});last=nt.g;}
+  /* big subjects print as a book: a contents page, then parts (AS, A2 or each unit), then chapters */
+  function groupOf(g){var m=/^(AS|A2)\b/.exec(g||'');return m?(m[1]==='AS'?'Part 1 · AS Level':'Part 2 · A Level (A2)'):g;}
+  function lab(g){return /^(AS|A2) · /.test(g||'')?g.replace(/^(AS|A2) · /,''):'';}
+  function partsFor(gi){var out=[],last=null,lastG=null;
+    if(gi==null&&o.big){var toc='',tg=null;o.papersN.forEach(function(p){var G=groupOf(p.g);if(G!==tg){toc+=(tg?'</ol>':'')+'<h3>'+esc(G)+'</h3><ol class="psToc">';tg=G;}toc+='<li>'+(lab(p.g)?'<b>'+esc(lab(p.g))+'</b> ':'')+esc(p.n)+' <span>'+p.count+' section'+(p.count===1?'':'s')+'</span></li>';});
+      out.push({h:'Contents',html:toc+'</ol><p class="psNote">'+notes.length+' sections in '+o.papersN.length+' chapters. Each section starts with its key points, then the full explanation, worked examples, an exam tip and a common mistake.</p>'});}
+    notes.forEach(function(nt){if(gi!=null&&nt.gi!==gi)return;
+      if(gi==null&&o.big&&groupOf(nt.g)!==lastG){lastG=groupOf(nt.g);out.push({h:'',html:'<div class="psDivider"><b>'+esc(lastG)+'</b><span>'+esc(o.s.name)+' · '+esc(o.s.board)+'</span></div>'});}
+      if(nt.g&&nt.gi!==last){out.push({h:(o.big&&/^(AS|A2)\b/.test(nt.g)?lab(nt.g):nt.g)+(nt.gn?' · '+nt.gn:''),html:''});last=nt.gi;}
       out.push({h:'',html:'<h3>'+esc(EV.strip(nt.t))+'</h3><div class="rich">'+bodyOf(nt)+'</div>'});});return out;}
   var sub0=o.s.board+' · '+o.s.code;
   var kind=mode==='short'?' short notes':mode==='detailed'?' detailed notes':' notes';
