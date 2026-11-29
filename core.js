@@ -239,6 +239,13 @@ EV.allQuestions=function(o){
 
 /* ---------------- Router ---------------- */
 EV.TABS=['overview','notes','topics','questions','cards','technique','library','tools','classroom'];
+/* Workshop days. A classroom may carry  workshop: {date:"2027-01-20", time:"6:00 pm (Pakistan time)", title:"…", where:"…"}
+   or  workshop: null  while the date is not fixed. A workshop is announced from 7 days before until the day itself. */
+EV.workshopOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref],w=v&&v.workshop;if(!w||!/^\d{4}-\d{2}-\d{2}$/.test(w.date||''))return null;
+  var d=new Date(w.date+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);if(isNaN(d))return null;var days=Math.round((d-n)/864e5);if(days<0)return null;
+  return {date:w.date,days:days,time:w.time||'',title:w.title||'Workshop day',where:w.where||'',teacher:(v.teacher||{}).name||'',
+    when:d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),inWords:days===0?'today':days===1?'tomorrow':'in '+days+' days'};};
+EV.workshopsSoon=function(){return (EV.SUBJ||[]).map(function(o){var w=EV.workshopOf(o);return w&&w.days<=7?{o:o,w:w}:null;}).filter(Boolean);};
 EV.classOf=function(o){var v=(window.EV_CLASSROOM||{})[o.ref];return v&&((v.free||[]).length||(v.paid||[]).length)?v:null;};
 EV.route={name:'home'};
 EV.parse=function(){

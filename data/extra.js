@@ -91,6 +91,8 @@ window.EV_EXTRA={
 /* EduVerse — a teacher's classroom (their notes and recorded lessons together), per subject.
    Every subject has a Classroom tab; a subject not listed here shows "being prepared".
    teacher: name, line (one honest line), photo, whatsapp (shown on the card for further details; leave out to hide).
+   workshop: null while the date is not fixed, or {"date": "2027-01-20", "time": "6:00 pm (Pakistan time)", "title": "Exam workshop", "where": "Online, link sent on WhatsApp"}.
+             It shows on the Classroom page, and in the bell for everyone from 7 days before. Leave the line out for no workshop.
    free: notes and lessons for everyone  { t: title, d: description, url: link }
    paid: notes and lessons for plan holders  { t: title, d: description, price: "$20" (US dollars, shown as a label only), includes: [ { i: icon, t: title, d: line, free: true if free accounts can join } ] }
          "includes" adds a Details button that opens a small pop-up.
@@ -98,6 +100,7 @@ window.EV_EXTRA={
 window.EV_CLASSROOM={
  "olevel/pak2059": {
   "teacher": {"name": "Sir Alam", "line": "Pakistan Studies 2059 · O Level", "photo": "assets/teachers/sir-alam.jpg", "whatsapp": "+92 302 5559170"},
+  "workshop": null,
   "free": [],
   "paid": [
    {"t": "Pakistan Studies 2059: notes and recorded lessons", "d": "Sir Alam's notes together with his recorded lessons for O Level Pakistan Studies", "price": "$20",

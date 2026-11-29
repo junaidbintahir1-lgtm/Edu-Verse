@@ -49,6 +49,8 @@ $('#drawer').addEventListener('click',function(e){
 EV.buildNotifs=function(){
   var list=[],t=EV.today(),sN=ST.streak.count||0,tq=ST.today.d===t?ST.today.q:0;
   list.push({id:'future_updates',ic:'🔔',pin:true,notify:true,t:'Coming soon: new subject folders, more past-paper packs and Knovo Plus.',d:'Tap "Notify me" and we\'ll flag it here first.'});
+  /* a workshop is flagged here from one week before, for every signed-in account */
+  EV.workshopsSoon().forEach(function(x){list.push({id:'ws_'+x.o.ref+'_'+x.w.date,ic:'📅',pin:true,t:'Workshop '+x.w.inWords+': '+x.w.title+(x.w.teacher?' with '+x.w.teacher:'')+' ('+x.o.s.name+'). Free accounts can join.',d:x.w.when+(x.w.time?' · '+x.w.time:''),go:'#classroom-'+x.o.slug});});
   list.push({id:'quiz_'+t,ic:'❓',t:'Your daily quiz is ready: 3 questions from 2 different subjects.',d:'Today',go:'#home'});
   if(sN>0)list.push({id:'streak_'+t,ic:'🔥',t:sN+'-day streak! '+Math.max(0,ST.goal-tq)+' more question'+(ST.goal-tq===1?'':'s')+' to reach today\'s goal.',d:'Today',go:'#dashboard'});
   var open=ST.mistakes.filter(function(m){return !m.resolved}).length;
