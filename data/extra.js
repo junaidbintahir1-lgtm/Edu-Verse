@@ -55,7 +55,7 @@ window.EV_EXTRA={
  "faq": [
   {
    "q": "Is EduVerse really free?",
-   "a": "Yes. A free account opens the notes, the detailed study books, flashcards, question practice, daily quizzes, timed mocks, mock papers and progress tools. Topical past papers and topical question banks are part of EduVerse Pro. Nothing is on sale yet: the site takes no payments, and existing early-access Pro accounts keep their access."
+   "a": "Yes. A free account opens the notes, the detailed study books, flashcards, question practice, daily quizzes, timed mocks, mock papers and progress tools. Topical past papers and topical question banks will be sold one by one, so you only pay for what you need. Nothing is on sale yet: the site takes no payments, and existing early-access accounts keep their access."
   },
   {
    "q": "Which exam boards do you cover?",

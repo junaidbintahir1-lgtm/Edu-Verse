@@ -29,9 +29,9 @@ EV.openPaid=function(path,download){
   function show(url){if(download){var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}else if(w)w.location.href=url;else location.href=url;}
   return LV.paidBlob(path).then(function(b){show(URL.createObjectURL(b));},function(e){
     if(e&&e.code==='auth'){if(w)w.close();EV.toast('Please sign in again to open this paper.');return;}
-    if(e&&e.code==='refused'){if(w)w.close();EV.toast('This paper is for plan holders.');return;}
+    if(e&&e.code==='refused'){if(w)w.close();EV.toast('This paper is not on sale yet.');return;}
     return fetch(EV.pdfView(path),{method:'HEAD'}).then(function(r){if(r.ok){show(EV.pdfView(path));return;}throw 0;}).catch(function(){
-      if(w)w.close();EV.toast(e&&e.code==='network'?'Could not connect. Check your internet and try again.':'This paper could not be opened. It is part of EduVerse Pro; if you have a plan, sign out and in again.');});});
+      if(w)w.close();EV.toast(e&&e.code==='network'?'Could not connect. Check your internet and try again.':'This paper could not be opened. It is a paid paper that is not on sale yet. If you were given access, sign out and in again.');});});
 };
 
 /* ---------------- Saved progress ---------------- */
@@ -119,8 +119,8 @@ EV.attempt=function(q,ok){
 };
 EV.lastResult=function(id){for(var i=ST.attempts.length-1;i>=0;i--)if(ST.attempts[i].id===id)return ST.attempts[i].ok;return null;};
 EV.accuracy=function(ref){var a=ST.attempts.filter(function(x){return !ref||x.ref===ref});if(!a.length)return null;return {n:a.length,pct:Math.round(100*a.filter(function(x){return x.ok}).length/a.length)};};
-EV.completeTopic=function(key,ref){if(ST.topicsDone.indexOf(key)>=0){ST.topicsDone=ST.topicsDone.filter(function(k){return k!==key});EV.save();EV.toast('Marked as not learned (XP stays earned)');return false;}
-  ST.topicsDone.push(key);EV.save();EV.toast('Marked as learned. Answer its questions correctly to earn XP.');return true;};
+EV.completeTopic=function(key,ref){if(ST.topicsDone.indexOf(key)>=0){ST.topicsDone=ST.topicsDone.filter(function(k){return k!==key});EV.save();EV.toast('Marked as not learned');return false;}
+  ST.topicsDone.push(key);EV.save();EV.toast('✓ Marked as learned. This tick gives no XP: XP comes from correct answers in Questions and mocks.');return true;};
 /* A Maths topic is mastered when every one of its questions has been answered correctly. +50 XP once. */
 EV.checkMastery=function(q){
   var m=/^db:([^#]+)#\d+$/.exec(String(q.id||''));if(!m)return 0;
@@ -189,7 +189,7 @@ EV.syncToLive=function(){
 EV.syncProfile=function(){var u=LV.user();if(!u){ST.profile=null;return;}var LS=LV.liveState();ST.profile={name:(ST.profile&&ST.profile.email===u.email&&ST.profile.name)||u.name||LS.profileName||u.email.split('@')[0]||'Student',email:u.email};};
 EV.planLabel=function(){if(LV.isOwner())return '👑 Owner · unlimited';if(LV.isPro()){var u=LV.proUntil(),pc=LV.lastUsage&&LV.lastUsage.credits,pn=pc&&LV.PLAN_NAMES[pc.plan];return '⭐ '+(pn||'Knovo Plus')+(u?' · until '+new Date(u).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'');}return '🌱 Free plan';};
 /* read the account's plan from the server; say so when Pro has just arrived (a gift from the owner) */
-EV.refreshPlan=function(){return LV.loadPlan().then(function(p){EV.paintProfile();if(p.gained&&!LV.isOwner())EV.toast('🎁 You now have EduVerse Pro!');if(p.gained||/^(subject|knovo|papers|paperSubj)$/.test(EV.route.name||''))EV.render();return p;});};
+EV.refreshPlan=function(){return LV.loadPlan().then(function(p){EV.paintProfile();if(p.gained&&!LV.isOwner())EV.toast('🎁 You have been given full access!');if(p.gained||/^(subject|knovo|papers|paperSubj)$/.test(EV.route.name||''))EV.render();return p;});};
 EV.signOut=function(){LV.signOut();ST.profile=null;EV.save();EV.paintProfile();EV.toast('Signed out. Your study progress stays saved on this device.');EV.render();};
 
 /* ---------------- Toast ---------------- */
