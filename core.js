@@ -328,6 +328,22 @@ EV.paintEdu=function(fresh){
 };
 EV.go=function(h){if(location.hash==='#'+h)EV.render();else location.hash=h;};
 window.addEventListener('hashchange',function(){var q=location.hash==='#qualifications';EV.render();if(!q)window.scrollTo(0,0);});
+/* Gifts arrive by themselves: when the owner gives this account a paper or a plan, the student does not have to sign out.
+   The site asks the server again when they open Papers or a subject, and when they come back to the tab (at most every 10 seconds). */
+var giftAt=0;
+EV.freshGifts=function(force){
+  if(!EV.ready||!ST.profile||!LV.hasSession())return;var now=Date.now();if(!force&&now-giftAt<10000)return;giftAt=now;
+  var before=JSON.stringify(LV.paperAccess());
+  LV.loadPaperAccess().then(function(p){var after=JSON.stringify(p||[]);if(after===before)return;
+    if((p||[]).length>JSON.parse(before).length)EV.toast('🎁 A paper has been opened for you. It is in Papers and in the PDF library.');
+    if(/^(papers|paperSubj|subject)$/.test(EV.route.name))EV.render();}).catch(function(){});
+  LV.loadPlan().then(function(p){EV.paintProfile();if(p&&p.gained){if(!LV.isOwner())EV.toast('🎁 You have been given a plan!');EV.render();}}).catch(function(){});
+  var pb=JSON.stringify(LV.partnerSubjects?LV.partnerSubjects():[]);
+  LV.loadPartner().then(function(q){if(JSON.stringify(q||[])===pb)return;if(EV.paintDrawer)EV.paintDrawer();if((q||[]).length)EV.toast('🤝 You are now a partner. Open the ☰ menu → Partner area.');if(EV.route.name==='partner')EV.render();}).catch(function(){});
+};
+window.addEventListener('hashchange',function(){if(/^#(papers|library-|paper)/.test(location.hash))EV.freshGifts();});
+window.addEventListener('focus',function(){EV.freshGifts();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)EV.freshGifts();});
 
 /* ---------------- Knovo context ---------------- */
 EV.ctx=function(){
