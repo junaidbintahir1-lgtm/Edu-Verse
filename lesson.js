@@ -135,7 +135,7 @@
   var L=null; /* current session state */
   var TUTOR_SYS="You are Knovo, a warm, expert one-to-one tutor in the middle of a LIVE spoken whiteboard lesson for EduVerse. The student has just raised their hand. Reply with JSON only, no code fences: {\"say\":\"...\",\"board\":\"\",\"action\":\"wait\"}. "+
     "say = exactly what you say out loud: natural and conversational, first person, 2-5 short sentences (under 90 words), plain spoken English, no markdown, no bullet points, no emojis; write symbols as words when spoken. Answer the student's actual question directly first, then link it back to the step you were teaching. Remember everything already said in this lesson and refer back to it (for example 'like the arrow I drew earlier'). If the student is answering your check question, say clearly whether they are right and why, kindly correcting any mistake. If the question is off-topic, answer briefly and steer back to the lesson. Never say you cannot draw or that you are text-only. "+
-    "board = an empty string unless the board genuinely helps. When it does, prefer a neat board object: table {\"kind\":\"table\",\"title\":\"...\",\"columns\":[\"\",\"$\",\"$\"],\"rows\":[{\"cells\":[\"Non-current assets\"],\"style\":\"heading\"},{\"cells\":[\"Machinery\",\"\",\"40,000\"]}]} for formats, statements and comparisons; working {\"kind\":\"working\",\"title\":\"...\",\"lines\":[\"formula\",\"= substitution\",\"= answer with unit\"]}; graph {\"kind\":\"graph\",\"title\":\"...\",\"x\":{\"label\":\"...\"},\"y\":{\"label\":\"...\"},\"lines\":[{\"label\":\"D\",\"points\":[[1,9],[9,1]]}],\"marks\":[{\"label\":\"E\",\"at\":[5,5]}]}; flow {\"kind\":\"flow\",\"items\":[...]}; points {\"kind\":\"points\",\"items\":[...]}; timeline {\"kind\":\"timeline\",\"events\":[{\"date\":\"...\",\"text\":\"...\"}]}; code {\"kind\":\"code\",\"lines\":[...]}. Only for a quick diagram give at most 6 SVG elements as a string (single-quoted attributes, stroke-width 3, fill none, colours #fbbf24 or #f472b6, text fill #f8fafc font-size 24, inside x 60-740 and y 60-440). "+
+    "board = ALWAYS give a board: the whiteboard is wiped and your answer is written on it while you speak, so the student can read it. Choose the kind that explains best (use points with 3 to 5 short key points, each under 60 characters, when nothing else fits). Give a neat board object: table {\"kind\":\"table\",\"title\":\"...\",\"columns\":[\"\",\"$\",\"$\"],\"rows\":[{\"cells\":[\"Non-current assets\"],\"style\":\"heading\"},{\"cells\":[\"Machinery\",\"\",\"40,000\"]}]} for formats, statements and comparisons; working {\"kind\":\"working\",\"title\":\"...\",\"lines\":[\"formula\",\"= substitution\",\"= answer with unit\"]}; graph {\"kind\":\"graph\",\"title\":\"...\",\"x\":{\"label\":\"...\"},\"y\":{\"label\":\"...\"},\"lines\":[{\"label\":\"D\",\"points\":[[1,9],[9,1]]}],\"marks\":[{\"label\":\"E\",\"at\":[5,5]}]}; flow {\"kind\":\"flow\",\"items\":[...]}; points {\"kind\":\"points\",\"items\":[...]}; timeline {\"kind\":\"timeline\",\"events\":[{\"date\":\"...\",\"text\":\"...\"}]}; code {\"kind\":\"code\",\"lines\":[...]}. Only for a quick diagram give at most 6 SVG elements as a string (single-quoted attributes, stroke-width 3, fill none, colours #fbbf24 or #f472b6, text fill #f8fafc font-size 24, inside x 60-740 and y 60-440). "+
     "action = 'resume' only when the student says they understand or asks you to continue, 'repeat' when they ask to hear the step again, 'next' when they ask to skip ahead, 'back' when they ask to go back a step, otherwise 'wait'.";
   var LESSON_COMPACT="\n\nIMPORTANT: the previous attempt could not be read. Return a SHORTER lesson as compact valid JSON on a single line: exactly 5 steps, each voice 35-55 words, at most 6 SVG elements per step, single quotes inside svgElements, no double quotes or line breaks inside any string.";
 
@@ -176,13 +176,13 @@
     var modal=document.createElement("div");modal.id="knovoLiveModal";
     modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Knovo Live Lesson");
     modal.innerHTML=
-      "<div class='klHead'><div class='klTutor'><span class='klAvatar' id='klAvatar'>✦<i class='klWave'><b></b><b></b><b></b></i></span><span class='klWho'><b>Knovo · Live Tutor</b><i id='klStatus'>waiting for your topic</i></span></div><h3 id='klTitle'>✨ Live Lesson</h3><span class='klStepPill' id='klStepPill'>New lesson</span><span class='klBadge' id='klBadge'>"+(ownerUnlimited()?"👑 Owner · Unlimited":isPro()?"Knovo Plus ✨":"✨ 10 credits per lesson")+"</span><span class='klTimer' id='klTimer'>60:00</span><button class='klIconBtn' id='klNewTopic' title='Start a lesson on a different topic' hidden>✎ New topic</button><button class='klIconBtn' id='klNotesBtn' title='Show or hide lesson notes' aria-pressed='true'>📝 Notes</button><button class='klIconBtn' id='klVoiceBtn' title='Voice and speed' aria-expanded='false'>🔊 Voice</button><button class='klClose' id='klClose'>✕ Close</button></div>"+
+      "<div class='klHead'><div class='klTutor'><span class='klAvatar' id='klAvatar'>✦<i class='klWave'><b></b><b></b><b></b></i></span><span class='klWho'><b>Knovo · Live Tutor</b><i id='klStatus'>waiting for your topic</i></span></div><h3 id='klTitle'>✨ Live Lesson</h3><span class='klStepPill' id='klStepPill' hidden>New lesson</span><span class='klBadge' id='klBadge'>"+(ownerUnlimited()?"👑 Owner · Unlimited":isPro()?"Knovo Plus ✨":"✨ 10 credits per lesson")+"</span><span class='klTimer' id='klTimer'>60:00</span><button class='klIconBtn' id='klNewTopic' title='Start a lesson on a different topic' hidden>✎ New topic</button><button class='klIconBtn' id='klNotesBtn' title='Show or hide lesson notes' aria-pressed='true'>📝 Notes</button><button class='klIconBtn' id='klVoiceBtn' title='Voice and speed' aria-expanded='false'>🔊 Voice</button><button class='klClose' id='klClose'>✕ Close</button></div>"+
       "<div class='klVoicePanel' id='klVoicePanel' hidden><label>Voice <select id='klVoiceSel'></select></label><label>Speed <input type='range' id='klRate' min='0.75' max='1.35' step='0.05'><span id='klRateVal'></span></label><label class='klMute'><input type='checkbox' id='klMute'> Captions only (mute)</label><button id='klVoiceTest'>▶ Test voice</button></div>"+
-      "<div class='klBoardbar'><span class='klBoardLabel'>Board tools</span><button id='klZoomOut' title='Zoom out'>−</button><button id='klZoomReset' title='Reset zoom'><span class='klZoomValue' id='klZoomValue'>100%</span></button><button id='klZoomIn' title='Zoom in'>+</button><button id='klEraser' title='Click board items to erase them'>Eraser: Off</button><button id='klClearBoard' title='Clear the current board'>Clear Board</button><button class='klClean' id='klCleanLayout'>Clean Layout</button><button id='klUndo'>↶ Undo</button><button id='klExport'>Export SVG</button></div>"+
+      "<div class='klBoardbar'><span class='klBoardLabel'>Board</span><button id='klZoomOut' title='Zoom out'>−</button><button id='klZoomReset' title='Reset zoom'><span class='klZoomValue' id='klZoomValue'>100%</span></button><button id='klZoomIn' title='Zoom in'>+</button><button id='klEraser' hidden>Eraser: Off</button><button id='klClearBoard' hidden>Clear Board</button><button class='klClean' id='klCleanLayout' hidden>Clean Layout</button><button id='klUndo' hidden>↶ Undo</button><button id='klExport' title='Save this lesson as a video file'>⬇ Download video</button></div>"+
       "<div class='klMain'><div class='klStage' id='klStage'><svg class='klCanvas' id='klSvg' viewBox='0 0 800 500' preserveAspectRatio='xMidYMid meet'><g id='klSteps'></g><g class='klPen' id='klPen' transform='translate(60,440)' style='opacity:0'><circle r='9' fill='#38bdf8' opacity='.35'/><circle r='4' fill='#7dd3fc'/><text x='6' y='-8' font-size='26'>✍️</text></g></svg><button type='button' class='klAttView' id='klAttView' hidden>📎 Your question</button><div class='klAttPop' id='klAttPop' hidden></div><div class='klStart' id='klStart'><span class='klStartIcon'>✦</span><h4>What would you like to learn?</h4><p>Type a topic or question. Your lesson starts only when you tap <b>Start lesson</b>.</p><textarea id='klTopicIn' rows='3' maxlength='300' placeholder='e.g. Explain photosynthesis for O Level Biology, with a labelled diagram. Or add a photo or PDF of a question below.' aria-label='What would you like to learn?'></textarea><div class='klAtt'><button type='button' class='klAttBtn' id='klAttBtn'>📎 Add a photo or PDF of your question</button><input type='file' id='klAttIn' accept='image/*,application/pdf,.pdf,.txt,.md,.csv,.json,.zip' multiple hidden><div class='klAttStrip' id='klAttStrip'></div><small class='klAttHint' id='klAttHint'></small><small class='klAttCost' id='klAttCost'></small></div><div class='klStartChips' id='klStartChips'><button>Photosynthesis step by step</button><button>Solving simultaneous equations</button><button>Supply and demand with a diagram</button><button>How to prepare a trial balance</button></div><button class='klStartBtn' id='klStartBtn'>✨ Start lesson</button><small class='klStartErr' id='klStartErr'></small></div><div class='klLoading' id='klLoading' style='display:none'><span class='klSpinner'></span><b>Knovo is planning your lesson…</b><small id='klLoadingTip'>Sketching the board and choosing a worked example.</small></div></div>"+
-      "<aside class='klSide' id='klSide'><div class='klSideHead'>Lesson plan</div><ol class='klPlan' id='klPlan'><li class='klPlanGhost'>Your lesson plan appears here once you start.</li></ol><div class='klSideHead'>Questions &amp; answers</div><div class='klLog' id='klLog'><p class='klLogHint'>✋ Interrupt any time — Knovo pauses, answers, remembers what you asked, and carries on from the same spot.</p></div></aside></div>"+
+      "<aside class='klSide' id='klSide'><div class='klSideHead klRecOnly'>Recording · jump to a part</div><ol class='klPlan klRecOnly' id='klPlan'><li class='klPlanGhost'>Your lesson plan appears here once you start.</li></ol><div class='klSideHead'>Questions &amp; answers</div><div class='klLog' id='klLog'><p class='klLogHint'>✋ Interrupt any time — Knovo pauses, answers, remembers what you asked, and carries on from the same spot.</p></div></aside></div>"+
       "<div class='klSub' id='klSub' aria-live='polite'><b>Knovo:</b> Hi! Tell me what you'd like to learn and I'll teach it on the board.</div>"+
-      "<div class='klControls'><button id='klPrev' title='Previous step'>⏮</button><button id='klPlayPause' class='klPrimary'>⏸ Pause</button><button id='klNext' title='Next step'>⏭</button><button id='klReplay'>↺ Replay Step</button><button class='klRewind klBack5' id='klBack5' title='Rewind 5 seconds'>−5s</button><button class='klRewind' id='klBack10' title='Rewind 10 seconds'>−10s</button><div class='klReplayMeter'><input class='klReplayTrack' id='klReplayTrack' type='range' min='0' max='0' step='0.1' value='0' aria-label='Lesson replay position'><span class='klReplayTime' id='klReplayTime'>0:00 / 0:00</span></div>"+
+      "<div class='klControls'><span class='klRecTag klRecOnly'>● Recording</span><button id='klPrev' class='klRecOnly' title='Previous part'>⏮</button><button id='klPlayPause' class='klPrimary'>⏸ Pause</button><button id='klNext' class='klRecOnly' title='Next part'>⏭</button><button id='klReplay' class='klRecOnly'>↺ Replay this part</button><button class='klRewind klBack5 klRecOnly' id='klBack5' title='Rewind 5 seconds'>−5s</button><button class='klRewind klRecOnly' id='klBack10' title='Rewind 10 seconds'>−10s</button><div class='klReplayMeter klRecOnly'><input class='klReplayTrack' id='klReplayTrack' type='range' min='0' max='0' step='0.1' value='0' aria-label='Lesson replay position'><span class='klReplayTime' id='klReplayTime'>0:00 / 0:00</span></div>"+
       "<div class='klAsk'><input id='klQ' maxlength='500' autocomplete='off' placeholder='✋ Ask a question — Knovo pauses and answers' aria-label='Ask Knovo a question'><button id='klQAtt' class='klMicBtn' title='Ask about a photo (1 extra credit)' aria-label='Ask about a photo, 1 extra credit'>📎</button><input type='file' id='klQAttIn' accept='image/*' hidden><button id='klMic' class='klMicBtn' title='Ask with your voice'>🎤</button><button id='klAskBtn'>Ask</button></div><button class='klResume' id='klResume' style='display:none'>▶ Continue lesson</button></div>";
     document.body.appendChild(modal);
     L={step:0,steps:[],state:"setup",run:0,askSeq:0,sentence:0,stepSpoken:false,seconds:3600,groups:[],topic:topic,context:liveChatContext(topic),chat:[],
@@ -196,7 +196,7 @@
     $("klEraser").onclick=toggleWhiteboardEraser;
     $("klClearBoard").onclick=clearWhiteboard;
     $("klUndo").onclick=undoWhiteboard;
-    $("klExport").onclick=exportWhiteboardSVG;
+    $("klExport").onclick=exportLessonVideo;
     $("klStage").addEventListener("wheel",function(e){if(!L||!e.ctrlKey)return; /* pinch / ctrl+wheel zooms; plain wheel still scrolls */e.preventDefault();setWhiteboardZoom(L.zoom+(e.deltaY<0?.1:-.1));},{passive:false});
     $("klPlayPause").onclick=togglePause;
     $("klPrev").onclick=function(){if(L&&L.steps.length)goStep(L.step-1);};
@@ -471,8 +471,9 @@
   function updateControls(){
     if(!L)return;
     var b=document.getElementById("klPlayPause"),ready=L.steps.length>0;
+    var md=document.getElementById("knovoLiveModal");if(md)md.classList.toggle("klRec",!!L.finished); /* replay controls only for a finished lesson */
     if(b){
-      b.textContent=L.state==="teaching"?"⏸ Pause":L.state==="done"?"↺ Restart":(L.state==="answering"||L.state==="waiting"||L.afterQ)?"▶ Continue":"▶ Play";
+      b.textContent=L.state==="teaching"?"⏸ Pause":L.state==="done"?"▶ Watch the recording":(L.state==="answering"||L.state==="waiting"||L.afterQ)?"▶ Continue":"▶ Play";
       b.disabled=!ready;
     }
     ["klPrev","klNext","klReplay","klBack5","klBack10","klReplayTrack"].forEach(function(id){var e=document.getElementById(id);if(e)e.disabled=!ready;});
@@ -616,6 +617,70 @@
     if(!L||!L.history||!L.history.length){setStatus("nothing to undo");return;}
     klRestoreBoard(L.history.pop());setStatus("last board edit undone");
   }
+  /* One picture of the board as it is now, with the handwriting font kept. */
+  function boardSnapshotURL(){
+    var svg=document.getElementById("klSvg");if(!svg)return "";
+    var clone=svg.cloneNode(true),pen=clone.querySelector("#klPen");if(pen)pen.remove();
+    clone.setAttribute("xmlns","http://www.w3.org/2000/svg");clone.setAttribute("width",800);clone.setAttribute("height",500);clone.removeAttribute("style");
+    var st=document.createElementNS("http://www.w3.org/2000/svg","style");st.textContent="text{font-family:'Patrick Hand','Caveat','Comic Sans MS',cursive}";clone.insertBefore(st,clone.firstChild);
+    var bg=document.createElementNS("http://www.w3.org/2000/svg","rect");bg.setAttribute("width",800);bg.setAttribute("height",500);bg.setAttribute("fill","#0f172a");clone.insertBefore(bg,clone.firstChild);
+    return URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:"image/svg+xml;charset=utf-8"}));
+  }
+  /* Download video: the lesson is played once more from the start, silently, and filmed. The file has the board
+     and the captions. It has no voice, because a browser cannot record its own reading voice. */
+  function exportLessonVideo(){
+    if(!L||!L.steps.length){toast("Start a lesson first. Then you can download it as a video.");return;}
+    if(L.rec){toast("Your video is already being made.");return;}
+    if(L.state==="answering"){toast("Wait for the answer to finish, then download the video.");return;}
+    var cv=document.createElement("canvas");
+    if(!window.MediaRecorder||!cv.captureStream){toast("This browser cannot make videos. Open EduVerse in Chrome to download a lesson video.");return;}
+    var mime="",types=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+    for(var i=0;i<types.length;i++){try{if(MediaRecorder.isTypeSupported(types[i])){mime=types[i];break;}}catch(e){}}
+    if(!mime){toast("This browser cannot make videos. Open EduVerse in Chrome to download a lesson video.");return;}
+    cv.width=1280;cv.height=920;var cx=cv.getContext("2d"),chunks=[],rec;
+    try{rec=new MediaRecorder(cv.captureStream(10),{mimeType:mime,videoBitsPerSecond:2200000});}catch(e){toast("The video could not be started in this browser.");return;}
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+    var me=L,wasMuted=KV.prefs.muted,busy=false,ended=false,title=String(L.title||L.topic||"Live Lesson").slice(0,70);
+    var bar=document.createElement("div");bar.className="klRecBar";bar.id="klRecBar";bar.innerHTML="<b>🎬 Making your video</b><span id='klRecPct'>0%</span><i>Keep this open. The lesson plays once, silently.</i><button type='button' id='klRecCancel'>Cancel</button>";
+    var stage=document.getElementById("klStage");if(stage)stage.appendChild(bar);
+    function wrap(t,max){var w=String(t).split(/\s+/),out=[],cur="";w.forEach(function(x){if(cx.measureText((cur+" "+x).trim()).width>max&&cur){out.push(cur);cur=x;}else cur=(cur+" "+x).trim();});if(cur)out.push(cur);return out;}
+    function paint(img){
+      cx.fillStyle="#0f172a";cx.fillRect(0,0,1280,920);if(img)cx.drawImage(img,0,0,1280,800);
+      cx.fillStyle="#0b1220";cx.fillRect(0,800,1280,120);cx.fillStyle="#f0b429";cx.fillRect(0,800,1280,3);
+      var sub=document.getElementById("klSub"),cap=sub?String(sub.innerText||sub.textContent||"").replace(/^Knovo:\s*/,"").trim():"";
+      cx.font="600 30px system-ui,Arial,sans-serif";cx.fillStyle="#f8fafc";cx.textBaseline="middle";
+      var lines=wrap(cap,1200).slice(-2);lines.forEach(function(ln,k){cx.fillText(ln,40,lines.length===1?860:842+k*40);});
+      cx.font="600 20px system-ui,Arial,sans-serif";cx.fillStyle="rgba(248,250,252,.72)";cx.textAlign="right";cx.fillText("EduVerse · Knovo Live Lesson",1250,28);cx.textAlign="left";cx.fillText(title,30,28);
+    }
+    function frame(){
+      if(busy||ended)return;busy=true;var url=boardSnapshotURL(),img=new Image();
+      img.onload=function(){if(!ended)paint(img);URL.revokeObjectURL(url);busy=false;};
+      img.onerror=function(){URL.revokeObjectURL(url);busy=false;};img.src=url;
+    }
+    function finish(save){
+      if(ended)return;ended=true;clearInterval(fi);clearInterval(wi);KV.prefs.muted=wasMuted;if(me)me.rec=null;
+      var b=document.getElementById("klRecBar");if(b)b.remove();
+      rec.onstop=function(){
+        if(!save||!chunks.length)return;
+        var ext=/mp4/.test(mime)?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]}),url=URL.createObjectURL(blob),a=document.createElement("a");
+        a.href=url;a.download="EduVerse-Knovo-lesson."+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},4000);
+        toast("🎬 Your lesson video has been downloaded.");
+      };
+      try{rec.stop();}catch(e){}
+      if(!save&&L===me&&L.state==="teaching")pauseLesson("video cancelled");
+    }
+    L.rec={cancel:function(){finish(false);}};
+    document.getElementById("klRecCancel").onclick=function(){finish(false);toast("Video cancelled.");};
+    KV.prefs.muted=true;paint(null);
+    try{rec.start(1000);}catch(e){finish(false);toast("The video could not be started in this browser.");return;}
+    var fi=setInterval(frame,180),doneAt=0;
+    var wi=setInterval(function(){
+      if(L!==me||!document.getElementById("knovoLiveModal")){finish(false);return;}
+      var p=document.getElementById("klRecPct");if(p&&L.totalTime)p.textContent=Math.min(99,Math.round(100*(L.replayTime||0)/L.totalTime))+"%";
+      if(L.state==="done"){if(!doneAt)doneAt=Date.now();else if(Date.now()-doneAt>1500)finish(true);}else doneAt=0;
+    },300);
+    goStep(0);
+  }
   function exportWhiteboardSVG(){
     var svg=document.getElementById("klSvg");if(!svg)return;
     var clone=svg.cloneNode(true),pen=clone.querySelector("#klPen");if(pen)pen.remove();
@@ -682,6 +747,7 @@
     return p.matrixTransform(svg.getScreenCTM().inverse());
   }
   function klEnableDrag(el){
+    return; /* the board belongs to the tutor: nothing on it can be dragged */
     if(el.__klDragBound)return;el.__klDragBound=true;el.classList.add("klDraggable");
     el.addEventListener("pointerdown",function(e){
       if(e.button!==undefined&&e.button!==0)return;
@@ -1097,7 +1163,7 @@
   }
   /* Stop everything in flight (speech, timers, pending answers) before jumping somewhere new. */
   function haltForNav(){
-    L.run++;L.askSeq++;KV.stop();clearTimeout(L.advT);clearTimeout(L.autoT);hideNote();L.afterQ=false;
+    L.run++;L.askSeq++;KV.stop();clearTimeout(L.advT);clearTimeout(L.autoT);hideNote();boardAfterAnswer();L.afterQ=false;
   }
   function seekReplay(target){
     if(!L||!L.timeline.length)return;
@@ -1173,13 +1239,13 @@
   function finishLesson(){
     if(!L)return;
     L.run++;KV.stop();clearTimeout(L.advT);
-    L.step=Math.max(0,L.steps.length-1);L.state="done";L.afterQ=false;
+    L.step=Math.max(0,L.steps.length-1);L.state="done";L.afterQ=false;L.finished=true;
     L.groups.forEach(function(g){if(g&&!g.__klDrawn)klShowGroup(g);});
     L.replayTime=L.totalTime;updateReplayUI();
     var pen=document.getElementById("klPen");if(pen)pen.style.opacity="0";
     setStatus("lesson complete — your turn");
     var sub=document.getElementById("klSub");
-    if(sub)sub.innerHTML="<b>Knovo:</b> ✅ That's the lesson! Answer my check question below, ask me anything, or tap a step in the plan to revisit it.";
+    if(sub)sub.innerHTML="<b>Knovo:</b> ✅ That's the lesson! Answer my check question below, ask me anything, or watch the recording again.";
     logLine("sys","Lesson complete — answer the check question or ask anything.");
     updateControls();
     var q=document.getElementById("klQ");if(q&&window.innerWidth>=900)try{q.focus();}catch(e){}
@@ -1206,7 +1272,7 @@
   var BRIDGES=["Okay, back to the board.","Right, where were we?","Great, let's carry on.","Alright, picking up where we left off.","Good. Now, back to it."];
   function resumeLesson(){
     if(!L||!L.steps.length)return;
-    L.askSeq++;clearTimeout(L.autoT);clearTimeout(L.advT);hideNote();L.afterQ=false;
+    L.askSeq++;clearTimeout(L.autoT);clearTimeout(L.advT);hideNote();boardAfterAnswer();L.afterQ=false;
     if(L.state==="done"||L.wasDone){L.wasDone=false;L.state="done";KV.stop();updateControls();return;}
     var bridge=BRIDGES[Math.floor(Math.random()*BRIDGES.length)];
     L.state="teaching";updateControls();setStatus("teaching — step "+(L.step+1)+" of "+L.steps.length);
@@ -1348,6 +1414,22 @@
     if(b&&typeof b==="object"){var nb=normBoard(b);return nb?{svg:renderBoard(nb),ordered:true}:null;}
     var svg=sanitizeSVG(String(b||""));return svg?{svg:svg,ordered:false}:null;
   }
+  /* Knovo wipes the board to answer, and puts the lesson back when it carries on. */
+  function boardForAnswer(ab){
+    var root=document.getElementById("klSteps");if(!root||!L)return;
+    Array.prototype.slice.call(root.children).forEach(function(g){
+      if(g.getAttribute("data-answer")){g.remove();return;}
+      if(g.style.display!=="none"){g.style.display="none";g.setAttribute("data-qhide","1");}
+    });
+    if(ab)drawAnswerSketch(ab);
+  }
+  function boardAfterAnswer(){
+    var root=document.getElementById("klSteps");if(!root)return;
+    Array.prototype.slice.call(root.children).forEach(function(g){
+      if(g.getAttribute("data-answer")){g.remove();return;}
+      if(g.getAttribute("data-qhide")){g.style.display="";g.removeAttribute("data-qhide");}
+    });
+  }
   function drawAnswerSketch(ab){
     var root=document.getElementById("klSteps");if(!root||!ab||!ab.svg)return;
     var g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("data-answer","1");g.innerHTML=ab.svg;
@@ -1377,7 +1459,7 @@
     L.wasDone=wasDone;L.state="answering";L.afterQ=true;updateControls();
     logLine("you",fromPhoto&&q.length>180?q.slice(0,180)+"…":q);
     var ask=++L.askSeq,tagged=(wasDone?"Student (after the lesson): ":"Student (raising hand at step "+(L.step+1)+"): ")+q;
-    showThinking(q);setStatus("thinking about your question…");
+    boardForAnswer(answerBoard({kind:"points",title:"✋ Your question",items:klWrap(q,58).slice(0,6)}));setStatus("thinking about your question…");
     var sub=document.getElementById("klSub");if(sub)sub.innerHTML="<b>Knovo:</b> ✋ Good question — give me a second…";
     var res=await liveFetch(buildAskBody(tagged,wasDone),75000);
     if(!L||ask!==L.askSeq)return;
@@ -1394,9 +1476,10 @@
       if(L.chat.length>24)L.chat=L.chat.slice(-24);
     }
     var item=logLine("knovo",say);if(item&&!ok)item.classList.add("err");
-    if(board)drawAnswerSketch(board);
     var list=KV.sentences(say);if(!list.length)list=[say];
-    showSay(list);setStatus("answering your question");
+    /* the answer goes on the board: Knovo's own drawing when it sent one, otherwise the answer written out as key points */
+    boardForAnswer(board||answerBoard({kind:"points",title:klCell("✋ "+q).slice(0,64),items:[].concat.apply([],list.slice(0,5).map(function(s){return klWrap(s,62).slice(0,2);})).slice(0,8)}));
+    setStatus("answering your question");
     KV.play(list,{
       onSentence:function(k){if(!L||ask!==L.askSeq)return;highlightSay(k);caption(list,k);},
       onEnd:function(){
@@ -1404,7 +1487,7 @@
         highlightSay(list.length);
         if(L.wasDone){
           L.state="done";L.afterQ=false;L.wasDone=false;updateControls();setStatus("lesson complete — ask anything else");
-          if(sub)sub.innerHTML="<b>Knovo:</b> Ask me something else, or tap a step in the plan to revisit it.";return;
+          if(sub)sub.innerHTML="<b>Knovo:</b> Ask me something else, or watch the recording again.";return;
         }
         if(ok&&action==="resume"){L.autoT=setTimeout(function(){if(L&&ask===L.askSeq)resumeLesson();},900);return;}
         if(ok&&action==="repeat"){L.autoT=setTimeout(function(){if(L&&ask===L.askSeq)replayStep();},700);return;}
