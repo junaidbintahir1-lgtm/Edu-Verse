@@ -1299,8 +1299,7 @@ window.EV_RESOURCES = {
     assess: [{t:"Full-syllabus assessment + marking guide", d:"One complete Paper 4-style assessment (80 marks, 1 h 15 min) covering every syllabus topic, with worked marking guide and performance bands", f:"resources/Physics_IGCSE_0625/Physics_IGCSE_0625_Full_Syllabus_Assessment.pdf"}]
   },
   "db:igc0580": {
-    compiled: [{t:"Topical Paper 1 and 2 Compiled", d:"735 pages · Mathematics 0580 Extended + Mathematics (Syllabus D) 4024 · all nine chapters · 2023–May/June 2026 · questions only", f:"paid/Mathematics_Shared/Mathematics_0580_4024_Topical_Paper_1_and_2_Compiled.pdf"},
-      {t:"Chapter 1 — Number: questions", d:"344 pages · 928 real questions · Maths 0580 + O Level 4024 · 2023–May/June 2026 papers · by year and session", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_1_Number_Topical_2023-2026.pdf"},
+    compiled: [{t:"Chapter 1 — Number: questions", d:"344 pages · 928 real questions · Maths 0580 + O Level 4024 · 2023–May/June 2026 papers · by year and session", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_1_Number_Topical_2023-2026.pdf"},
       {t:"Chapter 1 — Number: mark scheme", d:"259 pages · official mark scheme for every Chapter 1 question · same numbering and order as the questions", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_1_Number_Mark_Scheme_2023-2026.pdf"},
       {t:"Chapter 2 — Algebra and graphs: questions", d:"239 pages · 532 real questions · Maths 0580 + O Level 4024 · 2023–May/June 2026 papers · by year and session", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_2_Algebra_and_graphs_Topical_2023-2026.pdf"},
       {t:"Chapter 2 — Algebra and graphs: mark scheme", d:"182 pages · official mark scheme for every Chapter 2 question · same numbering and order as the questions", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_2_Algebra_and_graphs_Mark_Scheme_2023-2026.pdf"},
@@ -1326,8 +1325,7 @@ window.EV_RESOURCES = {
     ]
   },
   "olevel/math4024": {
-    compiled: [{t:"Topical Paper 1 and 2 Compiled", d:"735 pages · Mathematics 0580 Extended + Mathematics (Syllabus D) 4024 · all nine chapters · 2023–May/June 2026 · questions only", f:"paid/Mathematics_Shared/Mathematics_0580_4024_Topical_Paper_1_and_2_Compiled.pdf"},
-      {t:"Chapter 1 — Number: questions", d:"344 pages · 928 real questions · Maths 0580 + O Level 4024 · 2023–May/June 2026 papers · by year and session", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_1_Number_Topical_2023-2026.pdf"},
+    compiled: [{t:"Chapter 1 — Number: questions", d:"344 pages · 928 real questions · Maths 0580 + O Level 4024 · 2023–May/June 2026 papers · by year and session", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_1_Number_Topical_2023-2026.pdf"},
       {t:"Chapter 1 — Number: mark scheme", d:"259 pages · official mark scheme for every Chapter 1 question · same numbering and order as the questions", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_1_Number_Mark_Scheme_2023-2026.pdf"},
       {t:"Chapter 2 — Algebra and graphs: questions", d:"239 pages · 532 real questions · Maths 0580 + O Level 4024 · 2023–May/June 2026 papers · by year and session", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_2_Algebra_and_graphs_Topical_2023-2026.pdf"},
       {t:"Chapter 2 — Algebra and graphs: mark scheme", d:"182 pages · official mark scheme for every Chapter 2 question · same numbering and order as the questions", f:"paid/Mathematics_Shared/Topical_Chapters/Mathematics_0580_4024_Chapter_2_Algebra_and_graphs_Mark_Scheme_2023-2026.pdf"},
