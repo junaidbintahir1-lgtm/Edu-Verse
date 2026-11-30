@@ -597,10 +597,15 @@ EV.paintPrices=function(pk){pk=pk===true;$$('[data-pkr]').forEach(function(e){e.
   $$('[data-cur]').forEach(function(b){b.classList.toggle('on',(b.dataset.cur==='pkr')===pk);});};
 /* Print something on clean white paper: builds a print-only sheet, opens the print window, then removes it.
    parts = [{h: heading or '', html: content}] */
-EV.printSheet=function(title,sub,parts){
+/* the EduVerse cover: the first page of everything that is printed or saved as a PDF */
+EV.coverHTML=function(c){c=c||{};var t=String(c.title||'').split('\n');
+  return '<div class="psCover"><div class="pcTop"><span class="pcLib">EduVerse Study Library</span><span class="pcLogo"><img src="assets/eduverse-logo.png" alt=""><i>EduVerse</i></span><span class="pcTag"><b>'+esc(c.label||'Study notes')+'</b></span></div>'+
+    '<div class="pcBand"><h1>'+t.map(esc).join('<br>')+'</h1>'+(c.l1?'<p>'+esc(c.l1)+'</p>':'')+(c.l2?'<p>'+esc(c.l2)+'</p>':'')+(c.detail?'<p class="pcGold">'+esc(c.detail)+'</p>':'')+'</div>'+
+    '<div class="pcFoot"><span>Original EduVerse revision notes</span><span>Not an official examination board publication</span></div></div>';};
+EV.printSheet=function(title,sub,parts,cover){
   var old=$('#printSheet');if(old)old.remove();
   var s=document.createElement('div');s.id='printSheet';
-  s.innerHTML='<header class="psHead"><img src="assets/eduverse-logo.png" alt=""><div><h1>'+esc(title)+'</h1><p>'+esc(sub||'')+'</p></div></header>'+
+  s.innerHTML=EV.coverHTML(cover||{title:title,l1:sub})+'<header class="psHead"><img src="assets/eduverse-logo.png" alt=""><div><h1>'+esc(title)+'</h1><p>'+esc(sub||'')+'</p></div></header>'+
     parts.map(function(p){return '<section class="psPart">'+(p.h?'<h2>'+esc(p.h)+'</h2>':'')+p.html+'</section>';}).join('')+
     '<footer class="psFoot">EduVerse · original revision notes · not an official examination board publication</footer>';
   document.body.appendChild(s);document.body.classList.add('printing');
