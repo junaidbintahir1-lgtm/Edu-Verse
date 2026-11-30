@@ -27,15 +27,23 @@
      ================================================================ */
   var KV=(function(){
     var synth=("speechSynthesis" in window)?window.speechSynthesis:null;
-    var prefs={voice:"",rate:1,muted:false};
-    try{var p=JSON.parse(localStorage.getItem("knovo_live_voice_prefs")||"{}");if(p&&typeof p==="object"){prefs.voice=String(p.voice||"");prefs.rate=Math.max(.75,Math.min(1.35,Number(p.rate)||1));prefs.muted=!!p.muted;}}catch(e){}
+    var prefs={voice:"",rate:1,muted:false,gender:"f"};
+    var PACE=0.86; /* a teacher's pace: "1.00×" on the speed slider is a little slower than the browser's normal reading speed */
+    try{var p=JSON.parse(localStorage.getItem("knovo_live_voice_prefs")||"{}");if(p&&typeof p==="object"){prefs.voice=String(p.voice||"");prefs.rate=Math.max(.6,Math.min(1.35,Number(p.rate)||1));prefs.muted=!!p.muted;prefs.gender=p.gender==="m"?"m":"f";}}catch(e){}
     function save(){try{localStorage.setItem("knovo_live_voice_prefs",JSON.stringify(prefs));}catch(e){}}
     function voices(){try{return synth?synth.getVoices().filter(function(v){return /^en([-_]|$)/i.test(v.lang||"");}):[];}catch(e){return [];}}
     /* Most natural-sounding voices first: Edge/Windows neural, then Google, then Apple. */
     var RANK=[/(Natural|Neural)/i,/Google UK English Female/i,/Google US English/i,/(Samantha|Serena|Karen|Moira|Tessa|Daniel|Arthur|Martha)/i,/Microsoft (Aria|Jenny|Libby|Sonia|Guy|Ryan|Hazel|Susan)/i,/Google/i];
+    /* Browsers do not say whether a voice is male or female, so the well-known voices are matched by name. */
+    var FEMALE=/(female|woman|Samantha|Serena|Karen|Moira|Tessa|Martha|Victoria|Fiona|Allison|Ava|Susan|Zira|Hazel|Aria|Jenny|Libby|Sonia|Michelle|Emma|Clara|Natasha|Neerja|Catherine|Kate|Google US English|en-gb-x-(fis|gba|gbc)|en-us-x-(sfg|tpc|tpf|iob)|en-in-x-(ahp|cxx|ena|enc))/i;
+    var MALE=/(\bmale|\bman\b|Daniel|Arthur|Alex\b|Fred|Oliver|Thomas|Aaron|Gordon|Rishi|David|Mark\b|George|Guy|Ryan|Eric|Brian|Christopher|Roger|Steffan|William|Liam|Prabhat|James|Google UK English Male|en-gb-x-(rjs|gbb|gbd)|en-us-x-(iom|tpd|iol)|en-in-x-(end|ene))/i;
+    function ofGender(v){var n=v.name||"";return prefs.gender==="m"?(MALE.test(n)&&!/female/i.test(n)):(FEMALE.test(n)&&!(MALE.test(n)&&!/female/i.test(n)));}
+    function genderMatched(){var b=best();return !!(b&&(prefs.voice||ofGender(b)));}
     function best(){
       var vs=voices();if(!vs.length)return null;
       if(prefs.voice){for(var k=0;k<vs.length;k++)if(vs[k].name===prefs.voice)return vs[k];}
+      var gs=vs.filter(ofGender);
+      if(gs.length){for(var a=0;a<RANK.length;a++){for(var c=0;c<gs.length;c++)if(RANK[a].test(gs[c].name))return gs[c];}return gs[0];}
       for(var i=0;i<RANK.length;i++){for(var j=0;j<vs.length;j++)if(RANK[i].test(vs[j].name))return vs[j];}
       for(var d=0;d<vs.length;d++)if(vs[d].default)return vs[d];
       return vs[0];
@@ -73,7 +81,7 @@
       out.forEach(function(s){if(merged.length&&merged[merged.length-1].length<16)merged[merged.length-1]+=" "+s;else merged.push(s);});
       return merged;
     }
-    function gapAfter(s){var e=String(s).trim().slice(-1);return (e==="?"?430:e==="!"||e==="."?260:140)/prefs.rate;}
+    function gapAfter(s){var e=String(s).trim().slice(-1);return (e==="?"?620:e==="!"||e==="."?420:220)/prefs.rate;} /* a clear breath between sentences */
     var active=null,tokSeq=0,lastCancel=0,onTalk=function(){};
     function cancelEngine(){if(!synth)return;try{synth.cancel();lastCancel=Date.now();}catch(e){}}
     function run(h){
@@ -82,7 +90,7 @@
       var idx=h.i,s=h.list[idx],tok=h.tok=++tokSeq,moved=false;
       if(h.o.onSentence)try{h.o.onSentence(idx,h.list);}catch(e){}
       onTalk(true);
-      var words=String(s).split(/\s+/).length,est=words/2.6/prefs.rate*1000,t0=Date.now();
+      var words=String(s).split(/\s+/).length,est=words/2.25/prefs.rate*1000,t0=Date.now();
       function next(){
         if(moved||tok!==h.tok)return;moved=true;clearTimeout(h.wd);
         if(h!==active||h.paused||h.done)return;
@@ -96,7 +104,7 @@
         try{
           var u=new SpeechSynthesisUtterance(clean(s)),v=best();
           if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-GB";
-          u.rate=prefs.rate;u.pitch=1;u.volume=1;
+          u.rate=prefs.rate*PACE;u.pitch=genderMatched()?1:(prefs.gender==="m"?0.7:1.12);u.volume=1; /* no voice of that kind on this device: the pitch is lowered or raised instead */
           var started=false;
           u.onstart=function(){started=true;};
           u.onend=next;
@@ -126,7 +134,7 @@
     }
     function warm(){if(synth)try{synth.getVoices();}catch(e){}}
     warm();if(synth){try{synth.addEventListener("voiceschanged",warm);}catch(e){}}
-    return {play:play,pause:pause,resume:resume,stop:stop,unlock:unlock,sentences:sentences,clean:clean,voices:voices,best:best,prefs:prefs,save:save,
+    return {play:play,pause:pause,resume:resume,stop:stop,unlock:unlock,sentences:sentences,clean:clean,voices:voices,best:best,genderMatched:genderMatched,prefs:prefs,save:save,
       hasActive:function(){return !!(active&&!active.done);},isPaused:function(){return !!(active&&active.paused);},
       onTalk:function(f){onTalk=f||function(){};},supported:!!synth};
   })();
@@ -176,8 +184,8 @@
     var modal=document.createElement("div");modal.id="knovoLiveModal";
     modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Knovo Live Lesson");
     modal.innerHTML=
-      "<div class='klHead'><div class='klTutor'><span class='klAvatar' id='klAvatar'>✦<i class='klWave'><b></b><b></b><b></b></i></span><span class='klWho'><b>Knovo · Live Tutor</b><i id='klStatus'>waiting for your topic</i></span></div><h3 id='klTitle'>✨ Live Lesson</h3><span class='klStepPill' id='klStepPill' hidden>New lesson</span><span class='klBadge' id='klBadge'>"+(ownerUnlimited()?"👑 Owner · Unlimited":isPro()?"Knovo Plus ✨":"✨ 10 credits per lesson")+"</span><span class='klTimer' id='klTimer'>60:00</span><button class='klIconBtn' id='klNewTopic' title='Start a lesson on a different topic' hidden>✎ New topic</button><button class='klIconBtn' id='klNotesBtn' title='Show or hide lesson notes' aria-pressed='true'>📝 Notes</button><button class='klIconBtn' id='klVoiceBtn' title='Voice and speed' aria-expanded='false'>🔊 Voice</button><button class='klClose' id='klClose'>✕ Close</button></div>"+
-      "<div class='klVoicePanel' id='klVoicePanel' hidden><label>Voice <select id='klVoiceSel'></select></label><label>Speed <input type='range' id='klRate' min='0.75' max='1.35' step='0.05'><span id='klRateVal'></span></label><label class='klMute'><input type='checkbox' id='klMute'> Captions only (mute)</label><button id='klVoiceTest'>▶ Test voice</button></div>"+
+      "<div class='klHead'><div class='klTutor'><span class='klAvatar' id='klAvatar'>✦<i class='klWave'><b></b><b></b><b></b></i></span><span class='klWho'><b>Knovo · Live Tutor</b><i id='klStatus'>waiting for your topic</i></span></div><h3 id='klTitle'>✨ Live Lesson</h3><span class='klStepPill' id='klStepPill' hidden>New lesson</span><span class='klBadge' id='klBadge'>"+(ownerUnlimited()?"👑 Owner · Unlimited":isPro()?"Knovo Plus ✨":"✨ 10 credits per lesson")+"</span><span class='klTimer' id='klTimer'>60:00</span><button class='klIconBtn' id='klNewTopic' title='Start a lesson on a different topic' hidden>✎ New topic</button><button class='klIconBtn' id='klNotesBtn' title='Show or hide lesson notes' aria-pressed='true'>📝 Notes</button><span class='klGender' id='klGender' role='group' aria-label='Choose the tutor voice'><button type='button' data-g='f' title='Female tutor voice'>👩 Female</button><button type='button' data-g='m' title='Male tutor voice'>👨 Male</button></span><button class='klIconBtn' id='klVoiceBtn' title='Voice and speed' aria-expanded='false'>🔊 Voice</button><button class='klClose' id='klClose'>✕ Close</button></div>"+
+      "<div class='klVoicePanel' id='klVoicePanel' hidden><label>Voice <select id='klVoiceSel'></select></label><label>Speed <input type='range' id='klRate' min='0.6' max='1.35' step='0.05'><span id='klRateVal'></span></label><label class='klMute'><input type='checkbox' id='klMute'> Captions only (mute)</label><button id='klVoiceTest'>▶ Test voice</button></div>"+
       "<div class='klBoardbar'><span class='klBoardLabel'>Board</span><button id='klZoomOut' title='Zoom out'>−</button><button id='klZoomReset' title='Reset zoom'><span class='klZoomValue' id='klZoomValue'>100%</span></button><button id='klZoomIn' title='Zoom in'>+</button><button id='klEraser' hidden>Eraser: Off</button><button id='klClearBoard' hidden>Clear Board</button><button class='klClean' id='klCleanLayout' hidden>Clean Layout</button><button id='klUndo' hidden>↶ Undo</button><button id='klExport' title='Save this lesson as a video file'>⬇ Download video</button></div>"+
       "<div class='klMain'><div class='klStage' id='klStage'><svg class='klCanvas' id='klSvg' viewBox='0 0 800 500' preserveAspectRatio='xMidYMid meet'><g id='klSteps'></g><g class='klPen' id='klPen' transform='translate(60,440)' style='opacity:0'><circle r='9' fill='#38bdf8' opacity='.35'/><circle r='4' fill='#7dd3fc'/><text x='6' y='-8' font-size='26'>✍️</text></g></svg><button type='button' class='klAttView' id='klAttView' hidden>📎 Your question</button><div class='klAttPop' id='klAttPop' hidden></div><div class='klStart' id='klStart'><span class='klStartIcon'>✦</span><h4>What would you like to learn?</h4><p>Type a topic or question. Your lesson starts only when you tap <b>Start lesson</b>.</p><textarea id='klTopicIn' rows='3' maxlength='300' placeholder='e.g. Explain photosynthesis for O Level Biology, with a labelled diagram. Or add a photo or PDF of a question below.' aria-label='What would you like to learn?'></textarea><div class='klAtt'><button type='button' class='klAttBtn' id='klAttBtn'>📎 Add a photo or PDF of your question</button><input type='file' id='klAttIn' accept='image/*,application/pdf,.pdf,.txt,.md,.csv,.json,.zip' multiple hidden><div class='klAttStrip' id='klAttStrip'></div><small class='klAttHint' id='klAttHint'></small><small class='klAttCost' id='klAttCost'></small></div><div class='klStartChips' id='klStartChips'><button>Photosynthesis step by step</button><button>Solving simultaneous equations</button><button>Supply and demand with a diagram</button><button>How to prepare a trial balance</button></div><button class='klStartBtn' id='klStartBtn'>✨ Start lesson</button><small class='klStartErr' id='klStartErr'></small></div><div class='klLoading' id='klLoading' style='display:none'><span class='klSpinner'></span><b>Knovo is planning your lesson…</b><small id='klLoadingTip'>Sketching the board and choosing a worked example.</small></div></div>"+
       "<aside class='klSide' id='klSide'><div class='klSideHead klRecOnly'>Recording · jump to a part</div><ol class='klPlan klRecOnly' id='klPlan'><li class='klPlanGhost'>Your lesson plan appears here once you start.</li></ol><div class='klSideHead'>Questions &amp; answers</div><div class='klLog' id='klLog'><p class='klLogHint'>✋ Interrupt any time — Knovo pauses, answers, remembers what you asked, and carries on from the same spot.</p></div></aside></div>"+
@@ -1105,7 +1113,7 @@
 
   /* ---------------- timestamped lesson replay ---------------- */
   function lessonStepDuration(step){
-    var voice=String(step.voice||""),speech=Math.min(60,1.8+voice.length*.06/(KV.prefs.rate||1)),draw=0;
+    var voice=String(step.voice||""),speech=Math.min(70,1.8+voice.length*.07/(KV.prefs.rate||1)),draw=0;
     var scratch=document.createElementNS("http://www.w3.org/2000/svg","g");scratch.innerHTML=step.svgElements||"";
     Array.prototype.slice.call(scratch.children).forEach(function(el){
       if(el.tagName.toLowerCase()==="text")draw+=Math.max(.3,String(el.textContent||"").length*.042);
@@ -1539,6 +1547,15 @@
     rate.value=String(KV.prefs.rate);rv.textContent=Number(KV.prefs.rate).toFixed(2)+"×";mute.checked=KV.prefs.muted;
     btn.onclick=function(){panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",panel.hidden?"false":"true");if(!panel.hidden)fill();};
     sel.onchange=function(){KV.prefs.voice=sel.value;KV.save();};
+    /* female or male tutor: picks the best voice of that kind on this device */
+    var gbox=document.getElementById("klGender");
+    function paintG(){if(!gbox)return;Array.prototype.forEach.call(gbox.querySelectorAll("button"),function(x){var on=x.getAttribute("data-g")===KV.prefs.gender;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");});}
+    if(gbox){paintG();Array.prototype.forEach.call(gbox.querySelectorAll("button"),function(x){x.onclick=function(){
+      KV.prefs.gender=x.getAttribute("data-g")==="m"?"m":"f";KV.prefs.voice="";KV.save();paintG();fill();
+      if(L&&L.state!=="teaching"&&L.state!=="answering")KV.play(KV.prefs.gender==="m"?"Hello, I'm Knovo. I'll teach in this voice.":"Hi, I'm Knovo. I'll teach in this voice.",{});
+      else setStatus((KV.prefs.gender==="m"?"male":"female")+" voice from the next sentence");
+      if(KV.supported&&!KV.genderMatched()&&window.toast)toast("This device has no separate "+(KV.prefs.gender==="m"?"male":"female")+" voice, so Knovo's voice is made "+(KV.prefs.gender==="m"?"deeper":"lighter")+" instead.");
+    };});}
     rate.oninput=function(){KV.prefs.rate=Number(rate.value)||1;rv.textContent=KV.prefs.rate.toFixed(2)+"×";KV.save();};
     mute.onchange=function(){KV.prefs.muted=mute.checked;KV.save();};
     test.onclick=function(){if(L&&L.state==="teaching")pauseLesson("paused for a voice test — tap ▶ Play to continue");KV.play("Hi, I'm Knovo. This is how I'll sound in your lesson.",{});};
