@@ -252,3 +252,11 @@ season-end test with the clock set to August 2027 and the gift functions (give, 
 - **Overview tab:** subjects with more than 50 sections show a chapter list with progress bars (`#chapList`) instead of the star map.
 - **Printing / PDF:** for a big subject the printout is a book: contents page, part dividers (AS, A2 or each unit), chapters. One main PDF per course in `notes/alevel/*-Complete-Detailed-Notes.pdf` (151–187+ pages), listed by `data/notes-books.js`. If notes change, rebuild the PDFs.
 - **Checker for new notes files:** each section must start with a key-points `<ul>` of 3–8 bullets; diagrams use only the `EVN` helpers.
+
+## 30 Nov 2026: owner app on the phone, authenticator, covers, wording
+
+- **Owner site as a phone app (zip v14+):** `port/build_door.js` now also writes `manifest.json`, a `sw.js` that stores nothing and touches no request, and app icons. Installed from Chrome: ⋮ → Add to Home screen → Install. It always shows the newest upload.
+- **Authenticator (zip v15 + `Authenticator.sql`):** Supabase Auth TOTP. Table `public.admin_mfa` holds factors approved from inside the owner area (`eduverse_admin_mfa_approve`, needs the entry password in the last 15 minutes). `eduverse_admin_code_ok()` now means: approved authenticator → the session must be `aal2` (and no unapproved verified factor may exist); otherwise the old entry-password pass. `eduverse_admin_entry_state()` can return `code`. Client: `EVLive.mfaFactors/mfaEnroll/mfaVerify/mfaRemove/mfaState/mfaApprove/mfaForget`, the code screen in `adminCodeLock`, and the Authenticator card (`#mfaSect`, Setup). Lost phone: run `Authenticator-RESET.sql`. Not yet tested against the real Supabase project.
+- **Cover page:** `EV.coverHTML()` is the first page of everything printed (`EV.printSheet(title, sub, parts, cover)`); the PDFs in `notes/alevel/` have it full-page.
+- **Wording:** students no longer see "EduVerse Pro" on locked papers; papers are "sold one by one, not on sale yet". "Mark as learned" says plainly that the tick gives no XP.
+- **Trailer:** final cut is `EduVerse-Launch-Trailer-HYPE-v7-Final.mp4` (sources `trailer9.html`, `soundtrack9.py` in the session scratchpad, not in the repo).
