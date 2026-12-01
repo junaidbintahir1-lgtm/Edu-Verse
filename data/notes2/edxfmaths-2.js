@@ -1,11 +1,11 @@
-/* EduVerse — Edexcel IAL Further Mathematics detailed notes, part 2 (FP1 WFM11: coordinate systems, matrices, transformations, series, proof). Original EduVerse notes. */
+/* EduVerse — Edexcel IAL Further Mathematics detailed notes, part 2 (FP1 WFM01: coordinate systems, matrices, transformations, series, proof). Original EduVerse notes. */
 (function () {
   var N = window.EVN, f = N.f, ex = N.ex, tip = N.tip, trap = N.trap, fig = N.fig, L = N.L, P = N.P, C = N.C, T = N.T, A = N.A, D = N.D, R = N.R, AX = N.AX, plot = N.plot;
   var S = function (t, k, b) { return { t: t, b: '<ul><li>' + k.join('</li><li>') + '</li></ul>' + b }; };
   var E = function () { return ex('<p>' + [].slice.call(arguments).join('</p><p>') + '</p>'); };
   var TP = function (s) { return tip('<p>' + s + '</p>'); }, TR = function (s) { return trap('<p>' + s + '</p>'); };
   var H = function (s) { return '<h4>' + s + '</h4>'; }, p = function (s) { return '<p>' + s + '</p>'; };
-  var G1 = 'FP1 · WFM11';
+  var G1 = 'FP1 · WFM01';
   /* a parametric curve (fx(t), fy(t)) in units, drawn with origin (ox,oy) and scale s */
   var para = function (fx, fy, t0, t1, ox, oy, s, c, n) { var d = '', i, t; n = n || 80; for (i = 0; i <= n; i++) { t = t0 + (t1 - t0) * i / n; d += (i ? 'L' : 'M') + (ox + s * fx(t)).toFixed(1) + ' ' + (oy - s * fy(t)).toFixed(1); } return P(d, c); };
   /* a matrix drawn inside a figure: rows = array of arrays of strings, top-left (x,y), column width cw */

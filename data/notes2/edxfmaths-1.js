@@ -1,11 +1,11 @@
-/* EduVerse — Edexcel IAL Further Mathematics detailed notes, part 1 (FP1 WFM11: complex numbers, roots of quadratics, numerical methods). Original EduVerse notes. */
+/* EduVerse — Edexcel IAL Further Mathematics detailed notes, part 1 (FP1 WFM01: complex numbers, roots of quadratics, numerical methods). Original EduVerse notes. */
 (function () {
   var N = window.EVN, f = N.f, ex = N.ex, tip = N.tip, trap = N.trap, fig = N.fig, L = N.L, P = N.P, C = N.C, T = N.T, A = N.A, D = N.D, R = N.R, AX = N.AX, plot = N.plot;
   var S = function (t, k, b) { return { t: t, b: '<ul><li>' + k.join('</li><li>') + '</li></ul>' + b }; };
   var E = function () { return ex('<p>' + [].slice.call(arguments).join('</p><p>') + '</p>'); };
   var TP = function (s) { return tip('<p>' + s + '</p>'); }, TR = function (s) { return trap('<p>' + s + '</p>'); };
   var H = function (s) { return '<h4>' + s + '</h4>'; }, p = function (s) { return '<p>' + s + '</p>'; };
-  var G1 = 'FP1 · WFM11';
+  var G1 = 'FP1 · WFM01';
 
   var figArg = fig(320, 230, AX(160, 115, 20, 305, 10, 222, 'Re', 'Im') + A(160, 115, 250, 55, 'g') + A(160, 115, 250, 175, 'b') + A(160, 115, 70, 175, 'd') + L(250, 55, 250, 175, 'd dash') + D(250, 55, 'g') + D(250, 175, 'b') + D(70, 175) +
     T(304, 40, 'z = 3 + 2i', 'end', 'g') + T(304, 196, 'z* = 3 − 2i', 'end', 'b') + T(64, 192, '−z = −3 − 2i', 'middle', 'sm') + T(250, 128, '3', 'middle', 'sm') + T(152, 59, '2', 'end', 'sm') + L(155, 55, 165, 55, 'd') + T(152, 179, '−2', 'end', 'sm') + L(155, 175, 165, 175, 'd'),

@@ -1,11 +1,11 @@
-/* EduVerse — Edexcel IAL Further Mathematics detailed notes, part 5 (FP3 WFM13: hyperbolic functions, further coordinate systems, differentiation). Original EduVerse notes. */
+/* EduVerse — Edexcel IAL Further Mathematics detailed notes, part 5 (FP3 WFM03: hyperbolic functions, further coordinate systems, differentiation). Original EduVerse notes. */
 (function () {
   var N = window.EVN, f = N.f, ex = N.ex, tip = N.tip, trap = N.trap, fig = N.fig, L = N.L, P = N.P, C = N.C, T = N.T, A = N.A, D = N.D, R = N.R, AX = N.AX, plot = N.plot;
   var S = function (t, k, b) { return { t: t, b: '<ul><li>' + k.join('</li><li>') + '</li></ul>' + b }; };
   var E = function () { return ex('<p>' + [].slice.call(arguments).join('</p><p>') + '</p>'); };
   var TP = function (s) { return tip('<p>' + s + '</p>'); }, TR = function (s) { return trap('<p>' + s + '</p>'); };
   var H = function (s) { return '<h4>' + s + '</h4>'; }, p = function (s) { return '<p>' + s + '</p>'; };
-  var G3 = 'FP3 · WFM13';
+  var G3 = 'FP3 · WFM03';
   var ddx = f('d', 'dx'), dy = f('dy', 'dx');
   var para = function (fx, fy, t0, t1, ox, oy, s, c, n) { var d = '', i, t; n = n || 80; for (i = 0; i <= n; i++) { t = t0 + (t1 - t0) * i / n; d += (i ? 'L' : 'M') + (ox + s * fx(t)).toFixed(1) + ' ' + (oy - s * fy(t)).toFixed(1); } return P(d, c); };
   var sinh = function (x) { return (Math.exp(x) - Math.exp(-x)) / 2; }, cosh = function (x) { return (Math.exp(x) + Math.exp(-x)) / 2; }, tanh = function (x) { return sinh(x) / cosh(x); };

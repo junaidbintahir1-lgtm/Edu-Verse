@@ -1,11 +1,11 @@
-/* EduVerse — Edexcel IAL Further Mathematics detailed notes, part 4 (FP2 WFM12: differential equations, Maclaurin and Taylor series, polar coordinates). Original EduVerse notes. */
+/* EduVerse — Edexcel IAL Further Mathematics detailed notes, part 4 (FP2 WFM02: differential equations, Maclaurin and Taylor series, polar coordinates). Original EduVerse notes. */
 (function () {
   var N = window.EVN, f = N.f, ex = N.ex, tip = N.tip, trap = N.trap, fig = N.fig, L = N.L, P = N.P, C = N.C, T = N.T, A = N.A, D = N.D, R = N.R, AX = N.AX, plot = N.plot;
   var S = function (t, k, b) { return { t: t, b: '<ul><li>' + k.join('</li><li>') + '</li></ul>' + b }; };
   var E = function () { return ex('<p>' + [].slice.call(arguments).join('</p><p>') + '</p>'); };
   var TP = function (s) { return tip('<p>' + s + '</p>'); }, TR = function (s) { return trap('<p>' + s + '</p>'); };
   var H = function (s) { return '<h4>' + s + '</h4>'; }, p = function (s) { return '<p>' + s + '</p>'; };
-  var G2 = 'FP2 · WFM12';
+  var G2 = 'FP2 · WFM02';
   var dy = f('dy', 'dx'), d2y = f('d²y', 'dx²');
   /* points of the polar curve r = fr(θ) as a path fragment */
   var pts = function (fr, t0, t1, ox, oy, s, n) { var d = [], i, t, r; n = n || 90; for (i = 0; i <= n; i++) { t = t0 + (t1 - t0) * i / n; r = fr(t); d.push((ox + s * r * Math.cos(t)).toFixed(1) + ' ' + (oy - s * r * Math.sin(t)).toFixed(1)); } return d.join('L'); };
