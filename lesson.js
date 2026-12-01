@@ -167,7 +167,11 @@
     try{
       var c=(EV.wsConv&&EV.wsConv.ctx)||EV.ctx(),o=c&&c.ref?EV.BYREF[c.ref]:null;
       if(!o)return "";
-      return ("The student is studying "+o.s.name+" "+o.s.code+" ("+o.s.board+"). Use this syllabus's terms, paper style and level.").slice(0,700);
+      var base="The student is studying "+o.s.name+" "+o.s.code+" ("+o.s.board+"). Use this syllabus's terms, paper style and level.";
+      /* opened from a notes section: teach that section, built on the key points the student has in front of them */
+      var nn=EV.lessonNote;EV.lessonNote=null;
+      if(nn&&nn.t)base+=" This lesson was opened from the student's EduVerse notes, section \""+nn.t+"\""+(nn.where?" in "+nn.where:"")+". Teach exactly that section, in the same order, and make sure every one of these key points from their notes is covered: "+nn.pts;
+      return base.slice(0,1300);
     }catch(e){}
     return "";
   }
