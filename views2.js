@@ -87,7 +87,7 @@ V.mistakes=function(el){
 
 /* =================== MOCK EXAM =================== */
 var MOCK=null,mockTimer=null;
-function parseDur(t){t=String(t||'');var h=t.match(/(\d+(?:\.\d+)?)\s*h/i),m=t.match(/(\d+)\s*min/i),mins=0;if(h)mins+=parseFloat(h[1])*60;if(m)mins+=parseInt(m[1],10);return mins||60;}
+function parseDur(t){t=String(t||'');var h=t.match(/(\d+(?:\.\d+)?)\s*h/i),m=t.match(/(\d+)\s*m(?:in(?:ute)?s?)?\b/i),mins=0;if(h)mins+=parseFloat(h[1])*60;if(m)mins+=parseInt(m[1],10);return mins||60;}
 function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0');}
 /* Mock papers are FREE for every member: challenge mocks, full yearly practice papers, mixed-topic tests and
    full-syllabus assessments. Only the topical material (Papers section, topical banks, topic tests) is Pro. */
