@@ -109,5 +109,101 @@ window.EV_NOTES2 = {
   ],
   "chapters": 62,
   "sections": 146
+ },
+ "alevel/acc9706": {
+  "files": [
+   "acc9706-1.js",
+   "acc9706-2.js",
+   "acc9706-3.js",
+   "acc9706-4.js",
+   "acc9706-5.js",
+   "acc9706-6.js",
+   "acc9706-7.js"
+  ],
+  "chapters": 27,
+  "sections": 101
+ },
+ "alevel/eco9708": {
+  "files": [
+   "eco9708-1.js",
+   "eco9708-2.js",
+   "eco9708-3.js",
+   "eco9708-4.js",
+   "eco9708-5.js",
+   "eco9708-6.js",
+   "eco9708-7.js",
+   "eco9708-8.js"
+  ],
+  "chapters": 25,
+  "sections": 125
+ },
+ "alevel/psy9990": {
+  "files": [
+   "psy9990-1.js",
+   "psy9990-2.js",
+   "psy9990-3.js",
+   "psy9990-4.js",
+   "psy9990-5.js",
+   "psy9990-6.js",
+   "psy9990-7.js",
+   "psy9990-8.js"
+  ],
+  "chapters": 32,
+  "sections": 111
+ },
+ "alevel_edx/edx_fmaths_yfm01": {
+  "files": [
+   "edxfmaths-1.js",
+   "edxfmaths-2.js",
+   "edxfmaths-3.js",
+   "edxfmaths-4.js",
+   "edxfmaths-5.js",
+   "edxfmaths-6.js",
+   "edxfmaths-7.js"
+  ],
+  "chapters": 22,
+  "sections": 112
+ },
+ "alevel_edx/edx_econ_yec11": {
+  "files": [
+   "edxecon-1.js",
+   "edxecon-2.js",
+   "edxecon-3.js",
+   "edxecon-4.js",
+   "edxecon-5.js",
+   "edxecon-6.js",
+   "edxecon-7.js",
+   "edxecon-8.js"
+  ],
+  "chapters": 25,
+  "sections": 117
+ },
+ "alevel_edx/edx_biz_ybs11": {
+  "files": [
+   "edxbiz-1.js",
+   "edxbiz-2.js",
+   "edxbiz-3.js",
+   "edxbiz-4.js",
+   "edxbiz-5.js",
+   "edxbiz-6.js",
+   "edxbiz-7.js",
+   "edxbiz-8.js"
+  ],
+  "chapters": 20,
+  "sections": 132
+ },
+ "alevel_edx/edx_acct_yac11": {
+  "files": [
+   "edxacct-1.js",
+   "edxacct-2.js",
+   "edxacct-3.js",
+   "edxacct-4.js",
+   "edxacct-5.js",
+   "edxacct-6.js",
+   "edxacct-7.js",
+   "edxacct-8.js"
+  ],
+  "chapters": 30,
+  "sections": 112
  }
 };
