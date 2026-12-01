@@ -1457,6 +1457,15 @@ window.EV_RESOURCES = {
     {t:"Multiple Choice · Nuclear physics: questions + answer key", d:"107 pages · Physics 0625 + 5054 · 263 questions · 2023–May/June 2026 · answer key at the end · written by EduVerse", f:"paid/Physics_Shared/MCQ_Topics_with_Answer_Key/Physics_0625_5054_MCQ_Topic_05_Nuclear_physics_with_Mark_Scheme.pdf"},
     {t:"Multiple Choice · Space physics: questions + answer key", d:"94 pages · Physics 0625 + 5054 · 190 questions · 2023–May/June 2026 · answer key at the end · written by EduVerse", f:"paid/Physics_Shared/MCQ_Topics_with_Answer_Key/Physics_0625_5054_MCQ_Topic_06_Space_physics_with_Mark_Scheme.pdf"}
   ]);
+  /* Order shown in Papers: Multiple Choice first, then Theory, then Practical / Alternative to Practical. */
+  function rankOf(it){var t=(it.t||"").toLowerCase();if(t.indexOf("multiple choice")>=0)return 0;if(t.indexOf("theory")>=0||t.indexOf("structured")>=0)return 1;if(t.indexOf("practical")>=0)return 2;return 3;}
+  ["olevel/chem0620","olevel/chem5070","olevel/phys0625","olevel/phys5054","olevel/bio0610","olevel/bio5090"].forEach(function(ref){
+    var r=window.EV_RESOURCES[ref];if(!r||!r.compiled)return;
+    var a=r.compiled.map(function(it,ix){return {it:it,ix:ix};});
+    a.sort(function(x,y){return rankOf(x.it)-rankOf(y.it)||x.ix-y.ix;});
+    var sorted=a.map(function(o){return o.it;});
+    r.compiled.length=0;sorted.forEach(function(it){r.compiled.push(it);});
+  });
 })();
 (function(){
   Object.keys(EV_SUBJECT_ALIASES).forEach(alias=>{
