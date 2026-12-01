@@ -1211,7 +1211,14 @@ window.EV_RESOURCES = {
       {t:"Accounting 9706 · Paper 4 (A Level Cost and Management Accounting) — topical past papers + mark schemes", d:"353 pages · 230 real questions grouped by syllabus topic · 2023–2026 · mark scheme follows every question", f:"paid/Accounting_ALevel_9706/9706_Paper4_Topical.pdf"}]
   },
   "alevel_edx/edx_biz_ybs11": {
-    compiled: [{t:"Edexcel IAL Business · Unit 1 (WBS11) — topical past papers + mark schemes", d:"360 pages · 156 real questions grouped by syllabus topic · 2023–2026 · mark scheme follows every question", f:"paid/Business_ALevel_Edexcel_IAL/WBS11_Topical.pdf"}]
+    compiled: [{t:"Edexcel IAL Business · Unit 1 (WBS11) — topical past papers + mark schemes", d:"360 pages · 156 real questions grouped by syllabus topic · 2023–2026 · mark scheme follows every question", f:"paid/Business_ALevel_Edexcel_IAL/WBS11_Topical.pdf"},
+      {t:"Edexcel IAL Business · Unit 2 (WBS12) — topical past papers + mark schemes", d:"349 pages · 156 real questions grouped by syllabus topic · 2023–2026 · mark scheme follows every question", f:"paid/Business_ALevel_Edexcel_IAL/WBS12_Topical.pdf"},
+      {t:"Edexcel IAL Business · Unit 3 (WBS13) — topical past papers + mark schemes", d:"328 pages · 96 real questions grouped by syllabus topic · 2023–2026 · mark scheme follows every question", f:"paid/Business_ALevel_Edexcel_IAL/WBS13_Topical.pdf"},
+      {t:"Edexcel IAL Business · Unit 4 (WBS14) — topical past papers + mark schemes", d:"303 pages · 96 real questions grouped by syllabus topic · 2023–2026 · mark scheme follows every question", f:"paid/Business_ALevel_Edexcel_IAL/WBS14_Topical.pdf"}]
+  },
+  "alevel_edx/edx_acct_yac11": {
+    compiled: [{t:"Edexcel IAL Accounting · Unit 1 (WAC11) — topical past papers + mark schemes", d:"1030 pages · 445 real questions grouped by syllabus topic · 2023–2026 · mark scheme follows every question", f:"paid/Accounting_ALevel_Edexcel_IAL/WAC11_Topical.pdf"},
+      {t:"Edexcel IAL Accounting · Unit 2 (WAC12) — topical past papers + mark schemes", d:"1609 pages · 391 real questions grouped by syllabus topic · 2023–2026 · mark scheme follows every question", f:"paid/Accounting_ALevel_Edexcel_IAL/WAC12_Topical.pdf"}]
   },
   "olevel/isl2058": {
     detailed: [{t:"Islamiyat 2058 — Detailed Study Notes", d:"50 pages · Cambridge O Level 2058 for 2026–2027 · all set Qur’an passages and Hadiths, history, beliefs and practice · comparisons, answer workshops, revision tables and glossary", f:"notes/EduVerse Islamiyat 2058 Detailed Notes.pdf"}]
