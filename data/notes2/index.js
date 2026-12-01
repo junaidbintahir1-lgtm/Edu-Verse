@@ -151,6 +151,20 @@ window.EV_NOTES2 = {
   "chapters": 32,
   "sections": 111
  },
+ "alevel/eng9093": {
+  "files": [
+   "eng9093-1.js",
+   "eng9093-2.js",
+   "eng9093-3.js",
+   "eng9093-4.js",
+   "eng9093-5.js",
+   "eng9093-6.js",
+   "eng9093-7.js",
+   "eng9093-8.js"
+  ],
+  "chapters": 14,
+  "sections": 120
+ },
  "alevel_edx/edx_fmaths_yfm01": {
   "files": [
    "edxfmaths-1.js",
@@ -205,5 +219,18 @@ window.EV_NOTES2 = {
   ],
   "chapters": 30,
   "sections": 112
+ },
+ "alevel_edx/edx_eng_yel11": {
+  "files": [
+   "edxeng-1.js",
+   "edxeng-2.js",
+   "edxeng-3.js",
+   "edxeng-4.js",
+   "edxeng-5.js",
+   "edxeng-6.js",
+   "edxeng-7.js"
+  ],
+  "chapters": 19,
+  "sections": 129
  }
 };

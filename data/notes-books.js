@@ -87,6 +87,69 @@
    "d": "188 pages · 25 chapters, 129 sections · 57 diagrams · 224 worked examples · exam tips and common mistakes · unit by unit",
    "f": "notes/alevel/Edexcel-IAL-Biology-Complete-Detailed-Notes.pdf"
   }
+ ],
+ "alevel/acc9706": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "165 pages · 27 chapters, 101 sections · 36 diagrams · 223 worked examples · exam tips and common mistakes · AS first, then A2",
+   "f": "notes/alevel/Cambridge-9706-Accounting-Complete-Detailed-Notes.pdf"
+  }
+ ],
+ "alevel/eco9708": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "204 pages · 25 chapters, 125 sections · 60 diagrams · 257 worked examples · exam tips and common mistakes · AS first, then A2",
+   "f": "notes/alevel/Cambridge-9708-Economics-Complete-Detailed-Notes.pdf"
+  }
+ ],
+ "alevel/psy9990": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "171 pages · 32 chapters, 111 sections · 62 diagrams · 115 worked examples · exam tips and common mistakes · AS first, then A2",
+   "f": "notes/alevel/Cambridge-9990-Psychology-Complete-Detailed-Notes.pdf"
+  }
+ ],
+ "alevel_edx/edx_fmaths_yfm01": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "161 pages · 22 chapters, 112 sections · 47 diagrams · 353 worked examples · exam tips and common mistakes · unit by unit",
+   "f": "notes/alevel/Edexcel-IAL-Further-Mathematics-Complete-Detailed-Notes.pdf"
+  }
+ ],
+ "alevel_edx/edx_econ_yec11": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "181 pages · 25 chapters, 117 sections · 52 diagrams · 190 worked examples · exam tips and common mistakes · unit by unit",
+   "f": "notes/alevel/Edexcel-IAL-Economics-Complete-Detailed-Notes.pdf"
+  }
+ ],
+ "alevel_edx/edx_biz_ybs11": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "206 pages · 20 chapters, 132 sections · 37 diagrams · 279 worked examples · exam tips and common mistakes · unit by unit",
+   "f": "notes/alevel/Edexcel-IAL-Business-Complete-Detailed-Notes.pdf"
+  }
+ ],
+ "alevel_edx/edx_acct_yac11": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "184 pages · 30 chapters, 112 sections · 41 diagrams · 228 worked examples · exam tips and common mistakes · unit by unit",
+   "f": "notes/alevel/Edexcel-IAL-Accounting-Complete-Detailed-Notes.pdf"
+  }
+ ],
+ "alevel/eng9093": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "221 pages · 14 chapters, 120 sections · 57 diagrams · 120 worked examples · exam tips and common mistakes · AS first, then A2",
+   "f": "notes/alevel/Cambridge-9093-English-Language-Complete-Detailed-Notes.pdf"
+  }
+ ],
+ "alevel_edx/edx_eng_yel11": [
+  {
+   "t": "Complete study book — detailed notes, every chapter in one PDF",
+   "d": "203 pages · 19 chapters, 129 sections · 47 diagrams · 141 worked examples · exam tips and common mistakes · unit by unit",
+   "f": "notes/alevel/Edexcel-IAL-English-Language-Complete-Detailed-Notes.pdf"
+  }
  ]
 };
   for (var k in B) { R[k] = R[k] || {}; R[k].detailed = B[k]; } })();
