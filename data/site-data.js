@@ -1484,6 +1484,7 @@ window.EV_RESOURCES = {
    marking guide, and files that exist for both syllabuses are named by syllabus (O Level 5070 / IGCSE 0620). */
 (function(){
   function tagOf(it){var m=(it.f||"").match(/(OLevel|IGCSE)_(\d{4})/);return m?(m[1]==="OLevel"?"O Level ":"IGCSE ")+m[2]:"";}
+  function tagRank(it){var t=tagOf(it);return t.indexOf("O Level")===0?0:t?1:2;}
   function paperNo(it){var m=(it.t||"").match(/Paper\s*(\d)/i);return m?+m[1]:0;}
   function isGuide(it){return /marking guide|marking scheme|mark scheme|solutions/i.test((it.t||"").split("—").slice(-1)[0]||"")?1:0;}
   var CATS=["mocks","yearly","mixed","assess","topical","tests","compiled"];
@@ -1498,7 +1499,7 @@ window.EV_RESOURCES = {
       var idx=a.map(function(it,i){return {it:it,i:i};});
       idx.sort(function(x,y){
         var px=paperNo(x.it)||99,py=paperNo(y.it)||99;
-        return px-py||(tagOf(x.it)<tagOf(y.it)?-1:tagOf(x.it)>tagOf(y.it)?1:0)||isGuide(x.it)-isGuide(y.it)||x.i-y.i;});
+        return px-py||(tagRank(x.it)-tagRank(y.it))||isGuide(x.it)-isGuide(y.it)||x.i-y.i;});
       var sorted=idx.map(function(o){return o.it;});
       a.length=0;sorted.forEach(function(it){a.push(it);});
     });
