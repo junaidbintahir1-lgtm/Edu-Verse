@@ -1173,4 +1173,5 @@ EVLive.adoptLink().catch(function(){return null;}).then(function(r){
 /* Offline support and "install app". The worker always tries the network first, so updates show at once. */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
+<script src="tools/calc-widget.js" defer></script>
 </body></html>
