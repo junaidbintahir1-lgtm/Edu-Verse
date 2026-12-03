@@ -3,307 +3,1008 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Scientific calculator</title>
+<title>EduVerse Scientific Calculator</title>
 <style>
-  :root{--bg:#10151f;--panel:#1a2233;--key:#273149;--key2:#33405c;--fn:#1f2a40;--ink:#eef2fa;--dim:#93a0b8;--acc:#f0b429;--accInk:#241a00;--bad:#ff7b7b;--ok:#5ee39a}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  body{display:flex;flex-direction:column;padding:10px;gap:10px;min-height:100%;user-select:none;-webkit-user-select:none}
-  .screen{background:#0b1019;border:1px solid #243049;border-radius:14px;padding:10px 14px 12px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;flex:0 0 auto}
-  .flags{display:flex;gap:8px;font-size:11px;letter-spacing:1px;color:var(--dim);font-weight:700;min-height:16px}
-  .flags b{color:var(--acc)}
-  .prev{font-size:13px;color:var(--dim);text-align:right;min-height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .expr{font-size:20px;text-align:right;min-height:28px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;font-variant-numeric:tabular-nums}
-  .expr::-webkit-scrollbar{display:none}
-  .res{font-size:34px;font-weight:600;text-align:right;min-height:42px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-variant-numeric:tabular-nums}
-  .res::-webkit-scrollbar{display:none}
-  .res.err{color:var(--bad);font-size:24px}
-  .pad{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(40px,1fr);gap:7px}
-  button{font:inherit;border:0;border-radius:11px;background:var(--key);color:var(--ink);font-size:17px;cursor:pointer;padding:0;min-height:40px;transition:filter .08s,transform .05s}
-  button:hover{filter:brightness(1.15)}
-  button:active{transform:scale(.96)}
-  button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-  .fn{background:var(--fn);font-size:14px;color:#cfe0ff}
-  .mem{background:#18202f;font-size:13px;color:var(--dim)}
-  .op{background:var(--key2);font-size:20px}
-  .num{background:var(--key)}
-  .eq{background:var(--acc);color:var(--accInk);font-weight:800;font-size:22px}
-  .clr{background:#4a2a33;color:#ffd9de;font-weight:700;font-size:15px}
-  .on{background:var(--acc)!important;color:var(--accInk)!important}
-  sup{font-size:.7em;line-height:0}
-  @media (max-height:560px){.screen{min-height:92px}.res{font-size:28px;min-height:34px}.pad{gap:5px}}
+:root{--body:#10151f;--scr:#c9d6bf;--scrInk:#1b2418;--scrDim:#6e7d66;--k1:#26324a;--k2:#1b2436;--kd:#3a4561;--kop:#44506f;--gold:#f0b429;--goldInk:#241a00;--red:#ff8a8a;--line:#2b3a58;--ink:#eaf0fb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;margin:0;background:var(--body);color:var(--ink);font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#cal{display:flex;flex-direction:column;height:100%;padding:8px;gap:6px;max-width:520px;margin:0 auto}
+#scr{background:var(--scr);color:var(--scrInk);border-radius:10px;border:2px solid #0a0e15;box-shadow:inset 0 2px 10px rgba(0,0,0,.35);padding:4px 8px 6px;display:flex;flex-direction:column;height:160px;flex:none;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow:hidden}
+#st{display:flex;gap:6px;font:700 10px ui-monospace,Menlo,monospace;height:15px;align-items:center;white-space:nowrap;overflow:hidden}
+#st .on{background:var(--scrInk);color:var(--scr);padding:0 4px;border-radius:2px}
+#st .dim{opacity:.28}
+#st .sp{flex:1}
+#view{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#expr{flex:1;min-height:0;overflow:auto;font-size:18px;line-height:1.35;word-break:break-all;padding-top:2px}
+#expr .cur{display:inline-block;width:2px;height:1.1em;background:var(--scrInk);vertical-align:text-bottom;animation:bl 1s steps(1) infinite}
+#expr .cur.ov{width:.6em;opacity:.45;animation:none}
+@keyframes bl{50%{opacity:0}}
+#res{text-align:right;font-size:26px;font-weight:700;min-height:40px;padding-top:2px;overflow:hidden;white-space:nowrap}
+#res.err{font-size:17px}
+#res .sub{display:block;font-size:11px;font-weight:600;color:var(--scrDim)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05;font-size:.85em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px 1px}
+.fr>span:last-child{padding:1px 3px 0}
+.sq{display:inline-block}.sq i{font-style:normal;border-top:2px solid currentColor;padding:0 1px}
+sup{font-size:.6em;vertical-align:.55em}
+.menu div{padding:1px 6px;font-size:13.5px;line-height:1.3}
+.menu div.hi{background:var(--scrInk);color:var(--scr)}
+.menu div.off{opacity:.38}
+.menu .ttl{font-weight:700;font-size:12px;border-bottom:1px solid var(--scrInk);margin-bottom:2px;padding:0}
+table.g{border-collapse:collapse;width:100%;font-size:14px}
+table.g td,table.g th{border:1px solid var(--scrDim);padding:1px 6px;text-align:right;height:20px}
+table.g th{background:rgba(0,0,0,.12);font-weight:700}
+table.g td.cur{background:var(--scrInk);color:var(--scr)}
+.gwrap{flex:1;overflow:auto}
+.bases{display:flex;gap:4px;font-size:11px}
+.bases b{padding:0 5px;border:1px solid var(--scrInk);border-radius:3px}.bases b.on{background:var(--scrInk);color:var(--scr)}
+#keys{flex:1;display:flex;flex-direction:column;gap:4px;min-height:0}
+.row{display:grid;gap:6px;flex:1;min-height:0}
+.r6{grid-template-columns:repeat(6,1fr);flex:.8}
+.r5{grid-template-columns:repeat(5,1fr)}
+.kw{display:flex;flex-direction:column;min-width:0;min-height:0}
+.lab{display:flex;justify-content:space-between;font:700 9.5px/11px system-ui;height:11px;padding:0 2px;white-space:nowrap}
+.lab .s{color:var(--gold)}.lab .a{color:var(--red)}
+.k{flex:1;min-height:0;border:0;border-radius:8px;background:var(--k1);color:var(--ink);font:600 14px system-ui;cursor:pointer;box-shadow:0 2px 0 #0a0e15;padding:0 2px}
+.k:active{transform:translateY(1px);filter:brightness(1.25)}
+.k.f{background:var(--k2);font-size:12.5px}
+.k.op{background:var(--kop);font-size:18px}
+.k.sh{background:var(--gold);color:var(--goldInk)}
+.k.al{background:var(--red);color:#3a0f0f}
+.k.ac{background:#7a3b45;color:#fff}
+.k.del{background:#5a4a2a}
+.k.eq{background:var(--gold);color:var(--goldInk);font-size:19px}
+.k.pad{font-size:13px;background:#2f3b57}
+.k.on{outline:2px solid #fff}
+.k sub,.k sup{font-size:.62em}
+.bar{display:flex;gap:6px}
+.bar .k{height:24px;flex:1;font-size:11px;font-weight:700;border-radius:6px}
 </style>
 </head>
 <body>
-<div class="screen" aria-live="polite">
-  <div class="flags"><span id="fMode"><b>DEG</b></span><span id="fSecond"></span><span id="fMem"></span></div>
-  <div class="prev" id="prev"></div>
-  <div class="expr" id="expr" aria-label="Expression"></div>
-  <div class="res" id="res" aria-label="Result">0</div>
+<div id="cal">
+  <div id="scr"><div id="st"></div><div id="view"></div></div>
+  <div class="bar" id="modeBar"></div>
+  <div class="bar" id="baseBar" style="display:none"></div>
+  <div id="keys"></div>
 </div>
-<div class="pad" id="pad"></div>
-
 <script>
 (function(){
 'use strict';
-/* ------------------------------------------------------------------ engine */
-var FUNCS={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,sinh:1,cosh:1,tanh:1,ln:1,log:1,sqrt:1,cbrt:1,abs:1,exp:1};
-function Engine(opts){this.deg=!!opts.deg;this.ans=opts.ans||0;}
-function tokenize(s){
-  s=s.replace(/\s+/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/√\(/g,'sqrt(').replace(/∛\(/g,'cbrt(').replace(/π/g,'pi').replace(/ᴇ/g,'E');
-  var t=[],i=0,m;
-  while(i<s.length){
-    var c=s[i];
-    if((c>='0'&&c<='9')||c==='.'){
-      m=/^(\d+\.?\d*|\.\d+)(E[+-]?\d+)?/.exec(s.slice(i));
-      if(!m)throw new Error('Syntax error');
-      t.push({t:'n',v:parseFloat(m[0])});i+=m[0].length;continue;
-    }
-    if('+-*/^()!%'.indexOf(c)>=0){t.push({t:c});i++;continue;}
-    m=/^[a-zA-Z]+/.exec(s.slice(i));
-    if(m){
-      var w=m[0];
-      if(w==='pi'||w==='e'||w==='Ans'){t.push({t:'c',v:w});i+=w.length;continue;}
-      if(FUNCS[w]){t.push({t:'f',v:w});i+=w.length;continue;}
-      throw new Error('Syntax error');
-    }
-    throw new Error('Syntax error');
-  }
-  return t;
+/* ====================================================================
+   1.  VALUES  {v: float, q: [num,den] | null (exact fraction), f: flags}
+       flags: 1 = contains a square root, 2 = contains pi, 4 = trig result
+   ==================================================================== */
+function MathErr(m){this.m=m||'Math ERROR';}function SynErr(){this.m='Syntax ERROR';}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function mkQ(n,d){if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d===0)return null;if(d<0){n=-n;d=-d;}var g=gcd(n,d)||1;return [n/g,d/g];}
+function R(n,d){var q=mkQ(n,d||1);return q?{v:q[0]/q[1],q:q,f:0}:{v:n/(d||1),q:null,f:0};}
+function F(v,f){return {v:v,q:null,f:f||0};}
+function clean(v){if(!isFinite(v))return v;return parseFloat(v.toPrecision(12));}
+function isInt(v){return Math.abs(v-Math.round(v))<1e-12*Math.max(1,Math.abs(v));}
+function add(a,b){var q=null;if(a.q&&b.q)q=mkQ(a.q[0]*b.q[1]+b.q[0]*a.q[1],a.q[1]*b.q[1]);return q?{v:q[0]/q[1],q:q,f:0}:F(a.v+b.v,a.f|b.f);}
+function neg(a){return {v:-a.v,q:a.q?[-a.q[0],a.q[1]]:null,f:a.f};}
+function sub(a,b){return add(a,neg(b));}
+function mul(a,b){var q=null;if(a.q&&b.q)q=mkQ(a.q[0]*b.q[0],a.q[1]*b.q[1]);return q?{v:q[0]/q[1],q:q,f:0}:F(a.v*b.v,a.f|b.f);}
+function div(a,b){if(b.v===0)throw new MathErr();var q=null;if(a.q&&b.q)q=mkQ(a.q[0]*b.q[1],a.q[1]*b.q[0]);return q?{v:q[0]/q[1],q:q,f:0}:F(a.v/b.v,a.f|b.f);}
+function ipow(base,e){
+  var n=1,d=1,bn=base[0],bd=base[1];if(e<0){var t=bn;bn=bd;bd=t;e=-e;}
+  for(var i=0;i<e;i++){n*=bn;d*=bd;if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d))return null;}
+  return mkQ(n,d);
 }
-function fact(n){
-  if(n<0||Math.floor(n)!==n||n>170)throw new Error('Math error');
-  var r=1;for(var i=2;i<=n;i++)r*=i;return r;
+function pw(a,b){
+  if(a.v===0&&b.v<=0)throw new MathErr();
+  if(a.q&&b.q&&b.q[1]===1&&Math.abs(b.q[0])<=60){var q=ipow(a.q,b.q[0]);if(q)return {v:q[0]/q[1],q:q,f:0};}
+  var e=b.v,r;
+  if(a.v<0){
+    if(b.q&&b.q[1]%2===1){r=(b.q[0]%2===0?1:-1)*Math.pow(-a.v,e);}
+    else if(Math.floor(e)===e){r=Math.pow(a.v,e);}
+    else throw new MathErr();
+  }else r=Math.pow(a.v,e);
+  if(!isFinite(r))throw new MathErr();
+  return F(r,a.f|b.f|((b.q&&b.q[1]!==1)?1:0));
 }
-Engine.prototype.fn=function(name,x){
-  var d=this.deg,rad=function(v){return d?v*Math.PI/180:v;},deg=function(v){return d?v*180/Math.PI:v;};
-  switch(name){
-    case 'sin':return Math.sin(rad(x));
-    case 'cos':return Math.cos(rad(x));
-    case 'tan':
-      if(d&&Math.abs(((x%180)+180)%180-90)<1e-12)throw new Error('Math error');
-      return Math.tan(rad(x));
-    case 'asin':if(x<-1||x>1)throw new Error('Math error');return deg(Math.asin(x));
-    case 'acos':if(x<-1||x>1)throw new Error('Math error');return deg(Math.acos(x));
-    case 'atan':return deg(Math.atan(x));
-    case 'sinh':return Math.sinh(x);
-    case 'cosh':return Math.cosh(x);
-    case 'tanh':return Math.tanh(x);
-    case 'ln':if(x<=0)throw new Error('Math error');return Math.log(x);
-    case 'log':if(x<=0)throw new Error('Math error');return Math.log10(x);
-    case 'sqrt':if(x<0)throw new Error('Math error');return Math.sqrt(x);
-    case 'cbrt':return Math.cbrt(x);
-    case 'abs':return Math.abs(x);
-    case 'exp':return Math.exp(x);
-  }
-  throw new Error('Syntax error');
+function sqrtV(a){
+  if(a.v<0)throw new MathErr();
+  if(a.q){var n=Math.round(Math.sqrt(a.q[0])),d=Math.round(Math.sqrt(a.q[1]));if(n*n===a.q[0]&&d*d===a.q[1])return R(n,d);}
+  return F(Math.sqrt(a.v),a.f|1);
+}
+function cbrtV(a){
+  if(a.q){var n=Math.round(Math.cbrt(a.q[0])),d=Math.round(Math.cbrt(a.q[1]));if(n*n*n===a.q[0]&&d*d*d===a.q[1])return R(n,d);}
+  return F(Math.cbrt(a.v),a.f|1);
+}
+function factV(a){
+  var n=a.v;if(!(n>=0)||Math.floor(n)!==n||n>69)throw new MathErr();
+  var r=1;for(var i=2;i<=n;i++)r*=i;
+  return Number.isSafeInteger(r)?R(r,1):F(r,0);
+}
+
+/* ====================================================================
+   2.  STATE
+   ==================================================================== */
+var S={
+  mode:'COMP',angle:'DEG',fmt:{t:'norm',n:1},mixed:false,
+  tokens:[],cur:0,ins:true,
+  shift:false,alpha:false,hyp:false,pending:null,
+  done:false,res:null,decimal:false,eng:false,lastV:null,
+  vars:{},ans:R(0),hist:[],hi:0,
+  screen:'calc',menu:null,grid:null,prompt:null,table:null,eqn:null,
+  stat:{type:'1VAR',x:[],y:[],vals:null,model:null},
+  base:10,err:null,errPos:0
 };
-Engine.prototype.evaluate=function(src){
-  var self=this,toks=tokenize(src),p=0;
-  /* close any brackets the user left open */
-  var open=0;toks.forEach(function(k){if(k.t==='(')open++;else if(k.t===')')open--;});
-  while(open-- >0)toks.push({t:')'});
-  function peek(){return toks[p];}
-  function take(){return toks[p++];}
-  function expr(){
-    var v=term();
-    while(peek()&&(peek().t==='+'||peek().t==='-')){var o=take().t,r=term();v=o==='+'?v+r:v-r;}
-    return v;
-  }
-  function startsOperand(k){return k&&(k.t==='n'||k.t==='c'||k.t==='f'||k.t==='(');}
-  function term(){
-    var v=unary();
-    for(;;){
-      var k=peek();
-      if(k&&(k.t==='*'||k.t==='/')){take();var r=unary();if(k.t==='/'){if(r===0)throw new Error('Math error');v=v/r;}else v=v*r;}
-      else if(startsOperand(k)){v=v*unary();}      /* implicit multiplication: 2π, 3(4+1), 2sin(30) */
-      else break;
-    }
-    return v;
-  }
-  function unary(){
-    var k=peek();
-    if(k&&k.t==='-'){take();return -unary();}
-    if(k&&k.t==='+'){take();return unary();}
-    return power();
-  }
-  function power(){
-    var b=postfix();
-    if(peek()&&peek().t==='^'){take();var e=unary();return Math.pow(b,e);}   /* right associative, allows 2^-3 */
-    return b;
-  }
-  function postfix(){
-    var v=primary();
-    while(peek()&&(peek().t==='!'||peek().t==='%')){v=take().t==='!'?fact(v):v/100;}
-    return v;
-  }
-  function primary(){
-    var k=take();
-    if(!k)throw new Error('Syntax error');
-    if(k.t==='n')return k.v;
-    if(k.t==='c')return k.v==='pi'?Math.PI:k.v==='e'?Math.E:self.ans;
-    if(k.t==='('){var v=expr();if(!peek()||peek().t!==')')throw new Error('Syntax error');take();return v;}
-    if(k.t==='f'){
-      var n=peek();
-      if(!n||n.t!=='('){var a=unary();return self.fn(k.v,a);}
-      take();var x=expr();if(!peek()||peek().t!==')')throw new Error('Syntax error');take();
-      return self.fn(k.v,x);
-    }
-    throw new Error('Syntax error');
-  }
-  var out=expr();
-  if(p<toks.length)throw new Error('Syntax error');
-  if(!isFinite(out)||isNaN(out))throw new Error('Math error');
-  return clean(out);
+var DISP={'*':'×','/':'÷','-':'−','regA':'A','regB':'B','regC':'C','xbar':'x̄','ybar':'ȳ','sigx':'σx','sigy':'σy','sumx':'Σx','sumx2':'Σx²','sumy':'Σy','sumy2':'Σy²','sumxy':'Σxy','nn':'n','rr':'r'};
+var FUNCS={'sin(':1,'cos(':1,'tan(':1,'sin⁻¹(':1,'cos⁻¹(':1,'tan⁻¹(':1,'sinh(':1,'cosh(':1,'tanh(':1,'sinh⁻¹(':1,'cosh⁻¹(':1,'tanh⁻¹(':1,'log(':1,'ln(':1,'10^(':1,'e^(':1,'√(':1,'∛(':1,'Abs(':1,'Pol(':1,'Rec(':1,'∫(':1,'d/dx(':1,'Σ(':1,'Rnd(':1,'Int(':1,'Intg(':1,'GCD(':1,'LCM(':1,'RanInt(':1,'ŷ(':1,'x̂(':1,'Not(':1,'Neg(':1};
+var VARS={A:1,B:1,C:1,D:1,E:1,F:1,X:1,Y:1,M:1};
+var STATV={xbar:1,ybar:1,sigx:1,sigy:1,sx:1,sy:1,sumx:1,sumx2:1,sumy:1,sumy2:1,sumxy:1,minX:1,maxX:1,minY:1,maxY:1,nn:1,rr:1,regA:1,regB:1,regC:1};
+function dispTok(t){return DISP[t]||t;}
+
+/* ====================================================================
+   3.  PARSER and EVALUATOR
+   ==================================================================== */
+function Parser(tk){this.t=tk;this.p=0;}
+Parser.prototype={
+ peek:function(){return this.t[this.p];},
+ eat:function(x){if(this.t[this.p]===x){this.p++;return true;}return false;},
+ isDigit:function(t){return t!==undefined&&(/^[0-9]$/.test(t)||t==='.'||(S.mode==='BASE'&&S.base===16&&/^[A-F]$/.test(t)));},
+ startsOperand:function(){
+   var t=this.peek();if(t===undefined)return false;
+   if(this.isDigit(t))return true;
+   return t==='('||FUNCS[t]!==undefined||t==='π'||t==='e'||t==='Ans'||VARS[t]||STATV[t]||t==='Ran#';
+ },
+ parse:function(){var n=this.logic();if(this.p<this.t.length)throw new SynErr();return n;},
+ logic:function(){
+   var a=this.logicAnd();
+   while(S.mode==='BASE'&&(this.peek()==='or'||this.peek()==='xor'||this.peek()==='xnor')){var o=this.t[this.p++];a={t:'logic',o:o,a:a,b:this.logicAnd()};}
+   return a;
+ },
+ logicAnd:function(){
+   var a=this.addsub();
+   while(S.mode==='BASE'&&this.peek()==='and'){this.p++;a={t:'logic',o:'and',a:a,b:this.addsub()};}
+   return a;
+ },
+ addsub:function(){
+   var a=this.muldiv();
+   for(;;){var t=this.peek();if(t==='+'||t==='-'){this.p++;a={t:'bin',o:t,a:a,b:this.muldiv()};}else break;}
+   return a;
+ },
+ muldiv:function(){
+   var a=this.impl();
+   for(;;){var t=this.peek();if(t==='*'||t==='/'){this.p++;a={t:'bin',o:t,a:a,b:this.impl()};}else break;}
+   return a;
+ },
+ impl:function(){
+   var a=this.comb();
+   while(this.startsOperand()){a={t:'bin',o:'*',a:a,b:this.comb()};}
+   return a;
+ },
+ comb:function(){
+   var a=this.unary();
+   while(this.peek()==='nCr'||this.peek()==='nPr'){var o=this.t[this.p++];a={t:'comb',o:o,a:a,b:this.unary()};}
+   return a;
+ },
+ unary:function(){
+   if(this.eat('-'))return {t:'neg',a:this.unary()};
+   if(this.eat('+'))return this.unary();
+   return this.pow();
+ },
+ pow:function(){
+   var a=this.post();
+   if(this.peek()==='ˣ√'){this.p++;var b=this.post();return {t:'root',n:a,a:b};}
+   if(this.eat('^')){return {t:'bin',o:'^',a:a,b:this.unaryPow()};}
+   return a;
+ },
+ unaryPow:function(){
+   if(this.eat('-'))return {t:'neg',a:this.unaryPow()};
+   var a=this.post();
+   if(this.eat('^'))return {t:'bin',o:'^',a:a,b:this.unaryPow()};
+   return a;
+ },
+ post:function(){
+   var a=this.primary();
+   for(;;){var t=this.peek();
+     if(t==='x²'){this.p++;a={t:'bin',o:'^',a:a,b:{t:'num',v:R(2)}};}
+     else if(t==='x³'){this.p++;a={t:'bin',o:'^',a:a,b:{t:'num',v:R(3)}};}
+     else if(t==='⁻¹'){this.p++;a={t:'bin',o:'/',a:{t:'num',v:R(1)},b:a};}
+     else if(t==='!'){this.p++;a={t:'fact',a:a};}
+     else if(t==='%'){this.p++;a={t:'bin',o:'/',a:a,b:{t:'num',v:R(100)}};}
+     else if(t==='ʳ'){this.p++;a={t:'unit',u:'r',a:a};}
+     else if(t==='ᵍ'){this.p++;a={t:'unit',u:'g',a:a};}
+     else if(t==='°'){this.p++;var m=null,s=null;
+       if(S.mode!=='BASE'&&this.isDigit(this.peek())){m=this.number();if(!this.eat('′'))throw new SynErr();
+         if(this.isDigit(this.peek())){s=this.number();this.eat('″');}}
+       a={t:'dms',a:a,m:m,s:s};}
+     else break;}
+   return a;
+ },
+ number:function(){
+   var str='',base=(S.mode==='BASE'?S.base:10);
+   while(this.isDigit(this.peek()))str+=this.t[this.p++];
+   if(base!==10){
+     var valid='0123456789ABCDEF'.slice(0,base);
+     if(!str)throw new SynErr();
+     for(var i=0;i<str.length;i++)if(valid.indexOf(str[i])<0)throw new SynErr();
+     return {t:'num',v:R(parseInt(str,base))};
+   }
+   if(str==='.'||str.split('.').length>2)throw new SynErr();
+   var v=parseFloat(str);if(isNaN(v))throw new SynErr();
+   var val=(str.indexOf('.')<0&&Number.isSafeInteger(v))?R(v,1):F(v);
+   if(this.peek()==='×10^'){
+     this.p++;var sg=1;if(this.eat('-'))sg=-1;var es='';
+     while(this.isDigit(this.peek())&&this.peek()!=='.')es+=this.t[this.p++];
+     if(es==='')throw new SynErr();
+     var nv=parseFloat(val.v+'e'+(sg*parseInt(es,10)));
+     if(!isFinite(nv))throw new MathErr();
+     val=(val.q&&sg>0&&Number.isSafeInteger(nv))?R(nv,1):F(nv);
+   }
+   return {t:'num',v:val};
+ },
+ args:function(){var a=[this.logic()];while(this.eat(','))a.push(this.logic());this.eat(')');return a;},
+ primary:function(){
+   var t=this.peek();
+   if(t===undefined)throw new SynErr();
+   if(this.isDigit(t))return this.number();
+   this.p++;
+   if(t==='('){var e=this.logic();this.eat(')');return {t:'par',a:e};}
+   if(t==='π')return {t:'const',v:F(Math.PI,2)};
+   if(t==='e')return {t:'const',v:F(Math.E,0)};
+   if(t==='Ans')return {t:'ans'};
+   if(t==='Ran#')return {t:'ran'};
+   if(VARS[t])return {t:'var',n:t};
+   if(STATV[t])return {t:'stat',n:t};
+   if(FUNCS[t]){var a=this.args();return {t:'fn',f:t,a:a};}
+   throw new SynErr();
+ }
 };
-/* remove floating point noise: 0.1+0.2 -> 0.3, sin(180) -> 0 */
-function clean(v){
-  if(v===0)return 0;
-  var r=parseFloat(v.toPrecision(12));
-  if(Math.abs(r)<1e-11&&Math.abs(v)<1e-11)return 0;
-  return r;
+function angleToRad(v){return S.angle==='DEG'?v*Math.PI/180:S.angle==='GRA'?v*Math.PI/200:v;}
+function radToAngle(r){return S.angle==='DEG'?r*180/Math.PI:S.angle==='GRA'?r*200/Math.PI:r;}
+function nCr(n,r){if(n<0||r<0||r>n||Math.floor(n)!==n||Math.floor(r)!==r)throw new MathErr();r=Math.min(r,n-r);var v=1;for(var i=1;i<=r;i++)v=v*(n-r+i)/i;return Math.round(v);}
+function nPr(n,r){if(n<0||r<0||r>n||Math.floor(n)!==n||Math.floor(r)!==r)throw new MathErr();var v=1;for(var i=0;i<r;i++)v*=(n-i);return v;}
+function trigV(name,x){
+  var v=x.v,r;
+  if(name==='sin('){r=Math.sin(angleToRad(v));if(S.angle==='DEG'){if(isInt(v/180))r=0;else if(isInt((v-90)/180))r=Math.round((v-90)/180)%2===0?1:-1;}}
+  else if(name==='cos('){r=Math.cos(angleToRad(v));if(S.angle==='DEG'){if(isInt((v-90)/180))r=0;else if(isInt(v/180))r=Math.round(v/180)%2===0?1:-1;}}
+  else{
+    if(S.angle==='DEG'&&isInt((v-90)/180))throw new MathErr();
+    if(S.angle==='RAD'&&Math.abs(Math.cos(v))<1e-14)throw new MathErr();
+    r=Math.tan(angleToRad(v));if(S.angle==='DEG'&&isInt(v/180))r=0;
+  }
+  return F(clean(r),4);
 }
-function fmt(v){
+function ev(n,env){
+  switch(n.t){
+   case 'num':case 'const':return n.v;
+   case 'par':return ev(n.a,env);
+   case 'neg':return neg(ev(n.a,env));
+   case 'ans':return S.ans;
+   case 'ran':return F(Math.floor(Math.random()*1000)/1000);
+   case 'var':if(env&&env[n.n]!==undefined)return env[n.n];return S.vars[n.n]||R(0);
+   case 'stat':{var sv=S.stat.vals;if(!sv||sv[n.n]===undefined||isNaN(sv[n.n]))throw new MathErr();return F(sv[n.n],0);}
+   case 'bin':{
+     var a=ev(n.a,env),b=ev(n.b,env);
+     if(S.mode==='BASE'&&n.o==='/'){if(b.v===0)throw new MathErr();return R(Math.trunc(a.v/b.v));}
+     switch(n.o){case '+':return add(a,b);case '-':return sub(a,b);case '*':return mul(a,b);case '/':return div(a,b);case '^':return pw(a,b);}
+     break;}
+   case 'root':{var rn=ev(n.n,env),ra=ev(n.a,env);if(rn.v===0)throw new MathErr();return pw(ra,div(R(1),rn));}
+   case 'logic':{var x=ev(n.a,env).v|0,y=ev(n.b,env).v|0;return R(n.o==='and'?(x&y):n.o==='or'?(x|y):n.o==='xor'?(x^y):~(x^y));}
+   case 'comb':{var p=ev(n.a,env).v,q=ev(n.b,env).v;return n.o==='nCr'?R(nCr(p,q)):R(nPr(p,q));}
+   case 'fact':return factV(ev(n.a,env));
+   case 'unit':{var uv=ev(n.a,env);return F(radToAngle(n.u==='r'?uv.v:uv.v*Math.PI/200));}
+   case 'dms':{var d=ev(n.a,env).v,m=n.m?ev(n.m,env).v:0,s=n.s?ev(n.s,env).v:0,deg=d+m/60+s/3600;
+     return F(S.angle==='DEG'?deg:S.angle==='RAD'?deg*Math.PI/180:deg*10/9);}
+   case 'fn':return evFn(n,env);
+  }
+  throw new SynErr();
+}
+function evFn(n,env){
+  var f=n.f,a=n.a;
+  function A(i){if(!a[i])throw new SynErr();return ev(a[i],env);}
+  function withX(x){var e={};for(var k in env)e[k]=env[k];e.X=F(x);return e;}
+  switch(f){
+   case 'sin(':case 'cos(':case 'tan(':return trigV(f,A(0));
+   case 'sin⁻¹(':{var x=A(0).v;if(Math.abs(x)>1)throw new MathErr();return F(clean(radToAngle(Math.asin(x))),4);}
+   case 'cos⁻¹(':{var x2=A(0).v;if(Math.abs(x2)>1)throw new MathErr();return F(clean(radToAngle(Math.acos(x2))),4);}
+   case 'tan⁻¹(':return F(clean(radToAngle(Math.atan(A(0).v))),4);
+   case 'sinh(':return F(clean(Math.sinh(A(0).v)));
+   case 'cosh(':return F(clean(Math.cosh(A(0).v)));
+   case 'tanh(':return F(clean(Math.tanh(A(0).v)));
+   case 'sinh⁻¹(':return F(clean(Math.asinh(A(0).v)));
+   case 'cosh⁻¹(':{var c=A(0).v;if(c<1)throw new MathErr();return F(clean(Math.acosh(c)));}
+   case 'tanh⁻¹(':{var th=A(0).v;if(Math.abs(th)>=1)throw new MathErr();return F(clean(Math.atanh(th)));}
+   case 'log(':{var l=A(0);if(l.v<=0)throw new MathErr();return F(clean(Math.log10(l.v)),4);}
+   case 'ln(':{var l2=A(0);if(l2.v<=0)throw new MathErr();if(l2.v===1)return R(0);return F(clean(Math.log(l2.v)));}
+   case '10^(':return pw(R(10),A(0));
+   case 'e^(':{var e2=A(0);if(e2.v===0)return R(1);var ex=Math.exp(e2.v);if(!isFinite(ex))throw new MathErr();return F(ex);}
+   case '√(':return sqrtV(A(0));
+   case '∛(':return cbrtV(A(0));
+   case 'Abs(':{var ab=A(0);return ab.v<0?neg(ab):ab;}
+   case 'Int(':return R(Math.trunc(A(0).v));
+   case 'Intg(':return R(Math.floor(A(0).v));
+   case 'Rnd(':{var rd=A(0);return F(parseFloat(sig(rd.v,10).toFixed(S.fmt.t==='fix'?S.fmt.n:9)));}
+   case 'GCD(':return R(gcd(A(0).v,A(1).v));
+   case 'LCM(':{var g1=A(0).v,g2=A(1).v;return R(g1*g2/gcd(g1,g2));}
+   case 'RanInt(':{var lo=Math.ceil(A(0).v),hi=Math.floor(A(1).v);if(hi<lo)throw new MathErr();return R(lo+Math.floor(Math.random()*(hi-lo+1)));}
+   case 'Not(':return R(~(A(0).v|0));
+   case 'Neg(':return R(-(A(0).v|0));
+   case 'Pol(':{var px=A(0).v,py=A(1).v,rr=clean(Math.hypot(px,py)),tt=clean(radToAngle(Math.atan2(py,px)));
+     S.vars.X=F(rr);S.vars.Y=F(tt);return {v:rr,q:null,f:0,multi:[['r',F(rr,4)],['θ',F(tt,4)]]};}
+   case 'Rec(':{var r2=A(0).v,t2=angleToRad(A(1).v),cx=clean(r2*Math.cos(t2)),cy=clean(r2*Math.sin(t2));
+     S.vars.X=F(cx);S.vars.Y=F(cy);return {v:cx,q:null,f:0,multi:[['x',F(cx,4)],['y',F(cy,4)]]};}
+   case '∫(':{
+     if(a.length<3)throw new SynErr();
+     var lo2=A(1).v,hi2=A(2).v;
+     var fn=function(x){var r=ev(a[0],withX(x)).v;if(!isFinite(r))throw new MathErr();return r;};
+     return F(clean(simpson(fn,lo2,hi2)));}
+   case 'd/dx(':{
+     var x0=a.length>1?A(1).v:(S.vars.X?S.vars.X.v:0);
+     var fd=function(x){return ev(a[0],withX(x)).v;};
+     var h=1e-4*Math.max(1,Math.abs(x0));
+     var d1=(fd(x0+h)-fd(x0-h))/(2*h),d2=(fd(x0+2*h)-fd(x0-2*h))/(4*h),res=(4*d1-d2)/3;
+     if(!isFinite(res))throw new MathErr();
+     return F(parseFloat(res.toPrecision(9)));}
+   case 'Σ(':{
+     if(a.length<3)throw new SynErr();
+     var s0=Math.round(A(1).v),s1=Math.round(A(2).v);if(s1-s0>100000)throw new MathErr();
+     var sum=R(0);for(var i=s0;i<=s1;i++)sum=add(sum,ev(a[0],withX(i)));return sum;}
+   case 'ŷ(':{var m=statModel();if(!m)throw new MathErr();return F(clean(m.f(A(0).v)));}
+   case 'x̂(':{var m2=statModel();if(!m2)throw new MathErr();var iv=m2.inv(A(0).v);if(!isFinite(iv))throw new MathErr();return F(clean(iv));}
+  }
+  throw new SynErr();
+}
+function simpson(f,a,b){
+  if(a===b)return 0;if(a>b)return -simpson(f,b,a);
+  function rec(a,b,fa,fb,fc,whole,eps,d){
+    var c=(a+b)/2,d1=(a+c)/2,e1=(c+b)/2,fd=f(d1),fe=f(e1);
+    var l=(c-a)/6*(fa+4*fd+fc),r=(b-c)/6*(fc+4*fe+fb);
+    if(d<=0||Math.abs(l+r-whole)<=15*eps)return l+r+(l+r-whole)/15;
+    return rec(a,c,fa,fc,fd,l,eps/2,d-1)+rec(c,b,fc,fb,fe,r,eps/2,d-1);
+  }
+  var c=(a+b)/2,fa=f(a),fb=f(b),fc=f(c);
+  return rec(a,b,fa,fb,fc,(b-a)/6*(fa+4*fc+fb),1e-10,30);
+}
+function parseTokens(tk){if(!tk.length)throw new SynErr();return new Parser(tk).parse();}
+function evalTokens(tk,env){return ev(parseTokens(tk),env);}
+
+/* ====================================================================
+   4.  FORMATTING
+   ==================================================================== */
+function sig(v,n){return parseFloat(v.toPrecision(n));}
+function expParts(v,digits){
+  var s=v.toExponential(digits-1),m=/^(-?[\d.]+)e([+-]\d+)$/.exec(s),mant=m[1];
+  if(mant.indexOf('.')>=0)mant=mant.replace(/0+$/,'').replace(/\.$/,'');
+  return [mant,parseInt(m[2],10)];
+}
+function expHTML(v,digits,eng){
+  var p;
+  if(eng){var e=Math.floor(Math.log10(Math.abs(v))),e3=Math.floor(e/3)*3;p=[String(sig(v/Math.pow(10,e3),10)),e3];}
+  else p=expParts(v,digits);
+  return p[0].replace('-','−')+'×10<sup>'+(p[1]<0?'−'+(-p[1]):p[1])+'</sup>';
+}
+function decHTML(v){
+  if(!isFinite(v))throw new MathErr();
   if(v===0)return '0';
-  var a=Math.abs(v);
-  if(a>=1e10||a<1e-9){
-    var s=v.toExponential(9).replace(/\.?0+e/,'e');
-    var m=/^(-?[\d.]+)e([+-])(\d+)$/.exec(s);
-    return m?m[1]+'×10'+(m[2]==='-'?'⁻':'')+m[3].split('').map(function(d){return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d];}).join(''):s;
-  }
-  var t=parseFloat(v.toPrecision(10)).toString();
-  if(t.indexOf('e')>=0)t=v.toFixed(10).replace(/0+$/,'').replace(/\.$/,'');
-  return t;
+  v=clean(v);var a=Math.abs(v),f=S.fmt,s;
+  if(S.eng)return expHTML(v,10,true);
+  if(f.t==='fix'){if(a>=1e10)return expHTML(v,10);return v.toFixed(f.n).replace('-','−');}
+  if(f.t==='sci')return expHTML(v,f.n);
+  var lo=f.n===1?1e-2:1e-9;
+  if(a>=1e10||a<lo)return expHTML(v,10);
+  s=String(sig(v,10));
+  if(/e/.test(s))return expHTML(v,10);
+  return s.replace('-','−');
 }
-window.CalcEngine={evaluate:function(src,o){return new Engine(o||{deg:true}).evaluate(src);},format:fmt};
-
-/* ---------------------------------------------------------------------- UI */
-var $=function(id){return document.getElementById(id);};
-var exprEl=$('expr'),resEl=$('res'),prevEl=$('prev'),padEl=$('pad');
-var S={expr:'',justEq:false,deg:true,second:false,ans:0,mem:0,hasMem:false};
-
-/* each key: label (html), second label, insert text, type */
-var KEYS=[
- ['MC','','mc','mem'],['MR','','mr','mem'],['M+','','m+','mem'],['M−','','m-','mem'],['2nd','','2nd','fn'],
- ['DEG','','mode','fn'],['x<sup>2</sup>','√x','sq','fn'],['x<sup>y</sup>','∛x','^','fn'],['n!','abs','!','fn'],['⌫','','bs','clr'],
- ['sin','sin<sup>−1</sup>','sin(','fn'],['cos','cos<sup>−1</sup>','cos(','fn'],['tan','tan<sup>−1</sup>','tan(','fn'],['ln','e<sup>x</sup>','ln(','fn'],['log','10<sup>x</sup>','log(','fn'],
- ['(','','(','fn'],[')','',')','fn'],['1/x','','inv','fn'],['%','','%','fn'],['AC','','ac','clr'],
- ['7','','7','num'],['8','','8','num'],['9','','9','num'],['÷','','÷','op'],['π','e','π','fn'],
- ['4','','4','num'],['5','','5','num'],['6','','6','num'],['×','','×','op'],['Ans','','Ans','fn'],
- ['1','','1','num'],['2','','2','num'],['3','','3','num'],['−','','−','op'],['±','','neg','fn'],
- ['0','','0','num'],['.','','.','num'],['×10<sup>x</sup>','','ᴇ','fn'],['+','','+','op'],['=','','eq','eq']
-];
-KEYS.forEach(function(k){
-  var b=document.createElement('button');
-  b.type='button';b.className=k[3];b.innerHTML=k[0];b.dataset.k=k[2];
-  if(k[1]){b.dataset.second=k[1];b.dataset.firstLabel=k[0];}
-  b.setAttribute('aria-label',k[0].replace(/<[^>]+>/g,function(m){return m==='<sup>'?'^':'';}));
-  padEl.appendChild(b);
-});
-
-function show(){
-  exprEl.textContent=S.expr;
-  exprEl.scrollLeft=exprEl.scrollWidth;
-  $('fMode').innerHTML='<b>'+(S.deg?'DEG':'RAD')+'</b>';
-  $('fSecond').innerHTML=S.second?'<b>2nd</b>':'';
-  $('fMem').innerHTML=S.hasMem?'<b>M</b>':'';
-  padEl.querySelector('[data-k="mode"]').textContent=S.deg?'DEG':'RAD';
-  padEl.querySelectorAll('[data-second]').forEach(function(b){b.innerHTML=S.second?b.dataset.second:b.dataset.firstLabel;});
-  padEl.querySelector('[data-k="2nd"]').classList.toggle('on',S.second);
-  /* live preview of the result while typing */
-  if(!S.justEq){
-    if(!S.expr){resEl.textContent='0';resEl.classList.remove('err');}
-    else{
-      try{resEl.textContent=fmt(CalcEngine.evaluate(S.expr,{deg:S.deg,ans:S.ans}));resEl.classList.remove('err');}
-      catch(e){resEl.textContent='';}
+function fracHTML(n,d){
+  var ng=n<0;n=Math.abs(n);
+  if(S.mixed&&n>d){var w=Math.floor(n/d),r=n-w*d;if(r===0)return (ng?'−':'')+w;
+    return (ng?'−':'')+w+'<span class="fr"><span>'+r+'</span><span>'+d+'</span></span>';}
+  return (ng?'−':'')+'<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>';
+}
+function ratApprox(x,maxDen,tol){
+  for(var q=1;q<=maxDen;q++){var p=Math.round(x*q);if(Math.abs(x-p/q)<tol)return [p,q];}
+  return null;
+}
+function squareFree(b){for(var i=2;i*i<=b;i++)if(b%(i*i)===0)return false;return true;}
+function detect(v,f){
+  if(Math.abs(v)<1e-12)return null;
+  if(f&2){var r=ratApprox(v/Math.PI,360,1e-10);if(r)return {k:'pi',p:r[0],q:r[1]};}
+  if(f&5){
+    var rr=ratApprox(v,2000,1e-11);if(rr)return {k:'frac',p:rr[0],q:rr[1]};
+    for(var b=2;b<=300;b++){
+      if(!squareFree(b))continue;
+      var q=ratApprox(v/Math.sqrt(b),30,1e-10);
+      if(q&&q[0]!==0&&Math.abs(q[0])<=2000)return {k:'surd',p:q[0],q:q[1],b:b};
+    }
+    var bs=[2,3,5,6,7,10,11,13];
+    for(var d=1;d<=12;d++)for(var bi=0;bi<bs.length;bi++)for(var p=-12;p<=12;p++){
+      if(!p)continue;var m=v*d-p*Math.sqrt(bs[bi]);
+      if(Math.abs(m-Math.round(m))<1e-9&&Math.abs(Math.round(m))<=1000&&Math.round(m)!==0){
+        var mm=Math.round(m),g=gcd(gcd(mm,p),d);return {k:'two',m:mm/g,p:p/g,d:d/g,b:bs[bi]};}
     }
   }
+  return null;
 }
-function put(t){
-  if(S.justEq){
-    /* typing a number starts afresh; an operator carries on from the answer */
-    if(/^[0-9.πeA(]|^(sin|cos|tan|ln|log|√|∛|abs)/.test(t)||t==='Ans'||t==='('){S.expr='';}
-    else S.expr='Ans';
-    S.justEq=false;resEl.classList.remove('err');
+function rootHTML(b){return '<span class="sq">√<i>'+b+'</i></span>';}
+function resultHTML(V){
+  if(V.multi)return V.multi.map(function(m){return m[0]+' = '+resultHTML(m[1]);}).join('<span class="sub"></span>');
+  var v=V.v;if(!isFinite(v)||Math.abs(v)>=1e100)throw new MathErr();
+  if(S.mode==='BASE')return baseHTML(v);
+  var det=null;
+  if(!S.decimal){
+    if(V.q&&V.q[1]!==1&&Math.abs(V.q[0])<1e10&&V.q[1]<1e10)det={k:'frac',p:V.q[0],q:V.q[1]};
+    else if(!V.q&&V.f)det=detect(v,V.f);
   }
-  S.expr+=t;show();
-}
-function equals(){
-  if(!S.expr)return;
-  try{
-    var v=CalcEngine.evaluate(S.expr,{deg:S.deg,ans:S.ans});
-    prevEl.textContent=S.expr+' =';
-    resEl.textContent=fmt(v);resEl.classList.remove('err');
-    S.ans=v;S.justEq=true;
-  }catch(e){
-    resEl.textContent=e.message;resEl.classList.add('err');S.justEq=true;
+  if(det&&det.k==='frac'&&det.q===1)det=null;
+  if(det){
+    if(det.k==='frac')return fracHTML(det.p,det.q);
+    if(det.k==='pi'){var ng=det.p<0,pp=Math.abs(det.p),top=(pp===1?'':pp)+'π';
+      return (ng?'−':'')+(det.q===1?top:'<span class="fr"><span>'+top+'</span><span>'+det.q+'</span></span>');}
+    if(det.k==='surd'){var n2=det.p<0,p2=Math.abs(det.p),t2=(p2===1?'':p2)+rootHTML(det.b);
+      return (n2?'−':'')+(det.q===1?t2:'<span class="fr"><span>'+t2+'</span><span>'+det.q+'</span></span>');}
+    if(det.k==='two'){var term=(det.p<0?'−':'+')+(Math.abs(det.p)===1?'':Math.abs(det.p))+rootHTML(det.b),top2=det.m+term;
+      return det.d===1?top2:'<span class="fr"><span>'+top2+'</span><span>'+det.d+'</span></span>';}
   }
-  show2();
+  return decHTML(v);
 }
-function show2(){exprEl.textContent=S.expr;$('fMode').innerHTML='<b>'+(S.deg?'DEG':'RAD')+'</b>';}
-function lastNumber(){
-  var m=/(\d+\.?\d*(?:ᴇ[+-]?\d+)?|\.\d+)$/.exec(S.expr);return m?m[0]:null;
+function baseHTML(v){
+  var n=v|0,u=n>>>0,b=S.base;
+  var L={10:String(n).replace('-','−'),16:u.toString(16).toUpperCase(),2:u.toString(2),8:u.toString(8)};
+  var sub='';[10,16,2,8].forEach(function(k){if(k!==b)sub+=({10:'Dec',16:'Hex',2:'Bin',8:'Oct'})[k]+' '+L[k]+'  ';});
+  return L[b]+'<span class="sub">'+sub+'</span>';
 }
-function press(k){
-  var sec=S.second;
-  switch(k){
-    case '2nd':S.second=!S.second;show();return;
-    case 'mode':S.deg=!S.deg;show();return;
-    case 'ac':S.expr='';S.justEq=false;prevEl.textContent='';resEl.classList.remove('err');show();return;
-    case 'bs':
-      if(S.justEq){S.justEq=false;resEl.classList.remove('err');}
-      S.expr=S.expr.replace(/(sin|cos|tan|ln|log|abs|Ans)\($|(sin|cos|tan|ln|log|abs|Ans)$|[√∛]\($|.$/,'');show();return;
-    case 'eq':equals();return;
-    case 'mc':S.mem=0;S.hasMem=false;show();return;
-    case 'mr':put(String(S.mem));return;
-    case 'm+':case 'm-':
-      try{var v=S.expr?CalcEngine.evaluate(S.expr,{deg:S.deg,ans:S.ans}):S.ans;S.mem+=(k==='m+'?v:-v);S.hasMem=true;}catch(e){}
-      show();return;
-    case 'sq':put(sec?'√(':'^2');S.second=false;show();return;
-    case '^':put(sec?'∛(':'^');S.second=false;show();return;
-    case '!':put(sec?'abs(':'!');S.second=false;show();return;
-    case 'sin(':put(sec?'asin(':'sin(');S.second=false;show();return;
-    case 'cos(':put(sec?'acos(':'cos(');S.second=false;show();return;
-    case 'tan(':put(sec?'atan(':'tan(');S.second=false;show();return;
-    case 'ln(':put(sec?'exp(':'ln(');S.second=false;show();return;
-    case 'log(':put(sec?'10^(':'log(');S.second=false;show();return;
-    case 'π':put(sec?'e':'π');S.second=false;show();return;
-    case 'inv':
-      if(S.justEq){S.expr='1÷Ans';S.justEq=false;show();return;}
-      put('^(−1)');return;
-    case 'neg':
-      if(S.justEq){S.expr='−Ans';S.justEq=false;show();return;}
-      var n=lastNumber();
-      if(n){S.expr=S.expr.slice(0,S.expr.length-n.length)+'(−'+n+')';}
-      else if(/^−/.test(S.expr)){S.expr=S.expr.slice(1);}
-      else S.expr='−'+S.expr;
-      show();return;
-  }
-  put(k);
-}
-padEl.addEventListener('click',function(e){
-  var b=e.target.closest('button');if(!b)return;
-  press(b.dataset.k);
-});
 
-/* keyboard */
+/* ====================================================================
+   5.  STATISTICS
+   ==================================================================== */
+function solveLin(A,b){
+  var n=b.length;for(var i=0;i<n;i++){var m=i;for(var k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[m][i]))m=k;
+    var t=A[i];A[i]=A[m];A[m]=t;var tb=b[i];b[i]=b[m];b[m]=tb;if(Math.abs(A[i][i])<1e-14)return null;
+    for(var k2=i+1;k2<n;k2++){var f=A[k2][i]/A[i][i];for(var j=i;j<n;j++)A[k2][j]-=f*A[i][j];b[k2]-=f*b[i];}}
+  var x=new Array(n);for(var i2=n-1;i2>=0;i2--){var s=b[i2];for(var j2=i2+1;j2<n;j2++)s-=A[i2][j2]*x[j2];x[i2]=s/A[i2][i2];}
+  return x;
+}
+function polyfit(pts,deg){
+  var n=deg+1,A=[],b=[];for(var i=0;i<n;i++){A.push(new Array(n).fill(0));b.push(0);}
+  pts.forEach(function(p){for(var i=0;i<n;i++){b[i]+=Math.pow(p[0],i)*p[1];for(var j=0;j<n;j++)A[i][j]+=Math.pow(p[0],i+j);}});
+  return solveLin(A,b);
+}
+function dataPairs(){
+  var o=[],two=S.stat.type!=='1VAR';
+  for(var i=0;i<S.stat.x.length;i++){var x=S.stat.x[i],y=S.stat.y[i];
+    if(x!==null&&x!==undefined&&(!two||(y!==null&&y!==undefined)))o.push([x,y]);}
+  return o;
+}
+function sum(a){return a.reduce(function(s,x){return s+x;},0);}
+function computeStat(){
+  var ps=dataPairs(),n=ps.length;if(!n){S.stat.vals=null;S.stat.model=null;return;}
+  var xs=ps.map(function(p){return p[0];}),v={};
+  v.nn=n;v.sumx=sum(xs);v.sumx2=sum(xs.map(function(x){return x*x;}));v.xbar=v.sumx/n;
+  v.sigx=Math.sqrt(Math.max(0,v.sumx2/n-v.xbar*v.xbar));v.sx=n>1?Math.sqrt(Math.max(0,(v.sumx2-n*v.xbar*v.xbar)/(n-1))):NaN;
+  v.minX=Math.min.apply(null,xs);v.maxX=Math.max.apply(null,xs);
+  S.stat.model=null;
+  if(S.stat.type!=='1VAR'){
+    var ys=ps.map(function(p){return p[1];});
+    v.sumy=sum(ys);v.sumy2=sum(ys.map(function(y){return y*y;}));v.ybar=v.sumy/n;
+    v.sigy=Math.sqrt(Math.max(0,v.sumy2/n-v.ybar*v.ybar));v.sy=n>1?Math.sqrt(Math.max(0,(v.sumy2-n*v.ybar*v.ybar)/(n-1))):NaN;
+    v.sumxy=sum(ps.map(function(p){return p[0]*p[1];}));v.minY=Math.min.apply(null,ys);v.maxY=Math.max.apply(null,ys);
+    var m=regress(ps,S.stat.type);
+    if(m){v.regA=m.A;v.regB=m.B;if(m.C!==undefined)v.regC=m.C;v.rr=m.r;S.stat.model=m;}
+  }
+  for(var k in v)v[k]=clean(v[k]);
+  S.stat.vals=v;
+}
+function corr(a,b){var n=a.length,ma=sum(a)/n,mb=sum(b)/n,sxy=0,sxx=0,syy=0;
+  for(var i=0;i<n;i++){sxy+=(a[i]-ma)*(b[i]-mb);sxx+=(a[i]-ma)*(a[i]-ma);syy+=(b[i]-mb)*(b[i]-mb);}return sxy/Math.sqrt(sxx*syy);}
+function regress(ps,type){
+  var xs=ps.map(function(p){return p[0];}),ys=ps.map(function(p){return p[1];}),co,lx=xs.map(Math.log),ly=ys.map(Math.log);
+  function pairsOf(a,b){return a.map(function(x,i){return [x,b[i]];});}
+  switch(type){
+   case 'LIN':co=polyfit(ps,1);if(!co)return null;
+     return {A:co[0],B:co[1],r:corr(xs,ys),f:function(x){return co[0]+co[1]*x;},inv:function(y){return (y-co[0])/co[1];}};
+   case 'QUAD':co=polyfit(ps,2);if(!co)return null;
+     return {A:co[0],B:co[1],C:co[2],r:NaN,f:function(x){return co[0]+co[1]*x+co[2]*x*x;},
+       inv:function(y){var a=co[2],b=co[1],c=co[0]-y,d=b*b-4*a*c;return d<0?NaN:(-b+Math.sqrt(d))/(2*a);}};
+   case 'LN':if(xs.some(function(x){return x<=0;}))return null;co=polyfit(pairsOf(lx,ys),1);if(!co)return null;
+     return {A:co[0],B:co[1],r:corr(lx,ys),f:function(x){return co[0]+co[1]*Math.log(x);},inv:function(y){return Math.exp((y-co[0])/co[1]);}};
+   case 'EXP':case 'AB':if(ys.some(function(y){return y<=0;}))return null;co=polyfit(pairsOf(xs,ly),1);if(!co)return null;
+     var A1=Math.exp(co[0]),B1=type==='EXP'?co[1]:Math.exp(co[1]);
+     return {A:A1,B:B1,r:corr(xs,ly),f:function(x){return type==='EXP'?A1*Math.exp(B1*x):A1*Math.pow(B1,x);},
+       inv:function(y){var l=Math.log(y/A1);return type==='EXP'?l/B1:l/Math.log(B1);}};
+   case 'POW':if(xs.some(function(x){return x<=0;})||ys.some(function(y){return y<=0;}))return null;co=polyfit(pairsOf(lx,ly),1);if(!co)return null;
+     var A2=Math.exp(co[0]);return {A:A2,B:co[1],r:corr(lx,ly),f:function(x){return A2*Math.pow(x,co[1]);},inv:function(y){return Math.pow(y/A2,1/co[1]);}};
+   case 'INV':if(xs.some(function(x){return x===0;}))return null;co=polyfit(pairsOf(xs.map(function(x){return 1/x;}),ys),1);if(!co)return null;
+     return {A:co[0],B:co[1],r:corr(xs.map(function(x){return 1/x;}),ys),f:function(x){return co[0]+co[1]/x;},inv:function(y){return co[1]/(y-co[0]);}};
+  }
+  return null;
+}
+function statModel(){computeStat();return S.stat.model;}
+
+/* ====================================================================
+   6.  EDITOR
+   ==================================================================== */
+var $=function(id){return document.getElementById(id);};
+var BINOPS={'+':1,'-':1,'*':1,'/':1,'^':1,'x²':1,'x³':1,'⁻¹':1,'!':1,'nCr':1,'nPr':1,'ˣ√':1,'%':1};
+function insertTok(t){
+  if(S.done){
+    S.done=false;S.res=null;S.decimal=false;S.eng=false;
+    if(BINOPS[t]){S.tokens=['Ans'];S.cur=1;}else{S.tokens=[];S.cur=0;}
+  }
+  if(!S.ins&&S.cur<S.tokens.length)S.tokens.splice(S.cur,1,t);else S.tokens.splice(S.cur,0,t);
+  S.cur++;
+}
+function tokHTML(t){
+  if(t==='x²')return '<sup>2</sup>';if(t==='x³')return '<sup>3</sup>';if(t==='⁻¹')return '<sup>−1</sup>';
+  if(t==='×10^')return '×10';
+  return dispTok(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+}
+function renderExpr(tokens,cur,showCur){
+  var h='';
+  for(var i=0;i<=tokens.length;i++){
+    if(showCur&&i===cur)h+='<span class="cur'+(S.ins?'':' ov')+'"></span>';
+    if(i<tokens.length)h+=tokHTML(tokens[i]);
+  }
+  return h;
+}
+
+/* ====================================================================
+   7.  SCREENS
+   ==================================================================== */
+function statusBar(){
+  function chip(t,on){return '<span class="'+(on?'on':'dim')+'">'+t+'</span>';}
+  var p=[chip('S',S.shift),chip('A',S.alpha)];
+  if(S.hyp)p.push(chip('hyp',true));
+  if(S.pending)p.push(chip(S.pending,true));
+  p.push(chip('M',!!(S.vars.M&&S.vars.M.v!==0)));
+  p.push('<span class="sp"></span>');
+  if(S.mode!=='BASE')p.push('<span class="on">'+({DEG:'D',RAD:'R',GRA:'G'})[S.angle]+'</span>');
+  p.push('<span>'+S.mode+'</span>');
+  if(S.fmt.t!=='norm')p.push('<span class="on">'+S.fmt.t.toUpperCase()+'</span>');
+  if(S.mode==='STAT')p.push('<span>'+S.stat.type+'</span>');
+  $('st').innerHTML=p.join('');
+}
+function render(){
+  statusBar();
+  var bb=$('baseBar');
+  if(S.mode==='BASE'&&!bb.dataset.built)buildBaseBar();
+  bb.style.display=S.mode==='BASE'?'flex':'none';
+  var v=$('view');
+  if(S.screen==='calc'||S.screen==='prompt'){
+    var isP=S.screen==='prompt',tk=isP?S.prompt.tokens:S.tokens,cu=isP?S.prompt.cur:S.cur,h='';
+    if(S.mode==='BASE'&&!isP)h+='<div class="bases">'+[[10,'DEC'],[16,'HEX'],[2,'BIN'],[8,'OCT']].map(function(b){return '<b class="'+(S.base===b[0]?'on':'')+'">'+b[1]+'</b>';}).join('')+'</div>';
+    if(isP)h+='<div style="font-size:12px;font-weight:700">'+S.prompt.label+'</div>';
+    h+='<div id="expr">'+renderExpr(tk,cu,true)+'</div>';
+    if(!isP&&S.err)h+='<div id="res" class="err">'+S.err+'<span class="sub">◀ ▶ to edit · AC to clear</span></div>';
+    else if(!isP&&S.res!==null)h+='<div id="res">'+S.res+'</div>';
+    else h+='<div id="res"></div>';
+    v.innerHTML=h;
+    var c=v.querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'nearest'});
+  }else if(S.screen==='menu'){
+    var m=S.menu,h2='<div class="menu">'+(m.title?'<div class="ttl">'+m.title+'</div>':'');
+    m.items.forEach(function(it,i){h2+='<div class="'+(i===m.hi?'hi':'')+(it.off?' off':'')+'">'+(i+1)+': '+it.t+'</div>';});
+    v.innerHTML=h2+'</div>';
+  }else if(S.screen==='grid')renderGrid();
+  else if(S.screen==='table')renderTable();
+  else if(S.screen==='eqnres')renderEqnRes();
+}
+function openMenu(title,items){S.menu={title:title,items:items,hi:0};S.screen='menu';}
+function menuChoose(i){
+  var m=S.menu;if(!m||!m.items[i]||m.items[i].off)return;
+  S.screen='calc';S.menu=null;m.items[i].go();
+}
+function askNumber(label,def,cb){
+  var tk=(def!==undefined&&def!=='')?String(def).split(''):[];
+  S.prompt={label:label,tokens:tk,cur:tk.length,cb:cb,fresh:tk.length>0};S.screen='prompt';
+}
+function promptCommit(){
+  var p=S.prompt;
+  try{var V=evalTokens(p.tokens);S.screen='calc';S.prompt=null;p.cb(V);}
+  catch(e){if(S.screen==='prompt')S.screen='calc';S.prompt=null;S.err=(e&&e.m)||'Syntax ERROR';if(!e||!e.m)throw e;}
+}
+/* ---- grid editor ---- */
+function openGrid(g){S.grid=g;S.screen='grid';}
+function cellText(v){if(v===null||v===undefined||v==='')return '';if(typeof v==='string')return v.replace('-','−').replace('E','×10^');return decHTML(v);}
+function renderGrid(){
+  var g=S.grid,h='<div style="font-size:11px;font-weight:700">'+g.title+'</div><div class="gwrap"><table class="g"><tr><th style="width:22px"></th>'+g.cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
+  var rows=g.rows(),r0=Math.max(0,Math.min(g.r-1,rows-4)),r1=Math.min(rows,r0+4);
+  for(var r=r0;r<r1;r++){
+    h+='<tr><th>'+(r+1)+'</th>';
+    for(var c=0;c<g.cols.length;c++){var cur=(r===g.r&&c===g.c),val=(cur&&g.buf!==null)?g.buf:g.get(r,c);
+      h+='<td class="'+(cur?'cur':'')+'">'+cellText(val)+'</td>';}
+    h+='</tr>';
+  }
+  h+='</table></div>';if(g.msg)h+='<div style="font-size:11px;font-weight:700">'+g.msg+'</div>';
+  $('view').innerHTML=h;
+}
+function gridCommit(advance){
+  var g=S.grid;
+  if(g.buf!==null&&g.buf!==''){var n=parseFloat(String(g.buf).replace('E','e'));if(!isNaN(n))g.set(g.r,g.c,n);}
+  g.buf=null;
+  if(advance)g.advance();
+}
+function gridKey(k){
+  var g=S.grid;g.msg='';
+  function move(dr,dc){gridCommit(false);g.r=Math.max(0,Math.min(g.rows()-1,g.r+dr));g.c=Math.max(0,Math.min(g.cols.length-1,g.c+dc));}
+  if(/^[0-9]$/.test(k)||k==='.'||k==='-'||k==='E'){if(g.buf===null)g.buf='';g.buf+=k;}
+  else if(k==='left')move(0,-1);else if(k==='right')move(0,1);else if(k==='up')move(-1,0);else if(k==='down')move(1,0);
+  else if(k==='del'){if(g.buf!==null&&g.buf.length)g.buf=g.buf.slice(0,-1);else{g.set(g.r,g.c,null);g.buf=null;}}
+  else if(k==='eq')gridCommit(true);
+  else if(k==='ac'){gridCommit(false);g.exit();}
+}
+/* ---- table ---- */
+function renderTable(){
+  var t=S.table,h='<div style="font-size:11px;font-weight:700">f(X) = '+renderExpr(S.tokens,0,false)+'</div><div class="gwrap"><table class="g"><tr><th>X</th><th>f(X)</th></tr>';
+  var r0=Math.max(0,Math.min(t.hi,t.rows.length-4)),r1=Math.min(t.rows.length,r0+4);
+  for(var r=r0;r<r1;r++){var c=r===t.hi?' class="cur"':'';h+='<tr><td'+c+'>'+decHTML(t.rows[r][0])+'</td><td'+c+'>'+(t.rows[r][1]===null?'ERROR':decHTML(t.rows[r][1]))+'</td></tr>';}
+  $('view').innerHTML=h+'</table></div>';
+}
+function buildTable(start,end,step){
+  var ast;try{ast=parseTokens(S.tokens);}catch(e){S.err=e.m;return;}
+  var n=(end-start)/step;
+  if(step===0||n<0||n>=30){S.err='Math ERROR';return;}
+  var rows=[];
+  for(var i=0;i<=Math.floor(n+1e-9);i++){var x=clean(start+i*step),y=null;try{y=clean(ev(ast,{X:F(x)}).v);if(!isFinite(y))y=null;}catch(e){}rows.push([x,y]);}
+  S.table={rows:rows,hi:0};S.screen='table';
+}
+/* ---- equations ---- */
+function numHTML(v){return resultHTML(F(clean(v),4)).replace(/^/, '');}
+function cplx(re,im){return numHTML(re)+(im<0?' − ':' + ')+(Math.abs(im)===1?'':numHTML(Math.abs(im)))+'i';}
+function solveEqn(kind,A){
+  var lines=[],title;
+  if(kind==='lin2'||kind==='lin3'){
+    var n=kind==='lin2'?2:3,M=A.map(function(r){return r.slice(0,n);}),b=A.map(function(r){return r[n];});
+    var sol=solveLin(M,b);if(!sol)throw new MathErr();
+    ['X','Y','Z'].slice(0,n).forEach(function(nm,i){lines.push(nm+' = '+numHTML(sol[i]));});title=n+' unknowns';
+  }else if(kind==='quad'){
+    var a=A[0][0],b2=A[0][1],c=A[0][2];if(a===0)throw new MathErr();var d=b2*b2-4*a*c;
+    if(d>=0){var sq=Math.sqrt(d);lines.push('x₁ = '+numHTML((-b2+sq)/(2*a)));lines.push('x₂ = '+numHTML((-b2-sq)/(2*a)));}
+    else{var re=-b2/(2*a),im=Math.sqrt(-d)/(2*a);lines.push('x₁ = '+cplx(re,Math.abs(im)));lines.push('x₂ = '+cplx(re,-Math.abs(im)));}
+    lines.push('<span style="font-size:14px">Δ = '+numHTML(d)+'</span>');
+    lines.push('<span style="font-size:14px">vertex x = '+numHTML(-b2/(2*a))+', y = '+numHTML(c-b2*b2/(4*a))+'</span>');
+    title='aX²+bX+c=0';
+  }else{
+    var a3=A[0][0],b3=A[0][1],c3=A[0][2],d3=A[0][3];if(a3===0)throw new MathErr();
+    var p=b3/a3,q=c3/a3,r=d3/a3,pp=q-p*p/3,qq=2*p*p*p/27-p*q/3+r,disc=qq*qq/4+pp*pp*pp/27,sh=-p/3;
+    if(disc>1e-14){var u=Math.cbrt(-qq/2+Math.sqrt(disc)),vv=Math.cbrt(-qq/2-Math.sqrt(disc)),re2=-(u+vv)/2+sh,im2=Math.sqrt(3)/2*(u-vv);
+      lines.push('x₁ = '+numHTML(u+vv+sh));lines.push('x₂ = '+cplx(re2,Math.abs(im2)));lines.push('x₃ = '+cplx(re2,-Math.abs(im2)));}
+    else if(Math.abs(disc)<=1e-14){var u2=Math.cbrt(-qq/2);lines.push('x₁ = '+numHTML(2*u2+sh));lines.push('x₂ = '+numHTML(-u2+sh));}
+    else{var rr=Math.sqrt(-pp*pp*pp/27),ph=Math.acos(Math.max(-1,Math.min(1,-qq/(2*rr)))),m=2*Math.cbrt(rr);
+      [0,1,2].map(function(k){return m*Math.cos((ph+2*Math.PI*k)/3)+sh;}).sort(function(x,y){return y-x;}).forEach(function(x,i){lines.push('x'+['₁','₂','₃'][i]+' = '+numHTML(x));});}
+    title='aX³+bX²+cX+d=0';
+  }
+  return {title:title,lines:lines,kind:kind,hi:0};
+}
+function renderEqnRes(){
+  var e=S.eqn;
+  $('view').innerHTML='<div style="font-size:11px;font-weight:700">'+e.title+'</div><div style="flex:1;overflow:auto;font-size:21px;font-weight:700;padding-top:6px">'+e.lines[e.hi]+'</div><div style="font-size:11px;text-align:right">'+(e.hi+1)+'/'+e.lines.length+'  ▲▼</div>';
+}
+var EQNDEF={lin2:{r:2,cols:['a','b','c'],t:'aX+bY=c'},lin3:{r:3,cols:['a','b','c','d'],t:'aX+bY+cZ=d'},quad:{r:1,cols:['a','b','c'],t:'aX²+bX+c=0'},cubic:{r:1,cols:['a','b','c','d'],t:'aX³+bX²+cX+d=0'}};
+var EQNDATA={};
+function openEqnGrid(kind,keep){
+  var def=EQNDEF[kind];
+  if(!keep||!EQNDATA[kind]){EQNDATA[kind]=[];for(var i=0;i<def.r;i++)EQNDATA[kind].push(def.cols.map(function(){return 0;}));}
+  var data=EQNDATA[kind];
+  openGrid({title:def.t,cols:def.cols,r:0,c:0,buf:null,rows:function(){return def.r;},get:function(r,c){return data[r][c];},
+    set:function(r,c,v){data[r][c]=(v===null?0:v);},
+    advance:function(){var g=S.grid;
+      if(g.c<def.cols.length-1)g.c++;else if(g.r<def.r-1){g.r++;g.c=0;}
+      else{try{S.eqn=solveEqn(kind,data);S.screen='eqnres';}catch(e){g.msg=e.m||'Math ERROR';}}},
+    exit:function(){S.screen='calc';}});
+}
+function openStatGrid(){
+  var st=S.stat,two=st.type!=='1VAR',cols=two?['X','Y']:['X'];
+  openGrid({title:'STAT  '+st.type,cols:cols,r:0,c:0,buf:null,rows:function(){return Math.max(1,Math.min(80,st.x.length+1));},
+    get:function(r,c){var a=c===0?st.x:st.y;return a[r]===undefined?null:a[r];},
+    set:function(r,c,v){var a=c===0?st.x:st.y;while(st.x.length<=r){st.x.push(null);if(two)st.y.push(null);}a[r]=v;},
+    advance:function(){var g=S.grid;if(g.c<cols.length-1)g.c++;else{g.c=0;if(g.r<79)g.r++;}},
+    exit:function(){computeStat();S.screen='calc';}});
+}
+
+/* ====================================================================
+   8.  MODES and MENUS
+   ==================================================================== */
+function newStat(type){S.stat={type:type,x:[],y:[],vals:null,model:null};openStatGrid();}
+function setMode(m){
+  S.mode=m;S.tokens=[];S.cur=0;S.done=false;S.res=null;S.err=null;S.decimal=false;S.screen='calc';
+  if(m==='BASE')S.base=10;
+  if(m==='STAT'){openMenu('STAT type',[
+    {t:'1-VAR',go:function(){newStat('1VAR');}},{t:'A+BX',go:function(){newStat('LIN');}},{t:'_+CX²',go:function(){newStat('QUAD');}},
+    {t:'ln X',go:function(){newStat('LN');}},{t:'e^X',go:function(){newStat('EXP');}},{t:'A·B^X',go:function(){newStat('AB');}},
+    {t:'A·X^B',go:function(){newStat('POW');}},{t:'1/X',go:function(){newStat('INV');}}]);}
+  else if(m==='EQN'){openMenu('EQN',[
+    {t:'aX+bY=c',go:function(){openEqnGrid('lin2');}},{t:'aX+bY+cZ=d',go:function(){openEqnGrid('lin3');}},
+    {t:'aX²+bX+c=0',go:function(){openEqnGrid('quad');}},{t:'aX³+bX²+cX+d=0',go:function(){openEqnGrid('cubic');}}]);}
+}
+function modeMenu(){
+  openMenu('MODE',[
+    {t:'COMP',go:function(){setMode('COMP');}},{t:'STAT',go:function(){setMode('STAT');}},{t:'BASE-N',go:function(){setMode('BASE');}},
+    {t:'EQN',go:function(){setMode('EQN');}},{t:'TABLE',go:function(){setMode('TABLE');}}]);
+}
+function refreshResult(){if(S.done&&S.lastV){try{S.res=resultHTML(S.lastV);}catch(e){}}}
+function setupMenu(){
+  openMenu('SETUP',[
+    {t:'Angle unit',go:function(){openMenu('Angle',[{t:'Degree',go:function(){S.angle='DEG';}},{t:'Radian',go:function(){S.angle='RAD';}},{t:'Gradian',go:function(){S.angle='GRA';}}]);}},
+    {t:'Number format',go:function(){openMenu('Number format',[
+      {t:'Fix (0-9 decimals)',go:function(){askNumber('Fix 0-9?','',function(V){var n=Math.round(V.v);if(n<0||n>9)throw new MathErr();S.fmt={t:'fix',n:n};refreshResult();});}},
+      {t:'Sci (1-10 digits)',go:function(){askNumber('Sci 1-10?','',function(V){var n=Math.round(V.v);if(n<1||n>10)throw new MathErr();S.fmt={t:'sci',n:n};refreshResult();});}},
+      {t:'Norm 1',go:function(){S.fmt={t:'norm',n:1};refreshResult();}},{t:'Norm 2',go:function(){S.fmt={t:'norm',n:2};refreshResult();}}]);}},
+    {t:'Fraction style',go:function(){openMenu('Fractions',[{t:'a b/c  (mixed)',go:function(){S.mixed=true;refreshResult();}},{t:'d/c  (improper)',go:function(){S.mixed=false;refreshResult();}}]);}},
+    {t:'Clear',go:function(){openMenu('Clear',[{t:'Variables',go:function(){S.vars={};}},{t:'History + Ans',go:function(){S.hist=[];S.hi=0;S.ans=R(0);}},{t:'Reset everything',go:function(){S.vars={};S.hist=[];S.hi=0;S.ans=R(0);S.angle='DEG';S.fmt={t:'norm',n:1};S.mixed=false;}}]);}}]);
+}
+function statMenu(){
+  if(S.mode!=='STAT'){modeMenu();return;}
+  var two=S.stat.type!=='1VAR';
+  function tok(label,t){return {t:label,go:function(){insertTok(t);}};}
+  openMenu('STAT',[
+    {t:'Type',go:function(){setMode('STAT');}},
+    {t:'Data',go:function(){openStatGrid();}},
+    {t:'Sum',go:function(){var it=[tok('Σx²','sumx2'),tok('Σx','sumx')];if(two)it.push(tok('Σy²','sumy2'),tok('Σy','sumy'),tok('Σxy','sumxy'));openMenu('Sum',it);}},
+    {t:'Var',go:function(){var it=[tok('n','nn'),tok('x̄','xbar'),tok('σx','sigx'),tok('sx','sx')];if(two)it.push(tok('ȳ','ybar'),tok('σy','sigy'),tok('sy','sy'));openMenu('Var',it);}},
+    {t:'Min/Max',go:function(){var it=[tok('minX','minX'),tok('maxX','maxX')];if(two)it.push(tok('minY','minY'),tok('maxY','maxY'));openMenu('Min/Max',it);}},
+    {t:'Reg',off:!two,go:function(){var it=[tok('A','regA'),tok('B','regB')];if(S.stat.type==='QUAD')it.push(tok('C','regC'));it.push(tok('r','rr'),tok('x̂ (estimate x)','x̂('),tok('ŷ (estimate y)','ŷ('));openMenu('Reg',it);}}]);
+}
+
+/* ====================================================================
+   9.  EVALUATE / CALC / SOLVE
+   ==================================================================== */
+function equals(){
+  S.err=null;
+  try{
+    var V=evalTokens(S.tokens);
+    S.lastV=V;S.res=resultHTML(V);
+    var st=V.multi?V.multi[0][1]:V;
+    S.ans={v:st.v,q:st.q,f:st.f};
+    S.hist.push(S.tokens.slice());if(S.hist.length>50)S.hist.shift();S.hi=S.hist.length;
+    S.done=true;S.decimal=false;S.eng=false;
+  }catch(e){
+    if(e instanceof MathErr||e instanceof SynErr){S.err=e.m;S.res=null;S.done=false;S.errPos=S.cur;}else throw e;
+  }
+}
+function usedVars(tk){var seen={},out=[];tk.forEach(function(t){if(VARS[t]&&!seen[t]){seen[t]=1;out.push(t);}});return out;}
+function decStr(v){return String(clean(v));}
+function doCalc(){
+  if(S.mode==='BASE'||!S.tokens.length)return;
+  var vs=usedVars(S.tokens),env={},i=0;
+  (function next(){
+    if(i>=vs.length){
+      try{var V=ev(parseTokens(S.tokens),env);S.lastV=V;S.res=resultHTML(V);S.ans={v:V.v,q:V.q,f:V.f};S.done=true;S.err=null;}
+      catch(e){S.err=e.m||'Syntax ERROR';S.res=null;}
+      S.screen='calc';return;}
+    var nm=vs[i++];
+    askNumber(nm+'?',S.vars[nm]?decStr(S.vars[nm].v):'0',function(V){env[nm]=V;S.vars[nm]=V;next();});
+  })();
+}
+function doSolve(){
+  var tk=S.tokens.slice(),eqI=tk.indexOf('=');
+  var L=eqI>=0?tk.slice(0,eqI):tk,Rr=eqI>=0?tk.slice(eqI+1):[];
+  if(!L.length)return;
+  var astL,astR=null;
+  try{astL=parseTokens(L);if(Rr.length)astR=parseTokens(Rr);}catch(e){S.err=e.m;return;}
+  askNumber('Solve for X: guess?',S.vars.X?decStr(S.vars.X.v):'0',function(G){
+    function f(x){var e={X:F(x)};return ev(astL,e).v-(astR?ev(astR,e).v:0);}
+    function newton(x0){var x=x0;for(var i=0;i<200;i++){var fx;try{fx=f(x);}catch(e){return NaN;}
+      if(!isFinite(fx))return NaN;if(Math.abs(fx)<1e-12)return x;
+      var h=1e-6*Math.max(1,Math.abs(x)),d;try{d=(f(x+h)-f(x-h))/(2*h);}catch(e){return NaN;}
+      if(!isFinite(d)||d===0)return NaN;var nx=x-fx/d;
+      if(Math.abs(nx-x)<1e-13*Math.max(1,Math.abs(x))){return Math.abs(f(nx))<1e-8?nx:NaN;}x=nx;}return NaN;}
+    var x=G.v,r=newton(x);
+    for(var k=1;k<40&&isNaN(r);k++){
+      var span=Math.max(1,Math.abs(x))*0.5*k,lo=x-span,hi=x+span,prev=null,N=400;
+      for(var i=0;i<=N;i++){var xx=lo+(hi-lo)*i/N,fx2;try{fx2=f(xx);}catch(e){prev=null;continue;}
+        if(!isFinite(fx2)){prev=null;continue;}
+        if(prev&&((prev.f<0)!==(fx2<0))){var a=prev.x,b=xx,fa=prev.f;
+          for(var j=0;j<200;j++){var m=(a+b)/2,fm=f(m);if((fa<0)===(fm<0)){a=m;fa=fm;}else b=m;}
+          if(Math.abs(f((a+b)/2))<1e-6){r=(a+b)/2;break;}}
+        prev=null?null:{x:xx,f:fx2};}
+    }
+    if(isNaN(r)){S.err="Can't Solve";S.res=null;return;}
+    r=clean(r);S.vars.X=F(r);S.ans=F(r);S.lastV=F(r);S.done=true;S.err=null;
+    var resid=0;try{resid=f(r);}catch(e){}
+    S.res='X = '+decHTML(r)+'<span class="sub">L − R = '+(Math.abs(resid)<1e-9?'0':decHTML(resid))+'</span>';
+  });
+}
+
+/* ====================================================================
+   10.  KEYS
+   ==================================================================== */
+var KEYS=[
+ [{id:'shift',l:'SHIFT',c:'sh'},{id:'alpha',l:'ALPHA',c:'al'},{id:'left',l:'◀',c:'pad',a:'left'},{id:'up',l:'▲',c:'pad',a:'up'},{id:'down',l:'▼',c:'pad',a:'down'},{id:'right',l:'▶',c:'pad',a:'right'}],
+ [{id:'calc',l:'CALC',c:'f',s:'SOLVE',sa:'solve',al:'=',aa:'ins:=',a:'calc'},
+  {id:'int',l:'∫',c:'f',s:'d/dx',sa:'ins:d/dx(',a:'ins:∫('},
+  {id:'inv',l:'x<sup>−1</sup>',c:'f',s:'x!',sa:'ins:!',a:'ins:⁻¹'},
+  {id:'ncr',l:'nCr',c:'f',s:'nPr',sa:'ins:nPr',a:'ins:nCr'},
+  {id:'pol',l:'Pol(',c:'f',s:'Rec(',sa:'ins:Rec(',a:'ins:Pol('},
+  {id:'cube',l:'x<sup>3</sup>',c:'f',s:'∛',sa:'ins:∛(',a:'ins:x³'}],
+ [{id:'frac',l:'▭⁄▭',c:'f',s:'a b⁄c',sa:'mixed',a:'ins:/'},
+  {id:'sqrt',l:'√',c:'f',s:'Σ',sa:'ins:Σ(',a:'ins:√('},
+  {id:'sq',l:'x<sup>2</sup>',c:'f',s:',',sa:'ins:,',a:'ins:x²'},
+  {id:'pow',l:'x<sup>▭</sup>',c:'f',s:'ˣ√',sa:'ins:ˣ√',a:'ins:^'},
+  {id:'log',l:'log',c:'f',s:'10<sup>x</sup>',sa:'ins:10^(',a:'ins:log('},
+  {id:'ln',l:'ln',c:'f',s:'e<sup>x</sup>',sa:'ins:e^(',a:'ins:ln('}],
+ [{id:'neg',l:'(−)',c:'f',al:'A',aa:'var:A',a:'ins:-'},
+  {id:'dms',l:'° ′ ″',c:'f',s:'→DMS',sa:'dmsconv',al:'B',aa:'var:B',a:'ins:°'},
+  {id:'hyp',l:'hyp',c:'f',al:'C',aa:'var:C',a:'hyp'},
+  {id:'sin',l:'sin',c:'f',s:'sin⁻¹',sa:'ins:sin⁻¹(',al:'D',aa:'var:D',a:'ins:sin(',trig:1},
+  {id:'cos',l:'cos',c:'f',s:'cos⁻¹',sa:'ins:cos⁻¹(',al:'E',aa:'var:E',a:'ins:cos(',trig:1},
+  {id:'tan',l:'tan',c:'f',s:'tan⁻¹',sa:'ins:tan⁻¹(',al:'F',aa:'var:F',a:'ins:tan(',trig:1}],
+ [{id:'rcl',l:'RCL',c:'f',s:'STO',sa:'sto',a:'rcl'},
+  {id:'eng',l:'ENG',c:'f',a:'eng'},
+  {id:'lp',l:'(',c:'f',al:'X',aa:'var:X',a:'ins:('},
+  {id:'rp',l:')',c:'f',al:'Y',aa:'var:Y',a:'ins:)'},
+  {id:'sd',l:'S⇔D',c:'f',s:',',sa:'ins:,',a:'sd'},
+  {id:'mp',l:'M+',c:'f',s:'M−',sa:'mminus',al:'M',aa:'var:M',a:'mplus'}]
+];
+var KEYS2=[
+ [{id:'7',l:'7',a:'ins:7'},{id:'8',l:'8',a:'ins:8'},{id:'9',l:'9',a:'ins:9'},{id:'del',l:'DEL',c:'del',s:'INS',sa:'insmode',a:'del'},{id:'ac',l:'AC',c:'ac',s:'CLR',sa:'acoff',a:'ac'}],
+ [{id:'4',l:'4',a:'ins:4'},{id:'5',l:'5',a:'ins:5'},{id:'6',l:'6',a:'ins:6'},{id:'mul',l:'×',c:'op',s:'GCD',sa:'ins:GCD(',a:'ins:*'},{id:'divk',l:'÷',c:'op',s:'LCM',sa:'ins:LCM(',a:'ins:/'}],
+ [{id:'1',l:'1',a:'ins:1'},{id:'2',l:'2',a:'ins:2'},{id:'3',l:'3',a:'ins:3'},{id:'plus',l:'+',c:'op',s:'Abs',sa:'ins:Abs(',a:'ins:+'},{id:'minus',l:'−',c:'op',s:'Rnd',sa:'ins:Rnd(',a:'ins:-'}],
+ [{id:'0',l:'0',s:'Ran#',sa:'ins:Ran#',a:'ins:0'},{id:'dot',l:'.',s:'RanInt',sa:'ins:RanInt(',a:'ins:.'},{id:'exp',l:'×10<sup>x</sup>',c:'f',s:'π',sa:'ins:π',al:'e',aa:'ins:e',a:'ins:×10^'},{id:'ans',l:'Ans',c:'f',s:'DRG▸',sa:'drg',a:'ins:Ans'},{id:'eq',l:'=',c:'eq',s:'%',sa:'ins:%',a:'eq'}]
+];
+function allKeys(){return [].concat.apply([],KEYS).concat([].concat.apply([],KEYS2));}
+function buildKeys(){
+  var host=$('keys');host.innerHTML='';
+  function mk(k){
+    var w=document.createElement('div');w.className='kw';
+    var lab=document.createElement('div');lab.className='lab';
+    lab.innerHTML='<span class="s">'+(k.s||'')+'</span><span class="a">'+(k.al||'')+'</span>';
+    var b=document.createElement('button');b.type='button';b.className='k '+(k.c||'');b.innerHTML=k.l;b.dataset.id=k.id;
+    b.addEventListener('click',function(){pressKey(k);});
+    w.appendChild(lab);w.appendChild(b);return w;
+  }
+  KEYS.forEach(function(r){var row=document.createElement('div');row.className='row r6';r.forEach(function(k){row.appendChild(mk(k));});host.appendChild(row);});
+  KEYS2.forEach(function(r){var row=document.createElement('div');row.className='row r5';r.forEach(function(k){row.appendChild(mk(k));});host.appendChild(row);});
+}
+function addBarBtn(bar,label,fn){
+  var b=document.createElement('button');b.type='button';b.className='k f';b.textContent=label;
+  b.addEventListener('click',function(){S.shift=false;S.alpha=false;fn();render();syncMods();});bar.appendChild(b);
+}
+function buildBaseBar(){
+  var bar=$('baseBar');bar.innerHTML='';bar.dataset.built='1';
+  [['DEC',10],['HEX',16],['BIN',2],['OCT',8]].forEach(function(p){addBarBtn(bar,p[0],function(){S.base=p[1];S.tokens=[];S.cur=0;S.done=false;S.res=null;S.err=null;});});
+  ['and','or','xor','xnor','Not(','Neg('].forEach(function(l){addBarBtn(bar,l.replace('(',''),function(){insertTok(l);});});
+}
+
+/* ====================================================================
+   11.  KEY HANDLING
+   ==================================================================== */
+function syncMods(){
+  document.querySelectorAll('.k.sh').forEach(function(b){b.classList.toggle('on',S.shift);});
+  document.querySelectorAll('.k.al').forEach(function(b){b.classList.toggle('on',S.alpha);});
+  document.querySelectorAll('.k').forEach(function(b){if(b.dataset.id==='hyp')b.classList.toggle('on',S.hyp);});
+}
+function ins(t){
+  if(S.screen==='prompt'){var p=S.prompt;if(p.fresh){p.tokens=[];p.cur=0;p.fresh=false;}p.tokens.splice(p.cur++,0,t);return;}
+  insertTok(t);
+}
+function pressKey(k){
+  var sh=S.shift,al=S.alpha;
+  if(k.id==='shift'){S.shift=!S.shift;S.alpha=false;render();syncMods();return;}
+  if(k.id==='alpha'){S.alpha=!S.alpha;S.shift=false;render();syncMods();return;}
+  S.shift=false;S.alpha=false;
+  var act=k.a;
+  if(sh)act=k.sa||null;else if(al)act=k.aa||null;
+  if(S.pending){
+    var p=S.pending,letter=(k.aa&&k.aa.indexOf('var:')===0)?k.aa.slice(4):null;S.pending=null;
+    if(letter){if(p==='STO'){S.vars[letter]=S.ans;}else ins(letter);}
+    render();syncMods();return;
+  }
+  if(act)run(k,act);
+  render();syncMods();
+}
+var DIG={'ins:0':'0','ins:1':'1','ins:2':'2','ins:3':'3','ins:4':'4','ins:5':'5','ins:6':'6','ins:7':'7','ins:8':'8','ins:9':'9','ins:.':'.','ins:-':'-','ins:×10^':'E'};
+function run(k,act){
+  var scr=S.screen,key=k.id;
+  if(scr==='menu'){
+    var m=S.menu;
+    if(/^[1-9]$/.test(key)){menuChoose(+key-1);return;}
+    if(key==='up'){m.hi=(m.hi+m.items.length-1)%m.items.length;return;}
+    if(key==='down'){m.hi=(m.hi+1)%m.items.length;return;}
+    if(act==='eq'){menuChoose(m.hi);return;}
+    if(act==='ac'){S.screen='calc';S.menu=null;}
+    return;
+  }
+  if(scr==='grid'){
+    if(DIG[act])gridKey(DIG[act]);
+    else if(key==='up'||key==='down'||key==='left'||key==='right')gridKey(key);
+    else if(act==='del')gridKey('del');else if(act==='ac'||act==='acoff')gridKey('ac');else if(act==='eq')gridKey('eq');
+    return;
+  }
+  if(scr==='table'){
+    var t=S.table;
+    if(key==='up')t.hi=Math.max(0,t.hi-1);else if(key==='down'||act==='eq')t.hi=Math.min(t.rows.length-1,t.hi+1);
+    else if(act==='ac'){S.screen='calc';S.table=null;}
+    return;
+  }
+  if(scr==='eqnres'){
+    var e=S.eqn;
+    if(key==='up')e.hi=Math.max(0,e.hi-1);else if(key==='down')e.hi=Math.min(e.lines.length-1,e.hi+1);
+    else if(act==='ac')S.screen='calc';
+    else if(act==='eq'||key==='left'||key==='right')openEqnGrid(e.kind,true);
+    return;
+  }
+  if(scr==='prompt'){
+    var p=S.prompt;
+    if(act==='eq'){promptCommit();return;}
+    if(act==='ac'||act==='acoff'){S.screen='calc';S.prompt=null;return;}
+    if(act==='del'||key==='left'||key==='right')p.fresh=false;
+    if(act==='del'){if(p.cur>0){p.tokens.splice(p.cur-1,1);p.cur--;}return;}
+    if(key==='left'){p.cur=Math.max(0,p.cur-1);return;}
+    if(key==='right'){p.cur=Math.min(p.tokens.length,p.cur+1);return;}
+    if(act.indexOf('ins:')===0)ins(act.slice(4));else if(act.indexOf('var:')===0)ins(act.slice(4));
+    return;
+  }
+  /* ---- main screen ---- */
+  if(act==='hyp'){S.hyp=!S.hyp;return;}
+  if(act.indexOf('ins:')===0){
+    var tk=act.slice(4);
+    if(S.hyp&&k.trig){tk=({'sin(':'sinh(','cos(':'cosh(','tan(':'tanh(','sin⁻¹(':'sinh⁻¹(','cos⁻¹(':'cosh⁻¹(','tan⁻¹(':'tanh⁻¹('})[tk]||tk;S.hyp=false;}
+    S.err=null;ins(tk);return;
+  }
+  if(act.indexOf('var:')===0){S.err=null;ins(act.slice(4));return;}
+  switch(act){
+   case 'eq':
+     if(S.mode==='TABLE'){
+       if(!S.tokens.length)return;
+       askNumber('Start?','1',function(a){askNumber('End?','5',function(b){askNumber('Step?','1',function(c){buildTable(a.v,b.v,c.v);});});});
+       return;}
+     equals();return;
+   case 'del':if(!S.done&&S.cur>0){S.tokens.splice(S.cur-1,1);S.cur--;}else if(S.done){S.done=false;S.res=null;S.cur=S.tokens.length;}return;
+   case 'ac':S.tokens=[];S.cur=0;S.done=false;S.res=null;S.err=null;S.decimal=false;return;
+   case 'acoff':S.tokens=[];S.cur=0;S.done=false;S.res=null;S.err=null;S.vars={};S.ans=R(0);return;
+   case 'insmode':S.ins=!S.ins;return;
+   case 'calc':doCalc();return;
+   case 'solve':doSolve();return;
+   case 'sd':if(S.done&&S.lastV){S.decimal=!S.decimal;refreshResult();}return;
+   case 'mixed':S.mixed=!S.mixed;refreshResult();return;
+   case 'eng':if(S.done&&S.lastV){S.eng=!S.eng;refreshResult();}return;
+   case 'sto':S.pending='STO';return;
+   case 'rcl':S.pending='RCL';return;
+   case 'mplus':case 'mminus':{
+     var cv=S.done?S.ans:null;
+     try{if(!cv)cv=evalTokens(S.tokens);}catch(er){S.err=er.m;return;}
+     S.vars.M=act==='mplus'?add(S.vars.M||R(0),cv):sub(S.vars.M||R(0),cv);S.ans=cv;return;}
+   case 'dmsconv':
+     if(S.done&&S.lastV){var v=S.lastV.v,sg=v<0?'−':'',a=Math.abs(v),d=Math.floor(a),mm=Math.floor((a-d)*60),ss=parseFloat((((a-d)*60-mm)*60).toFixed(6));
+       if(ss>=60){ss=0;mm++;}S.res=sg+d+'°'+mm+'′'+ss+'″';}
+     return;
+   case 'drg':openMenu('DRG▸',[{t:'° (degree)',go:function(){insertTok('°');}},{t:'ʳ (radian)',go:function(){insertTok('ʳ');}},{t:'ᵍ (gradian)',go:function(){insertTok('ᵍ');}}]);return;
+   case 'left':
+     if(S.done){S.done=false;S.res=null;S.cur=S.tokens.length;return;}
+     if(S.err){S.err=null;S.cur=Math.min(S.errPos,S.tokens.length);return;}
+     S.cur=Math.max(0,S.cur-1);return;
+   case 'right':
+     if(S.done){S.done=false;S.res=null;S.cur=0;return;}
+     if(S.err){S.err=null;S.cur=0;return;}
+     S.cur=Math.min(S.tokens.length,S.cur+1);return;
+   case 'up':
+     if(S.hist.length&&S.hi>0){S.hi--;S.tokens=S.hist[S.hi].slice();S.cur=S.tokens.length;S.done=false;S.res=null;S.err=null;}
+     return;
+   case 'down':
+     if(S.hi<S.hist.length-1){S.hi++;S.tokens=S.hist[S.hi].slice();S.cur=S.tokens.length;S.done=false;S.res=null;S.err=null;}
+     else if(S.hi===S.hist.length-1){S.hi=S.hist.length;S.tokens=[];S.cur=0;S.done=false;S.res=null;}
+     return;
+  }
+}
+
+/* ====================================================================
+   12.  MODE BAR and KEYBOARD
+   ==================================================================== */
+(function(){
+  var bar=$('modeBar');
+  addBarBtn(bar,'MODE',modeMenu);addBarBtn(bar,'SETUP',setupMenu);addBarBtn(bar,'STAT ▸',statMenu);
+})();
 document.addEventListener('keydown',function(e){
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  var k=e.key,map={'*':'×','/':'÷','-':'−','+':'+','^':'^','(':'(',')':')','.':'.',',':'.','%':'%','!':'!'};
-  if(/^[0-9]$/.test(k)){press(k);e.preventDefault();}
-  else if(map[k]){press(map[k]);e.preventDefault();}
-  else if(k==='Enter'||k==='='){press('eq');e.preventDefault();}
-  else if(k==='Backspace'){press('bs');e.preventDefault();}
-  else if(k==='Delete'||k==='c'||k==='C'){press('ac');e.preventDefault();}
-  else if(k==='p'||k==='P'){press('π');e.preventDefault();}
-  else if(k==='Escape'){
-    /* inside the floating widget: ask the page to close the calculator */
-    if(window.parent&&window.parent!==window){window.parent.postMessage({type:'ev-calc-close'},'*');}
-    else press('ac');
-  }
+  var k=e.key,id=null;
+  if(k==='Escape'){if(window.parent!==window)window.parent.postMessage({type:'ev-calc-close'},'*');return;}
+  var map={'Enter':'eq','=':'eq','Backspace':'del','Delete':'ac','ArrowLeft':'left','ArrowRight':'right','ArrowUp':'up','ArrowDown':'down','+':'plus','-':'minus','*':'mul','/':'divk','(':'lp',')':'rp','.':'dot','^':'pow'};
+  if(/^[0-9]$/.test(k))id=k;else if(map[k])id=map[k];
+  else if(k==='s')id='sin';else if(k==='c')id='cos';else if(k==='t')id='tan';else if(k==='r')id='sqrt';else if(k==='l')id='ln';else if(k==='a')id='ans';
+  if(!id)return;
+  var kk=allKeys().filter(function(x){return x.id===id;})[0];
+  if(kk){e.preventDefault();S.shift=false;S.alpha=false;pressKey(kk);}
 });
-show();
-window.__calc={press:press,state:S};
+buildKeys();render();syncMods();
+window.__calc={S:S,press:function(id){var kk=allKeys().filter(function(x){return x.id===id;})[0];if(!kk)throw new Error('no key '+id);pressKey(kk);},
+  type:function(seq){seq.split(' ').forEach(function(id){window.__calc.press(id);});},
+  text:function(){return $('view').innerText;},eval:function(tk){return evalTokens(tk);}};
 })();
 </script>
 </body>
