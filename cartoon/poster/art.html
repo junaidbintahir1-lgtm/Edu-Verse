@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style></head>
+<body><canvas id="c" width="1200" height="860"></canvas>
+<script>window.TL={dur:1,lines:[],scenes:{},spec:{}};</script>
+<script src="../engine.js"></script>
+<script>
+function art(){
+  ctx.clearRect(0,0,1200,860);
+  // soft floor glow
+  const g=ctx.createRadialGradient(600,800,20,600,800,520); g.addColorStop(0,"#2fe0cd33"); g.addColorStop(1,"#2fe0cd00"); ctx.fillStyle=g; ctx.fillRect(0,300,1200,560);
+  // confetti
+  const r=seeded(9); for(let i=0;i<70;i++){ctx.fillStyle=["#f0b429","#2fe0cd","#ff7fb5","#5ee39a","#123e86"][i%5]; ctx.save(); ctx.translate(r()*1200,r()*520); ctx.rotate(r()*6); ctx.fillRect(-8,-4,16,8); ctx.restore();}
+  person(ZED({x:250,y:830,s:1.65,t:1,mood:"joy",flip:true,lA:2.7,lB:.3,rA:2.9,rB:.2,bob:0}));
+  person(MIA({x:950,y:830,s:1.65,t:2,mood:"joy",lA:2.9,lB:.2,rA:2.7,rB:.3,bob:0}));
+  knovo(600,560,1.2,1.5,0,"joy");
+  window.DONE=true;
+}
+Promise.all(loads).then(art);
+</script></body></html>
