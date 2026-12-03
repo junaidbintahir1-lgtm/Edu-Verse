@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>EduVerse launch poster</title>
+<style>
+:root{--navy:#0b1f3f;--navy2:#123e86;--gold:#f0b429;--teal:#2fe0cd;--tealD:#0f8f98;--ink:#13233a}
+*{box-sizing:border-box;margin:0}
+html,body{background:#fff}
+.page{width:var(--w);height:var(--h);position:relative;overflow:hidden;background:#fff;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);display:flex;flex-direction:column}
+.hero{background:var(--navy);color:#fff;position:relative;padding:calc(var(--h)*.024) 9% calc(var(--h)*.03);background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:calc(var(--h)*.03) calc(var(--h)*.03)}
+.hero::after{content:"";position:absolute;right:-12%;top:-25%;width:60%;aspect-ratio:1;background:radial-gradient(circle,rgba(47,224,205,.28),transparent 65%)}
+.top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:3mm;font-family:Georgia,"DejaVu Serif",serif;font-weight:700;font-size:calc(var(--h)*.034)}
+.brand img{width:calc(var(--h)*.055);height:calc(var(--h)*.055);border-radius:50%}
+.pill{border:.4mm solid var(--gold);color:var(--gold);font-weight:800;letter-spacing:.16em;font-size:calc(var(--h)*.0145);padding:1.6mm 4mm;border-radius:99px}
+.eyebrow{margin-top:calc(var(--h)*.026);color:var(--gold);font-weight:800;letter-spacing:.2em;font-size:calc(var(--h)*.0158);position:relative;z-index:1}
+h1{white-space:nowrap;font-size:calc(var(--h)*.056);line-height:1.04;font-weight:900;letter-spacing:-.015em;margin-top:calc(var(--h)*.01);position:relative;z-index:1}
+h1 span{color:var(--teal)}
+.lead{margin-top:calc(var(--h)*.012);font-size:calc(var(--h)*.0168);line-height:1.45;color:#c4d0e4;max-width:92%;position:relative;z-index:1}
+.cards{position:relative;z-index:2;margin:calc(var(--h)*-.15) 9% 0;display:grid;grid-template-columns:1.15fr 1fr;gap:3.5mm}
+.c{background:#0c1118;border:.3mm solid #26323f;border-radius:3mm;padding:3.6mm 4mm;color:#eceee8;box-shadow:0 2.5mm 7mm rgba(8,20,45,.28)}
+.c small{display:block;color:#8b939c;font-size:calc(var(--h)*.0125);font-weight:600;margin-bottom:1.6mm;letter-spacing:.02em}
+.c b{display:block;font-size:calc(var(--h)*.0185);margin-bottom:1.2mm}
+.c p{color:#9aa4ad;font-size:calc(var(--h)*.0138);line-height:1.4}
+.fc{background:#221a08;border-color:#7a5c14}
+.fc b{color:var(--gold)}
+.kn{grid-column:1/3;border-color:#1c6a66;background:#0a1718}
+.kn .h{color:var(--teal);font-weight:800;font-size:calc(var(--h)*.0155);margin-bottom:1.6mm}
+.kn .q{margin-left:auto;width:max-content;max-width:78%;background:#1a2530;border-radius:2.4mm;padding:1.6mm 3mm;font-size:calc(var(--h)*.0135);margin-bottom:1.6mm}
+.kn .a{background:#12302f;border-radius:2.4mm;padding:2mm 3mm;font-size:calc(var(--h)*.0135);line-height:1.4;color:#d5ece9;max-width:92%}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;padding:calc(var(--h)*.022) 9% 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:4mm;padding:calc(var(--h)*.022) 9% 0}
+.feat div{border:.3mm solid #d5dce8;border-radius:3mm;padding:calc(var(--h)*.011) 4.5mm;border-top:1.2mm solid var(--tealD)}
+.feat svg{width:calc(var(--h)*.032);height:calc(var(--h)*.032);stroke:var(--tealD);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:2mm}
+.feat h3{font-size:calc(var(--h)*.0185);color:var(--navy);margin-bottom:1.2mm}
+.feat p{font-size:calc(var(--h)*.0145);color:#51617a;line-height:1.4}
+.levels{margin:calc(var(--h)*.02) 9% 0;border-top:.3mm solid #cfd6e1;border-bottom:.3mm solid #cfd6e1;text-align:center;font-weight:800;letter-spacing:.14em;font-size:calc(var(--h)*.0155);color:var(--navy);padding:2.4mm 0}
+.levels span{color:var(--gold);padding:0 2mm}
+.cta{flex:1;min-height:calc(var(--h)*.12);display:flex;align-items:center;justify-content:center;gap:7mm;padding:0 9%}
+.cta img{width:calc(var(--h)*.098);height:calc(var(--h)*.098);border:.8mm solid var(--navy);border-radius:2mm;padding:.8mm}
+.cta .t{display:flex;flex-direction:column;gap:1.6mm}
+.cta .big{font-size:calc(var(--h)*.0285);font-weight:900;color:var(--navy);line-height:1.08}
+.cta .small{font-size:calc(var(--h)*.0165);color:#51617a;font-weight:600}
+.cta .handle{font-weight:900;font-size:calc(var(--h)*.0215);color:var(--navy);border-bottom:.9mm solid var(--gold);width:max-content;padding-bottom:.6mm}
+.tabs{height:calc(var(--h)*.098);display:flex;border-top:.4mm dashed #8a96a8}
+.tabs div{flex:1;border-right:.4mm dashed #8a96a8;display:flex;align-items:center;justify-content:center}
+.tabs div:last-child{border-right:0}
+.tabs span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;color:var(--navy);font-size:calc(var(--h)*.0122);white-space:nowrap}
+.tabs em{font-style:normal;color:var(--tealD)}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="top"><div class="brand"><img src="../../assets/eduverse-logo.png" alt="">EduVerse</div><div class="pill">NOW OPEN</div></div>
+    <div class="eyebrow">EXAM PREPARATION PLATFORM</div>
+    <h1>All your exam prep,<br><span>in one place.</span></h1>
+    <div class="lead">One free account opens every O Level, IGCSE, A Level and Edexcel IAL subject: notes, flashcards, practice questions, timed mocks and Knovo, your AI study tutor.</div>
+  </div>
+  <div class="feat">
+    <div><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg><h3>Notes &amp; study books</h3><p>Clear, exam-focused notes for every subject.</p></div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h14v12"/></svg><h3>Flashcards &amp; practice</h3><p>Test your memory with questions on every topic.</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>Timed mocks &amp; mock papers</h3><p>Practise under exam conditions, including free mock papers.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg><h3>Knovo, your AI tutor</h3><p>Ask anything, or have a topic taught live on a board.</p></div>
+  </div>
+  <div class="levels">O LEVEL<span>&bull;</span>IGCSE<span>&bull;</span>A LEVEL<span>&bull;</span>IAL</div>
+  <div class="cta"><img src="qr.png" alt="QR code"><div class="t"><div class="big">Create your<br>free account</div><div class="small">Scan for the link, or find it in our bio</div><div class="handle">@eduverse.27</div></div></div>
+  <div class="tabs" id="tabs"></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search),size=q.get("size")||"a4";
+const dims={a4:["210mm","297mm"],letter:["215.9mm","279.4mm"]}[size];
+document.documentElement.style.setProperty("--w",dims[0]);document.documentElement.style.setProperty("--h",dims[1]);
+const st=document.createElement("style");st.textContent="@page{size:"+dims[0]+" "+dims[1]+";margin:0}";document.head.appendChild(st);
+document.getElementById("tabs").innerHTML=Array(8).fill('<div><span><em>@eduverse.27</em></span></div>').join("");
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style></head><body>
+<script src="../../vendor/three-r128.min.js"></script>
+<script>
+const q=new URLSearchParams(location.search), LON=+(q.get("lon")||62), TILT=+(q.get("tilt")||0.38), SX=+(q.get("sx")||-0.85), SY=+(q.get("sy")||0.35);
+const S=2000, renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setSize(S,S); renderer.setPixelRatio(1); renderer.setClearColor(0x000000,0); document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(20,1,.1,100); cam.position.set(0,0,14.2);
+const L=new THREE.TextureLoader(), T={}; let n=0; const names=["day","lights","clouds"];
+names.forEach(k=>T[k]=L.load("../../tex/earth_"+k+".jpg",()=>{if(++n===3)build();}));
+function build(){
+  const mat=new THREE.ShaderMaterial({uniforms:{uDay:{value:T.day},uL:{value:T.lights},uC:{value:T.clouds},uSun:{value:new THREE.Vector3(SX,SY,.5).normalize()}},
+  vertexShader:"varying vec2 vUv;varying vec3 vN;varying vec3 vW;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}",
+  fragmentShader:`uniform sampler2D uDay,uL,uC;uniform vec3 uSun;varying vec2 vUv;varying vec3 vN;varying vec3 vW;
+  void main(){vec3 n=normalize(vN);float d=dot(n,uSun);float day=smoothstep(-.08,.32,d);
+   vec3 dc=texture2D(uDay,vUv).rgb;float lum=dot(dc,vec3(.299,.587,.114));dc=mix(vec3(lum),dc,1.25);
+   float cl=texture2D(uC,vUv).r;cl=smoothstep(.15,.85,cl);
+   vec3 col=dc*(.035+1.2*day);
+   col=mix(col,vec3(.96,.97,1.)*(.05+day*1.05),cl*.78);
+   float L=texture2D(uL,vUv).r;col+=vec3(1.,.72,.38)*pow(L,.6)*3.2*(1.-day)*(1.-.85*cl);
+   vec3 v=normalize(cameraPosition-vW);float f=pow(1.-max(dot(n,v),0.),2.6);
+   col+=vec3(.25,.62,1.)*f*(.25+.9*smoothstep(-.3,.5,d))*.9;
+   gl_FragColor=vec4(col,1.);}`});
+  const g=new THREE.Group(), m=new THREE.Mesh(new THREE.SphereGeometry(2.4,128,128),mat);
+  const phi=Math.PI+LON*Math.PI/180; m.rotation.y=Math.PI/2-phi; g.add(m); g.rotation.x=TILT; scene.add(g);
+  renderer.render(scene,cam); window.DONE=true;
+}
+</script></body></html>
