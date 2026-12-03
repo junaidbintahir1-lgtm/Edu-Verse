@@ -65,7 +65,12 @@ var CSS='\
 .wsMenu button{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;font-size:.82rem;padding:9px 10px;border-radius:8px;cursor:pointer}\
 .wsMenu button:hover{background:var(--deck2,#12171d)}\
 .wsMenu small{display:block;color:var(--dim,#8b939c)}\
-@media (max-width:760px){.wsSplit{flex-direction:column}.wsDiv{cursor:row-resize;border:0;border-top:1px solid var(--rim2,rgba(255,255,255,.14));border-bottom:1px solid var(--rim2,rgba(255,255,255,.14))}.wsDiv::after{width:44px;height:4px;margin:-2px 0 0 -22px}.wsSeg .hs{display:none}.wsHead .wsB.hs{display:none}}\
+#wsCycle{display:none}\
+.wsSplit.tools .wsPaper,.wsSplit.tools .wsDiv{display:none}\
+.wsSplit.tools .wsTools{flex:1 1 auto}\
+@media (max-width:900px) and (orientation:portrait){.wsSplit{flex-direction:column}.wsDiv{cursor:row-resize;border:0;border-top:1px solid var(--rim2,rgba(255,255,255,.14));border-bottom:1px solid var(--rim2,rgba(255,255,255,.14))}.wsDiv::after{width:44px;height:4px;margin:-2px 0 0 -22px}}\
+@media (max-width:900px),(max-height:500px){.wsHead{flex-wrap:nowrap;gap:6px;padding:6px 8px}.wsHead .ttl{min-width:0;font-size:.9rem}.wsHead .ttl small{display:none}.wsSeg{display:none}#wsCycle{display:inline-block}#wsTab{display:none}.wsB{padding:7px 10px}#wsSess .long,#wsClose .long{display:none}.wsNote{display:none}.wsChips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.wsChips button{white-space:nowrap}.wsTabs{padding:4px 6px}.wsTabs button{padding:6px 10px}}\
+@media (max-height:500px){.wsTool{padding:3px 6px}.wsAsk{padding:5px}}\
 ';
 
 var root=null,S=null;
@@ -75,8 +80,9 @@ function build(){
   root=document.createElement('div');root.id='wsRoot';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Study workspace');
   root.innerHTML=
   '<div class="wsHead"><div class="ttl"><span id="wsTitle"></span><small>Study workspace</small></div>'+
-  '<div class="wsSeg" role="group" aria-label="Layout"><button data-l="side" class="on hs">Side by side</button><button data-l="stack">Stacked</button><button data-l="focus">Paper only</button></div>'+
-  '<button class="wsB" id="wsSess">My workspaces ▾</button><button class="wsB hs" id="wsTab" title="Open the paper in its own browser tab">Open in tab</button><button class="wsB gold" id="wsClose">✕ Close</button></div>'+
+  '<div class="wsSeg" role="group" aria-label="Layout"><button data-l="side" class="on">Side by side</button><button data-l="stack">Stacked</button><button data-l="tools">Tools only</button><button data-l="focus">Paper only</button></div>'+
+  '<button class="wsB" id="wsCycle" title="Change layout">▤ Layout</button>'+
+  '<button class="wsB" id="wsSess">☰<span class="long"> My workspaces ▾</span></button><button class="wsB" id="wsTab" title="Open the paper in its own browser tab">Open in tab</button><button class="wsB gold" id="wsClose" aria-label="Close workspace">✕<span class="long"> Close</span></button></div>'+
   '<div class="wsSplit" id="wsSplit">'+
     '<section class="wsPaper" id="wsPaper"><div class="wsMsg" id="wsPaperMsg">Opening your paper…</div></section>'+
     '<div class="wsDiv" id="wsDiv" role="separator" aria-label="Drag to resize" tabindex="0"></div>'+
@@ -96,11 +102,16 @@ function build(){
 
   /* layout */
   var split=$('#wsSplit',root),paper=$('#wsPaper',root),div=$('#wsDiv',root);
-  function vertical(){return split.classList.contains('stack')||innerWidth<=760;}
-  root.querySelectorAll('.wsSeg button').forEach(function(b){b.onclick=function(){
-    root.querySelectorAll('.wsSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
-    split.classList.toggle('stack',b.dataset.l==='stack');split.classList.toggle('focus',b.dataset.l==='focus');
-    paper.style.flexBasis=b.dataset.l==='stack'?'48%':'56%';setTimeout(sizeSheet,30);};});
+  var mq=window.matchMedia('(max-width:900px) and (orientation:portrait)');
+  function vertical(){return split.classList.contains('stack')||mq.matches;}
+  function setLayout(l){
+    split.classList.toggle('stack',l==='stack');split.classList.toggle('focus',l==='focus');split.classList.toggle('tools',l==='tools');
+    root.querySelectorAll('.wsSeg button').forEach(function(x){x.classList.toggle('on',x.dataset.l===l);});
+    split.dataset.layout=l;paper.style.flexBasis=(l==='stack'||mq.matches)?(mq.matches?'40%':'48%'):'56%';setTimeout(sizeSheet,40);}
+  root._setLayout=setLayout;
+  root.querySelectorAll('.wsSeg button').forEach(function(b){b.onclick=function(){setLayout(b.dataset.l);};});
+  $('#wsCycle',root).onclick=function(){var order=['stack','tools','focus'],c=split.dataset.layout||'stack';setLayout(order[(order.indexOf(c)+1)%order.length]);
+    EV.toast({stack:'Paper and tools',tools:'Tools only',focus:'Paper only'}[split.dataset.layout]);};
   div.addEventListener('pointerdown',function(e){div.setPointerCapture(e.pointerId);div._d=1;div.classList.add('drag');split.classList.add('drag');});
   div.addEventListener('pointermove',function(e){if(!div._d)return;var r=split.getBoundingClientRect(),p=vertical()?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;
     paper.style.flexBasis=(Math.max(.2,Math.min(.8,p))*100)+'%';sizeSheet();});
@@ -273,6 +284,7 @@ function openWs(path,title){
   S={path:String(path),title:String(title||String(path).split('/').pop().replace(/\.pdf$/i,'').replace(/[_]+/g,' ')),url:'',blob:false};
   $('#wsTitle',root).textContent=S.title;
   root.hidden=false;document.body.style.overflow='hidden';
+  root._setLayout(window.matchMedia('(max-width:900px) and (orientation:portrait)').matches?'stack':'side');
   showPane('knovo');resetKnovo();loadWork();loadPaper();
   setTimeout(sizeSheet,60);
 }
