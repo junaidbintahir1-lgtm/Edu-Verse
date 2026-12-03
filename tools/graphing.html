@@ -170,6 +170,7 @@ var F={
  sin:function(x){return Math.sin(toR(x));},cos:function(x){return Math.cos(toR(x));},tan:function(x){return Math.tan(toR(x));},
  sec:function(x){return 1/Math.cos(toR(x));},csc:function(x){return 1/Math.sin(toR(x));},cot:function(x){return 1/Math.tan(toR(x));},
  asin:function(x){return fromR(Math.asin(x));},acos:function(x){return fromR(Math.acos(x));},atan:function(x){return fromR(Math.atan(x));},
+ asec:function(x){return fromR(Math.acos(1/x));},acsc:function(x){return fromR(Math.asin(1/x));},acot:function(x){return fromR(Math.atan(1/x));},
  atan2:function(y,x){return fromR(Math.atan2(y,x));},
  sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,asinh:Math.asinh,acosh:Math.acosh,atanh:Math.atanh,
  exp:Math.exp,ln:Math.log,log:Math.log10,log2:Math.log2,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,
@@ -197,6 +198,8 @@ function norm(s){
    .replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/≠/g,'!=').replace(/√\s*\(/g,'sqrt(').replace(/√\s*([A-Za-z0-9.]+)/g,'sqrt($1)').replace(/∛\s*\(/g,'cbrt(')
    .replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/\btheta\b/g,'th');
 }
+var ALIAS={cosec:'csc',arcsinh:'asinh',arccosh:'acosh',arctanh:'atanh',arcsin:'asin',arccos:'acos',arctan:'atan',arcsec:'asec',arccsc:'acsc',arccot:'acot',tg:'tan',ctg:'cot',lg:'log',sgn:'sign',ceiling:'ceil',arsinh:'asinh',arcosh:'acosh',artanh:'atanh'};
+var INV={sin:'asin',cos:'acos',tan:'atan',sinh:'asinh',cosh:'acosh',tanh:'atanh'};
 function lex(src){
   var s=norm(src),i=0,out=[],m;
   while(i<s.length){
@@ -212,6 +215,8 @@ function lex(src){
       var parts=[];
       while(w.length){
         var hit=null;
+        for(var A in ALIAS){if(w.indexOf(A)===0&&(!hit||A.length>hit.length)){hit=A;}}
+        if(hit){parts.push(ALIAS[hit]);w=w.slice(hit.length);continue;}
         for(var L=w.length;L>=1;L--){var sub=w.slice(0,L);if(F[sub]&&sub!=='pow'&&sub!=='fact'||SPECIAL[sub]||CONSTS[sub]!==undefined||sub==='th'){hit=sub;break;}}
         if(!hit)hit=w[0];
         parts.push(hit);w=w.slice(hit.length);
@@ -291,6 +296,7 @@ Parser.prototype={
      if(F[w]&&w!=='pow'&&w!=='fact'){
        var pw=null;
        if(this.is('^')){this.take();pw=this.unary();}                     /* sin^2(x) */
+       if(pw&&pw.t==='neg'&&pw.a.t==='num'&&pw.a.v===1&&INV[w]){w=INV[w];pw=null;}
        var args;
        if(this.is('(')){
          /* sin(x)^2 handled by power(); here parse the bracket as the argument list */
@@ -432,7 +438,7 @@ function analyse(text,color){
   var segs=[],ops=[],depth=0,last=0;
   for(var i=0;i<nb.length;i++){
     var ch=nb[i];if(ch==='('||ch==='[')depth++;if(ch===')'||ch===']')depth--;
-    if(depth===0&&(ch==='<'||ch==='>'||ch==='='||ch==='!')){
+    if(depth===0&&(ch==='<'||ch==='>'||ch==='='||(ch==='!'&&nb[i+1]==='='))){
       var op=ch;if((ch==='<'||ch==='>'||ch==='!')&&nb[i+1]==='='){op=ch+'=';}
       if(ch==='='&&(nb[i-1]==='<'||nb[i-1]==='>'||nb[i-1]==='!'))continue;
       segs.push(nb.slice(last,i));ops.push(op);i+=op.length-1;last=i+1;
