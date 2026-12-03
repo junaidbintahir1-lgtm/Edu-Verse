@@ -80,6 +80,7 @@ textarea{width:100%;min-height:120px;resize:vertical}
       <div id="rows"></div>
       <div style="display:flex;gap:6px;margin:6px 0"><button class="btn pri" id="addRow">＋ Add</button><button class="btn" id="exMenu">Examples ▾</button><button class="btn" id="clearAll">Clear</button></div>
       <div class="sym" id="sym"></div>
+      <p style="margin:2px 0 8px;font-size:12.5px"><a href="#" id="vidLink" style="color:var(--acc)">▶ Watch: how to draw graphs (50 sec)</a></p>
       <div id="params"></div>
     </section>
     <section class="pane" id="pTable">
@@ -1120,6 +1121,7 @@ document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener
   });
   $('sym').appendChild(b);
 });
+$('vidLink').onclick=function(e){e.preventDefault();document.querySelector('#tabs button[data-pane=pHelp]').click();};
 $('addRow').onclick=function(){addRow('',true);};
 $('clearAll').onclick=function(){rows=[];paramsMeta={};P={};sel=null;S.data=null;addRow('',true);buildRows();recompute();};
 $('exMenu').onclick=function(){
@@ -1257,6 +1259,7 @@ $('clearData').onclick=function(){S.data=null;rows=rows.filter(function(r){retur
    13.  HELP
    ===================================================================== */
 $('pHelp').innerHTML=
+ '<h4>Video: how to sketch and draw graphs (50 seconds)</h4><video controls preload="none" playsinline style="width:100%;border-radius:10px;border:1px solid var(--line);background:#000"><source src="graphing-tutorial.mp4" type="video/mp4"></video><p><a style="color:var(--acc)" href="graphing-tutorial.mp4" target="_blank" rel="noopener">Open the video in a new tab</a></p>'+
  '<h4>Typing</h4><p>Type like you would write it: <code>y = 2x^2 - 3x + 1</code>, <code>sin x</code>, <code>3(x+1)</code>, <code>sqrt(x)</code>, <code>|x|</code>. Implicit multiplication works (<code>2x</code>, <code>xsin(x)</code>).</p>'+
  '<h4>What you can draw</h4><ul>'+
  '<li><b>Functions</b>  <code>y = f(x)</code> or just <code>f(x)</code>; <code>x = f(y)</code>; vertical lines <code>x = 3</code></li>'+
