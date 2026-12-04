@@ -705,6 +705,22 @@ footer nav a:hover{color:var(--ivory)}
 .whPrizes b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--gold)}.whPrizes span{display:block;font-size:.68rem}
 .whSide .btn.gold{justify-self:start}
 @media(max-width:640px){.whGrid{grid-template-columns:minmax(0,1fr)}.whSide .btn.gold{justify-self:stretch}}
+/* Store */
+.cartN{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:999px;background:var(--gold);color:#111;font-size:.68rem;font-weight:800;line-height:18px;text-align:center}
+.stTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.stTile{display:grid;gap:6px;align-content:start;padding:20px;border-radius:18px;border:1px solid var(--rim);background:var(--deck);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s;min-width:0}
+a.stTile:hover{border-color:var(--goldline);transform:translateY(-2px)}a.stTile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stTile.on{border-color:var(--gold);background:var(--goldsoft)}.stTile.soon{opacity:.6}
+.stTile .ti{font-size:1.7rem;line-height:1}.stTile b{font-family:var(--display);font-size:1.1rem}.stTile span{font-size:.84rem;color:var(--dim);line-height:1.4}.stTile em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--gold)}
+.stList{display:grid;gap:12px;margin-top:14px}
+.stItem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;border:1px solid var(--rim);background:var(--deck)}
+.stItem.in{border-color:var(--goldline)}.stItem b{display:block;font-size:1rem;overflow-wrap:anywhere}.stItem p{margin:4px 0 0;font-size:.84rem;color:var(--dim);line-height:1.45}
+.stBuy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.stPrice{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--gold);white-space:nowrap}
+.stNote{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed var(--rim);font-size:.84rem;color:var(--dim)}
+.stTotal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--goldline);background:var(--goldsoft)}
+.stTotal b{font-family:var(--display);font-size:1.4rem}
+@media(max-width:560px){.stItem{grid-template-columns:minmax(0,1fr)}.stBuy{justify-content:space-between}.stTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stTile{padding:14px}}
+@media(max-width:340px){.stTiles{grid-template-columns:minmax(0,1fr)}}
 .bestStreak{margin:2px 0 8px;font-size:.8rem;color:var(--dim)}.bestStreak b{color:var(--gold)}
 .chapWait{display:flex;align-items:center;justify-content:center;gap:10px;min-height:150px;color:var(--dim);font-size:.9rem}
 .chapWait .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--rim);border-top-color:var(--gold);animation:evSpin .8s linear infinite}
@@ -1110,7 +1126,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
       <a href="#mistakes" data-n="mistakes">Mistakes</a>
       <a href="#knovo" data-n="knovo" class="k">Knovo</a>
       <a href="#mock" data-n="mock">Mock</a>
-      <a href="#papers" data-n="papers">Papers</a>
+      <a href="#store" data-n="store">Store<span class="cartN" id="cartN" hidden></span></a>
       <a href="#ranks" data-n="ranks">Ranks</a>
     </nav>
     <div class="tbR">
@@ -1134,7 +1150,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
       <a class="brand" href="#home"><img src="assets/eduverse-logo.png" alt=""><span>EduVerse</span></a>
     </div>
     <nav aria-label="Footer">
-      <a href="#about">About</a><a href="#qualifications">Choose qualification</a><a href="#technique">Exam technique</a><a href="#papers">Papers</a>
+      <a href="#about">About</a><a href="#qualifications">Choose qualification</a><a href="#technique">Exam technique</a><a href="#store">Store</a>
     </nav>
     <span>EduVerse is not affiliated with Cambridge International or Pearson.</span>
   </div>

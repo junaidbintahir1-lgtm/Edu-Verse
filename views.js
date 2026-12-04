@@ -143,6 +143,7 @@ V.home=function(el){
     var data=new FormData();data.append('Name',name);data.append('Email',email);data.append('Enquiry type',type);data.append('Message',msg);
     data.append('_subject','EduVerse · '+type+' · '+name);data.append('_template','table');data.append('_captcha','false');data.append('Page',location.href);
     btn.disabled=true;btn.textContent='Sending…';st.style.color='';st.textContent='Sending securely to EduVerse Support…';
+    if(window.EVLive&&EVLive.contactNote)EVLive.contactNote(name,email,type,msg); /* a copy for the owner's inbox on the owner site */
     var ctrl=new AbortController(),tm=setTimeout(function(){ctrl.abort();},15000);
     fetch('https://formsubmit.co/ajax/educationalverse2027@gmail.com',{method:'POST',body:data,headers:{Accept:'application/json'},signal:ctrl.signal})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.message||'failed');return j;});})

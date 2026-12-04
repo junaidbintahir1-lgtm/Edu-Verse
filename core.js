@@ -165,6 +165,15 @@ EV.wheelWire=function(box){
   if(LV.hasSession()&&!EV.wheelAsked){EV.wheelAsked=1;LV.mySpins().then(function(s){var w=((s&&s.wins)||[]).filter(function(y){return y.key===EV.WHEEL_SET;})[0],had=(ST.spins||{})[EV.WHEEL_SET];
     if(w&&(!had||had.prize!==Number(w.prize))){keep(w);paint();}}).catch(function(){}).then(function(){setTimeout(function(){EV.wheelAsked=0;},15000);});}
 };
+/* ---- Store basket. It only remembers what a student wants; EduVerse takes no payments, so there is no checkout yet. ---- */
+EV.cart=function(){if(!Array.isArray(ST.cart))ST.cart=[];return ST.cart;};
+EV.cartHas=function(id){return EV.cart().some(function(x){return x.id===id;});};
+EV.cartToggle=function(it){var c=EV.cart(),i=-1;c.forEach(function(x,k){if(x.id===it.id)i=k;});
+  if(i>=0)c.splice(i,1);else{if(c.length>=30){EV.toast('Your basket is full (30 items).');return false;}c.push({id:String(it.id).slice(0,80),t:String(it.t).slice(0,90),d:String(it.d||'').slice(0,140),usd:Math.max(0,Number(it.usd)||0),kind:String(it.kind||'')});}
+  EV.save();EV.paintCart();return i<0;};
+EV.cartTotal=function(){return EV.cart().reduce(function(n,x){return n+(Number(x.usd)||0);},0);};
+EV.money=function(n){return '$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');};
+EV.paintCart=function(){var b=$('#cartN'),n=EV.cart().length;if(b){b.hidden=!n;b.textContent=n;}};
 EV.grade=function(p){return p>=85?'A*':p>=75?'A':p>=65?'B':p>=55?'C':p>=45?'D':p>=35?'E':'U';};
 
 /* Record a question attempt. q = {id, ref, q, a, steps?, topic?} */
@@ -361,6 +370,7 @@ EV.parse=function(){
   if(i>0){var pre=h.slice(0,i),rest=h.slice(i+1);
     if(pre==='level')return {name:'level',lk:rest};
     if(pre==='papers'&&EV.BYSLUG[rest])return {name:'paperSubj',o:EV.BYSLUG[rest]};
+    if(pre==='store'&&/^(knovo|classrooms|basket)$/.test(rest))return {name:'store',sec:rest};
     if(pre==='topic'&&EV.DBTOPIC[rest])return {name:'topic',id:rest};
     if(EV.TABS.indexOf(pre)>=0&&EV.BYSLUG[rest])return {name:'subject',tab:pre,o:EV.BYSLUG[rest]};
   }
@@ -381,7 +391,7 @@ EV.render=function(){
   if(EV.cleanup){try{EV.cleanup();}catch(e){}EV.cleanup=null;}
   var v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');
   fn(v,r);
-  var navKey=r.name==='paperSubj'?'papers':r.name;
+  var navKey=/^(paperSubj|papers|store)$/.test(r.name)?'store':r.name;
   $$('#nav a,#tabbar a').forEach(function(a){a.classList.toggle('on',a.dataset.n===(a.parentNode.id==='tabbar'&&r.name==='home'?'home':navKey))});
   document.body.classList.toggle('inKnovo',r.name==='knovo');
   document.body.classList.toggle('inMock',r.name==='mock'&&EV.mockRunning);
@@ -402,7 +412,7 @@ window.addEventListener('hashchange',function(){var q=location.hash==='#qualific
 EV.streakReset=function(){if(!LV.hasSession())return;
   LV.myStreakOrder().then(function(o){if(!o||ST.streak.resetSeen===o.at)return;var n=o.days;
     if(n>0){ST.streak.count=n;ST.streak.best=Math.max(ST.streak.best||0,n);if(ST.streak.days.indexOf(today())<0)ST.streak.days.push(today());}
-    else{ST.streak.count=0;ST.streak.days=[];} /* a reset keeps the best streak */
+    else{ST.streak.count=0;ST.streak.days=[];if(o.best)ST.streak.best=0;} /* a reset keeps the best streak unless the owner asked for that too */
     ST.streak.last=today();ST.streak.resetSeen=o.at;delete ST.streak.miss;var sp=$('#streakPop');if(sp)sp.remove();EV.save();
     EV.toast(n>0?'🎁 EduVerse gave you a '+n+'-day streak! Keep it going.':'🔄 Your streak was reset by EduVerse. A new one starts tomorrow.');if(/^(home|dashboard)$/.test(EV.route.name))EV.render();}).catch(function(){});
 };
@@ -428,7 +438,7 @@ EV.ctx=function(){
   if(r.name==='subject'){c.ref=r.o.ref;c.label=r.o.s.name+' '+r.o.s.code+' · '+r.tab;}
   else if(r.name==='topic'){var T=EV.DBTOPIC[r.id];c.ref=T.ref;c.topic=T.t;c.label='Mathematics 4024 · '+T.t.name;}
   else if(r.name==='level'){var L=EV.LEVELS.find(function(x){return x.slug===r.lk});c.label=L?L.title:'Subjects';}
-  else c.label={dashboard:'My dashboard',technique:'Exam technique',mistakes:'Mistakes notebook',mock:'Mock exam',papers:'Past papers',ranks:'Ranks',knovo:'Knovo',subjects:'All subjects',about:'About',ideas:'What to add',signin:'Sign in'}[r.name]||'Home';
+  else c.label={dashboard:'My dashboard',technique:'Exam technique',mistakes:'Mistakes notebook',mock:'Mock exam',papers:'Past papers',store:'Store',ranks:'Ranks',knovo:'Knovo',subjects:'All subjects',about:'About',ideas:'What to add',signin:'Sign in'}[r.name]||'Home';
   if(EV.ctxExtra)c.extra=EV.ctxExtra;
   return c;
 };
@@ -753,7 +763,7 @@ sheetInit();
 /* The home hero (Earth, slideshow, floating cards) lives in hero.js, which defines EV.mountHero. */
 
 /* ---------------- Boot ---------------- */
-EV.syncProfile();EV.paintXP();
+EV.syncProfile();EV.paintXP();EV.paintCart();
 EV.boot=function(){
   EV.load().then(function(){
     EV.syncFromLive();touchStreak();EV.ready=true;EV.syncToLive();EV.paintXP();

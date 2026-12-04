@@ -187,7 +187,7 @@ function papersLocked(el){
 V.papers=function(el){
   if(papersLocked(el))return;
   var subs=EV.SUBJ.filter(function(o){return !o.soon});
-  el.innerHTML='<div class="in page"><div class="pageHead"><span class="eyebrow">📄 Past papers</span><h1>Past papers</h1><p class="sub">Find your subject and open its topical past papers, organised topic by topic. Full mock papers are free in the <a href="#mock">Mock area</a>.</p></div>'+
+  el.innerHTML='<div class="in page"><a class="crumb" href="#store">← Store</a><div class="pageHead" style="margin-top:10px"><span class="eyebrow">📄 Past papers</span><h1>Past papers</h1><p class="sub">Find your subject and open its topical past papers, organised topic by topic. Full mock papers are free in the <a href="#mock">Mock area</a>.</p></div>'+
     '<form class="ppSearch" role="search" id="ppF"><label class="field" for="ppQ">Find a subject<input id="ppQ" type="search" autocomplete="off" placeholder="Search Mathematics, 0580, Cambridge, O Level…" value="'+esc(EV.ppQ)+'"></label><button class="btn gold" type="submit">Search</button><button class="btn" type="button" id="ppClear">Clear</button></form>'+
     '<div class="ppMeta" id="ppMeta" aria-live="polite"></div>'+
     '<div class="ppIntro"><b>⭐ Plan holders area</b><span>'+(EVLive.isPro()?'Your account can open every paper here.':'Your account has been given access to particular papers. Only those are shown as available.')+' Nothing is on sale and the site takes no payments.</span></div><div id="ppRes"></div></div>';
@@ -219,6 +219,36 @@ V.paperSubj=function(el,r){
 };
 
 /* =================== RANKS =================== */
+/* ---- Store: one place for everything EduVerse offers. Nothing can be bought: the basket only remembers choices. ---- */
+V.store=function(el,r){
+  var sec=r.sec||'',n=EV.cart().length;
+  var PLANS=[{id:'plan:monthly',t:'Knovo Plus Monthly',d:'1,500 Knovo credits a month, usable on any day. Price is per month.',usd:2.99,kind:'Knovo plan'},
+    {id:'plan:season',t:'Exam Season Pass',d:'5,000 Knovo credits in total, usable for 120 days. One-time, no automatic renewal.',usd:7.99,kind:'Knovo plan'},
+    {id:'plan:annual',t:'Knovo Plus Annual',d:'1,500 Knovo credits a month, refilled each month for 12 months. Price is per year.',usd:24.99,kind:'Knovo plan'},
+    {id:'plan:topup',t:'Top-up pack',d:'300 extra Knovo credits, valid for 12 months. Works with any plan, including Free.',usd:0.99,kind:'Knovo credits'}];
+  var CLASS=[];EV.SUBJ.forEach(function(o){var v=EV.classOf(o);if(!v)return;(v.paid||[]).forEach(function(it,i){var p=parseFloat(String(it.price||'').replace(/[^0-9.]/g,''));
+    CLASS.push({id:'class:'+o.ref+':'+i,t:it.t,d:((v.teacher&&v.teacher.name)?'With '+v.teacher.name+' · ':'')+o.s.name+' '+o.s.code+(it.d?' · '+it.d:''),usd:isNaN(p)?0:p,kind:'Classroom',slug:o.slug,noPrice:isNaN(p)});});});
+  function tile(href,ic,t,d,key,extra){return '<a class="stTile'+(sec===key&&key?' on':'')+'" href="'+href+'"><span class="ti" aria-hidden="true">'+ic+'</span><b>'+t+'</b><span>'+d+'</span>'+(extra||'')+'</a>';}
+  function item(it){var inb=EV.cartHas(it.id);
+    return '<div class="stItem'+(inb?' in':'')+'"><div><b>'+esc(it.t)+'</b><p>'+esc(it.d)+'</p></div><div class="stBuy">'+(it.noPrice?'<span class="pill">Price to be announced</span>':'<span class="stPrice">'+EV.money(it.usd)+'</span>')+
+      (it.slug?'<a class="btn sm" href="#classroom-'+esc(it.slug)+'">Open classroom</a>':'')+'<button class="btn sm'+(inb?'':' gold')+'" type="button" data-cart="'+esc(it.id)+'" aria-pressed="'+inb+'">'+(inb?'✓ In basket · Remove':'🛒 Add to basket')+'</button></div></div>';}
+  var h='<div class="in page"><div class="pageHead"><span class="eyebrow">🛍️ EduVerse Store</span><h1>Store</h1><p class="sub">Everything EduVerse offers, in one place. <b>Nothing is on sale yet:</b> EduVerse takes no payments. You can put things in your basket now, and checkout opens at launch.</p></div>'+
+    '<div class="stTiles">'+tile('#store-knovo','✦','Knovo plans','More Knovo credits: monthly, exam season, annual, or a top-up.','knovo')+
+    tile('#papers','📄','Past papers','Topical past papers, subject by subject.','')+
+    tile('#store-classrooms','🎓','Classrooms','Full courses from teachers: notes, recordings and workshops.','classrooms')+
+    '<div class="stTile soon" aria-disabled="true"><span class="ti" aria-hidden="true">📚</span><b>Library</b><span>Books and study packs.</span><em>Coming after launch</em></div>'+
+    tile('#store-basket','🛒','Your basket',n?n+' item'+(n===1?'':'s')+' · '+EV.money(EV.cartTotal()):'Nothing in it yet.','basket')+'</div>';
+  if(sec==='knovo')h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">✦ Knovo plans</h2><p class="sub">1 credit = 1 Knovo message. A Live Lesson costs 10 credits and an image 3. Prices are in US dollars. Knovo Free (20 credits every day) needs no purchase.</p><div class="stList">'+PLANS.map(item).join('')+'</div><div class="row" style="margin-top:14px"><button class="btn sm" type="button" data-plans>Compare the plans</button></div>';
+  if(sec==='classrooms')h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">🎓 Classrooms</h2><p class="sub">Full courses from teachers. Free notes and workshop days stay free inside each classroom.</p>'+(CLASS.length?'<div class="stList">'+CLASS.map(item).join('')+'</div>':'<div class="stNote">No paid courses are listed yet. They will appear here as teachers add them.</div>');
+  if(sec==='basket'){var c=EV.cart();h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">🛒 Your basket</h2>'+(c.length?'<div class="stList">'+c.map(function(x){return '<div class="stItem in"><div><b>'+esc(x.t)+'</b><p>'+esc(x.kind)+(x.d?' · '+esc(x.d):'')+'</p></div><div class="stBuy">'+(x.usd?'<span class="stPrice">'+EV.money(x.usd)+'</span>':'<span class="pill">Price to be announced</span>')+'<button class="btn sm" type="button" data-cart="'+esc(x.id)+'">Remove</button></div></div>';}).join('')+'</div>'+
+      '<div class="stTotal"><span>Total for '+c.length+' item'+(c.length===1?'':'s')+'</span><b id="stSum">'+EV.money(EV.cartTotal())+'</b><button class="btn gold" type="button" id="stPay" disabled aria-disabled="true">Checkout opens at launch</button></div>'
+      :'<div class="stNote">Your basket is empty. Open <a href="#store-knovo">Knovo plans</a> or <a href="#store-classrooms">Classrooms</a> and press "Add to basket".</div>')+
+      '<div class="stNote">No payment is taken and nothing is reserved. Your basket is saved on this device so it is ready when checkout opens.</div>';}
+  if(!sec)h+='<div class="stNote">Pick a tile above. Past papers are sold paper by paper and are not on sale yet; your teacher or EduVerse can also open one for you.</div>';
+  h+='</div>';el.innerHTML=h;EV.paintCart();
+  el.firstChild.addEventListener('click',function(e){var b=e.target.closest('[data-cart]');if(!b)return;var id=b.dataset.cart,it=PLANS.concat(CLASS).filter(function(x){return x.id===id;})[0]||EV.cart().filter(function(x){return x.id===id;})[0];if(!it)return;
+    var was=EV.cartHas(id),now=EV.cartToggle(it)!==false&&EV.cartHas(id);if(was!==now)EV.toast(now?'🛒 Added to your basket':'Removed from your basket');var y=window.scrollY;EV.render();window.scrollTo(0,y);});
+};
 V.ranks=function(el){
   var X=EVLive.XP,mode=EV.rankMode||'all',authed=!!ST.profile&&EVLive.hasSession();
   if(authed&&X.status==='guest')X.status='idle';
