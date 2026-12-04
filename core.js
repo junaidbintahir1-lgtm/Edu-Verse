@@ -133,15 +133,15 @@ EV.badges=function(){
 /* ---- The achievement wheel. One spin for each complete set of achievements. The server picks the prize;
         the wheel only shows it. Prizes are extra Knovo credits that last one month. ---- */
 EV.WHEEL_SET='set-1';
-EV.WHEEL=[300,500,300,1000,300,500,300,300]; /* what is drawn on the wheel, clockwise from the top */
+EV.WHEEL=[50,100,50,250,50,100,50,50]; /* what is drawn on the wheel, clockwise from the top */
 EV.wheelCard=function(){
   var b=EV.badges(),got=b.filter(function(x){return x.ok;}).length,all=got===b.length,win=(ST.spins||{})[EV.WHEEL_SET],n=function(x){return Number(x).toLocaleString('en-US');};
-  var disc='<div class="whWrap" aria-hidden="true"><span class="whPin"></span><div class="whDisc" id="whDisc"'+(win?' style="transform:rotate('+EV.wheelAngle(win.prize,0)+'deg)"':'')+'>'+EV.WHEEL.map(function(p,i){return '<span class="whLab'+(p===1000?' top':'')+'" style="--a:'+(i*45+22.5)+'deg">'+n(p)+'</span>';}).join('')+'<i class="whHub">🎡</i></div></div>';
+  var disc='<div class="whWrap" aria-hidden="true"><span class="whPin"></span><div class="whDisc" id="whDisc"'+(win?' style="transform:rotate('+EV.wheelAngle(win.prize,0)+'deg)"':'')+'>'+EV.WHEEL.map(function(p,i){return '<span class="whLab'+(p===250?' top':'')+'" style="--a:'+(i*45+22.5)+'deg">'+n(p)+'</span>';}).join('')+'<i class="whHub">🎡</i></div></div>';
   var h='<div class="card stack whCard'+(all&&!win?' ready':'')+'" id="wheelCard"><div class="hd"><h3 style="font-size:1.3rem">🎡 Achievement wheel</h3><span class="pill'+(win||all?' gold':'')+'">'+(win?'Prize won':all?'1 spin ready':got+' / '+b.length+' achievements')+'</span></div><div class="whGrid">'+disc+'<div class="stack whSide">';
   if(win)h+='<p class="whWon">You won <b>'+n(win.prize)+' earned credits</b> 🎉</p><p class="small muted" style="margin:0">They sit in your <b>extra credits</b> for Knovo. Knovo uses your daily credits first and these after, so they are never wasted.'+(win.expires?' They disappear on <b>'+esc(new Date(win.expires).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+'</b>.':'')+'</p>';
   else if(all)h+='<p style="margin:0">You have earned <b>every achievement</b>. Spin once for extra Knovo credits.</p><button class="btn gold" type="button" id="whSpin">🎡 Spin the wheel</button><p class="small" id="whMsg" role="status" style="margin:0"></p>';
   else h+='<p style="margin:0">Earn <b>all '+b.length+' achievements</b> to unlock one spin.</p><div class="bar"><i style="width:'+Math.round(100*got/b.length)+'%"></i></div>';
-  h+='<ul class="whPrizes"><li><b>300</b> credits <span>most spins</span></li><li><b>500</b> credits <span>about 1 in 4</span></li><li><b>1,000</b> credits <span>rare</span></li></ul>'+
+  h+='<ul class="whPrizes"><li><b>50</b> credits <span>most spins</span></li><li><b>100</b> credits <span>about 1 in 4</span></li><li><b>250</b> credits <span>rare</span></li></ul>'+
     '<p class="small muted" style="margin:0">Prize credits are <b>earned credits</b>: they are extra, on top of your daily Knovo credits, and they last <b>one month</b>. Daily credits still do not carry over to the next day. <b>When new achievements are added, more spins will be granted.</b></p></div></div></div>';
   return h;
 };
