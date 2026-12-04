@@ -398,11 +398,13 @@ EV.go=function(h){if(location.hash==='#'+h)EV.render();else location.hash=h;};
 window.addEventListener('hashchange',function(){var q=location.hash==='#qualifications';EV.render();if(!q)window.scrollTo(0,0);});
 /* Gifts arrive by themselves: when the owner gives this account a paper or a plan, the student does not have to sign out.
    The site asks the server again when they open Papers or a subject, and when they come back to the tab (at most every 10 seconds). */
-/* The owner can reset a streak; it is applied once on each device, when the site opens and when the student comes back to the tab. */
+/* The owner can reset a streak or give one; it is applied once on each device, when the site opens and when the student comes back to the tab. */
 EV.streakReset=function(){if(!LV.hasSession())return;
-  LV.myStreakReset().then(function(at){if(!at||ST.streak.resetSeen===at)return;
-    ST.streak.count=0;ST.streak.best=0;ST.streak.days=[];ST.streak.last=today();ST.streak.resetSeen=at;delete ST.streak.miss;EV.save();
-    EV.toast('🔄 Your streak was reset by EduVerse. A new one starts tomorrow.');if(/^(home|dashboard)$/.test(EV.route.name))EV.render();}).catch(function(){});
+  LV.myStreakOrder().then(function(o){if(!o||ST.streak.resetSeen===o.at)return;var n=o.days;
+    if(n>0){ST.streak.count=n;ST.streak.best=Math.max(ST.streak.best||0,n);if(ST.streak.days.indexOf(today())<0)ST.streak.days.push(today());}
+    else{ST.streak.count=0;ST.streak.days=[];} /* a reset keeps the best streak */
+    ST.streak.last=today();ST.streak.resetSeen=o.at;delete ST.streak.miss;var sp=$('#streakPop');if(sp)sp.remove();EV.save();
+    EV.toast(n>0?'🎁 EduVerse gave you a '+n+'-day streak! Keep it going.':'🔄 Your streak was reset by EduVerse. A new one starts tomorrow.');if(/^(home|dashboard)$/.test(EV.route.name))EV.render();}).catch(function(){});
 };
 var giftAt=0;
 EV.freshGifts=function(force){
