@@ -73,17 +73,39 @@ EV.paintXP=function(){var n=$('#xpNum'),x=EV.shownXP();if(n)n.textContent=x+' XP
 EV.STREAK_MISS=["🥺 Your {n}-day streak slipped away… but it left a note: \"come back, I miss you\".","🌱 Streaks are like plants. This one got thirsty. Water it today!","🐢 Slow and steady still wins. Day 1 starts right now.","🫶 No guilt here. Rest counts too. Ready for round two?","🔥 The flame went out, but you still have the matches. Light it again!","🐣 Fresh start hatched! A brand-new streak is waiting for you.","😴 Your streak took a little nap. Wake it up with one question.","🚀 Even rockets refuel. Countdown restarted: 3… 2… 1…","🧸 Your books missed you. They saved your seat.","🌈 Bad days end. Streaks restart. You've got this.","🍪 One question today and the streak cookie is yours again.","🐱 Knovo looked for you yesterday. Knovo is very happy you're back.","⭐ Stars skip a night behind the clouds too. Shine again today.","🎮 Game over? No. Press START to continue.","🌙 You missed a day, not your goal. Keep going.","🦋 Every comeback starts with one small flap. Try one flashcard.","🧩 One piece went missing. Put today's piece in and keep building.","☕ Break time is over, champion. Let's get back to it.","🐧 Penguins slip on ice and keep waddling. Waddle on!","💛 {n} days was amazing. Let's beat it this time.","🏃 You paused the race, you didn't quit it. On your marks…","🌻 Sunflowers turn back to the sun every morning. So can you.","🧠 Your brain kept everything you learned. Only the counter reset.","🎈 Oops, the streak balloon floated off. Let's blow up a new one.","🐼 Even pandas take lazy days. Today is a bamboo-and-books day.","📚 Missed one day? The A* is still on the table.","🛠️ Streak broken? Good news: you are the repair team.","🌊 Waves go out and come back in. Welcome back.","🍀 Lucky you: today is a perfect day to start again.","🦁 Champions miss days too. They just don't miss two.","🎯 You missed yesterday. Hit today.","🐝 The hive got quiet without you. Buzz back in!","🍫 Sweet news: a new streak starts with just one question.","🚲 You wobbled, you didn't fall. Keep pedalling.","🌟 Your record was {n} days. Records are made to be broken.","🧃 Juice break finished. Back to being brilliant.","🐶 Wag wag! Someone is back! Let's fetch that streak.","⏰ Yesterday is gone, today is yours.","🎒 Bag packed, pencils ready. Day 1, take two.","🦉 A wise owl once said: start again, hoot hoot.","🍕 Nobody stays cross with you for long. Not even your streak.","🏔️ Climbers rest at base camp. Time to climb again.","💪 One missed day doesn't undo {n} days of hard work.","🎵 The music paused. Press play.","🌤️ Little clouds pass. Here comes your sunny study day.","🧁 Fresh day, fresh streak, fresh start. Yum.","🐠 Just keep swimming, just keep studying.","✨ Plot twist: the comeback is always better than the streak."];
 /* today's kind message after a missed day, or '' */
 EV.streakMiss=function(){var m=ST.streak&&ST.streak.miss;return m&&m.d===today()?m.m:'';};
+EV.bestStreak=function(){return Math.max((ST.streak&&ST.streak.best)||0,(ST.streak&&ST.streak.count)||0);};
+/* The "your streak ended" card: shown once, on the day the student comes back. */
+EV.streakPop=function(){
+  var m=ST.streak&&ST.streak.miss;if(!m||m.d!==today()||!m.pop||$('#streakPop'))return;
+  delete m.pop;EV.save();
+  var em=(m.m.match(/^\S+/)||['🔥'])[0],text=m.m.replace(/^\S+\s*/,''),was=m.was||1,best=EV.bestStreak(),prev=document.activeElement;
+  var w=document.createElement('div');w.id='streakPop';w.className='spWrap';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','spTitle');
+  w.innerHTML='<div class="spCard"><div class="spFlame" aria-hidden="true"><span class="spOld">🔥</span><span class="spNew">'+esc(em)+'</span></div>'+
+    '<small class="spEye">Streak ended</small><h2 id="spTitle">Your '+was+'-day streak has ended</h2><p class="spMsg">'+esc(text)+'</p>'+
+    '<div class="spStats"><div><b>'+was+'</b><span>day'+(was===1?'':'s')+' you just had</span></div><div><b>'+best+'</b><span>your best ever</span></div><div><b>1</b><span>new streak, day one</span></div></div>'+
+    '<button class="btn gold" type="button" id="spGo">🔥 Start my new streak</button><button class="spSkip" type="button" id="spSkip">Close</button></div>';
+  document.body.appendChild(w);
+  function close(){document.removeEventListener('keydown',key);w.remove();if(prev&&prev.focus)try{prev.focus();}catch(e){}}
+  function key(e){if(e.key==='Escape')close();if(e.key==='Tab'){var f=[$('#spGo'),$('#spSkip')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus();}}
+  document.addEventListener('keydown',key);
+  $('#spGo').addEventListener('click',function(){close();EV.toast('🔥 Day 1. One question today keeps it alive.');});
+  $('#spSkip').addEventListener('click',close);w.addEventListener('click',function(e){if(e.target===w)close();});
+  setTimeout(function(){var g=$('#spGo');if(g)g.focus();},60);
+};
 function touchStreak(){
   var t=today();if(ST.streak.last===t)return;
   if(ST.streak.last&&dayDiff(ST.streak.last,t)===1)ST.streak.count++;
   else{ /* a missed day: pick one kind message at random and keep it for today */
-    if(ST.streak.last&&dayDiff(ST.streak.last,t)>1){var M=EV.STREAK_MISS,was=ST.streak.count||1;ST.streak.miss={d:t,m:M[Math.floor(Math.random()*M.length)].replace('{n}',was),fresh:1};}
+    if(ST.streak.last&&dayDiff(ST.streak.last,t)>1){var M=EV.STREAK_MISS,was=ST.streak.count||1;ST.streak.best=Math.max(ST.streak.best||0,was);ST.streak.comebacks=(ST.streak.comebacks||0)+1;
+      ST.streak.miss={d:t,m:M[Math.floor(Math.random()*M.length)].replace('{n}',was),was:was,pop:1};}
     ST.streak.count=1;}
+  ST.streak.best=Math.max(ST.streak.best||0,ST.streak.count);
+  var hr=new Date().getHours();ST.flags=ST.flags||{};if(hr>=22||hr<4)ST.flags.night=1;if(hr>=4&&hr<7)ST.flags.early=1;
   ST.streak.last=t;ST.streak.days.push(t);if(ST.streak.days.length>60)ST.streak.days=ST.streak.days.slice(-60);
   EV.save(); /* streaks are tracked for motivation; visiting alone earns no XP */
 }
 EV.badges=function(){
-  var b=[],sN=ST.streak.count||0;
+  var b=[],sN=EV.bestStreak(),F=ST.flags||{},okN=ST.attempts.filter(function(a){return a.ok;}).length,asked=(ST.chats||[]).reduce(function(n,c){return n+(c.turns||[]).filter(function(t){return t.role==='user'||t.r==='u'||t.who==='u';}).length;},0);
   function add(ok,ic,t,d){b.push({ok:ok,ic:ic,t:t,d:d});}
   add(ST.topicsDone.length>=1,'🎯','First Steps','Complete your first topic');
   add(ST.topicsDone.length>=10,'📚','Bookworm','Complete 10 topics');
@@ -96,7 +118,52 @@ EV.badges=function(){
   add(ST.cardsSeen.length>=25,'🃏','Card Shark','Review 25 flashcards');
   add(ST.mocks.length>=1,'⏱','Exam Ready','Sit a timed mock exam');
   add(!!ST.lastTest,'📝','Tested','Finish a full-syllabus test');
+  add(okN>=25,'🎯','Sharpshooter','Get 25 answers right');
+  add(ST.attempts.length>=200,'💯','Double Century','Attempt 200 questions');
+  add(sN>=30,'🗓️','Month Strong','Reach a 30-day streak');
+  add((ST.streak.comebacks||0)>=1,'🦋','Comeback','Return after losing a streak');
+  add((ST.focusDone||0)>=5,'🧘','Deep Focus','Finish 5 focus sessions');
+  add(asked>=10,'🤝','Knovo\'s Friend','Ask Knovo 10 questions');
+  add((ST.recent||[]).length>=5,'🧭','Explorer','Open 5 different subjects');
+  add(ST.mocks.length>=5,'🥇','Mock Master','Sit 5 timed mocks');
+  add(!!F.night,'🌙','Night Owl','Study after 10 at night');
+  add(!!F.early,'🌅','Early Bird','Study before 7 in the morning');
   return b;
+};
+/* ---- The achievement wheel. One spin for each complete set of achievements. The server picks the prize;
+        the wheel only shows it. Prizes are extra Knovo credits that last one month. ---- */
+EV.WHEEL_SET='set-1';
+EV.WHEEL=[300,500,300,1000,300,500,300,300]; /* what is drawn on the wheel, clockwise from the top */
+EV.wheelCard=function(){
+  var b=EV.badges(),got=b.filter(function(x){return x.ok;}).length,all=got===b.length,win=(ST.spins||{})[EV.WHEEL_SET],n=function(x){return Number(x).toLocaleString('en-US');};
+  var disc='<div class="whWrap" aria-hidden="true"><span class="whPin"></span><div class="whDisc" id="whDisc"'+(win?' style="transform:rotate('+EV.wheelAngle(win.prize,0)+'deg)"':'')+'>'+EV.WHEEL.map(function(p,i){return '<span class="whLab'+(p===1000?' top':'')+'" style="--a:'+(i*45+22.5)+'deg">'+n(p)+'</span>';}).join('')+'<i class="whHub">🎡</i></div></div>';
+  var h='<div class="card stack whCard'+(all&&!win?' ready':'')+'" id="wheelCard"><div class="hd"><h3 style="font-size:1.3rem">🎡 Achievement wheel</h3><span class="pill'+(win||all?' gold':'')+'">'+(win?'Prize won':all?'1 spin ready':got+' / '+b.length+' achievements')+'</span></div><div class="whGrid">'+disc+'<div class="stack whSide">';
+  if(win)h+='<p class="whWon">You won <b>'+n(win.prize)+' earned credits</b> 🎉</p><p class="small muted" style="margin:0">They sit in your <b>extra credits</b> for Knovo. Knovo uses your daily credits first and these after, so they are never wasted.'+(win.expires?' They disappear on <b>'+esc(new Date(win.expires).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+'</b>.':'')+'</p>';
+  else if(all)h+='<p style="margin:0">You have earned <b>every achievement</b>. Spin once for extra Knovo credits.</p><button class="btn gold" type="button" id="whSpin">🎡 Spin the wheel</button><p class="small" id="whMsg" role="status" style="margin:0"></p>';
+  else h+='<p style="margin:0">Earn <b>all '+b.length+' achievements</b> to unlock one spin.</p><div class="bar"><i style="width:'+Math.round(100*got/b.length)+'%"></i></div>';
+  h+='<ul class="whPrizes"><li><b>300</b> credits <span>most spins</span></li><li><b>500</b> credits <span>about 1 in 4</span></li><li><b>1,000</b> credits <span>rare</span></li></ul>'+
+    '<p class="small muted" style="margin:0">Prize credits are <b>earned credits</b>: they are extra, on top of your daily Knovo credits, and they last <b>one month</b>. Daily credits still do not carry over to the next day. <b>When new achievements are added, more spins will be granted.</b></p></div></div></div>';
+  return h;
+};
+/* the angle that brings a slice with this prize under the pointer; `turns` whole turns are added for the spin */
+EV.wheelAngle=function(prize,turns){var idx=[];EV.WHEEL.forEach(function(p,i){if(p===prize)idx.push(i);});var i=idx.length?idx[Math.floor(Math.random()*idx.length)]:0;return 360*(turns||0)+(360-(i*45+22.5));};
+EV.wheelWire=function(box){
+  function paint(){var old=$('#wheelCard');if(!old)return;var t=document.createElement('div');t.innerHTML=EV.wheelCard();old.parentNode.replaceChild(t.firstChild,old);wire();}
+  function keep(w){ST.spins=ST.spins||{};ST.spins[EV.WHEEL_SET]={prize:Number(w.prize)||0,expires:w.expires||null};EV.save();}
+  function wire(){var go=$('#whSpin');if(!go)return;go.addEventListener('click',function(){var m=$('#whMsg');
+    if(!LV.hasSession()){m.style.color='var(--warn)';m.textContent='Sign in first, so your prize can be saved to your account.';return;}
+    go.disabled=true;m.style.color='var(--dim)';m.textContent='Spinning…';
+    LV.spin(EV.WHEEL_SET).then(function(r){if(!r||!r.prize)throw new Error('The wheel did not answer. Please try again.');
+      var d=$('#whDisc'),still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,ms=still?0:4200;
+      if(d){d.style.transition=still?'none':'transform 4.2s cubic-bezier(.12,.72,.1,1)';d.style.transform='rotate('+EV.wheelAngle(Number(r.prize),6)+'deg)';}
+      setTimeout(function(){keep(r);EV.toast('🎉 You won '+Number(r.prize).toLocaleString('en-US')+' earned credits!');if(LV.loadCredits)try{var q=LV.loadCredits();if(q&&q.catch)q.catch(function(){});}catch(e){}paint();},ms+350);
+    }).catch(function(x){var miss=x.status===404||x.code==='PGRST202'||/could not find|schema cache/i.test(x.message||'');
+      if(/already used/i.test(x.message||'')){LV.mySpins().then(function(s){var w=((s&&s.wins)||[]).filter(function(y){return y.key===EV.WHEEL_SET;})[0];if(w){keep(w);paint();}}).catch(function(){});}
+      m.style.color='var(--warn)';m.textContent=miss?'The wheel is not open yet. Please try again soon.':(x.message||'Could not spin. Please try again.');go.disabled=false;});});}
+  wire();
+  /* what the server remembers wins over this device */
+  if(LV.hasSession()&&!EV.wheelAsked){EV.wheelAsked=1;LV.mySpins().then(function(s){var w=((s&&s.wins)||[]).filter(function(y){return y.key===EV.WHEEL_SET;})[0],had=(ST.spins||{})[EV.WHEEL_SET];
+    if(w&&(!had||had.prize!==Number(w.prize))){keep(w);paint();}}).catch(function(){}).then(function(){setTimeout(function(){EV.wheelAsked=0;},15000);});}
 };
 EV.grade=function(p){return p>=85?'A*':p>=75?'A':p>=65?'B':p>=55?'C':p>=45?'D':p>=35?'E':'U';};
 
@@ -281,7 +348,8 @@ EV.attachPapers=function(o){var pn=(window.EV_PAPER_NOTES||{})[o.ref];if(!pn||!p
 EV.bigNotes=function(o){return (window.EV_NOTES2||{})[o.ref]||null;};
 EV.bigPending=function(o){return !!(EV.bigNotes(o)&&!o.bigDone);};
 EV.loadBig=function(o){if(o.bigP)return o.bigP;var files=(EV.bigNotes(o)||{}).files||[];
-  o.bigP=files.reduce(function(p,f){return p.then(function(){return new Promise(function(ok,no){var sc=document.createElement('script');sc.src='data/notes2/'+f;sc.onload=ok;sc.onerror=function(){no(new Error('notes file'));};document.head.appendChild(sc);});});},Promise.resolve())
+  /* the part files are fetched together (each one says which part it is, so the order they arrive in does not matter) */
+  o.bigP=Promise.all(files.map(function(f){return new Promise(function(ok,no){var sc=document.createElement('script');sc.src='data/notes2/'+f;sc.async=true;sc.onload=ok;sc.onerror=function(){no(new Error('notes file'));};document.head.appendChild(sc);});}))
     .then(function(){EV.attachPapers(o);o.big=true;o.bigDone=true;}).catch(function(){o.bigDone=true;o.bigFailed=true;});
   return o.bigP;};
 EV.workshopsSoon=function(){return (EV.SUBJ||[]).map(function(o){var w=EV.workshopOf(o);return w&&(w.days<=7||EV.wsBell(o.ref))?{o:o,w:w}:null;}).filter(Boolean);};
@@ -330,6 +398,12 @@ EV.go=function(h){if(location.hash==='#'+h)EV.render();else location.hash=h;};
 window.addEventListener('hashchange',function(){var q=location.hash==='#qualifications';EV.render();if(!q)window.scrollTo(0,0);});
 /* Gifts arrive by themselves: when the owner gives this account a paper or a plan, the student does not have to sign out.
    The site asks the server again when they open Papers or a subject, and when they come back to the tab (at most every 10 seconds). */
+/* The owner can reset a streak; it is applied once on each device, when the site opens and when the student comes back to the tab. */
+EV.streakReset=function(){if(!LV.hasSession())return;
+  LV.myStreakReset().then(function(at){if(!at||ST.streak.resetSeen===at)return;
+    ST.streak.count=0;ST.streak.best=0;ST.streak.days=[];ST.streak.last=today();ST.streak.resetSeen=at;delete ST.streak.miss;EV.save();
+    EV.toast('🔄 Your streak was reset by EduVerse. A new one starts tomorrow.');if(/^(home|dashboard)$/.test(EV.route.name))EV.render();}).catch(function(){});
+};
 var giftAt=0;
 EV.freshGifts=function(force){
   if(!EV.ready||!ST.profile||!LV.hasSession())return;var now=Date.now();if(!force&&now-giftAt<10000)return;giftAt=now;
@@ -338,6 +412,7 @@ EV.freshGifts=function(force){
     if((p||[]).length>JSON.parse(before).length)EV.toast('🎁 A paper has been opened for you. It is in Papers and in the PDF library.');
     if(/^(papers|paperSubj|subject)$/.test(EV.route.name))EV.render();}).catch(function(){});
   LV.loadPlan().then(function(p){EV.paintProfile();if(p&&p.gained){if(!LV.isOwner())EV.toast('🎁 You have been given a plan!');EV.render();}}).catch(function(){});
+  EV.streakReset();
   var pb=JSON.stringify(LV.partnerSubjects?LV.partnerSubjects():[]);
   LV.loadPartner().then(function(q){if(JSON.stringify(q||[])===pb)return;if(EV.paintDrawer)EV.paintDrawer();if((q||[]).length)EV.toast('🤝 You are now a partner. Open the ☰ menu → Partner area.');if(EV.route.name==='partner')EV.render();}).catch(function(){});
 };
@@ -484,7 +559,7 @@ EV.fmtDay=function(d){return d?new Date(d).toLocaleDateString(undefined,{day:'nu
 EV.creditLine=function(a){a=a||EV.allowance();if(a.unlimited)return 'Unlimited (owner)';var n=function(x){return Number(x).toLocaleString('en-US');},t='';
   if(a.paid){t=(a.left==null?n(a.poolSize):n(a.left)+' / '+n(a.poolSize))+(a.type==='season'?' credits on your pass'+(a.poolResetsAt?', until '+EV.fmtDay(a.poolResetsAt):''):' credits this month'+(a.poolResetsAt?', refills on '+EV.fmtDay(a.poolResetsAt):''));}
   else t=(a.left==null?a.daily+' credits a day':a.left+' / '+a.daily+' credits today');
-  return t+(a.topupLeft?' + '+n(a.topupLeft)+' top-up credits':'');};
+  return t+(a.topupLeft?' + '+n(a.topupLeft)+' extra credits':'');};
 
 /* Safe Markdown → HTML for AI answers */
 EV.md=function(src){
@@ -683,6 +758,7 @@ EV.boot=function(){
     /* confirm the session with Supabase (renewing it if needed), then check owner / Pro */
     LV.getSession().then(function(sess){
       if(!sess){if(ST.profile){ST.profile=null;EV.paintProfile();EV.render();}return;}
+      EV.streakReset();
       LV.checkOwner().then(function(){EV.paintProfile();if(/^(subject|knovo|papers|paperSubj|admin)$/.test(EV.route.name))EV.render();EV.refreshPlan();});
       /* a suspended account is signed out wherever it is still open */
       LV.accountState().then(function(st){if(st&&st.banned){EV.banMsg=LV.banText(st.reason);LV.signOut();ST.profile=null;EV.save();EV.paintProfile();EV.render();}});

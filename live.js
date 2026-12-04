@@ -344,6 +344,10 @@ L.adminMarkDelivered=function(id,done){return setupAware(rpc("eduverse_admin_mar
 L.adminGiftPro=function(email,days){return setupAware(rpc("eduverse_admin_gift_pro",{p_email:email,p_days:days||0}));};
 /* plan: "monthly" | "season" | "annual"; days 0 = the plan's usual length (30 / 120 / 365) */
 L.adminGiftPlan=function(email,plan,days){return setupAware(rpc("eduverse_admin_gift_plan",{p_email:email,p_plan:plan,p_days:days||0}));};
+/* achievement wheel (the server picks the prize) and a streak reset ordered by the owner */
+L.mySpins=function(){return rpc("eduverse_my_spins",{}).then(one);};
+L.spin=function(key){return rpc("eduverse_spin",{p_set:key}).then(one);};
+L.myStreakReset=function(){return rpc("eduverse_my_streak_reset",{}).then(function(r){r=Array.isArray(r)?r[0]:r;return r&&typeof r==="object"?(r.eduverse_my_streak_reset||null):(r||null);});};
 L.adminGiftTopup=function(email){return setupAware(rpc("eduverse_admin_gift_topup",{p_email:email,p_credits:300}));};
 L.adminGiftWinner=function(rewardId,days){return setupAware(rpc("eduverse_admin_gift_pro_to_winner",{p_reward_id:rewardId,p_days:days||0}));};
 L.adminRemovePro=function(userId){return setupAware(rpc("eduverse_admin_remove_pro",{p_user_id:userId}));};

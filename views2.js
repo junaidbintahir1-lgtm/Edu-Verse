@@ -11,17 +11,19 @@ function lockPage(el,title,text,preview){
 
 /* =================== DASHBOARD =================== */
 V.dashboard=function(el){
+  setTimeout(function(){EV.streakPop();},80); /* the "streak ended" card, once, on the day a student comes back */
   var lp=EV.levelProgress(EV.shownXP()),b=EV.badges(),earned=b.filter(function(x){return x.ok}).length;
   var tq=ST.today.d===EV.today()?ST.today.q:0,open=ST.mistakes.filter(function(m){return !m.resolved}).length;
   var STARTERS=['olevel/phys5054','olevel/chem5070','olevel/math4024','olevel/bio5090','alevel/m9709','olevel/eng1123'].map(function(r){return EV.BYREF[r]}).filter(Boolean);
   var h='<div class="in page"><div class="pageHead"><span class="eyebrow">My study dashboard'+(ST.profile?' · '+esc(ST.profile.name):'')+'</span><h1>Your progress</h1><p class="sub">Streaks, XP, mistakes and a quick way back into every subject. Everything here comes from what you actually do.</p></div>';
   h+='<div class="dashTop">'+
-    '<div class="cell"><span class="eyebrow">Daily streak</span><div class="big">🔥 '+ST.streak.count+'<small> day'+(ST.streak.count===1?'':'s')+'</small></div></div>'+
+    '<div class="cell"><span class="eyebrow">Daily streak</span><div class="big">🔥 '+ST.streak.count+'<small> day'+(ST.streak.count===1?'':'s')+'</small></div><span class="small muted" id="dashBest">🏅 Best streak: <b>'+EV.bestStreak()+' day'+(EV.bestStreak()===1?'':'s')+'</b></span></div>'+
     '<div class="cell"><span class="eyebrow">Today</span><div class="big">'+tq+'<small> / '+ST.goal+'</small></div><label class="field" for="goal">Daily goal<select id="goal">'+[5,10,15,20,30].map(function(g){return '<option value="'+g+'"'+(g===ST.goal?' selected':'')+'>'+g+' questions</option>';}).join('')+'</select></label></div>'+
     '<div class="cell"><span class="eyebrow">Questions attempted</span><div class="big">'+ST.attempts.length+'</div><span class="small muted">across all subjects</span></div>'+
     '<a class="cell" href="#mistakes" style="text-decoration:none"><span class="eyebrow">Mistakes to review</span><div class="big" style="color:'+(open?'var(--bad)':'inherit')+'">'+open+'</div><span class="small muted">in your notebook →</span></a></div>';
   h+='<section class="sect" style="padding-top:28px"><div class="card stack"><div class="hd"><h3 style="font-size:1.3rem">⭐ Level '+lp.l+' · '+EV.shownXP()+' XP</h3><span class="pill gold">'+earned+' / '+b.length+' badges</span></div><div class="bar"><i style="width:'+lp.pct+'%"></i></div><p class="small muted">'+lp.pct+'% of the way to Level '+(lp.l+1)+' · XP comes from correct answers (+15 each, once per question), mastering a Maths topic (+50) and serious timed mocks (+100)</p>'+
     '<div class="badges">'+b.map(function(x){return '<div class="badge'+(x.ok?' on':'')+'"><span class="e">'+x.ic+'</span><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div>';}).join('')+'</div><div class="row"><a class="btn sm" href="#ranks">🏆 Open XP leaderboard</a></div></div></section>';
+  h+='<section class="sect" style="padding-top:18px">'+EV.wheelCard()+'</section>';
   var bySub={};ST.attempts.forEach(function(a){var s=bySub[a.ref]=bySub[a.ref]||{n:0,ok:0};s.n++;if(a.ok)s.ok++;});
   var refs=Object.keys(bySub).filter(function(r){return EV.BYREF[r]}).sort(function(a,b){return bySub[b].n-bySub[a].n});
   var read='<div class="card stack"><div class="hd"><h3>Readiness by subject</h3><span class="pill">From your attempts</span></div>';
@@ -38,7 +40,7 @@ V.dashboard=function(el){
   h+='<section class="sect" style="padding-top:28px"><div class="dataCard"><div class="ico">💾</div><div class="stack"><div><h3 style="font-size:1.15rem">Your study progress</h3><p class="small muted" style="margin-top:4px">Your streak, topics, mistakes and XP are shared with the EduVerse site on this device'+(ST.profile?', and your XP syncs to your account for genuine rankings.':'. Sign in to sync your XP to your account.')+'</p></div>'+
     '<div class="dataChips"><span><b>'+EV.shownXP()+'</b>XP</span><span><b>'+ST.attempts.length+'</b>attempts</span><span><b>'+ST.mistakes.length+'</b>mistakes</span><span><b>'+ST.topicsDone.length+'</b>topics learned</span><span><b>'+ST.chats.length+'</b>Knovo chats</span><span><b>'+ST.mocks.length+'</b>mocks</span></div>'+
     '<div class="row" id="resetRow"><button class="btn sm" type="button" id="resetA">Clear saved Knovo chats</button></div></div></div></section></div>';
-  el.innerHTML=h;
+  el.innerHTML=h;EV.wheelWire();
   $('#goal').addEventListener('change',function(){ST.goal=+this.value;EV.save();EV.toast('Daily goal set to '+ST.goal);EV.render();});
   $('#resetA').addEventListener('click',function(){$('#resetRow').innerHTML='<span class="small">This deletes your saved Knovo chats on this device. Your study progress and XP are kept.</span><button class="btn sm bad" type="button" id="resetY">Yes, clear chats</button><button class="btn sm" type="button" id="resetN">Cancel</button>';$('#resetY').addEventListener('click',function(){ST.chats=[];ST.chatCur='';EV.save();EV.toast('Knovo chats cleared');EV.render();});$('#resetN').addEventListener('click',function(){EV.render()});});
 };
@@ -324,7 +326,7 @@ V.knovo=function(el){
       a.blockedFor&&!a.topupLeft?'<div><span>Credits today</span><b style="color:var(--warn)">Refill in '+esc(EVLive.fmtWait(a.blockedFor))+'</b></div>':
       '<div><span>Credits today</span><b>'+(a.left==null?a.daily+' a day':a.left+' / '+a.daily)+'</b></div>';
     $('#kAllow').innerHTML='<div><span>Plan</span><b>'+esc(EV.planLabel())+'</b></div>'+bal+
-      (a.topupLeft?'<div><span>Top-up credits</span><b>+ '+n(a.topupLeft)+'</b></div>':'')+
+      (a.topupLeft?'<div><span>Extra credits <small style="display:block;font-weight:400;opacity:.75">earned or gifted · used after the others</small></span><b>+ '+n(a.topupLeft)+'</b></div>':'')+
       (a.unlimited?'':'<div><span>Message</span><b>'+C.chat+' credit</b></div><div><span>Live Lesson</span><b>'+C.whiteboard+' credits</b></div><div><span>Image</span><b>'+C.image+' credits</b></div>')+
       '<p class="small muted" style="margin:0">'+(a.unlimited?'The owner account is not charged credits.':a.paid?'Your plan credits are a pool with no daily limit. Top-up credits are used after them.':'Free accounts get '+a.daily+' Knovo credits every day. EduVerse\'s server keeps count, so it is the same on every device.')+'</p>';
     var cl=$('#kCred');if(cl)cl.textContent=a.unlimited?'':(!a.paid&&a.blockedFor&&!a.topupLeft?'Credits refill in '+EVLive.fmtWait(a.blockedFor):EV.creditLine(a));}
