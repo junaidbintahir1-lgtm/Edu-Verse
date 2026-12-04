@@ -5,7 +5,7 @@
  "alevel_edx/edx_maths_yma01": [
   {
    "t": "Complete study book — detailed notes, every chapter in one PDF",
-   "d": "231 pages · 62 chapters, 146 sections · 61 diagrams · 553 worked examples · exam tips and common mistakes · unit by unit",
+   "d": "326 pages · 66 chapters, 187 sections · 91 diagrams · 652 worked examples · exam tips and common mistakes · unit by unit",
    "f": "notes/alevel/Edexcel-IAL-Mathematics-Complete-Detailed-Notes.pdf"
   },
   {

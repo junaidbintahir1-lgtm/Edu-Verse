@@ -107,8 +107,8 @@ window.EV_NOTES2 = {
    "edxmaths-8.js",
    "edxmaths-9.js"
   ],
-  "chapters": 62,
-  "sections": 146
+  "chapters": 66,
+  "sections": 187
  },
  "alevel/acc9706": {
   "files": [
