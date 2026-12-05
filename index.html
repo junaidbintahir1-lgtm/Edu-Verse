@@ -690,6 +690,56 @@ footer nav a:hover{color:var(--ivory)}
 .chapPick button{appearance:none;border:1px solid var(--rim);background:transparent;color:var(--dim);font:inherit;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;text-align:left;max-width:100%;overflow-wrap:anywhere}
 .chapPick button i{font-style:normal;color:var(--gold);font-weight:800}.chapPick button:hover{color:var(--ivory)}.chapPick button.on{background:var(--gold);border-color:var(--gold);color:#111}.chapPick button.on i{color:#111}
 .partPick button:focus-visible,.chapPick button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* achievement wheel */
+.whGrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.whWrap{position:relative;width:min(230px,62vw);aspect-ratio:1;margin:6px auto 0}
+.whDisc{position:absolute;inset:0;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(240,180,41,.12),0 14px 40px rgba(0,0,0,.5);
+  background:conic-gradient(#1a1f27 0 45deg,#2a2209 45deg 90deg,#1a1f27 90deg 135deg,#f0b429 135deg 180deg,#1a1f27 180deg 225deg,#2a2209 225deg 270deg,#1a1f27 270deg 315deg,#11151b 315deg 360deg)}
+.whLab{position:absolute;left:50%;top:0;height:50%;padding-top:9%;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--a));font-family:var(--display);font-weight:800;font-size:.84rem;line-height:1;color:var(--ivory);white-space:nowrap}
+.whLab.top{color:#111}
+.whHub{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:var(--deck);border:2px solid var(--gold);font-style:normal;font-size:1.3rem}
+.whPin{position:absolute;left:50%;top:-10px;z-index:2;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--gold);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.whCard.ready{border-color:var(--goldline)}.whWon{margin:0;font-size:1.1rem}.whWon b{color:var(--gold)}
+.whPrizes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.whPrizes li{padding:9px 6px;border-radius:12px;border:1px solid var(--rim);background:var(--deck2);text-align:center;font-size:.76rem;color:var(--dim)}
+.whPrizes b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--gold)}.whPrizes span{display:block;font-size:.68rem}
+.whSide .btn.gold{justify-self:start}
+@media(max-width:640px){.whGrid{grid-template-columns:minmax(0,1fr)}.whSide .btn.gold{justify-self:stretch}}
+/* Store */
+.cartN{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:999px;background:var(--gold);color:#111;font-size:.68rem;font-weight:800;line-height:18px;text-align:center}
+.stTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.stTile{display:grid;gap:6px;align-content:start;padding:20px;border-radius:18px;border:1px solid var(--rim);background:var(--deck);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s;min-width:0}
+a.stTile:hover{border-color:var(--goldline);transform:translateY(-2px)}a.stTile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stTile.on{border-color:var(--gold);background:var(--goldsoft)}.stTile.soon{opacity:.6}
+.stTile .ti{font-size:1.7rem;line-height:1}.stTile b{font-family:var(--display);font-size:1.1rem}.stTile span{font-size:.84rem;color:var(--dim);line-height:1.4}.stTile em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--gold)}
+.stList{display:grid;gap:12px;margin-top:14px}
+.stItem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;border:1px solid var(--rim);background:var(--deck)}
+.stItem.in{border-color:var(--goldline)}.stItem b{display:block;font-size:1rem;overflow-wrap:anywhere}.stItem p{margin:4px 0 0;font-size:.84rem;color:var(--dim);line-height:1.45}
+.stBuy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.stPrice{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--gold);white-space:nowrap}
+.stNote{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed var(--rim);font-size:.84rem;color:var(--dim)}
+.stTotal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--goldline);background:var(--goldsoft)}
+.stTotal b{font-family:var(--display);font-size:1.4rem}
+@media(max-width:560px){.stItem{grid-template-columns:minmax(0,1fr)}.stBuy{justify-content:space-between}.stTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stTile{padding:14px}}
+@media(max-width:340px){.stTiles{grid-template-columns:minmax(0,1fr)}}
+.bestStreak{margin:2px 0 8px;font-size:.8rem;color:var(--dim)}.bestStreak b{color:var(--gold)}
+.chapWait{display:flex;align-items:center;justify-content:center;gap:10px;min-height:150px;color:var(--dim);font-size:.9rem}
+.chapWait .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--rim);border-top-color:var(--gold);animation:evSpin .8s linear infinite}
+@keyframes evSpin{to{transform:rotate(360deg)}}
+/* the "streak ended" card */
+.spWrap{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);animation:spIn .25s ease}
+.spCard{width:min(430px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;justify-items:center;gap:10px;text-align:center;padding:26px 22px 20px;border-radius:24px;border:1px solid rgba(240,180,41,.45);background:radial-gradient(120% 90% at 50% 0%,rgba(240,180,41,.16),transparent 60%),var(--deck);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:spUp .35s cubic-bezier(.2,.9,.3,1.2)}
+.spFlame{position:relative;width:88px;height:88px;display:grid;place-items:center;font-size:3.4rem;line-height:1}
+.spFlame span{position:absolute}.spFlame .spOld{animation:spOut 1.1s ease forwards}.spFlame .spNew{opacity:0;animation:spNew .6s ease 1s forwards}
+.spEye{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.spCard h2{font-size:1.45rem;line-height:1.15;margin:0}.spMsg{margin:0;color:var(--ivory);font-size:.98rem;line-height:1.5;max-width:34ch}
+.spStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:6px 0 4px}
+.spStats div{padding:10px 6px;border-radius:14px;border:1px solid var(--rim);background:rgba(255,255,255,.03)}.spStats b{display:block;font-family:var(--display);font-size:1.5rem;color:var(--gold)}.spStats span{font-size:.68rem;color:var(--dim);line-height:1.25;display:block}
+.spCard .btn.gold{width:100%;justify-content:center}.spSkip{appearance:none;border:0;background:transparent;color:var(--dim);font:inherit;font-size:.82rem;padding:6px 10px;cursor:pointer;text-decoration:underline}
+.spSkip:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+@keyframes spIn{from{opacity:0}}@keyframes spUp{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes spOut{0%{transform:scale(1)}40%{transform:scale(1.15) rotate(-6deg)}100%{transform:scale(.3) translateY(-26px);opacity:0;filter:grayscale(1)}}
+@keyframes spNew{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.spWrap,.spCard,.spFlame span{animation:none}.spFlame .spOld{display:none}.spFlame .spNew{opacity:1}}
 .sky.chapSky{height:auto;max-height:440px;overflow:auto;perspective:none;background:var(--deck);padding:10px}
 .chapList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:8px}
 .chap{display:grid;gap:3px;padding:10px 12px;border-radius:12px;border:1px solid var(--rim);background:rgba(255,255,255,.02);text-decoration:none;color:var(--ivory);min-width:0}
@@ -1076,7 +1126,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
       <a href="#mistakes" data-n="mistakes">Mistakes</a>
       <a href="#knovo" data-n="knovo" class="k">Knovo</a>
       <a href="#mock" data-n="mock">Mock</a>
-      <a href="#papers" data-n="papers">Papers</a>
+      <a href="#store" data-n="store">Store<span class="cartN" id="cartN" hidden></span></a>
       <a href="#ranks" data-n="ranks">Ranks</a>
     </nav>
     <div class="tbR">
@@ -1100,7 +1150,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
       <a class="brand" href="#home"><img src="assets/eduverse-logo.png" alt=""><span>EduVerse</span></a>
     </div>
     <nav aria-label="Footer">
-      <a href="#about">About</a><a href="#qualifications">Choose qualification</a><a href="#technique">Exam technique</a><a href="#papers">Papers</a>
+      <a href="#about">About</a><a href="#qualifications">Choose qualification</a><a href="#technique">Exam technique</a><a href="#store">Store</a>
     </nav>
     <span>EduVerse is not affiliated with Cambridge International or Pearson.</span>
   </div>

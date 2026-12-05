@@ -11,17 +11,19 @@ function lockPage(el,title,text,preview){
 
 /* =================== DASHBOARD =================== */
 V.dashboard=function(el){
+  setTimeout(function(){EV.streakPop();},80); /* the "streak ended" card, once, on the day a student comes back */
   var lp=EV.levelProgress(EV.shownXP()),b=EV.badges(),earned=b.filter(function(x){return x.ok}).length;
   var tq=ST.today.d===EV.today()?ST.today.q:0,open=ST.mistakes.filter(function(m){return !m.resolved}).length;
   var STARTERS=['olevel/phys5054','olevel/chem5070','olevel/math4024','olevel/bio5090','alevel/m9709','olevel/eng1123'].map(function(r){return EV.BYREF[r]}).filter(Boolean);
   var h='<div class="in page"><div class="pageHead"><span class="eyebrow">My study dashboard'+(ST.profile?' · '+esc(ST.profile.name):'')+'</span><h1>Your progress</h1><p class="sub">Streaks, XP, mistakes and a quick way back into every subject. Everything here comes from what you actually do.</p></div>';
   h+='<div class="dashTop">'+
-    '<div class="cell"><span class="eyebrow">Daily streak</span><div class="big">🔥 '+ST.streak.count+'<small> day'+(ST.streak.count===1?'':'s')+'</small></div></div>'+
+    '<div class="cell"><span class="eyebrow">Daily streak</span><div class="big">🔥 '+ST.streak.count+'<small> day'+(ST.streak.count===1?'':'s')+'</small></div><span class="small muted" id="dashBest">🏅 Best streak: <b>'+EV.bestStreak()+' day'+(EV.bestStreak()===1?'':'s')+'</b></span></div>'+
     '<div class="cell"><span class="eyebrow">Today</span><div class="big">'+tq+'<small> / '+ST.goal+'</small></div><label class="field" for="goal">Daily goal<select id="goal">'+[5,10,15,20,30].map(function(g){return '<option value="'+g+'"'+(g===ST.goal?' selected':'')+'>'+g+' questions</option>';}).join('')+'</select></label></div>'+
     '<div class="cell"><span class="eyebrow">Questions attempted</span><div class="big">'+ST.attempts.length+'</div><span class="small muted">across all subjects</span></div>'+
     '<a class="cell" href="#mistakes" style="text-decoration:none"><span class="eyebrow">Mistakes to review</span><div class="big" style="color:'+(open?'var(--bad)':'inherit')+'">'+open+'</div><span class="small muted">in your notebook →</span></a></div>';
   h+='<section class="sect" style="padding-top:28px"><div class="card stack"><div class="hd"><h3 style="font-size:1.3rem">⭐ Level '+lp.l+' · '+EV.shownXP()+' XP</h3><span class="pill gold">'+earned+' / '+b.length+' badges</span></div><div class="bar"><i style="width:'+lp.pct+'%"></i></div><p class="small muted">'+lp.pct+'% of the way to Level '+(lp.l+1)+' · XP comes from correct answers (+15 each, once per question), mastering a Maths topic (+50) and serious timed mocks (+100)</p>'+
     '<div class="badges">'+b.map(function(x){return '<div class="badge'+(x.ok?' on':'')+'"><span class="e">'+x.ic+'</span><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div>';}).join('')+'</div><div class="row"><a class="btn sm" href="#ranks">🏆 Open XP leaderboard</a></div></div></section>';
+  h+='<section class="sect" style="padding-top:18px">'+EV.wheelCard()+'</section>';
   var bySub={};ST.attempts.forEach(function(a){var s=bySub[a.ref]=bySub[a.ref]||{n:0,ok:0};s.n++;if(a.ok)s.ok++;});
   var refs=Object.keys(bySub).filter(function(r){return EV.BYREF[r]}).sort(function(a,b){return bySub[b].n-bySub[a].n});
   var read='<div class="card stack"><div class="hd"><h3>Readiness by subject</h3><span class="pill">From your attempts</span></div>';
@@ -38,7 +40,7 @@ V.dashboard=function(el){
   h+='<section class="sect" style="padding-top:28px"><div class="dataCard"><div class="ico">💾</div><div class="stack"><div><h3 style="font-size:1.15rem">Your study progress</h3><p class="small muted" style="margin-top:4px">Your streak, topics, mistakes and XP are shared with the EduVerse site on this device'+(ST.profile?', and your XP syncs to your account for genuine rankings.':'. Sign in to sync your XP to your account.')+'</p></div>'+
     '<div class="dataChips"><span><b>'+EV.shownXP()+'</b>XP</span><span><b>'+ST.attempts.length+'</b>attempts</span><span><b>'+ST.mistakes.length+'</b>mistakes</span><span><b>'+ST.topicsDone.length+'</b>topics learned</span><span><b>'+ST.chats.length+'</b>Knovo chats</span><span><b>'+ST.mocks.length+'</b>mocks</span></div>'+
     '<div class="row" id="resetRow"><button class="btn sm" type="button" id="resetA">Clear saved Knovo chats</button></div></div></div></section></div>';
-  el.innerHTML=h;
+  el.innerHTML=h;EV.wheelWire();
   $('#goal').addEventListener('change',function(){ST.goal=+this.value;EV.save();EV.toast('Daily goal set to '+ST.goal);EV.render();});
   $('#resetA').addEventListener('click',function(){$('#resetRow').innerHTML='<span class="small">This deletes your saved Knovo chats on this device. Your study progress and XP are kept.</span><button class="btn sm bad" type="button" id="resetY">Yes, clear chats</button><button class="btn sm" type="button" id="resetN">Cancel</button>';$('#resetY').addEventListener('click',function(){ST.chats=[];ST.chatCur='';EV.save();EV.toast('Knovo chats cleared');EV.render();});$('#resetN').addEventListener('click',function(){EV.render()});});
 };
@@ -185,7 +187,7 @@ function papersLocked(el){
 V.papers=function(el){
   if(papersLocked(el))return;
   var subs=EV.SUBJ.filter(function(o){return !o.soon});
-  el.innerHTML='<div class="in page"><div class="pageHead"><span class="eyebrow">📄 Past papers</span><h1>Past papers</h1><p class="sub">Find your subject and open its topical past papers, organised topic by topic. Full mock papers are free in the <a href="#mock">Mock area</a>.</p></div>'+
+  el.innerHTML='<div class="in page"><a class="crumb" href="#store">← Store</a><div class="pageHead" style="margin-top:10px"><span class="eyebrow">📄 Past papers</span><h1>Past papers</h1><p class="sub">Find your subject and open its topical past papers, organised topic by topic. Full mock papers are free in the <a href="#mock">Mock area</a>.</p></div>'+
     '<form class="ppSearch" role="search" id="ppF"><label class="field" for="ppQ">Find a subject<input id="ppQ" type="search" autocomplete="off" placeholder="Search Mathematics, 0580, Cambridge, O Level…" value="'+esc(EV.ppQ)+'"></label><button class="btn gold" type="submit">Search</button><button class="btn" type="button" id="ppClear">Clear</button></form>'+
     '<div class="ppMeta" id="ppMeta" aria-live="polite"></div>'+
     '<div class="ppIntro"><b>⭐ Plan holders area</b><span>'+(EVLive.isPro()?'Your account can open every paper here.':'Your account has been given access to particular papers. Only those are shown as available.')+' Nothing is on sale and the site takes no payments.</span></div><div id="ppRes"></div></div>';
@@ -217,6 +219,36 @@ V.paperSubj=function(el,r){
 };
 
 /* =================== RANKS =================== */
+/* ---- Store: one place for everything EduVerse offers. Nothing can be bought: the basket only remembers choices. ---- */
+V.store=function(el,r){
+  var sec=r.sec||'',n=EV.cart().length;
+  var PLANS=[{id:'plan:monthly',t:'Knovo Plus Monthly',d:'1,500 Knovo credits a month, usable on any day. Price is per month.',usd:2.99,kind:'Knovo plan'},
+    {id:'plan:season',t:'Exam Season Pass',d:'5,000 Knovo credits in total, usable for 120 days. One-time, no automatic renewal.',usd:7.99,kind:'Knovo plan'},
+    {id:'plan:annual',t:'Knovo Plus Annual',d:'1,500 Knovo credits a month, refilled each month for 12 months. Price is per year.',usd:24.99,kind:'Knovo plan'},
+    {id:'plan:topup',t:'Top-up pack',d:'300 extra Knovo credits, valid for 12 months. Works with any plan, including Free.',usd:0.99,kind:'Knovo credits'}];
+  var CLASS=[];EV.SUBJ.forEach(function(o){var v=EV.classOf(o);if(!v)return;(v.paid||[]).forEach(function(it,i){var p=parseFloat(String(it.price||'').replace(/[^0-9.]/g,''));
+    CLASS.push({id:'class:'+o.ref+':'+i,t:it.t,d:((v.teacher&&v.teacher.name)?'With '+v.teacher.name+' · ':'')+o.s.name+' '+o.s.code+(it.d?' · '+it.d:''),usd:isNaN(p)?0:p,kind:'Classroom',slug:o.slug,noPrice:isNaN(p)});});});
+  function tile(href,ic,t,d,key,extra){return '<a class="stTile'+(sec===key&&key?' on':'')+'" href="'+href+'"><span class="ti" aria-hidden="true">'+ic+'</span><b>'+t+'</b><span>'+d+'</span>'+(extra||'')+'</a>';}
+  function item(it){var inb=EV.cartHas(it.id);
+    return '<div class="stItem'+(inb?' in':'')+'"><div><b>'+esc(it.t)+'</b><p>'+esc(it.d)+'</p></div><div class="stBuy">'+(it.noPrice?'<span class="pill">Price to be announced</span>':'<span class="stPrice">'+EV.money(it.usd)+'</span>')+
+      (it.slug?'<a class="btn sm" href="#classroom-'+esc(it.slug)+'">Open classroom</a>':'')+'<button class="btn sm'+(inb?'':' gold')+'" type="button" data-cart="'+esc(it.id)+'" aria-pressed="'+inb+'">'+(inb?'✓ In basket · Remove':'🛒 Add to basket')+'</button></div></div>';}
+  var h='<div class="in page"><div class="pageHead"><span class="eyebrow">🛍️ EduVerse Store</span><h1>Store</h1><p class="sub">Everything EduVerse offers, in one place. <b>Nothing is on sale yet:</b> EduVerse takes no payments. You can put things in your basket now, and checkout opens at launch.</p></div>'+
+    '<div class="stTiles">'+tile('#store-knovo','✦','Knovo plans','More Knovo credits: monthly, exam season, annual, or a top-up.','knovo')+
+    tile('#papers','📄','Past papers','Topical past papers, subject by subject.','')+
+    tile('#store-classrooms','🎓','Classrooms','Full courses from teachers: notes, recordings and workshops.','classrooms')+
+    '<div class="stTile soon" aria-disabled="true"><span class="ti" aria-hidden="true">📚</span><b>Library</b><span>Books and study packs.</span><em>Coming after launch</em></div>'+
+    tile('#store-basket','🛒','Your basket',n?n+' item'+(n===1?'':'s')+' · '+EV.money(EV.cartTotal()):'Nothing in it yet.','basket')+'</div>';
+  if(sec==='knovo')h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">✦ Knovo plans</h2><p class="sub">1 credit = 1 Knovo message. A Live Lesson costs 10 credits and an image 3. Prices are in US dollars. Knovo Free (20 credits every day) needs no purchase.</p><div class="stList">'+PLANS.map(item).join('')+'</div><div class="row" style="margin-top:14px"><button class="btn sm" type="button" data-plans>Compare the plans</button></div>';
+  if(sec==='classrooms')h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">🎓 Classrooms</h2><p class="sub">Full courses from teachers. Free notes and workshop days stay free inside each classroom.</p>'+(CLASS.length?'<div class="stList">'+CLASS.map(item).join('')+'</div>':'<div class="stNote">No paid courses are listed yet. They will appear here as teachers add them.</div>');
+  if(sec==='basket'){var c=EV.cart();h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">🛒 Your basket</h2>'+(c.length?'<div class="stList">'+c.map(function(x){return '<div class="stItem in"><div><b>'+esc(x.t)+'</b><p>'+esc(x.kind)+(x.d?' · '+esc(x.d):'')+'</p></div><div class="stBuy">'+(x.usd?'<span class="stPrice">'+EV.money(x.usd)+'</span>':'<span class="pill">Price to be announced</span>')+'<button class="btn sm" type="button" data-cart="'+esc(x.id)+'">Remove</button></div></div>';}).join('')+'</div>'+
+      '<div class="stTotal"><span>Total for '+c.length+' item'+(c.length===1?'':'s')+'</span><b id="stSum">'+EV.money(EV.cartTotal())+'</b><button class="btn gold" type="button" id="stPay" disabled aria-disabled="true">Checkout opens at launch</button></div>'
+      :'<div class="stNote">Your basket is empty. Open <a href="#store-knovo">Knovo plans</a> or <a href="#store-classrooms">Classrooms</a> and press "Add to basket".</div>')+
+      '<div class="stNote">No payment is taken and nothing is reserved. Your basket is saved on this device so it is ready when checkout opens.</div>';}
+  if(!sec)h+='<div class="stNote">Pick a tile above. Past papers are sold paper by paper and are not on sale yet; your teacher or EduVerse can also open one for you.</div>';
+  h+='</div>';el.innerHTML=h;EV.paintCart();
+  el.firstChild.addEventListener('click',function(e){var b=e.target.closest('[data-cart]');if(!b)return;var id=b.dataset.cart,it=PLANS.concat(CLASS).filter(function(x){return x.id===id;})[0]||EV.cart().filter(function(x){return x.id===id;})[0];if(!it)return;
+    var was=EV.cartHas(id),now=EV.cartToggle(it)!==false&&EV.cartHas(id);if(was!==now)EV.toast(now?'🛒 Added to your basket':'Removed from your basket');var y=window.scrollY;EV.render();window.scrollTo(0,y);});
+};
 V.ranks=function(el){
   var X=EVLive.XP,mode=EV.rankMode||'all',authed=!!ST.profile&&EVLive.hasSession();
   if(authed&&X.status==='guest')X.status='idle';
@@ -324,7 +356,7 @@ V.knovo=function(el){
       a.blockedFor&&!a.topupLeft?'<div><span>Credits today</span><b style="color:var(--warn)">Refill in '+esc(EVLive.fmtWait(a.blockedFor))+'</b></div>':
       '<div><span>Credits today</span><b>'+(a.left==null?a.daily+' a day':a.left+' / '+a.daily)+'</b></div>';
     $('#kAllow').innerHTML='<div><span>Plan</span><b>'+esc(EV.planLabel())+'</b></div>'+bal+
-      (a.topupLeft?'<div><span>Top-up credits</span><b>+ '+n(a.topupLeft)+'</b></div>':'')+
+      (a.topupLeft?'<div><span>Extra credits <small style="display:block;font-weight:400;opacity:.75">earned or gifted · used after the others</small></span><b>+ '+n(a.topupLeft)+'</b></div>':'')+
       (a.unlimited?'':'<div><span>Message</span><b>'+C.chat+' credit</b></div><div><span>Live Lesson</span><b>'+C.whiteboard+' credits</b></div><div><span>Image</span><b>'+C.image+' credits</b></div>')+
       '<p class="small muted" style="margin:0">'+(a.unlimited?'The owner account is not charged credits.':a.paid?'Your plan credits are a pool with no daily limit. Top-up credits are used after them.':'Free accounts get '+a.daily+' Knovo credits every day. EduVerse\'s server keeps count, so it is the same on every device.')+'</p>';
     var cl=$('#kCred');if(cl)cl.textContent=a.unlimited?'':(!a.paid&&a.blockedFor&&!a.topupLeft?'Credits refill in '+EVLive.fmtWait(a.blockedFor):EV.creditLine(a));}
