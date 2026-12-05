@@ -93,6 +93,18 @@
    "t": "Complete study book — detailed notes, every chapter in one PDF",
    "d": "165 pages · 27 chapters, 101 sections · 36 diagrams · 223 worked examples · exam tips and common mistakes · AS first, then A2",
    "f": "notes/alevel/Cambridge-9706-Accounting-Complete-Detailed-Notes.pdf"
+  },
+  {
+   "t": "Master Notes — AS and A2 course companion with 100 exam questions",
+   "d": "105 pages · 20 chapters · worked examples easy to hard · common mistakes · 100 tough exam questions with full mark schemes · clickable contents",
+   "f": "notes/alevel/Cambridge-9706-Accounting-Master-Notes.pdf"
+  }
+ ],
+ "alevel/bus9609": [
+  {
+   "t": "Complete study book — AS and A2 detailed notes in one PDF",
+   "d": "160 pages · Part A AS Level, Part B A2 Level · diagrams, advantages and disadvantages tables, worked examples, exam skills · all 489 definitions A–Z at the end · clickable contents",
+   "f": "notes/alevel/Cambridge-9609-Business-Complete-Detailed-Notes.pdf"
   }
  ],
  "alevel/eco9708": [
