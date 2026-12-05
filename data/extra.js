@@ -116,7 +116,7 @@ window.EV_CLASSROOM={
   "teacher": {"name": "Sir Sheher Yar", "line": "Business Studies 7115 / 0450 · O Level and IGCSE", "photo": "assets/teachers/sir-sheher-yar.jpg", "whatsapp": "+92 321 4151857"},
   "free": [],
   "paid": [
-   {"t": "Business Studies: complete notes", "d": "Sir Sheher Yar's notes for O Level and IGCSE Business Studies, all six sections in one book", "price": "$7",
+   {"t": "Business Studies: complete notes", "d": "Sir Sheher Yar's notes for O Level and IGCSE Business Studies, all six sections in one book", "price": "$7", "file": "paid/classroom/bus7115/Sir-Sheher-Yar-Business-Studies-Notes.pdf",
     "includes": [
      {"i": "📘", "t": "Complete notes", "d": "Sir Sheher Yar's own notes, 71 pages, in the order of the syllabus."},
      {"i": "🧭", "t": "All six sections", "d": "Business activity, people in business, marketing, operations, finance and external influences."},

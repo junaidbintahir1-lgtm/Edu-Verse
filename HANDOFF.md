@@ -278,5 +278,5 @@ season-end test with the clock set to August 2027 and the gift functions (give, 
 
 ## 5 Dec 2026: second classroom, Sir Sheher Yar (Business Studies)
 - `data/extra.js` → `EV_CLASSROOM["olevel/bus7115"]`: teacher Sir Sheher Yar (spelling taken from the cover of his notes), photo `assets/teachers/sir-sheher-yar.jpg`, WhatsApp shown, one paid item "Business Studies: complete notes" with a `$7` label. No `workshop` key, so no workshop card shows: he does not offer workshops.
-- His notes PDF (71 pages) is a paid file and is NOT in this repository. The owner holds it.
+- His notes PDF (71 pages) is a paid file and is NOT in this repository. It is in the private repository at `classroom/bus7115/Sir-Sheher-Yar-Business-Studies-Notes.pdf`. A classroom paid item can now carry `"file": "paid/…"` (a path in the private store, never a link): accounts the Papers door lets in (owner, developer, plan holders) get Open and Download buttons (`data-paid`, `EV.openPaid`); everyone else sees the lock.
 - Service worker cache `eduverse-v79`.
