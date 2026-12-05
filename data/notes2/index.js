@@ -241,22 +241,6 @@ window.EV_NOTES2 = {
   "chapters": 16,
   "sections": 55
  },
- "alevel/fm9231": {
-  "files": [
-   "fm9231-1.js",
-   "fm9231-2.js"
-  ],
-  "chapters": 16,
-  "sections": 70
- },
- "alevel/law9084": {
-  "files": [
-   "law9084-1.js",
-   "law9084-2.js"
-  ],
-  "chapters": 16,
-  "sections": 64
- },
  "alevel/ms9693": {
   "files": [
    "ms9693-1.js",
@@ -404,5 +388,25 @@ window.EV_NOTES2 = {
   ],
   "chapters": 29,
   "sections": 274
+ },
+ "alevel/law9084": {
+  "files": [
+   "law9084-1.js",
+   "law9084-2.js",
+   "law9084-3.js",
+   "law9084-4.js"
+  ],
+  "chapters": 30,
+  "sections": 211
+ },
+ "alevel/fm9231": {
+  "files": [
+   "fm9231-1.js",
+   "fm9231-2.js",
+   "fm9231-3.js",
+   "fm9231-4.js"
+  ],
+  "chapters": 26,
+  "sections": 178
  }
 };
