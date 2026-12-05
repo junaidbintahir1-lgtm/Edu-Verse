@@ -300,14 +300,19 @@ TAB.notes=function(o,b){
   if(EV.bigPending(o)){b.innerHTML='<div class="empty" id="notesLoading"><b>Opening the notes…</b><span>This subject has a full set of detailed notes. One moment.</span></div>';return;}
   var notes=EV.notesOf(o),askedI=EV.openNote,openI=EV.openNote!=null?EV.openNote:0;EV.openNote=null;
   /* Big subjects are not shown as one long list. The student picks a paper (or AS / A2), then a chapter, and sees only that chapter. */
-  var PARTS=null,selP=0,selC=0;
+  var PARTS=null,selP=0,selC=0,LEV=false,selL='AS';
   if(o.big&&o.papersN){
-    var gset={};o.papersN.forEach(function(p){gset[p.g]=1;});var manyG=Object.keys(gset).length>12,pIdx={};PARTS=[];
+    var gset={};o.papersN.forEach(function(p){gset[p.g]=1;});var manyG=Object.keys(gset).length>12||Object.keys(gset).every(function(k){return /^(AS|A2) · (\d+|Practical)$/.test(k)}),pIdx={};PARTS=[];
     o.papersN.forEach(function(p,pi){var k=manyG?String(p.g).split(' · ')[0]:p.g;if(pIdx[k]==null){pIdx[k]=PARTS.length;PARTS.push({k:k,label:k==='AS'?'AS Level':k==='A2'?'A2 Level':k,chs:[],secs:0});}PARTS[pIdx[k]].chs.push(pi);PARTS[pIdx[k]].secs+=p.count;});
     EV.notesSel=EV.notesSel||{};var sel=EV.notesSel[o.ref]||(EV.notesSel[o.ref]={p:0,c:PARTS[0].chs[0]});
     if(askedI!=null&&notes[askedI]){sel.c=notes[askedI].gi;PARTS.forEach(function(P,x){if(P.chs.indexOf(sel.c)>=0)sel.p=x;});}
     if(!PARTS[sel.p])sel.p=0;if(PARTS[sel.p].chs.indexOf(sel.c)<0)sel.c=PARTS[sel.p].chs[0];
     selP=sel.p;selC=sel.c;
+    /* AS / A2 on top: Cambridge groups say it in their name; Edexcel units are sorted here (first half of the units = AS) */
+    if(!manyG){var nU=0;PARTS.forEach(function(P){var u=/^Unit (\d)/.exec(P.k);if(u)nU=Math.max(nU,+u[1]);});
+      PARTS.forEach(function(P,x){var k=P.k,u=/^Unit (\d)/.exec(k);
+        P.lv=/^AS\b/.test(k)?'AS':/^A2\b/.test(k)?'A2':u?(+u[1]<=nU/2?'AS':'A2'):/^(P1|P2|M1|S1|D1|FP1)\b/.test(k)?'AS':/^(P3|P4|M2|M3|S2|S3|FP2|FP3)\b/.test(k)?'A2':(x?PARTS[x-1].lv:'AS');});
+      LEV=PARTS.some(function(P){return P.lv==='AS'})&&PARTS.some(function(P){return P.lv==='A2'});selL=PARTS[selP].lv;}
     if(askedI==null){for(var fi=0;fi<notes.length;fi++)if(notes[fi].gi===selC){openI=fi;break;}}
   }
   var h='<div class="hd"><div><h2 class="h2" style="margin:0;font-size:1.7rem">'+esc(o.s.name)+' notes</h2><p class="sub" style="margin-top:6px">'+(o.papersN?(o.big?'Choose a paper, then a chapter: '+notes.length+' sections in '+o.papersN.length+' chapters. Short notes give the key points; detailed notes add full explanations, diagrams, worked examples, exam tips and common mistakes, and are in the study book below as one PDF.':'Paper by paper: '+notes.length+' sections across '+o.papersN.length+' papers. Short notes give the key points; detailed notes add diagrams, worked examples and exam tips, and are also in the study books below.'):o.deep?'Expanded edition: '+notes.length+' detailed sections.':notes.length+' short-note sections covering the syllabus.')+' Mark a section as learned when you could teach it back from memory.</p></div><span class="pill ok">Free</span></div>';
@@ -323,7 +328,9 @@ TAB.notes=function(o,b){
   var mode=o.papersN?(EV.notesMode==='detailed'?'detailed':'short'):'full';
   function bodyOf(nt){if(mode!=='short')return nt.b;var m=/<ul>[\s\S]*?<\/ul>/.exec(nt.b);return m?m[0]:nt.b;}
   /* the paper buttons come first; the short / detailed switch and the notes follow */
-  if(PARTS)h+='<h3 class="pickHead">Choose a paper</h3>'+'<div class="partPick" id="partPick" role="group" aria-label="Choose a paper">'+PARTS.map(function(P,x){return '<button type="button" data-part="'+x+'" class="'+(x===selP?'on':'')+'" aria-pressed="'+(x===selP)+'"><b>'+esc(P.label)+'</b><span>'+(P.chs.length>1?P.chs.length+' chapters · ':'')+P.secs+' sections</span></button>';}).join('')+'</div>';
+  if(LEV)h+='<h3 class="pickHead">Choose your level</h3><div class="lvPick" id="lvPick" role="group" aria-label="AS or A2">'+['AS','A2'].map(function(L){var ps=PARTS.filter(function(P){return P.lv===L}),n=ps.reduce(function(a,P){return a+P.secs},0);return '<button type="button" data-lv="'+L+'" class="'+(L===selL?'on':'')+'" aria-pressed="'+(L===selL)+'">'+L+' Level<small>'+ps.length+' '+(/^Unit/.test(ps[0].k)||!/Paper/.test(ps[0].k)?'unit':'paper')+(ps.length===1?'':'s')+' · '+n+' sections</small></button>';}).join('')+'</div>';
+  var pickWord=PARTS&&!LEV&&PARTS.every(function(P){return P.k==='AS'||P.k==='A2'})?'your level':PARTS&&PARTS.some(function(P){return /Paper/.test(P.k)})?'a paper':'a unit';
+  if(PARTS)h+='<h3 class="pickHead">Choose '+pickWord+'</h3>'+'<div class="partPick" id="partPick" role="group" aria-label="Choose '+pickWord+'">'+PARTS.map(function(P,x){if(LEV&&P.lv!==selL)return '';return '<button type="button" data-part="'+x+'" class="'+(x===selP?'on':'')+'" aria-pressed="'+(x===selP)+'"><b>'+esc(LEV?P.label.replace(/^(AS|A2) · /,''):P.label)+'</b><span>'+(P.chs.length>1?P.chs.length+' chapters · ':'')+P.secs+' sections</span></button>';}).join('')+'</div>';
   if(o.papersN)h+='<div class="notesMode" role="group" aria-label="Short or detailed notes"><button type="button" data-nmode="short" class="'+(mode==='short'?'on':'')+'" aria-pressed="'+(mode==='short')+'">Short notes<small>key points only</small></button><button type="button" data-nmode="detailed" class="'+(mode==='detailed'?'on':'')+'" aria-pressed="'+(mode==='detailed')+'">Detailed notes<small>diagrams, worked examples, tips</small></button></div>';
   /* print buttons, and the subject's formula sheet as its own block */
   var hasF=!!(window.EV_FORMULAS||{})[o.ref];
@@ -364,6 +371,9 @@ TAB.notes=function(o,b){
   if(openI>0){var t=$('.note[data-n="'+openI+'"]',b);if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},60);}
   b.addEventListener('click',function(e){
     var l=e.target.closest('[data-learn]');if(l){var i=+l.dataset.learn,on=EV.completeTopic(o.ref+'#n'+i,o.ref);l.className='btn sm '+(on?'ok':'gold');l.textContent=on?'✓ Learned':'Mark as learned';l.closest('.note').classList.toggle('done',on);return;}
+    var lb=e.target.closest('[data-lv]');
+    if(lb&&PARTS){var s3=EV.notesSel[o.ref];if(PARTS[s3.p].lv!==lb.dataset.lv){for(var q=0;q<PARTS.length;q++)if(PARTS[q].lv===lb.dataset.lv){s3.p=q;s3.c=PARTS[q].chs[0];break;}
+      var kY=window.scrollY,nb3=b.cloneNode(false);b.parentNode.replaceChild(nb3,b);TAB.notes(o,nb3);window.scrollTo(0,kY);}return;}
     var pb=e.target.closest('[data-part]'),cb=e.target.closest('[data-chap]');
     if((pb||cb)&&PARTS){var s2=EV.notesSel[o.ref];if(pb){s2.p=+pb.dataset.part;s2.c=PARTS[s2.p].chs[0];}else s2.c=+cb.dataset.chap;
       var keepY=window.scrollY,nb=b.cloneNode(false);b.parentNode.replaceChild(nb,b);TAB.notes(o,nb);window.scrollTo(0,keepY);var np=nb.querySelector(pb?'#partPick':'#chapPick');if(np&&np.getBoundingClientRect().top<70)np.scrollIntoView({block:'start'});return;}
