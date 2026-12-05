@@ -233,14 +233,6 @@ window.EV_NOTES2 = {
   "chapters": 19,
   "sections": 129
  },
- "alevel/it9626": {
-  "files": [
-   "it9626-1.js",
-   "it9626-2.js"
-  ],
-  "chapters": 16,
-  "sections": 81
- },
  "alevel/geo9696": {
   "files": [
    "geo9696-1.js",
@@ -402,5 +394,15 @@ window.EV_NOTES2 = {
   ],
   "chapters": 22,
   "sections": 198
+ },
+ "alevel/it9626": {
+  "files": [
+   "it9626-1.js",
+   "it9626-2.js",
+   "it9626-3.js",
+   "it9626-4.js"
+  ],
+  "chapters": 29,
+  "sections": 274
  }
 };
