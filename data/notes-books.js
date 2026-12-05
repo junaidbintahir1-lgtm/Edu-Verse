@@ -154,6 +154,11 @@
    "t": "Complete study book — detailed notes, every chapter in one PDF",
    "d": "221 pages · 14 chapters, 120 sections · 57 diagrams · 120 worked examples · exam tips and common mistakes · AS first, then A2",
    "f": "notes/alevel/Cambridge-9093-English-Language-Complete-Detailed-Notes.pdf"
+  },
+  {
+   "t": "Writing guide and model answers — how to write every paper",
+   "d": "117 pages · method, timings and sentence templates for Papers 1 to 4 · 20+ full past-paper-style questions on original texts with complete top-band model answers and examiner-style commentary · before and after upgrades · terminology bank · clickable contents",
+   "f": "notes/alevel/Cambridge-9093-English-Language-Writing-Guide.pdf"
   }
  ],
  "alevel_edx/edx_eng_yel11": [
