@@ -233,22 +233,6 @@ window.EV_NOTES2 = {
   "chapters": 19,
   "sections": 129
  },
- "alevel/geo9696": {
-  "files": [
-   "geo9696-1.js",
-   "geo9696-2.js"
-  ],
-  "chapters": 16,
-  "sections": 55
- },
- "alevel/ms9693": {
-  "files": [
-   "ms9693-1.js",
-   "ms9693-2.js"
-  ],
-  "chapters": 16,
-  "sections": 82
- },
  "alevel/lit9695": {
   "files": [
    "lit9695-1.js",
@@ -408,5 +392,24 @@ window.EV_NOTES2 = {
   ],
   "chapters": 26,
   "sections": 178
+ },
+ "alevel/ms9693": {
+  "files": [
+   "ms9693-1.js",
+   "ms9693-2.js",
+   "ms9693-3.js",
+   "ms9693-4.js"
+  ],
+  "chapters": 25,
+  "sections": 255
+ },
+ "alevel/geo9696": {
+  "files": [
+   "geo9696-1.js",
+   "geo9696-2.js",
+   "geo9696-3.js"
+  ],
+  "chapters": 22,
+  "sections": 208
  }
 };
