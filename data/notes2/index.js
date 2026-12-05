@@ -233,63 +233,6 @@ window.EV_NOTES2 = {
   "chapters": 19,
   "sections": 129
  },
- "olevel/soc2251": {
-  "files": [
-   "soc2251-1.js",
-   "soc2251-2.js"
-  ],
-  "chapters": 15,
-  "sections": 52
- },
- "olevel/am4037": {
-  "files": [
-   "am4037-1.js",
-   "am4037-2.js",
-   "am4037-3.js"
-  ],
-  "chapters": 17,
-  "sections": 76
- },
- "alevel/soc9699": {
-  "files": [
-   "soc9699-1.js",
-   "soc9699-2.js"
-  ],
-  "chapters": 16,
-  "sections": 64
- },
- "alevel/cs9618": {
-  "files": [
-   "cs9618-1.js",
-   "cs9618-2.js"
-  ],
-  "chapters": 16,
-  "sections": 62
- },
- "olevel/com7100": {
-  "files": [
-   "com7100-1.js",
-   "com7100-2.js"
-  ],
-  "chapters": 16,
-  "sections": 84
- },
- "olevel/geo2217": {
-  "files": [
-   "geo2217-1.js",
-   "geo2217-2.js"
-  ],
-  "chapters": 16,
-  "sections": 68
- },
- "alevel/em8291": {
-  "files": [
-   "em8291-1.js",
-   "em8291-2.js"
-  ],
-  "chapters": 16,
-  "sections": 85
- },
  "alevel/it9626": {
   "files": [
    "it9626-1.js",
@@ -305,14 +248,6 @@ window.EV_NOTES2 = {
   ],
   "chapters": 16,
   "sections": 55
- },
- "alevel/lit9695": {
-  "files": [
-   "lit9695-1.js",
-   "lit9695-2.js"
-  ],
-  "chapters": 16,
-  "sections": 48
  },
  "alevel/fm9231": {
   "files": [
@@ -330,22 +265,6 @@ window.EV_NOTES2 = {
   "chapters": 16,
   "sections": 64
  },
- "olevel/em5014": {
-  "files": [
-   "em5014-1.js",
-   "em5014-2.js"
-  ],
-  "chapters": 16,
-  "sections": 72
- },
- "olevel/lit2010": {
-  "files": [
-   "lit2010-1.js",
-   "lit2010-2.js"
-  ],
-  "chapters": 16,
-  "sections": 33
- },
  "alevel/ms9693": {
   "files": [
    "ms9693-1.js",
@@ -354,20 +273,134 @@ window.EV_NOTES2 = {
   "chapters": 16,
   "sections": 82
  },
+ "alevel/lit9695": {
+  "files": [
+   "lit9695-1.js",
+   "lit9695-2.js",
+   "lit9695-3.js"
+  ],
+  "chapters": 21,
+  "sections": 188
+ },
+ "olevel/soc2251": {
+  "files": [
+   "soc2251-1.js",
+   "soc2251-2.js",
+   "soc2251-3.js"
+  ],
+  "chapters": 22,
+  "sections": 154
+ },
+ "alevel/soc9699": {
+  "files": [
+   "soc9699-1.js",
+   "soc9699-2.js",
+   "soc9699-3.js"
+  ],
+  "chapters": 22,
+  "sections": 171
+ },
+ "olevel/lit2010": {
+  "files": [
+   "lit2010-1.js",
+   "lit2010-2.js",
+   "lit2010-3.js"
+  ],
+  "chapters": 22,
+  "sections": 193
+ },
+ "olevel/ict0417": {
+  "files": [
+   "ict0417-1.js",
+   "ict0417-2.js",
+   "ict0417-3.js"
+  ],
+  "chapters": 23,
+  "sections": 195
+ },
+ "olevel/com7100": {
+  "files": [
+   "com7100-1.js",
+   "com7100-2.js",
+   "com7100-3.js",
+   "com7100-4.js"
+  ],
+  "chapters": 29,
+  "sections": 211
+ },
  "olevel/hist2158": {
   "files": [
    "hist2158-1.js",
-   "hist2158-2.js"
+   "hist2158-2.js",
+   "hist2158-3.js"
   ],
-  "chapters": 16,
-  "sections": 83
+  "chapters": 24,
+  "sections": 179
+ },
+ "olevel/cs2210": {
+  "files": [
+   "cs2210-1.js",
+   "cs2210-2.js",
+   "cs2210-3.js",
+   "cs2210-4.js"
+  ],
+  "chapters": 27,
+  "sections": 223
+ },
+ "olevel/em5014": {
+  "files": [
+   "em5014-1.js",
+   "em5014-2.js",
+   "em5014-3.js"
+  ],
+  "chapters": 22,
+  "sections": 173
+ },
+ "alevel/cs9618": {
+  "files": [
+   "cs9618-1.js",
+   "cs9618-2.js",
+   "cs9618-3.js",
+   "cs9618-4.js"
+  ],
+  "chapters": 29,
+  "sections": 222
+ },
+ "alevel/em8291": {
+  "files": [
+   "em8291-1.js",
+   "em8291-2.js",
+   "em8291-3.js",
+   "em8291-4.js"
+  ],
+  "chapters": 25,
+  "sections": 190
+ },
+ "olevel/geo2217": {
+  "files": [
+   "geo2217-1.js",
+   "geo2217-2.js",
+   "geo2217-3.js"
+  ],
+  "chapters": 22,
+  "sections": 164
+ },
+ "olevel/am4037": {
+  "files": [
+   "am4037-1.js",
+   "am4037-2.js",
+   "am4037-3.js"
+  ],
+  "chapters": 22,
+  "sections": 166
  },
  "alevel/ts9694": {
   "files": [
    "ts9694-1.js",
-   "ts9694-2.js"
+   "ts9694-2.js",
+   "ts9694-3.js"
   ],
-  "chapters": 15,
-  "sections": 55
+  "chapters": 22,
+  "sections": 198
  }
 };
