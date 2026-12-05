@@ -280,3 +280,9 @@ season-end test with the clock set to August 2027 and the gift functions (give, 
 - `data/extra.js` → `EV_CLASSROOM["olevel/bus7115"]`: teacher Sir Sheher Yar (spelling taken from the cover of his notes), photo `assets/teachers/sir-sheher-yar.jpg`, WhatsApp shown, one paid item "Business Studies: complete notes" with a `$7` label. No `workshop` key, so no workshop card shows: he does not offer workshops.
 - His notes PDF (71 pages) is a paid file and is NOT in this repository. It is in the private repository at `classroom/bus7115/Sir-Sheher-Yar-Business-Studies-Notes.pdf`. A classroom paid item can now carry `"file": "paid/…"` (a path in the private store, never a link): accounts the Papers door lets in (owner, developer, plan holders) get Open and Download buttons (`data-paid`, `EV.openPaid`); everyone else sees the lock.
 - Service worker cache `eduverse-v79`.
+
+## 5 Dec 2026: AS / A2 on top of the Notes tab (all A Level subjects)
+- `TAB.notes` in `views.js`: when a subject's parts are papers or units, a two-button level switch `#lvPick` (`[data-lv="AS"|"A2"]`, style `.lvPick`) sits above the paper/unit buttons, and `#partPick` shows only that level's parts. Cambridge groups carry AS/A2 in their name. Edexcel is sorted in code: the first half of the numbered units is AS; Maths P1, P2, M1, S1, D1 and FP1 are AS; P3, P4, M2, M3, S2, S3, FP2, FP3 are A2.
+- Subjects whose groups are only `AS · n` / `A2 · n` (now also Economics 9708) keep the two big AS Level / A2 Level buttons with chapter chips below.
+- O Level subjects are unchanged: O Level has no AS/A2.
+- Test `nd_lv.js` (688 checks). `nd_bignav.js` still assumes every unit button is on one screen and needs the same update.
