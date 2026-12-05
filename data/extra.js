@@ -111,5 +111,17 @@ window.EV_CLASSROOM={
      {"i": "📅", "t": "Workshop day", "d": "A workshop day with the date announced one week before, so you have time to plan for it.", "free": true}
     ]}
   ]
+ },
+ "olevel/bus7115": {
+  "teacher": {"name": "Sir Sheher Yar", "line": "Business Studies 7115 / 0450 · O Level and IGCSE", "photo": "assets/teachers/sir-sheher-yar.jpg", "whatsapp": "+92 321 4151857"},
+  "free": [],
+  "paid": [
+   {"t": "Business Studies: complete notes", "d": "Sir Sheher Yar's notes for O Level and IGCSE Business Studies, all six sections in one book", "price": "$7",
+    "includes": [
+     {"i": "📘", "t": "Complete notes", "d": "Sir Sheher Yar's own notes, 71 pages, in the order of the syllabus."},
+     {"i": "🧭", "t": "All six sections", "d": "Business activity, people in business, marketing, operations, finance and external influences."},
+     {"i": "📊", "t": "Tables and examples", "d": "Comparison tables, formulas and everyday examples for each topic."}
+    ]}
+  ]
  }
 };
