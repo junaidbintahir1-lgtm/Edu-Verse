@@ -23,7 +23,7 @@
   var ppc1 = function (x) { return 150 * Math.sqrt(Math.max(0, 1 - x * x / 48400)); }, ppc2 = function (x) { return 172 * Math.sqrt(Math.max(0, 1 - x * x / 67600)); };
 
   N.part('alevel/eco9708', 1, [
-    { g: "AS · Microeconomics", n: 'Basic economic ideas and resource allocation', s: [
+    { g: "AS · Papers 1 and 2: Microeconomics", n: 'Basic economic ideas and resource allocation', s: [
       { t: '1.1 Scarcity, choice and opportunity cost', b: '<ul><li><b>The economic problem:</b> wants are unlimited but resources are limited (scarce).</li><li>Scarcity forces <b>choice</b> by consumers, firms and governments.</li><li><b>Opportunity cost</b> = the next best alternative given up when a choice is made.</li><li>Every economy must answer three questions: <b>what</b> to produce, <b>how</b> to produce it, and <b>for whom</b>.</li><li>A <b>free good</b> has no opportunity cost; an <b>economic good</b> is scarce and has one.</li></ul>' +
         '<h4>Why scarcity is the starting point</h4><p>Economics exists because people want more goods and services than can be made with the resources available. Land, workers, machines and business skill are all limited in quantity. Human wants keep growing: when one want is met, another appears. This gap between unlimited wants and limited resources is called <b>scarcity</b>. Scarcity is true for rich and poor countries alike. A rich government still cannot build every hospital, road and school that people would like.</p>' +
         '<p>Because of scarcity, every decision maker must choose. A student with $20 chooses between a book and a meal. A firm chooses between new machines and more advertising. A government chooses between health care and defence. Each choice has a cost: the benefit lost from the best option that was not chosen. This is the <b>opportunity cost</b>. It is measured in terms of the alternative given up, not in money.</p>' +
@@ -108,7 +108,7 @@
         trap('<p>Do not define a demerit good as "a good that is bad for you". The definition needs the idea that consumers <b>do not fully realise</b> the harm, so they consume too much.</p>') }
     ] },
 
-    { g: "AS · Microeconomics", n: '2A: Demand and supply', s: [
+    { g: "AS · Papers 1 and 2: Microeconomics", n: '2A: Demand and supply', s: [
       { t: '2.1 Demand: the demand curve and movements along it', b: '<ul><li><b>Demand</b> is the quantity that consumers are willing and able to buy at each price in a given time period.</li><li><b>Effective demand</b> is desire backed by ability to pay.</li><li>The <b>law of demand:</b> when price rises, quantity demanded falls, ceteris paribus.</li><li>A change in the good\'s own price causes a <b>movement along</b> the curve: an <b>extension</b> (price falls) or <b>contraction</b> (price rises).</li><li><b>Market demand</b> is the horizontal sum of all individual demands.</li></ul>' +
         '<h4>Why the demand curve slopes down</h4><ul><li><b>Substitution effect:</b> when the price of a good falls, it becomes cheaper compared with substitutes, so consumers switch towards it.</li><li><b>Income effect:</b> when the price falls, consumers\' real income (purchasing power) rises, so they can buy more.</li></ul>' +
         fig(W, H, ax('Quantity', 'Price') + Dm(0, 'g', 'D') + gd(90, 115, 'Q1', 'P1') + gd(190, 55, 'Q2', 'P2') + tx(96, 121, 'A') + tx(196, 61, 'B') + ar(108, 112, 176, 71, 'b') + tx(150, 104, 'extension', 'start', 'b'), 'A fall in price from P1 to P2 causes an extension in demand from Q1 to Q2: a movement along the curve from A to B.') +
@@ -139,7 +139,7 @@
         trap('<p>Supply is not the same as stock. Supply is what firms choose to offer for sale at a price. A firm may hold stock back if the price is low.</p>') }
     ] },
 
-    { g: "AS · Microeconomics", n: '2B: Elasticities', s: [
+    { g: "AS · Papers 1 and 2: Microeconomics", n: '2B: Elasticities', s: [
       { t: '2.4 Price elasticity of demand: meaning and calculation', b: '<ul><li><b>PED</b> measures how responsive quantity demanded is to a change in the good\'s own price.</li><li>PED = ' + f('% change in quantity demanded', '% change in price') + '</li><li>% change = ' + f('new − old', 'old') + ' × 100</li><li>PED is <b>negative</b> for almost all goods, because price and quantity move in opposite directions.</li><li>Ignoring the sign: PED &gt; 1 <b>elastic</b>; PED &lt; 1 <b>inelastic</b>; PED = 1 <b>unit elastic</b>; 0 <b>perfectly inelastic</b>; ∞ <b>perfectly elastic</b>.</li></ul>' +
         fig(W, H, ax('Quantity', 'Price') + ln(60, 168, 110, 10, 'g') + tx(114, 14, 'D inelastic', 'start', 'g') + ln(20, 110, 265, 60, 'b') + tx(200, 86, 'D elastic', 'start', 'b') + ln(160, 168, 160, 10, 'd') + tx(164, 160, 'PED = 0', 'start', 'sm') + ln(12, 135, 265, 135, 'd') + tx(264, 145, 'PED = ∞', 'end', 'sm'), 'Steeper curves show a less responsive quantity. A vertical curve is perfectly inelastic; a horizontal curve is perfectly elastic.') +
         '<h4>Method</h4><ol><li>Find the percentage change in quantity demanded.</li><li>Find the percentage change in price.</li><li>Divide the first by the second. Keep the minus sign.</li><li>Interpret: compare the size of the number with 1.</li></ol>' +
@@ -188,7 +188,7 @@
         trap('<p>Do not use the determinants of PED (substitutes, proportion of income) to explain PES. Supply depends on how easily <b>producers</b> can change output.</p>') }
     ] },
 
-    { g: "AS · Microeconomics", n: '2C: Market equilibrium, the price mechanism and surplus', s: [
+    { g: "AS · Papers 1 and 2: Microeconomics", n: '2C: Market equilibrium, the price mechanism and surplus', s: [
       { t: '2.9 Market equilibrium and disequilibrium', b: '<ul><li><b>Equilibrium</b> is where quantity demanded equals quantity supplied. There is no tendency for price to change.</li><li>Price above equilibrium → <b>excess supply</b> (surplus) → price falls.</li><li>Price below equilibrium → <b>excess demand</b> (shortage) → price rises.</li><li>The market <b>clears</b> at the equilibrium price.</li></ul>' +
         fig(W, H, ax('Quantity', 'Price') + Dm(0, 'g', 'D') + Sp(0, 'b', 'S') + gd(140, 85, 'Qe', 'Pe') + ln(0, 121, 200, 121, 'd dash') + T(44, 88, 'P1', 'end', 'sm') + ln(80, 124, 200, 124, '') + tx(140, 134, 'excess supply', 'middle', '') + ln(0, 49, 200, 49, 'd dash') + T(44, 160, 'P2', 'end', 'sm') + ln(80, 46, 200, 46, '') + tx(140, 36, 'excess demand', 'middle', ''), 'At P1 firms offer more than consumers want. At P2 consumers want more than firms offer. Only Pe clears the market.') +
         '<h4>How the market reaches equilibrium</h4><p>Suppose price is at P1, above equilibrium. Firms cannot sell all their output and unsold stock builds up. To clear it, they cut prices. As price falls, demand extends and supply contracts, until the surplus has gone. Now suppose price is at P2, below equilibrium. There are queues and empty shelves. Buyers offer more, and sellers see that they can charge more. As price rises, demand contracts and supply extends, until the shortage has gone.</p>' +
