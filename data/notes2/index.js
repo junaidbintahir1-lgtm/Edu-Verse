@@ -606,5 +606,71 @@ window.EV_NOTES2 = {
   ],
   "chapters": 36,
   "sections": 276
+ },
+ "olevel/fn6065": {
+  "files": [
+   "fn6065-1.js",
+   "fn6065-2.js",
+   "fn6065-3.js",
+   "fn6065-4.js",
+   "fn6065-5.js"
+  ],
+  "chapters": 36,
+  "sections": 267
+ },
+ "olevel/tt7096": {
+  "files": [
+   "tt7096-1.js",
+   "tt7096-2.js",
+   "tt7096-3.js",
+   "tt7096-4.js",
+   "tt7096-5.js"
+  ],
+  "chapters": 34,
+  "sections": 265
+ },
+ "olevel/gp2069": {
+  "files": [
+   "gp2069-1.js",
+   "gp2069-2.js",
+   "gp2069-3.js",
+   "gp2069-4.js",
+   "gp2069-5.js"
+  ],
+  "chapters": 33,
+  "sections": 257
+ },
+ "alevel/art9479": {
+  "files": [
+   "art9479-1.js",
+   "art9479-2.js",
+   "art9479-3.js",
+   "art9479-4.js",
+   "art9479-5.js",
+   "art9479-6.js"
+  ],
+  "chapters": 47,
+  "sections": 332
+ },
+ "alevel/his9489": {
+  "files": [
+   "his9489-1.js",
+   "his9489-2.js",
+   "his9489-3.js",
+   "his9489-4.js"
+  ],
+  "chapters": 32,
+  "sections": 243
+ },
+ "alevel/tt9395": {
+  "files": [
+   "tt9395-1.js",
+   "tt9395-2.js",
+   "tt9395-3.js",
+   "tt9395-4.js",
+   "tt9395-5.js"
+  ],
+  "chapters": 39,
+  "sections": 276
  }
 };
