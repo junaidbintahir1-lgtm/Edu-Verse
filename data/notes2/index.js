@@ -584,5 +584,27 @@ window.EV_NOTES2 = {
   ],
   "chapters": 64,
   "sections": 734
+ },
+ "alevel/med9607": {
+  "files": [
+   "med9607-1.js",
+   "med9607-2.js",
+   "med9607-3.js",
+   "med9607-4.js",
+   "med9607-5.js"
+  ],
+  "chapters": 34,
+  "sections": 227
+ },
+ "alevel/gp9239": {
+  "files": [
+   "gp9239-1.js",
+   "gp9239-2.js",
+   "gp9239-3.js",
+   "gp9239-4.js",
+   "gp9239-5.js"
+  ],
+  "chapters": 36,
+  "sections": 276
  }
 };
