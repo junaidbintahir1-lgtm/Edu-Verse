@@ -411,5 +411,44 @@ window.EV_NOTES2 = {
   ],
   "chapters": 22,
   "sections": 208
+ },
+ "olevel/eng0510": {
+  "files": [
+   "eng0510-1.js",
+   "eng0510-2.js",
+   "eng0510-3.js",
+   "eng0510-4.js",
+   "eng0510-5.js",
+   "eng0510-6.js"
+  ],
+  "chapters": 44,
+  "sections": 402
+ },
+ "olevel/eng1123": {
+  "files": [
+   "eng1123-1.js",
+   "eng1123-2.js",
+   "eng1123-3.js",
+   "eng1123-4.js",
+   "eng1123-5.js",
+   "eng1123-6.js",
+   "eng1123-7.js",
+   "eng1123-8.js",
+   "eng1123-9.js"
+  ],
+  "chapters": 65,
+  "sections": 585
+ },
+ "olevel/eng0500": {
+  "files": [
+   "eng0500-1.js",
+   "eng0500-2.js",
+   "eng0500-3.js",
+   "eng0500-4.js",
+   "eng0500-5.js",
+   "eng0500-6.js"
+  ],
+  "chapters": 41,
+  "sections": 438
  }
 };
