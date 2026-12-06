@@ -152,21 +152,6 @@ window.EV_NOTES2 = {
   "chapters": 19,
   "sections": 129
  },
- "alevel/bus9609": {
-  "files": [
-   "bus9609-1.js",
-   "bus9609-2.js",
-   "bus9609-3.js",
-   "bus9609-4.js",
-   "bus9609-5.js",
-   "bus9609-6.js",
-   "bus9609-7.js",
-   "bus9609-8.js",
-   "bus9609-9.js"
-  ],
-  "chapters": 72,
-  "sections": 72
- },
  "alevel/ph9702": {
   "files": [
    "ph9702-0.js",
@@ -746,5 +731,20 @@ window.EV_NOTES2 = {
   ],
   "chapters": 31,
   "sections": 68
+ },
+ "alevel/bus9609": {
+  "files": [
+   "bus9609-1.js",
+   "bus9609-2.js",
+   "bus9609-3.js",
+   "bus9609-4.js",
+   "bus9609-5.js",
+   "bus9609-6.js",
+   "bus9609-7.js",
+   "bus9609-8.js",
+   "bus9609-9.js"
+  ],
+  "chapters": 72,
+  "sections": 293
  }
 };
