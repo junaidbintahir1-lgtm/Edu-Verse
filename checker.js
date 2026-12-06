@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var EV = window.EV = window.EV || {}, L = window.EVLive;
-  var CSS = '.ck{padding:12px;font-size:.9rem;line-height:1.45;color:inherit}.ck h4{margin:0 0 6px;font-size:1rem}.ck .mute{opacity:.72;font-size:.82rem}' +
+  var CSS = '.ck label.mute{display:block;margin-top:10px}.ck select{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.35);border-radius:8px;padding:9px;margin:6px 0}.ck select option{color:#14202e;background:#fff}.ck{padding:12px;font-size:.9rem;line-height:1.45;color:inherit}.ck h4{margin:0 0 6px;font-size:1rem}.ck .mute{opacity:.72;font-size:.82rem}' +
     '.ck textarea,.ck input[type=text]{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.35);border-radius:8px;padding:8px;margin:6px 0}.ck textarea{min-height:120px;resize:vertical}' +
     '.ck .r{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.ck button,.ck label.b{font:inherit;font-size:.84rem;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;cursor:pointer}' +
     '.ck .go{background:#f0b429;border-color:#f0b429;color:#16120a}.ck .tab.on{background:#12263f;color:#fff;border-color:#12263f}' +
@@ -100,7 +100,7 @@
     function progress(t) { var p = root.querySelector('#ckP'); if (p) p.textContent = t; }
 
     Promise.all([pdfText(ctx.ms), pdfText(ctx.path).catch(function () { return ''; })]).then(function (r) {
-      msT = r[0]; qpT = r[1]; key = parseKey(msT); mode = key ? 'm' : 'w'; draw();
+      msT = r[0]; qpT = r[1]; key = parseKey(msT); findLabels(); mode = key ? 'm' : 'w'; draw();
     }, function () { root.innerHTML = '<div class="msg err">The mark scheme could not be loaded, so answers cannot be checked here. Check your connection and reopen this tab.</div>'; });
 
     function head() {
@@ -135,19 +135,47 @@
     }
 
     /* ---------- written ---------- */
+    /* the question numbers in the mark scheme table, in order, for the "Which question?" list */
+    var LB = [];
+    function findLabels() {
+      var h = msT.search(/Question\s+Answer\s+Marks/i), re = /(?:^|\s)(\d{1,2}\([a-h]\)(?:\([ivx]{1,4}\))?)(?=\s)/g, m, seen = {}; LB = [];
+      re.lastIndex = h >= 0 ? h : 0;
+      while ((m = re.exec(msT))) if (!seen[m[1]]) { seen[m[1]] = 1; LB.push({ l: m[1], at: m.index }); }
+    }
+    function segment(label) {
+      var i = -1; LB.forEach(function (x, k) { if (x.l === label) i = k; });
+      if (i < 0) return null;
+      var start = LB[i].at, end = i + 1 < LB.length ? LB[i + 1].at : start + 5000;
+      return { ms: msT.slice(0, 1200) + '\n[…]\n' + msT.slice(start, Math.min(end, start + 5000)), n: label.match(/^\d+/)[0] };
+    }
+    function qpExtract(n) {
+      var m = new RegExp('(?:^|\\s)' + n + '\\s+(?=[A-Z(])').exec(qpT); return m ? qpT.slice(m.index, m.index + 2500) : '';
+    }
     function drawWritten() {
-      root.innerHTML = head() + '<div class="r" style="align-items:flex-end"><div><label class="mute" for="ckQ">Question number <b>(optional)</b></label><input type="text" id="ckQ" autocomplete="off" placeholder="e.g. 2(a)" style="width:130px"></div><div class="mute" style="flex:1;min-width:180px">Only fill this in if you are answering one particular question. Leave it empty and the checker works out which questions you answered.</div></div>' +
-        '<label class="mute" for="ckA"><b>Your answer.</b> Type it here, or skip this box and add a photo or PDF of your written work instead.</label><textarea id="ckA" placeholder="Type your answer here…"></textarea>' +
-        '<div class="r"><label class="b">📷 Take photo<input type="file" id="ckCam" accept="image/*" capture="environment" hidden></label><label class="b">Choose photos or PDF<input type="file" id="ckFl" accept="image/*,application/pdf" multiple hidden></label><input type="text" id="ckPg" placeholder="PDF pages, e.g. 1-3" style="max-width:150px" hidden aria-label="PDF pages"></div>' +
-        '<div class="th" id="ckTh"></div><div class="r"><button class="go" id="ckGo">Check my answer</button><span class="mute" id="ckCost"></span></div><div id="ckP" class="mute"></div><div id="ckOut"></div>' + history();
+      var qpick = LB.length > 1 ? '<select id="ckQ" aria-label="Which question"><option value="">Not sure: mark everything I wrote</option>' + LB.map(function (x) { return '<option>' + esc(x.l) + '</option>'; }).join('') + '</select>' : '<input type="text" id="ckQ" autocomplete="off" placeholder="e.g. 2(a), or leave empty">';
+      root.innerHTML = head() +
+        '<div class="msg"><b>3 quick steps:</b> pick the question, type or photograph your answer, press Check.</div>' +
+        '<label class="mute" for="ckQ"><b>1 · Which question?</b> Picking one is faster and more accurate.</label>' + qpick +
+        '<label class="mute" for="ckA"><b>2 · Your answer.</b> Type it, or take a photo / add a PDF of your written work.</label><textarea id="ckA" placeholder="Type your answer here…"></textarea>' +
+        '<div class="r"><label class="b">📷 Take photo<input type="file" id="ckCam" accept="image/*" capture="environment" hidden></label><label class="b">🖼 Add photos or PDF<input type="file" id="ckFl" accept="image/*,application/pdf" multiple hidden></label><input type="text" id="ckPg" placeholder="PDF pages, e.g. 1-3" style="max-width:150px" hidden aria-label="PDF pages"></div>' +
+        '<div class="th" id="ckTh"></div><label class="mute"><b>3 · Check</b></label><div class="r"><button class="go" id="ckGo">Check my answer</button><span class="mute" id="ckCost">Costs about 1 Knovo credit.</span></div><div id="ckP" class="mute"></div><div id="ckOut"></div>' + history();
+      var urls = [];
       function more(fl) { [].forEach.call(fl, function (f) { files.push(f); }); thumbs(); }
-      function thumbs() { var t = root.querySelector('#ckTh'); t.innerHTML = files.map(function (f, i) { return '<span>' + esc(f.name || 'photo') + ' <a href="#" data-x="' + i + '" aria-label="Remove">✕</a></span>'; }).join('');
+      function thumbs() {
+        urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = [];
+        var t = root.querySelector('#ckTh');
+        t.innerHTML = files.map(function (f, i) { var isPdf = /pdf/i.test(f.type) || /\.pdf$/i.test(f.name), u = ''; if (!isPdf) { u = URL.createObjectURL(f); urls.push(u); }
+          return '<span style="display:flex;align-items:center;gap:6px">' + (isPdf ? '📄 ' + esc(f.name) : '<img src="' + u + '" alt="" style="height:44px;border-radius:4px"> photo ' + (i + 1)) + ' <a href="#" data-x="' + i + '" aria-label="Remove">✕</a></span>'; }).join('');
         var pdf = files.some(function (f) { return /pdf/i.test(f.type) || /\.pdf$/i.test(f.name); }); root.querySelector('#ckPg').hidden = !pdf;
-        var n = files.filter(function (f) { return !/pdf/i.test(f.type) && !/\.pdf$/i.test(f.name); }).length; root.querySelector('#ckCost').textContent = files.length ? 'Photos and PDFs use Knovo credits.' : ''; }
+        var ph = files.filter(function (f) { return !/pdf/i.test(f.type) && !/\.pdf$/i.test(f.name); }).length, pg = pdf ? 3 : 0, extra = L.attachCost ? L.attachCost(ph, pg) : ph;
+        root.querySelector('#ckCost').textContent = 'Costs about ' + (1 + extra) + ' Knovo credit' + (1 + extra > 1 ? 's' : '') + (files.length ? ' (1 for the check, the rest for your photos / PDF).' : '. Typed answers are the cheapest.');
+      }
       root.querySelector('#ckTh').onclick = function (e) { var a = e.target.closest('[data-x]'); if (a) { e.preventDefault(); files.splice(+a.dataset.x, 1); thumbs(); } };
       root.querySelector('#ckCam').onchange = function () { more(this.files); this.value = ''; };
       root.querySelector('#ckFl').onchange = function () { more(this.files); this.value = ''; };
+      root.querySelector('#ckA').onkeydown = function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') run(); };
       root.querySelector('#ckGo').onclick = run;
+      thumbs();
     }
     function history() { var h = (store(KEY) || {})[ctx.ms] || []; if (!h.length) return ''; return '<h4 style="margin-top:14px">Earlier attempts</h4>' + h.slice(-5).reverse().map(function (a) { return '<div class="mute">' + esc(a.when) + ' · ' + (a.type === 'mcq' ? 'Multiple choice' : esc(a.q || 'Written')) + ' · <b>' + a.got + ' / ' + a.max + '</b></div>'; }).join(''); }
     function save(a) { a.when = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); var all = store(KEY) || {}; (all[ctx.ms] = all[ctx.ms] || []).push(a); all[ctx.ms] = all[ctx.ms].slice(-30); store(KEY, all); }
@@ -165,7 +193,8 @@
       btn.disabled = true; out.innerHTML = ''; progress('Reading your work…');
       readFiles(files, root.querySelector('#ckPg').value, progress).then(function (rf) {
         var student = [typed, rf.text].filter(Boolean).join('\n\n'); progress('Marking against the mark scheme…');
-        var prompt = 'MARK SCHEME (the only source of marks):\n' + msT.slice(0, 40000) + '\n\nQUESTION PAPER:\n' + qpT.slice(0, 30000) + '\n\nQUESTION TO MARK: ' + (q || 'every question the student answered') + '\n\nSTUDENT ANSWER (typed or read from the file):\n' + (student || '(see the attached photos)') + (rf.images.length ? '\n\nThe attached images are photos or pages of the student\'s handwritten answer.' : '');
+        var seg = q ? segment(q) : null, msPart = seg ? seg.ms : msT.slice(0, 12000), qpPart = seg ? qpExtract(seg.n) : qpT.slice(0, 8000);
+        var prompt = 'MARK SCHEME (the only source of marks)' + (seg ? ', general rules then only the rows for question ' + q : '') + ':\n' + msPart + '\n\nQUESTION PAPER' + (seg ? ' (extract near question ' + seg.n + ', may include neighbouring questions)' : '') + ':\n' + qpPart + '\n\nQUESTION TO MARK: ' + (q || 'every question the student answered') + '\n\nSTUDENT ANSWER (typed or read from the file):\n' + (student || '(see the attached photos)') + (rf.images.length ? '\n\nThe attached images are photos or pages of the student\'s handwritten answer.' : '');
         return L.askKnovo({ system: SYSTEM, contents: [{ role: 'user', parts: [{ text: prompt }] }], images: rf.images, timeout: 120000 }).then(function (r) { return { r: r, student: student, photos: rf.images.length > 0 && !student }; });
       }).then(function (x) {
         var j = parseJSON(x.r.text); if (j && (j.noAnswer || !(j.questions || []).length) && j.questions && !j.questions.length) throw { code: 'noans' };
@@ -200,7 +229,7 @@
           }).join('') + (qq.fb ? '<div class="mute" style="margin-top:6px">' + esc(qq.fb) + '</div>' : '') + '</div>';
         }).join('');
         out.innerHTML = scoreHtml(tot, mx) + h + '<div class="mute">Tap any mark point to change it if you disagree. The total updates. This is a guide, not an official mark. ' + (j.unreadable ? '<b>Some of your writing was not readable. Retake the photo in better light.</b>' : '') + '</div>';
-        out._tot = [tot, mx];
+        out._tot = [tot, mx]; var sel = root.querySelector('#ckQ'); if (sel && sel.tagName === 'SELECT' && sel.selectedIndex < sel.options.length - 1) out.insertAdjacentHTML('beforeend', '<div class="r"><button class="go" id="ckNext">Next question: ' + esc(sel.options[sel.selectedIndex + 1].text) + ' →</button></div>'); var nx = out.querySelector('#ckNext'); if (nx) nx.onclick = function () { sel.selectedIndex++; root.querySelector('#ckA').value = ''; files.length = 0; var th = root.querySelector('#ckTh'); th.innerHTML = ''; out.innerHTML = ''; root.querySelector('#ckA').focus(); host.scrollTop = 0; };
       }
       render();
       out.onclick = function (e) { var d = e.target.closest('.mp'); if (!d) return; var p = Q[d.dataset.q].pts[d.dataset.p]; p.got = p.got ? 0 : p.marks; p.status = p.got ? 'awarded' : 'missed'; p.note = p.got ? 'Confirmed by you.' : ''; render(); };
