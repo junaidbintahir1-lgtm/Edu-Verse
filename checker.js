@@ -115,22 +115,17 @@
       var picks = {}; var done = false;
       root.innerHTML = head() + '<div class="r"><input type="text" id="ckQuick" placeholder="Quick entry, for example: 1C 2D 3A 4B…" aria-label="Quick entry of answers"><button id="ckFill">Fill</button></div>' +
         '<div class="mq" id="ckGrid">' + key.map(function (k) { return '<div data-n="' + k.n + '"><b>' + k.n + '</b>' + 'ABCD'.split('').map(function (c) { return '<button type="button" data-a="' + c + '">' + c + '</button>'; }).join('') + '</div>'; }).join('') + '</div>' +
-        '<div class="r"><button class="go" id="ckGo">Mark my answers</button><button id="ckReset">Reset</button><label class="b">Read a photo of my answer sheet<input type="file" id="ckPh" accept="image/*" capture="environment" hidden></label></div><div id="ckP" class="mute"></div><div id="ckOut"></div>';
+        '<div class="r"><button class="go" id="ckGo">Mark my answers</button><button id="ckReset">Reset</button></div><div id="ckP" class="mute"></div><div id="ckOut"></div>';
       function paint() { root.querySelectorAll('#ckGrid div').forEach(function (d) { var n = d.dataset.n; d.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', picks[n] === b.dataset.a); });
         if (done) { var ok = picks[n] === key[n - 1].a; d.className = picks[n] ? (ok ? 'ok' : 'no') : 'no'; } else d.className = ''; }); }
       root.querySelector('#ckGrid').onclick = function (e) { var b = e.target.closest('button'), d = e.target.closest('[data-n]'); if (!b || !d) return; picks[d.dataset.n] = b.dataset.a; done = false; paint(); };
       root.querySelector('#ckFill').onclick = function () { var re = /(\d{1,2})\s*[:.\-]?\s*([A-Da-d])/g, s = root.querySelector('#ckQuick').value, m; while ((m = re.exec(s))) if (key[m[1] - 1]) picks[m[1]] = m[2].toUpperCase(); done = false; paint(); };
       root.querySelector('#ckReset').onclick = function () { picks = {}; done = false; paint(); root.querySelector('#ckOut').innerHTML = ''; };
-      root.querySelector('#ckPh').onchange = function () { var f = this.files[0]; if (!f) return; progress('Reading your photo…');
-        L.imageForAI(f).then(function (im) { return L.askKnovo({ system: 'Read a student\'s multiple-choice answer sheet from the photo. Reply ONLY with JSON {"answers":{"1":"C","2":"A"},"unclear":["7"]}. Only include letters A-D you can read clearly; list question numbers you cannot read in "unclear". Never guess.', contents: [{ role: 'user', parts: [{ text: 'Read the answers for questions 1 to ' + key.length + '.' }] }], images: [im] }); })
-          .then(function (r) { var j = parseJSON(r.text) || {}, a = j.answers || {}; Object.keys(a).forEach(function (n) { if (key[n - 1] && /^[A-D]$/i.test(a[n])) picks[n] = String(a[n]).toUpperCase(); }); done = false; paint();
-            progress('Read ' + Object.keys(a).length + ' answers' + ((j.unclear || []).length ? '. Could not read: ' + j.unclear.join(', ') : '') + '. Check them in the grid, then press Mark.'); }, function (e) { progress(errText(e)); }); };
       root.querySelector('#ckGo').onclick = function () {
         done = true; paint(); var got = 0, wrong = [], blank = [];
         key.forEach(function (k) { if (!picks[k.n]) blank.push(k); else if (picks[k.n] === k.a) got++; else wrong.push(k); });
         root.querySelector('#ckOut').innerHTML = scoreHtml(got, key.length) + (blank.length ? '<div class="msg">Not answered: ' + blank.map(function (k) { return k.n; }).join(', ') + '.</div>' : '') +
           wrong.map(function (k) { return '<div class="qb"><b><span>Question ' + k.n + '</span><span>0 / 1</span></b><div>You chose <b>' + picks[k.n] + '</b>. The answer is <b>' + k.a + '</b>.</div><div class="mute">' + esc(k.why) + '</div></div>'; }).join('');
-        save({ type: 'mcq', got: got, max: key.length });
       };
     }
 
@@ -158,7 +153,7 @@
         '<label class="mute" for="ckQ"><b>1 · Which question?</b> Picking one is faster and more accurate.</label>' + qpick +
         '<label class="mute" for="ckA"><b>2 · Your answer.</b> Type it, or take a photo / add a PDF of your written work.</label><textarea id="ckA" placeholder="Type your answer here…"></textarea>' +
         '<div class="r"><label class="b">📷 Take photo<input type="file" id="ckCam" accept="image/*" capture="environment" hidden></label><label class="b">🖼 Add photos or PDF<input type="file" id="ckFl" accept="image/*,application/pdf" multiple hidden></label><input type="text" id="ckPg" placeholder="PDF pages, e.g. 1-3" style="max-width:150px" hidden aria-label="PDF pages"></div>' +
-        '<div class="th" id="ckTh"></div><label class="mute"><b>3 · Check</b></label><div class="r"><button class="go" id="ckGo">Check my answer</button><span class="mute" id="ckCost">Costs about 1 Knovo credit.</span></div><div id="ckP" class="mute"></div><div id="ckOut"></div>' + history();
+        '<div class="th" id="ckTh"></div><label class="mute"><b>3 · Check</b></label><div class="r"><button class="go" id="ckGo">Check my answer</button><span class="mute" id="ckCost">Costs about 1 Knovo credit.</span></div><div id="ckP" class="mute"></div><div id="ckOut"></div>'; 
       var urls = [];
       function more(fl) { [].forEach.call(fl, function (f) { files.push(f); }); thumbs(); }
       function thumbs() {
@@ -177,8 +172,6 @@
       root.querySelector('#ckGo').onclick = run;
       thumbs();
     }
-    function history() { var h = (store(KEY) || {})[ctx.ms] || []; if (!h.length) return ''; return '<h4 style="margin-top:14px">Earlier attempts</h4>' + h.slice(-5).reverse().map(function (a) { return '<div class="mute">' + esc(a.when) + ' · ' + (a.type === 'mcq' ? 'Multiple choice' : esc(a.q || 'Written')) + ' · <b>' + a.got + ' / ' + a.max + '</b></div>'; }).join(''); }
-    function save(a) { a.when = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); var all = store(KEY) || {}; (all[ctx.ms] = all[ctx.ms] || []).push(a); all[ctx.ms] = all[ctx.ms].slice(-30); store(KEY, all); }
     function scoreHtml(got, max) { return '<div class="sc"><b>' + got + '</b><span>/ ' + max + ' marks</span></div><div class="bar"><i style="width:' + (max ? Math.round(got / max * 100) : 0) + '%"></i></div>'; }
     function errText(e) {
       var c = e && e.code; if (c === 'auth') return 'Sign in to use the answer checker (it uses your Knovo credits).';
@@ -233,7 +226,6 @@
       }
       render();
       out.onclick = function (e) { var d = e.target.closest('.mp'); if (!d) return; var p = Q[d.dataset.q].pts[d.dataset.p]; p.got = p.got ? 0 : p.marks; p.status = p.got ? 'awarded' : 'missed'; p.note = p.got ? 'Confirmed by you.' : ''; render(); };
-      save({ type: 'written', q: q || (Q[0] && Q[0].q), got: out._tot[0], max: out._tot[1] });
     }
   }
   EV.checker = { mount: mount, parseKey: parseKey };
