@@ -86,9 +86,9 @@ function build(){
   '<div class="wsSplit" id="wsSplit">'+
     '<section class="wsPaper" id="wsPaper"><div class="wsMsg" id="wsPaperMsg">Opening your paper…</div></section>'+
     '<div class="wsDiv" id="wsDiv" role="separator" aria-label="Drag to resize" tabindex="0"></div>'+
-    '<section class="wsTools"><div class="wsTabs" role="tablist"><button class="on" data-p="knovo">✦ Knovo</button><button data-p="calc">Calculator</button><button data-p="graph">Graph</button><button data-p="sheet">Working sheet</button></div>'+
+    '<section class="wsTools"><div class="wsTabs" role="tablist"><button class="on" data-p="knovo">✦ Knovo</button><button data-p="calc">Calculator</button><button data-p="graph">Graph</button><button data-p="sheet">Working sheet</button><button data-p="ms" id="wsMsTab" hidden>Mark scheme</button></div>'+
       '<div class="wsPane" id="pKnovo"><div class="wsLog" id="wsLog"></div><div class="wsChips" id="wsChips"></div><form class="wsAsk" id="wsAsk"><textarea id="wsQ" placeholder="Ask Knovo about this paper…" rows="1"></textarea><button class="wsB gold">Ask</button></form></div>'+
-      '<div class="wsPane" id="pCalc" hidden></div><div class="wsPane" id="pGraph" hidden></div>'+
+      '<div class="wsPane" id="pCalc" hidden></div><div class="wsPane" id="pGraph" hidden></div><div class="wsPane" id="pMs" hidden></div>'+
       '<div class="wsPane" id="pSheet" hidden>'+
         '<div class="wsTool"><button class="wsB on" data-t="pen">Pen</button><button class="wsB" data-t="hl">Highlighter</button><button class="wsB" data-t="er">Eraser</button><button class="wsB" data-t="move" title="Scroll the sheet with your finger">Scroll</button>'+
         '<button class="sw on" data-c="#9ec1ff" style="background:#9ec1ff" aria-label="Blue"></button><button class="sw" data-c="#ff7aa8" style="background:#ff7aa8" aria-label="Pink"></button><button class="sw" data-c="#5ee39a" style="background:#5ee39a" aria-label="Green"></button><button class="sw" data-c="#1a1a1a" style="background:#1a1a1a" aria-label="Black"></button>'+
@@ -131,10 +131,11 @@ function build(){
   initKnovoUI();initSheetUI();
 }
 function showPane(p){
-  var map={knovo:'#pKnovo',calc:'#pCalc',graph:'#pGraph',sheet:'#pSheet'};
+  var map={knovo:'#pKnovo',calc:'#pCalc',graph:'#pGraph',sheet:'#pSheet',ms:'#pMs'};
   root.querySelectorAll('.wsTabs button').forEach(function(x){x.classList.toggle('on',x.dataset.p===p);});
   Object.keys(map).forEach(function(k){$(map[k],root).hidden=(k!==p);});
   if(p==='calc'&&!$('#pCalc iframe',root)){$('#pCalc',root).innerHTML='<iframe title="Scientific calculator" src="'+BASE+'tools/calculator.html"></iframe>';}
+  if(p==='ms'&&S&&S.ms&&!$('#pMs iframe',root)){$('#pMs',root).innerHTML='<iframe title="Mark scheme" src="'+EV.pdfView(S.ms)+'#view=FitH&navpanes=0"></iframe>';}
   if(p==='graph'&&!$('#pGraph iframe',root)){$('#pGraph',root).innerHTML='<iframe title="Graphing calculator" src="'+BASE+'tools/graphing.html"></iframe>';}
   if(p==='sheet')setTimeout(sizeSheet,20);
 }
@@ -278,11 +279,12 @@ function sessionsMenu(){
 }
 
 /* ---------------- Open / close ---------------- */
-function openWs(path,title){
+function openWs(path,title,ms){
   build();
   if(S){saveNow();if(S.blob&&S.url)URL.revokeObjectURL(S.url);}
-  S={path:String(path),title:String(title||String(path).split('/').pop().replace(/\.pdf$/i,'').replace(/[_]+/g,' ')),url:'',blob:false};
+  S={ms:ms?String(ms):'',path:String(path),title:String(title||String(path).split('/').pop().replace(/\.pdf$/i,'').replace(/[_]+/g,' ')),url:'',blob:false};
   $('#wsTitle',root).textContent=S.title;
+  $('#wsMsTab',root).hidden=!S.ms;var pm=$('#pMs',root);if(pm)pm.innerHTML='';
   root.hidden=false;document.body.style.overflow='hidden';
   root._setLayout(window.matchMedia('(max-width:900px) and (orientation:portrait)').matches?'stack':'side');
   showPane('knovo');resetKnovo();loadWork();loadPaper();
@@ -296,7 +298,7 @@ function closeWs(){
 }
 EV.openWorkspace=openWs;EV.closeWorkspace=closeWs;
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-ws]');if(t){e.preventDefault();openWs(t.dataset.ws,t.dataset.wst);}
+  var t=e.target.closest('[data-ws]');if(t){e.preventDefault();openWs(t.dataset.ws,t.dataset.wst,t.dataset.wsms);}
 });
 window.addEventListener('pagehide',function(){if(S)saveNow();});
 })();

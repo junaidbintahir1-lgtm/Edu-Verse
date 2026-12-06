@@ -18,7 +18,7 @@ EV.pdfLockRow=function(it,photo){
   return '<div class="pdf lock"><div class="ico'+(photo?' ph':'')+'" aria-hidden="true">'+(photo?'<img src="'+esc(photo)+'" alt="" loading="lazy">':'🔒')+'</div><div><b>'+esc(it.t)+'</b><span>'+esc(it.d||'')+'</span></div><div class="acts"><span class="pill gold">Plan holders</span></div></div>';
 };
 EV.pdfRow=function(it){var lb=pdfLabel(it.f);
-  return '<div class="pdf"><div class="ico">PDF</div><div><b>'+esc(it.t)+(lb?' <span class="pill" style="vertical-align:middle">'+esc(lb)+'</span>':'')+'</b><span>'+esc(it.d||'')+'</span></div><div class="acts"><button class="btn sm teal" type="button" data-ws="'+esc(it.f)+'" data-wst="'+esc(it.t)+'" title="Open beside Knovo, a calculator and a working sheet">Workspace</button>'+(EVLive.isPaidPath(it.f)?'<button class="btn sm gold" type="button" data-paid="'+esc(it.f)+'">Open</button><button class="btn sm" type="button" data-paid="'+esc(it.f)+'" data-dl="1">Download</button>':'<a class="btn sm gold" href="'+EV.pdfView(it.f)+'" target="_blank" rel="noopener">Open</a><a class="btn sm" href="'+EV.pdfRaw(it.f)+'" target="_blank" rel="noopener">Download</a>')+'</div></div>';
+  return '<div class="pdf"><div class="ico">PDF</div><div><b>'+esc(it.t)+(lb?' <span class="pill" style="vertical-align:middle">'+esc(lb)+'</span>':'')+'</b><span>'+esc(it.d||'')+'</span></div><div class="acts">'+(it.ms?'<button class="btn sm gold" type="button" data-pair="'+esc(it.f)+'|'+esc(it.ms)+'" data-pt="'+esc(it.t)+'" title="Question paper and mark scheme next to each other">Paper + mark scheme</button>':'')+'<button class="btn sm teal" type="button" data-ws="'+esc(it.f)+'" data-wst="'+esc(it.t)+'"'+(it.ms?' data-wsms="'+esc(it.ms)+'"':'')+' title="Open beside Knovo, a calculator and a working sheet'+(it.ms?'; the mark scheme is one tab away':'')+'">'+(it.ms?'Attempt in workspace':'Workspace')+'</button>'+(EVLive.isPaidPath(it.f)?'<button class="btn sm gold" type="button" data-paid="'+esc(it.f)+'">Open</button><button class="btn sm" type="button" data-paid="'+esc(it.f)+'" data-dl="1">Download</button>':'<a class="btn sm gold" href="'+EV.pdfView(it.f)+'" target="_blank" rel="noopener">Open</a><a class="btn sm" href="'+EV.pdfRaw(it.f)+'" target="_blank" rel="noopener">Download</a>')+'</div></div>';
 };
 var DIFF={0:'Easy',1:'Medium',2:'Hard'};
 EV.qCard=function(q,n){
@@ -234,7 +234,7 @@ V.level=function(el,r){
 
 /* =================== SUBJECT HUB =================== */
 var TABNAME={overview:'Overview',notes:'Notes',topics:'Topics',questions:'Questions',cards:'Flashcards',technique:'Exam technique',library:'PDF library',tools:'Study tools',classroom:'Classroom'};
-var RESCAT=[['detailed','Study books · detailed notes'],['premium','Premium notes'],['quickref','Quick reference sheets'],['topical','Topical question banks'],['compiled','Compiled topical papers'],['tests','Topic tests'],['mixed','Mixed-topic tests'],['yearly','Yearly practice papers'],['assess','Full-syllabus assessment'],['mocks','Challenge mocks + marking guides']];
+var RESCAT=[['mockpapers','Mock papers · question paper + mark scheme'],['detailed','Study books · detailed notes'],['premium','Premium notes'],['quickref','Quick reference sheets'],['topical','Topical question banks'],['compiled','Compiled topical papers'],['tests','Topic tests'],['mixed','Mixed-topic tests'],['yearly','Yearly practice papers'],['assess','Full-syllabus assessment'],['mocks','Challenge mocks + marking guides']];
 V.subject=function(el,r){
   var o=r.o,s=o.s,tab=r.tab;
   if(o.soon){EV.go('level-'+o.level.slug);return;}
@@ -457,7 +457,7 @@ TAB.library=function(o,b){
   var cats=RESCAT.filter(function(c){return o.res[c[0]]&&o.res[c[0]].length});
   Object.keys(o.res).forEach(function(k){if(!RESCAT.some(function(c){return c[0]===k}))cats.push([k,k]);});
   /* Only the topical material is Pro. Mock-style papers (yearly, mixed, full-syllabus, challenge mocks) are free. */
-  var pro=EVLive.isPro(),PRO_CATS={premium:1,topical:1,compiled:1,tests:1},FREE_CATS={detailed:1,quickref:1,yearly:1,mixed:1,assess:1,mocks:1};
+  var pro=EVLive.isPro(),PRO_CATS={premium:1,topical:1,compiled:1,tests:1},FREE_CATS={detailed:1,quickref:1,yearly:1,mixed:1,assess:1,mocks:1,mockpapers:1};
   h+='<div class="stack" style="margin-top:20px;gap:26px">'+cats.map(function(c){var locked=PRO_CATS[c[0]]&&!pro,mine=locked?o.res[c[0]].filter(function(it){return EVLive.canOpenPaid(it.f);}):[];return '<div class="libGroup"><h3>'+esc(c[1])+' <span class="pill">'+o.res[c[0]].length+'</span>'+(PRO_CATS[c[0]]?' <span class="pill gold">Paid</span>':FREE_CATS[c[0]]?' <span class="pill ok">Free</span>':'')+'</h3>'+(locked?mine.map(EV.pdfRow).join('')+(mine.length===o.res[c[0]].length?'':'<div class="empty" style="padding:18px"><b>🔒 '+(mine.length?'The rest of this group is not on sale yet':'Not on sale yet')+'</b><span>Topical question banks, topical past papers and topic tests will be sold one by one. They are not on sale yet and nothing can be bought on this site. Mock papers are free.</span>'+(ST.profile?'':'<a class="btn gold sm" href="#signin">Sign in</a>')+'</div>'):o.res[c[0]].map(EV.pdfRow).join(''))+'</div>';}).join('')+'</div>';
   b.innerHTML=h;
 };
