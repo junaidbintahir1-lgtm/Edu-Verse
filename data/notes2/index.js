@@ -584,5 +584,148 @@ window.EV_NOTES2 = {
   ],
   "chapters": 64,
   "sections": 734
+ },
+ "alevel/med9607": {
+  "files": [
+   "med9607-1.js",
+   "med9607-2.js",
+   "med9607-3.js",
+   "med9607-4.js",
+   "med9607-5.js"
+  ],
+  "chapters": 34,
+  "sections": 227
+ },
+ "alevel/gp9239": {
+  "files": [
+   "gp9239-1.js",
+   "gp9239-2.js",
+   "gp9239-3.js",
+   "gp9239-4.js",
+   "gp9239-5.js"
+  ],
+  "chapters": 36,
+  "sections": 276
+ },
+ "olevel/fn6065": {
+  "files": [
+   "fn6065-1.js",
+   "fn6065-2.js",
+   "fn6065-3.js",
+   "fn6065-4.js",
+   "fn6065-5.js"
+  ],
+  "chapters": 36,
+  "sections": 267
+ },
+ "olevel/tt7096": {
+  "files": [
+   "tt7096-1.js",
+   "tt7096-2.js",
+   "tt7096-3.js",
+   "tt7096-4.js",
+   "tt7096-5.js"
+  ],
+  "chapters": 34,
+  "sections": 265
+ },
+ "olevel/gp2069": {
+  "files": [
+   "gp2069-1.js",
+   "gp2069-2.js",
+   "gp2069-3.js",
+   "gp2069-4.js",
+   "gp2069-5.js"
+  ],
+  "chapters": 33,
+  "sections": 257
+ },
+ "alevel/art9479": {
+  "files": [
+   "art9479-1.js",
+   "art9479-2.js",
+   "art9479-3.js",
+   "art9479-4.js",
+   "art9479-5.js",
+   "art9479-6.js"
+  ],
+  "chapters": 47,
+  "sections": 332
+ },
+ "alevel/his9489": {
+  "files": [
+   "his9489-1.js",
+   "his9489-2.js",
+   "his9489-3.js",
+   "his9489-4.js"
+  ],
+  "chapters": 32,
+  "sections": 243
+ },
+ "alevel/tt9395": {
+  "files": [
+   "tt9395-1.js",
+   "tt9395-2.js",
+   "tt9395-3.js",
+   "tt9395-4.js",
+   "tt9395-5.js"
+  ],
+  "chapters": 39,
+  "sections": 276
+ },
+ "olevel/stat4040": {
+  "files": [
+   "stat4040-1.js",
+   "stat4040-2.js",
+   "stat4040-3.js",
+   "stat4040-4.js",
+   "stat4040-5.js"
+  ],
+  "chapters": 35,
+  "sections": 269
+ },
+ "olevel/art6090": {
+  "files": [
+   "art6090-1.js",
+   "art6090-2.js",
+   "art6090-3.js",
+   "art6090-4.js",
+   "art6090-5.js",
+   "art6090-6.js"
+  ],
+  "chapters": 41,
+  "sections": 276
+ },
+ "olevel/dt6043": {
+  "files": [
+   "dt6043-1.js",
+   "dt6043-2.js",
+   "dt6043-3.js",
+   "dt6043-4.js",
+   "dt6043-5.js",
+   "dt6043-6.js"
+  ],
+  "chapters": 41,
+  "sections": 322
+ },
+ "alevel/urd9686": {
+  "files": [
+   "urd9686-1.js",
+   "urd9686-2.js",
+   "urd9686-3.js",
+   "urd9686-4.js"
+  ],
+  "chapters": 29,
+  "sections": 261
+ },
+ "olevel/urd3248": {
+  "files": [
+   "urd3248-1.js",
+   "urd3248-2.js",
+   "urd3248-3.js",
+   "urd3248-4.js"
+  ],
+  "chapters": 29,
+  "sections": 212
  }
 };
