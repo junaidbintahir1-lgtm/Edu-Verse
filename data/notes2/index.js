@@ -570,5 +570,19 @@ window.EV_NOTES2 = {
   ],
   "chapters": 52,
   "sections": 467
+ },
+ "olevel/pak2059": {
+  "files": [
+   "pak2059-1.js",
+   "pak2059-2.js",
+   "pak2059-3.js",
+   "pak2059-4.js",
+   "pak2059-5.js",
+   "pak2059-6.js",
+   "pak2059-7.js",
+   "pak2059-8.js"
+  ],
+  "chapters": 64,
+  "sections": 734
  }
 };
