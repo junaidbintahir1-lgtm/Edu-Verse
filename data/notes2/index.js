@@ -501,5 +501,74 @@ window.EV_NOTES2 = {
   ],
   "chapters": 56,
   "sections": 521
+ },
+ "olevel/chem5070": {
+  "files": [
+   "chem5070-1.js",
+   "chem5070-2.js",
+   "chem5070-3.js",
+   "chem5070-4.js",
+   "chem5070-5.js",
+   "chem5070-6.js",
+   "chem5070-7.js",
+   "chem5070-8.js"
+  ],
+  "chapters": 61,
+  "sections": 549
+ },
+ "olevel/math4024": {
+  "files": [
+   "math4024-1.js",
+   "math4024-2.js",
+   "math4024-3.js",
+   "math4024-4.js",
+   "math4024-5.js",
+   "math4024-6.js",
+   "math4024-7.js",
+   "math4024-8.js"
+  ],
+  "chapters": 57,
+  "sections": 402
+ },
+ "olevel/isl2058": {
+  "files": [
+   "isl2058-1.js",
+   "isl2058-2.js",
+   "isl2058-3.js",
+   "isl2058-4.js",
+   "isl2058-5.js",
+   "isl2058-6.js",
+   "isl2058-7.js",
+   "isl2058-8.js"
+  ],
+  "chapters": 60,
+  "sections": 519
+ },
+ "alevel/bus9609": {
+  "files": [
+   "bus9609-1.js",
+   "bus9609-2.js",
+   "bus9609-3.js",
+   "bus9609-4.js",
+   "bus9609-5.js",
+   "bus9609-6.js",
+   "bus9609-7.js",
+   "bus9609-8.js"
+  ],
+  "chapters": 64,
+  "sections": 560
+ },
+ "olevel/phys5054": {
+  "files": [
+   "phys5054-1.js",
+   "phys5054-2.js",
+   "phys5054-3.js",
+   "phys5054-4.js",
+   "phys5054-5.js",
+   "phys5054-6.js",
+   "phys5054-7.js"
+  ],
+  "chapters": 52,
+  "sections": 467
  }
 };
