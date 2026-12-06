@@ -258,8 +258,9 @@ function savePdf(){
 /* ---------------- Paper ---------------- */
 function loadPaper(){
   var host=$('#wsPaper',root),path=S.path;
+  if(S.url&&S.blob){URL.revokeObjectURL(S.url);S.url='';S.blob=false;}
   host.innerHTML='<div class="wsMsg" id="wsPaperMsg">Opening your paper… large papers can take a moment.</div>';
-  function show(url){if(S.url&&S.blob)URL.revokeObjectURL(S.url);host.innerHTML='<iframe title="'+esc(S.title)+'" src="'+url+'#view=FitH&navpanes=0"></iframe>';}
+  function show(url){host.innerHTML='<iframe title="'+esc(S.title)+'" src="'+url+'#view=FitH&navpanes=0"></iframe>';}
   function fail(msg){host.innerHTML='<div class="wsMsg"><div><b>'+esc(msg)+'</b><br><br><button class="wsB gold" id="wsRetry">Try again</button></div></div>';var b=$('#wsRetry',host);if(b)b.onclick=loadPaper;}
   if(!/^paid\//.test(path)){S.blob=false;S.url=EV.pdfView(path);show(S.url);return;}
   LV.paidBlob(path).then(function(b){S.blob=true;S.url=URL.createObjectURL(b);show(S.url);},function(e){

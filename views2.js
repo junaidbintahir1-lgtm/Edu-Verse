@@ -215,8 +215,7 @@ V.papers=function(el){
 V.paperSubj=function(el,r){
   if(papersLocked(el))return;
   var o=r.o,s=o.s,res=o.res||{},pay='';
-  var h='<div class="in page"><a class="crumb" href="#papers">← All subjects</a><div class="pageHead" style="margin-top:10px"><span class="eyebrow">📄 Past papers · '+esc(s.board)+'</span><h1 style="font-size:clamp(1.9rem,4.4vw,3rem)">'+s.icon+' '+esc(s.name)+' <span class="code" style="font-size:.45em;color:var(--gold)">'+esc(s.code)+'</span></h1><p class="sub">Topical past papers, topic by topic. Attempt first, then check the mark scheme and self-mark honestly.</p></div>'+pay+
-    '<div class="noteBox">🎯 <b>Mark schemes are deliberately kept one step away.</b> Practice only works when you commit to an answer first. Attempt each question honestly, then reveal the worked solution and marking guidance afterwards.</div>';
+  var h='<div class="in page"><a class="crumb" href="#papers">← All subjects</a><div class="pageHead" style="margin-top:10px"><span class="eyebrow">📄 Past papers · '+esc(s.board)+'</span><h1 style="font-size:clamp(1.9rem,4.4vw,3rem)">'+s.icon+' '+esc(s.name)+' <span class="code" style="font-size:.45em;color:var(--gold)">'+esc(s.code)+'</span></h1><p class="sub">Topical past papers, topic by topic. Attempt first, then check the mark scheme and self-mark honestly.</p></div>'+pay;
   var comp=(res.compiled||[]).filter(function(it){return EVLive.canOpenPaid(it.f);}),hidden=(res.compiled||[]).length-comp.length;
   var hasPdf=!!comp.length,freeN=mockPdfN(o);
   if(comp.length)h+='<section class="sect" style="padding-top:28px"><div class="libGroup"><h3>📑 Compiled topical papers (PDF) <span class="pill">Topic by topic</span></h3>'+comp.map(EV.pdfRow).join('')+(hidden?'<p class="small muted" style="margin:0">'+hidden+' more paper'+(hidden>1?'s':'')+' in this subject '+(hidden>1?'are':'is')+' for plan holders.</p>':'')+'</div></section>';
