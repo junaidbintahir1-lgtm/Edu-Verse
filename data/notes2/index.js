@@ -475,5 +475,31 @@ window.EV_NOTES2 = {
   ],
   "chapters": 45,
   "sections": 445
+ },
+ "olevel/acc7707": {
+  "files": [
+   "acc7707-1.js",
+   "acc7707-2.js",
+   "acc7707-3.js",
+   "acc7707-4.js",
+   "acc7707-5.js",
+   "acc7707-6.js",
+   "acc7707-7.js"
+  ],
+  "chapters": 50,
+  "sections": 530
+ },
+ "olevel/bio5090": {
+  "files": [
+   "bio5090-1.js",
+   "bio5090-2.js",
+   "bio5090-3.js",
+   "bio5090-4.js",
+   "bio5090-5.js",
+   "bio5090-6.js",
+   "bio5090-7.js"
+  ],
+  "chapters": 56,
+  "sections": 521
  }
 };
