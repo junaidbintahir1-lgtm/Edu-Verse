@@ -1,0 +1,204 @@
+/* EduVerse — Answer checker for mock papers.
+   Opens as the "Check answers" tab in the workspace of any paper that has a mark scheme.
+   - Multiple choice: marked exactly against the answer key read from the mark scheme PDF. No AI judgement.
+   - Written answers: typed text, photos or a PDF of the student's work. The AI may only award marks that are in the
+     paper's own mark scheme, and must quote the student's words for every mark. Quotes are checked against the typed text.
+     Anything uncertain is left for the student to confirm. Scores are a guide, not an official mark. */
+(function () {
+  'use strict';
+  var EV = window.EV = window.EV || {}, L = window.EVLive;
+  var CSS = '.ck{padding:12px;font-size:.9rem;line-height:1.45;color:inherit}.ck h4{margin:0 0 6px;font-size:1rem}.ck .mute{opacity:.72;font-size:.82rem}' +
+    '.ck textarea,.ck input[type=text]{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.35);border-radius:8px;padding:8px;margin:6px 0}.ck textarea{min-height:120px;resize:vertical}' +
+    '.ck .r{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.ck button,.ck label.b{font:inherit;font-size:.84rem;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;cursor:pointer}' +
+    '.ck .go{background:#f0b429;border-color:#f0b429;color:#16120a}.ck .tab.on{background:#12263f;color:#fff;border-color:#12263f}' +
+    '.ck .mq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.ck .mq div{display:flex;align-items:center;gap:4px;border:1px solid rgba(127,127,127,.3);border-radius:8px;padding:4px 6px}.ck .mq b{min-width:22px}' +
+    '.ck .mq button{padding:3px 8px;min-width:30px}.ck .mq button.on{background:#12263f;color:#fff;border-color:#12263f}.ck .mq .ok button.on{background:#17803d;border-color:#17803d}.ck .mq .no button.on{background:#b4281f;border-color:#b4281f}' +
+    '.ck .sc{display:flex;align-items:baseline;gap:8px;margin:10px 0 4px}.ck .sc b{font-size:2rem;line-height:1}.ck .bar{height:8px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden;margin-bottom:10px}.ck .bar i{display:block;height:100%;background:#17803d}' +
+    '.ck .qb{border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:10px;margin:10px 0}.ck .qb>b{display:flex;justify-content:space-between;gap:8px}' +
+    '.ck .mp{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;border:1px solid rgba(127,127,127,.3);border-radius:8px;padding:8px;margin-top:6px;cursor:pointer}' +
+    '.ck .mp .i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8rem;background:rgba(127,127,127,.35)}' +
+    '.ck .mp.ok{background:rgba(23,128,61,.16);border-color:#17803d}.ck .mp.ok .i{background:#17803d;color:#fff}.ck .mp.no{background:rgba(180,40,31,.14);border-color:#b4281f}.ck .mp.no .i{background:#b4281f;color:#fff}.ck .mp.un{background:rgba(240,180,41,.18);border-color:#f0b429}.ck .mp.un .i{background:#f0b429;color:#16120a}' +
+    '.ck mark{background:rgba(240,180,41,.35);color:inherit;border-radius:3px;padding:0 2px}.ck .msg{padding:8px 10px;border-left:3px solid #f0b429;background:rgba(240,180,41,.12);border-radius:4px;margin:8px 0}.ck .err{border-color:#b4281f;background:rgba(180,40,31,.12)}' +
+    '.ck .th{display:flex;gap:6px;flex-wrap:wrap}.ck .th span{font-size:.75rem;border:1px solid rgba(127,127,127,.35);border-radius:6px;padding:2px 6px}';
+  var cssOn = false;
+  function css() { if (cssOn) return; cssOn = true; var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+  /* ---- reading the paper and mark scheme PDFs (cached) ---- */
+  var cache = {};
+  function pdfText(path) {
+    if (!path) return Promise.resolve('');
+    if (cache[path]) return cache[path];
+    cache[path] = fetch(EV.pdfView ? EV.pdfView(path) : path).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.blob(); })
+      .then(function (b) { return L.pdfOpen(b); })
+      .then(function (doc) { var l = []; for (var i = 1; i <= doc.pages; i++) l.push(i); return doc.read(l, null, 0); })
+      .then(function (r) { return r.text; })
+      .catch(function (e) { delete cache[path]; throw e; });
+    return cache[path];
+  }
+
+  /* ---- multiple choice key: "Answer key and explanations: 1 C why… 2 D why…" read in order, so numbers inside an explanation cannot confuse it ---- */
+  function parseKey(t) {
+    var key = [], pos = 0;
+    if (!/Answer key and explanations/i.test(t)) return null;
+    for (var n = 1; n <= 100; n++) {
+      var re = new RegExp('(?:^|\\s)' + n + '\\s+([A-D])(?=\\s)', 'g'); re.lastIndex = pos;
+      var m = re.exec(t); if (!m) break;
+      key.push({ n: n, a: m[1], at: m.index, end: re.lastIndex }); pos = re.lastIndex;
+    }
+    if (key.length < 5) return null;
+    key.forEach(function (k, i) { k.why = t.slice(k.end, i + 1 < key.length ? key[i + 1].at : t.length).replace(/\s+/g, ' ').replace(/Original EduVerse.*$/i, '').trim(); });
+    return key;
+  }
+
+  /* ---- JSON from the AI ---- */
+  function parseJSON(txt) {
+    var s = String(txt || '').replace(/^```(?:json)?/i, '').replace(/```\s*$/, '').trim(), a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a < 0 || b < a) return null; try { return JSON.parse(s.slice(a, b + 1)); } catch (e) { return null; }
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9؀-ۿ ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function quoteFound(typed, q) {   /* at least 70% of the quoted words appear, in order, in the typed answer */
+    var t = ' ' + norm(typed) + ' ', w = norm(q).split(' ').filter(Boolean); if (!w.length) return false;
+    var hit = 0, from = 0; w.forEach(function (x) { var i = t.indexOf(' ' + x, from); if (i >= 0) { hit++; from = i + 1; } });
+    return hit / w.length >= 0.7;
+  }
+
+  var SYSTEM = 'You are an exam marker for EduVerse mock papers. You are given the paper\'s OWN mark scheme, the question paper, and a student\'s answer (typed text and/or photos of handwriting).\n' +
+    'RULES (follow all):\n1. Award marks ONLY for mark points that appear in the supplied mark scheme. Never use outside knowledge to add marks. Never exceed the marks for a row.\n' +
+    '2. For every mark you award, copy the student\'s exact words that earn it into "evidence". If you cannot quote words the student actually wrote, award 0 for that point.\n' +
+    '3. Respect the guidance column: "any two", "do not credit", "accept", ecf, M/A/B marks and level descriptors.\n' +
+    '4. If handwriting or the photo is unclear, set status "unsure", award 0 and say what you could not read. Never guess.\n' +
+    '5. Mark only the question(s) the student answered (or the one named). Do not mark unanswered questions.\n' +
+    '6. For level-marked answers give the level whose descriptor matches and quote the descriptor wording in "note". Be strict and consistent, as a real examiner.\n' +
+    '7. "missing" tells the student, in the mark scheme\'s words, what they would need to add to gain each lost mark.\n' +
+    'Reply with ONLY this JSON, no other text:\n{"questions":[{"q":"4(b)","max":4,"points":[{"point":"mark point from the scheme in short words","marks":1,"got":1,"status":"awarded|missed|unsure","evidence":"exact student words or empty","missing":"what to add, or empty","note":""}],"feedback":"one or two sentences"}],"unreadable":false}';
+
+  function readFiles(files, pages, prog) {
+    var images = [], texts = [], chain = Promise.resolve(), bad = 0;
+    files.forEach(function (f) {
+      chain = chain.then(function () {
+        if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)) {
+          return L.pdfOpen(f).then(function (d) { var list = L.pageList(pages || ('1-' + Math.min(d.pages, 4)), d.pages) || [1];
+            return d.read(list.slice(0, 6), function (a, b) { prog('Reading PDF page ' + a + ' of ' + b + '…'); }, 6 - images.length).then(function (r) { if (r.text) texts.push(r.text); r.images.forEach(function (im) { images.push(im); }); }); });
+        }
+        prog('Preparing photo…');
+        return L.imageForAI(f).then(function (im) { images.push(im); });
+      }).catch(function () { bad++; });
+    });
+    return chain.then(function () { return { images: images.slice(0, L.MAX_AI_IMAGES || 6), text: texts.join('\n'), bad: bad }; });
+  }
+
+  function mount(host, ctx) {
+    css(); host.innerHTML = '<div class="ck"><p class="mute">Loading the mark scheme…</p></div>';
+    var root = host.firstChild, KEY = 'ev_chk_v1', msT = '', qpT = '', key = null, mode = 'w', files = [];
+    function progress(t) { var p = root.querySelector('#ckP'); if (p) p.textContent = t; }
+
+    Promise.all([pdfText(ctx.ms), pdfText(ctx.path).catch(function () { return ''; })]).then(function (r) {
+      msT = r[0]; qpT = r[1]; key = parseKey(msT); mode = key ? 'm' : 'w'; draw();
+    }, function () { root.innerHTML = '<div class="msg err">The mark scheme could not be loaded, so answers cannot be checked here. Check your connection and reopen this tab.</div>'; });
+
+    function head() {
+      return '<h4>Check my answers</h4><div class="mute">Marked against this paper\'s own mark scheme.' + (key ? '' : ' Written answers are marked by AI, strictly from the scheme, and you confirm anything uncertain.') + '</div>' +
+        (key ? '<div class="r"><button class="tab' + (mode === 'm' ? ' on' : '') + '" data-m="m">Multiple choice</button></div>' : '');
+    }
+    function draw() { return mode === 'm' ? drawMcq() : drawWritten(); }
+
+    /* ---------- multiple choice ---------- */
+    function drawMcq() {
+      var picks = {}; var done = false;
+      root.innerHTML = head() + '<div class="r"><input type="text" id="ckQuick" placeholder="Quick entry, for example: 1C 2D 3A 4B…" aria-label="Quick entry of answers"><button id="ckFill">Fill</button></div>' +
+        '<div class="mq" id="ckGrid">' + key.map(function (k) { return '<div data-n="' + k.n + '"><b>' + k.n + '</b>' + 'ABCD'.split('').map(function (c) { return '<button type="button" data-a="' + c + '">' + c + '</button>'; }).join('') + '</div>'; }).join('') + '</div>' +
+        '<div class="r"><button class="go" id="ckGo">Mark my answers</button><button id="ckReset">Reset</button><label class="b">Read a photo of my answer sheet<input type="file" id="ckPh" accept="image/*" capture="environment" hidden></label></div><div id="ckP" class="mute"></div><div id="ckOut"></div>';
+      function paint() { root.querySelectorAll('#ckGrid div').forEach(function (d) { var n = d.dataset.n; d.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', picks[n] === b.dataset.a); });
+        if (done) { var ok = picks[n] === key[n - 1].a; d.className = picks[n] ? (ok ? 'ok' : 'no') : 'no'; } else d.className = ''; }); }
+      root.querySelector('#ckGrid').onclick = function (e) { var b = e.target.closest('button'), d = e.target.closest('[data-n]'); if (!b || !d) return; picks[d.dataset.n] = b.dataset.a; done = false; paint(); };
+      root.querySelector('#ckFill').onclick = function () { var re = /(\d{1,2})\s*[:.\-]?\s*([A-Da-d])/g, s = root.querySelector('#ckQuick').value, m; while ((m = re.exec(s))) if (key[m[1] - 1]) picks[m[1]] = m[2].toUpperCase(); done = false; paint(); };
+      root.querySelector('#ckReset').onclick = function () { picks = {}; done = false; paint(); root.querySelector('#ckOut').innerHTML = ''; };
+      root.querySelector('#ckPh').onchange = function () { var f = this.files[0]; if (!f) return; progress('Reading your photo…');
+        L.imageForAI(f).then(function (im) { return L.askKnovo({ system: 'Read a student\'s multiple-choice answer sheet from the photo. Reply ONLY with JSON {"answers":{"1":"C","2":"A"},"unclear":["7"]}. Only include letters A-D you can read clearly; list question numbers you cannot read in "unclear". Never guess.', contents: [{ role: 'user', parts: [{ text: 'Read the answers for questions 1 to ' + key.length + '.' }] }], images: [im] }); })
+          .then(function (r) { var j = parseJSON(r.text) || {}, a = j.answers || {}; Object.keys(a).forEach(function (n) { if (key[n - 1] && /^[A-D]$/i.test(a[n])) picks[n] = String(a[n]).toUpperCase(); }); done = false; paint();
+            progress('Read ' + Object.keys(a).length + ' answers' + ((j.unclear || []).length ? '. Could not read: ' + j.unclear.join(', ') : '') + '. Check them in the grid, then press Mark.'); }, function (e) { progress(errText(e)); }); };
+      root.querySelector('#ckGo').onclick = function () {
+        done = true; paint(); var got = 0, wrong = [], blank = [];
+        key.forEach(function (k) { if (!picks[k.n]) blank.push(k); else if (picks[k.n] === k.a) got++; else wrong.push(k); });
+        root.querySelector('#ckOut').innerHTML = scoreHtml(got, key.length) + (blank.length ? '<div class="msg">Not answered: ' + blank.map(function (k) { return k.n; }).join(', ') + '.</div>' : '') +
+          wrong.map(function (k) { return '<div class="qb"><b><span>Question ' + k.n + '</span><span>0 / 1</span></b><div>You chose <b>' + picks[k.n] + '</b>. The answer is <b>' + k.a + '</b>.</div><div class="mute">' + esc(k.why) + '</div></div>'; }).join('');
+        save({ type: 'mcq', got: got, max: key.length });
+      };
+      root.querySelector('[data-m]') && (root.querySelector('[data-m]').onclick = function () { });
+    }
+
+    /* ---------- written ---------- */
+    function drawWritten() {
+      root.innerHTML = head() + '<label class="mute" for="ckQ">Which question? (optional, for example 4(b). Leave blank to mark everything you wrote.)</label><input type="text" id="ckQ" autocomplete="off">' +
+        '<label class="mute" for="ckA">Type your answer, or add photos / a PDF of your written work below.</label><textarea id="ckA" placeholder="Type your answer here…"></textarea>' +
+        '<div class="r"><label class="b">📷 Take photo<input type="file" id="ckCam" accept="image/*" capture="environment" hidden></label><label class="b">Choose photos or PDF<input type="file" id="ckFl" accept="image/*,application/pdf" multiple hidden></label><input type="text" id="ckPg" placeholder="PDF pages, e.g. 1-3" style="max-width:150px" hidden aria-label="PDF pages"></div>' +
+        '<div class="th" id="ckTh"></div><div class="r"><button class="go" id="ckGo">Check my answer</button><span class="mute" id="ckCost"></span></div><div id="ckP" class="mute"></div><div id="ckOut"></div>' + history();
+      function more(fl) { [].forEach.call(fl, function (f) { files.push(f); }); thumbs(); }
+      function thumbs() { var t = root.querySelector('#ckTh'); t.innerHTML = files.map(function (f, i) { return '<span>' + esc(f.name || 'photo') + ' <a href="#" data-x="' + i + '" aria-label="Remove">✕</a></span>'; }).join('');
+        var pdf = files.some(function (f) { return /pdf/i.test(f.type) || /\.pdf$/i.test(f.name); }); root.querySelector('#ckPg').hidden = !pdf;
+        var n = files.filter(function (f) { return !/pdf/i.test(f.type) && !/\.pdf$/i.test(f.name); }).length; root.querySelector('#ckCost').textContent = files.length ? 'Photos and PDFs use Knovo credits.' : ''; }
+      root.querySelector('#ckTh').onclick = function (e) { var a = e.target.closest('[data-x]'); if (a) { e.preventDefault(); files.splice(+a.dataset.x, 1); thumbs(); } };
+      root.querySelector('#ckCam').onchange = function () { more(this.files); this.value = ''; };
+      root.querySelector('#ckFl').onchange = function () { more(this.files); this.value = ''; };
+      root.querySelector('#ckGo').onclick = run;
+    }
+    function history() { var h = (store(KEY) || {})[ctx.ms] || []; if (!h.length) return ''; return '<h4 style="margin-top:14px">Earlier attempts</h4>' + h.slice(-5).reverse().map(function (a) { return '<div class="mute">' + esc(a.when) + ' · ' + (a.type === 'mcq' ? 'Multiple choice' : esc(a.q || 'Written')) + ' · <b>' + a.got + ' / ' + a.max + '</b></div>'; }).join(''); }
+    function save(a) { a.when = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); var all = store(KEY) || {}; (all[ctx.ms] = all[ctx.ms] || []).push(a); all[ctx.ms] = all[ctx.ms].slice(-30); store(KEY, all); }
+    function scoreHtml(got, max) { return '<div class="sc"><b>' + got + '</b><span>/ ' + max + ' marks</span></div><div class="bar"><i style="width:' + (max ? Math.round(got / max * 100) : 0) + '%"></i></div>'; }
+    function errText(e) {
+      var c = e && e.code; if (c === 'auth') return 'Sign in to use the answer checker (it uses your Knovo credits).';
+      if (c === 'limit') return 'You have used all your Knovo credits for now. They refill in ' + (L.fmtWait ? L.fmtWait(e.msLeft || 0) : 'a while') + '.';
+      if (c === 'banned') return 'This account cannot use Knovo.'; if (c === 'timeout') return 'That took too long. Try fewer pages or a clearer photo.';
+      if (c === 'network') return 'No connection to the checker. Try again.'; return 'The checker could not finish. Try again in a moment.';
+    }
+
+    function run() {
+      var typed = root.querySelector('#ckA').value.trim(), q = root.querySelector('#ckQ').value.trim(), out = root.querySelector('#ckOut'), btn = root.querySelector('#ckGo');
+      if (!typed && !files.length) { out.innerHTML = '<div class="msg err">Type an answer or add a photo or PDF first.</div>'; return; }
+      btn.disabled = true; out.innerHTML = ''; progress('Reading your work…');
+      readFiles(files, root.querySelector('#ckPg').value, progress).then(function (rf) {
+        var student = [typed, rf.text].filter(Boolean).join('\n\n'); progress('Marking against the mark scheme…');
+        var prompt = 'MARK SCHEME (the only source of marks):\n' + msT.slice(0, 40000) + '\n\nQUESTION PAPER:\n' + qpT.slice(0, 30000) + '\n\nQUESTION TO MARK: ' + (q || 'every question the student answered') + '\n\nSTUDENT ANSWER (typed or read from the file):\n' + (student || '(see the attached photos)') + (rf.images.length ? '\n\nThe attached images are photos or pages of the student\'s handwritten answer.' : '');
+        return L.askKnovo({ system: SYSTEM, contents: [{ role: 'user', parts: [{ text: prompt }] }], images: rf.images, timeout: 120000 }).then(function (r) { return { r: r, student: student, photos: rf.images.length > 0 && !student }; });
+      }).then(function (x) {
+        var j = parseJSON(x.r.text); if (!j || !j.questions || !j.questions.length) throw { code: 'format' };
+        show(j, x.student, x.photos, q); progress('');
+      }).catch(function (e) { progress(''); out.innerHTML = '<div class="msg err">' + esc(e && e.code === 'format' ? 'The checker gave an answer in the wrong format. Press Check again.' : errText(e)) + '</div>'; })
+        .then(function () { btn.disabled = false; });
+    }
+
+    function show(j, student, fromPhoto, q) {
+      var Q = (j.questions || []).map(function (qq) {
+        var pts = (qq.points || []).map(function (p) {
+          var m = Math.max(0, +p.marks || 0), g = Math.min(m, Math.max(0, +p.got || 0)), st = p.status || (g ? 'awarded' : 'missed'), ev = String(p.evidence || '');
+          if (g > 0 && !fromPhoto && student && !quoteFound(student, ev)) { g = 0; st = 'unsure'; p.note = 'No matching words of yours were found for this point. Tick it yourself if you think you wrote it.'; }
+          if (g > 0 && !ev) { g = 0; st = 'unsure'; }
+          return { point: String(p.point || ''), marks: m, got: g, status: st, ev: ev, missing: String(p.missing || ''), note: String(p.note || ''), photo: fromPhoto };
+        });
+        var max = +qq.max || pts.reduce(function (s, p) { return s + p.marks; }, 0);
+        return { q: String(qq.q || ''), max: max, pts: pts, fb: String(qq.feedback || '') };
+      });
+      var out = root.querySelector('#ckOut');
+      function render() {
+        var tot = 0, mx = 0;
+        var h = Q.map(function (qq, qi) {
+          var g = Math.min(qq.max, qq.pts.reduce(function (s, p) { return s + p.got; }, 0)); tot += g; mx += qq.max;
+          return '<div class="qb"><b><span>Question ' + esc(qq.q) + '</span><span>' + g + ' / ' + qq.max + '</span></b>' + qq.pts.map(function (p, pi) {
+            var c = p.got ? 'ok' : p.status === 'unsure' ? 'un' : 'no';
+            return '<div class="mp ' + c + '" data-q="' + qi + '" data-p="' + pi + '" role="button" tabindex="0" aria-label="Toggle this mark"><span class="i">' + (p.got ? '✓' : p.status === 'unsure' ? '?' : '✗') + '</span><div>' + esc(p.point) +
+              (p.ev ? '<div class="mute">Your words: <mark>' + esc(p.ev) + '</mark>' + (p.photo ? ' (read from your photo, check it is right)' : '') + '</div>' : '') +
+              (!p.got && p.missing ? '<div class="mute">To gain this: ' + esc(p.missing) + '</div>' : '') + (p.note ? '<div class="mute">' + esc(p.note) + '</div>' : '') + '</div><b>' + p.got + ' / ' + p.marks + '</b></div>';
+          }).join('') + (qq.fb ? '<div class="mute" style="margin-top:6px">' + esc(qq.fb) + '</div>' : '') + '</div>';
+        }).join('');
+        out.innerHTML = scoreHtml(tot, mx) + h + '<div class="mute">Tap any mark point to change it if you disagree. The total updates. This is a guide, not an official mark. ' + (j.unreadable ? '<b>Some of your writing was not readable. Retake the photo in better light.</b>' : '') + '</div>';
+        out._tot = [tot, mx];
+      }
+      render();
+      out.onclick = function (e) { var d = e.target.closest('.mp'); if (!d) return; var p = Q[d.dataset.q].pts[d.dataset.p]; p.got = p.got ? 0 : p.marks; p.status = p.got ? 'awarded' : 'missed'; p.note = p.got ? 'Confirmed by you.' : ''; render(); };
+      save({ type: 'written', q: q || (Q[0] && Q[0].q), got: out._tot[0], max: out._tot[1] });
+    }
+  }
+  EV.checker = { mount: mount, parseKey: parseKey };
+})();
