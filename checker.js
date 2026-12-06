@@ -40,16 +40,21 @@
 
   /* ---- multiple choice key: "Answer key and explanations: 1 C why… 2 D why…" read in order, so numbers inside an explanation cannot confuse it ---- */
   function parseKey(t) {
-    var key = [], pos = 0;
-    if (!/Answer key and explanations/i.test(t)) return null;
-    for (var n = 1; n <= 100; n++) {
-      var re = new RegExp('(?:^|\\s)' + n + '\\s+([A-D])(?=\\s)', 'g'); re.lastIndex = pos;
-      var m = re.exec(t); if (!m) break;
-      key.push({ n: n, a: m[1], at: m.index, end: re.lastIndex }); pos = re.lastIndex;
+    /* The answer key is "1 C why… 2 A why… 3 D why…" in order. Try every place a "1 A-D" could start and keep the longest in-order run,
+       so a stray "Paper 1 A scientific calculator…" on the cover cannot be mistaken for question 1. */
+    var best = [], re1 = /(?:^|\s)1\s+([A-D])(?=\s)/g, m1;
+    while ((m1 = re1.exec(t))) {
+      var run = [{ n: 1, a: m1[1], at: m1.index, end: re1.lastIndex }], pos = re1.lastIndex;
+      for (var n = 2; n <= 100; n++) {
+        var re = new RegExp('(?:^|\\s)' + n + '\\s+([A-D])(?=\\s)', 'g'); re.lastIndex = pos;
+        var m = re.exec(t); if (!m || m.index - pos > 600) break;
+        run.push({ n: n, a: m[1], at: m.index, end: re.lastIndex }); pos = re.lastIndex;
+      }
+      if (run.length >= best.length) best = run;
     }
-    if (key.length < 5) return null;
-    key.forEach(function (k, i) { k.why = t.slice(k.end, i + 1 < key.length ? key[i + 1].at : t.length).replace(/\s+/g, ' ').replace(/Original EduVerse.*$/i, '').trim(); });
-    return key;
+    if (best.length < 10) return null;
+    best.forEach(function (k, i) { k.why = t.slice(k.end, i + 1 < best.length ? best[i + 1].at : t.length).replace(/\s+/g, ' ').replace(/(Original EduVerse|EDUVERSE MOCK).*$/i, '').trim(); if (k.why.length > 400) k.why = k.why.slice(0, 400) + '…'; });
+    return best;
   }
 
   /* ---- JSON from the AI ---- */
@@ -69,10 +74,10 @@
     '2. For every mark you award, copy the student\'s exact words that earn it into "evidence". If you cannot quote words the student actually wrote, award 0 for that point.\n' +
     '3. Respect the guidance column: "any two", "do not credit", "accept", ecf, M/A/B marks and level descriptors.\n' +
     '4. If handwriting or the photo is unclear, set status "unsure", award 0 and say what you could not read. Never guess.\n' +
-    '5. Mark only the question(s) the student answered (or the one named). Do not mark unanswered questions.\n' +
+    '5. Mark only the question(s) the student answered (or the one named). Do not mark unanswered questions. If the student gave no answer at all, reply exactly {"questions":[],"noAnswer":true} and nothing else. Never copy the example format below as a real result.\n' +
     '6. For level-marked answers give the level whose descriptor matches and quote the descriptor wording in "note". Be strict and consistent, as a real examiner.\n' +
     '7. "missing" tells the student, in the mark scheme\'s words, what they would need to add to gain each lost mark.\n' +
-    'Reply with ONLY this JSON, no other text:\n{"questions":[{"q":"4(b)","max":4,"points":[{"point":"mark point from the scheme in short words","marks":1,"got":1,"status":"awarded|missed|unsure","evidence":"exact student words or empty","missing":"what to add, or empty","note":""}],"feedback":"one or two sentences"}],"unreadable":false}';
+    'Reply with ONLY this JSON, no other text:\n{"questions":[{"q":"<question number from the paper>","max":<marks for this question>,"points":[{"point":"<this mark point, in short words, taken from the scheme>","marks":<number>,"got":<number>,"status":"awarded|missed|unsure","evidence":"<exact student words, or empty>","missing":"<what to add, or empty>","note":""}],"feedback":"<one or two sentences>"}],"unreadable":false}';
 
   function readFiles(files, pages, prog) {
     var images = [], texts = [], chain = Promise.resolve(), bad = 0;
@@ -100,8 +105,9 @@
 
     function head() {
       return '<h4>Check my answers</h4><div class="mute">Marked against this paper\'s own mark scheme.' + (key ? '' : ' Written answers are marked by AI, strictly from the scheme, and you confirm anything uncertain.') + '</div>' +
-        (key ? '<div class="r"><button class="tab' + (mode === 'm' ? ' on' : '') + '" data-m="m">Multiple choice</button></div>' : '');
+        (key ? '<div class="r"><button class="tab' + (mode === 'm' ? ' on' : '') + '" data-m="m">Multiple choice</button><button class="tab' + (mode === 'w' ? ' on' : '') + '" data-m="w">Written answers</button></div>' : '');
     }
+    root.addEventListener('click', function (e) { var t = e.target.closest('[data-m]'); if (t && t.dataset.m !== mode) { mode = t.dataset.m; draw(); } });
     function draw() { return mode === 'm' ? drawMcq() : drawWritten(); }
 
     /* ---------- multiple choice ---------- */
@@ -126,13 +132,12 @@
           wrong.map(function (k) { return '<div class="qb"><b><span>Question ' + k.n + '</span><span>0 / 1</span></b><div>You chose <b>' + picks[k.n] + '</b>. The answer is <b>' + k.a + '</b>.</div><div class="mute">' + esc(k.why) + '</div></div>'; }).join('');
         save({ type: 'mcq', got: got, max: key.length });
       };
-      root.querySelector('[data-m]') && (root.querySelector('[data-m]').onclick = function () { });
     }
 
     /* ---------- written ---------- */
     function drawWritten() {
-      root.innerHTML = head() + '<label class="mute" for="ckQ">Which question? (optional, for example 4(b). Leave blank to mark everything you wrote.)</label><input type="text" id="ckQ" autocomplete="off">' +
-        '<label class="mute" for="ckA">Type your answer, or add photos / a PDF of your written work below.</label><textarea id="ckA" placeholder="Type your answer here…"></textarea>' +
+      root.innerHTML = head() + '<div class="r" style="align-items:flex-end"><div><label class="mute" for="ckQ">Question number <b>(optional)</b></label><input type="text" id="ckQ" autocomplete="off" placeholder="e.g. 2(a)" style="width:130px"></div><div class="mute" style="flex:1;min-width:180px">Only fill this in if you are answering one particular question. Leave it empty and the checker works out which questions you answered.</div></div>' +
+        '<label class="mute" for="ckA"><b>Your answer.</b> Type it here, or skip this box and add a photo or PDF of your written work instead.</label><textarea id="ckA" placeholder="Type your answer here…"></textarea>' +
         '<div class="r"><label class="b">📷 Take photo<input type="file" id="ckCam" accept="image/*" capture="environment" hidden></label><label class="b">Choose photos or PDF<input type="file" id="ckFl" accept="image/*,application/pdf" multiple hidden></label><input type="text" id="ckPg" placeholder="PDF pages, e.g. 1-3" style="max-width:150px" hidden aria-label="PDF pages"></div>' +
         '<div class="th" id="ckTh"></div><div class="r"><button class="go" id="ckGo">Check my answer</button><span class="mute" id="ckCost"></span></div><div id="ckP" class="mute"></div><div id="ckOut"></div>' + history();
       function more(fl) { [].forEach.call(fl, function (f) { files.push(f); }); thumbs(); }
@@ -163,9 +168,11 @@
         var prompt = 'MARK SCHEME (the only source of marks):\n' + msT.slice(0, 40000) + '\n\nQUESTION PAPER:\n' + qpT.slice(0, 30000) + '\n\nQUESTION TO MARK: ' + (q || 'every question the student answered') + '\n\nSTUDENT ANSWER (typed or read from the file):\n' + (student || '(see the attached photos)') + (rf.images.length ? '\n\nThe attached images are photos or pages of the student\'s handwritten answer.' : '');
         return L.askKnovo({ system: SYSTEM, contents: [{ role: 'user', parts: [{ text: prompt }] }], images: rf.images, timeout: 120000 }).then(function (r) { return { r: r, student: student, photos: rf.images.length > 0 && !student }; });
       }).then(function (x) {
-        var j = parseJSON(x.r.text); if (!j || !j.questions || !j.questions.length) throw { code: 'format' };
+        var j = parseJSON(x.r.text); if (j && (j.noAnswer || !(j.questions || []).length) && j.questions && !j.questions.length) throw { code: 'noans' };
+        if (!j || !j.questions || !j.questions.length) throw { code: 'format' };
+        if (JSON.stringify(j).indexOf('mark point from the scheme in short words') >= 0 || JSON.stringify(j).indexOf('<this mark point') >= 0 || /no student answer/i.test(JSON.stringify(j))) throw { code: 'noans' };
         show(j, x.student, x.photos, q); progress('');
-      }).catch(function (e) { progress(''); out.innerHTML = '<div class="msg err">' + esc(e && e.code === 'format' ? 'The checker gave an answer in the wrong format. Press Check again.' : errText(e)) + '</div>'; })
+      }).catch(function (e) { progress(''); out.innerHTML = '<div class="msg err">' + esc(e && e.code === 'noans' ? 'The checker could not find an answer to mark. Type your answer in the big answer box (not the question box), or add a clear photo, then press Check again.' : e && e.code === 'format' ? 'The checker gave an answer in the wrong format. Press Check again.' : errText(e)) + '</div>'; })
         .then(function () { btn.disabled = false; });
     }
 
