@@ -529,5 +529,33 @@ window.EV_NOTES2 = {
   ],
   "chapters": 57,
   "sections": 402
+ },
+ "olevel/isl2058": {
+  "files": [
+   "isl2058-1.js",
+   "isl2058-2.js",
+   "isl2058-3.js",
+   "isl2058-4.js",
+   "isl2058-5.js",
+   "isl2058-6.js",
+   "isl2058-7.js",
+   "isl2058-8.js"
+  ],
+  "chapters": 60,
+  "sections": 519
+ },
+ "alevel/bus9609": {
+  "files": [
+   "bus9609-1.js",
+   "bus9609-2.js",
+   "bus9609-3.js",
+   "bus9609-4.js",
+   "bus9609-5.js",
+   "bus9609-6.js",
+   "bus9609-7.js",
+   "bus9609-8.js"
+  ],
+  "chapters": 64,
+  "sections": 560
  }
 };
