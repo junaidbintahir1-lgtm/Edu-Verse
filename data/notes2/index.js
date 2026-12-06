@@ -557,5 +557,18 @@ window.EV_NOTES2 = {
   ],
   "chapters": 64,
   "sections": 560
+ },
+ "olevel/phys5054": {
+  "files": [
+   "phys5054-1.js",
+   "phys5054-2.js",
+   "phys5054-3.js",
+   "phys5054-4.js",
+   "phys5054-5.js",
+   "phys5054-6.js",
+   "phys5054-7.js"
+  ],
+  "chapters": 52,
+  "sections": 467
  }
 };
