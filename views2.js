@@ -96,8 +96,11 @@ function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (
 var MOCK_CATS=[['mockpapers','📝 Mock papers · question paper + mark scheme (open side by side)'],['yearly','🗓 Full-length practice papers + marking schemes'],['mixed','🔀 Mixed-topic tests + marking schemes'],['assess','🎓 Full-syllabus assessment + marking guide']];
 function mockPdfN(o){var n=0;if(o.res)MOCK_CATS.forEach(function(c){n+=(o.res[c[0]]||[]).length;});return n;}
 function mockSubs(){return EV.SUBJ.filter(function(o){return !o.soon&&(EV.allQuestions(o).length||mockPdfN(o))});}
-function mockGroups(card){
-  var G=[['olevel','O Level / IGCSE'],['alevel','A Level · Cambridge'],['alevel_edx','A Level · Pearson Edexcel']],subs=mockSubs(),out='';
+function mockMatch(o,q){return !q||(o.s.name+' '+o.s.code+' '+o.s.board+' '+(o.lk.indexOf('alevel')===0?'A Level':'O Level IGCSE')+' '+(o.lk==='alevel_edx'?'pearson edexcel':'cambridge')).toLowerCase().indexOf(q)>=0;}
+EV.mkQ='';
+function mockGroups(card,q){
+  var G=[['olevel','O Level / IGCSE'],['alevel','A Level · Cambridge'],['alevel_edx','A Level · Pearson Edexcel']],subs=mockSubs().filter(function(o){return mockMatch(o,q);}),out='';
+  if(!subs.length)return '<div class="empty" style="margin-top:28px"><b>No matching subjects</b><span>Try a subject name, syllabus code, board, "O Level" or "A Level".</span><button class="btn gold sm" type="button" data-mkclear>Clear search</button></div>';
   G.forEach(function(g){var f=subs.filter(function(o){return o.lk===g[0];});if(!f.length)return;
     var n=0;f.forEach(function(o){n+=mockPdfN(o);});
     out+='<section style="margin-top:26px"><div class="ppLevelHead"><h2>'+g[1]+'</h2><p>'+f.length+' subject'+(f.length===1?'':'s')+(n?' · '+n+' mock paper PDFs, each with its own mark scheme':'')+'</p></div><div class="subjGrid">'+f.map(card).join('')+'</div></section>';});
@@ -113,10 +116,17 @@ V.mock=function(el){
   if(st==='run')return mockRun(el);
   if(st==='mark')return mockMark(el);
   if(st==='result')return mockResult(el);
-  var h='<div class="in page"><div class="pageHead"><span class="eyebrow">Timed mock exam</span><h1>Sit a paper under exam conditions</h1><p class="sub">Pick a subject, then a paper. A real countdown runs while you work; at zero the paper submits itself. Then mark each answer against the worked solution. <b>Mock papers are free</b> with your account.</p></div>'+mockGroups(function(o){return '<button class="subj" type="button" data-pick="'+o.ref+'" style="text-align:left;border:1px solid var(--rim);font:inherit;color:inherit;cursor:pointer"><span class="ic">'+o.s.icon+'</span><b>'+esc(o.s.name)+' <span class="code muted">'+esc(o.s.code)+'</span></b><span>'+o.s.papers.length+' papers · '+EV.allQuestions(o).length+' questions in pool'+(mockPdfN(o)?' · '+mockPdfN(o)+' free mock PDF'+(mockPdfN(o)>1?'s':''):'')+'</span></button>';})+'';
+  var mockCard=function(o){return '<button class="subj" type="button" data-pick="'+o.ref+'" style="text-align:left;border:1px solid var(--rim);font:inherit;color:inherit;cursor:pointer"><span class="ic">'+o.s.icon+'</span><b>'+esc(o.s.name)+' <span class="code muted">'+esc(o.s.code)+'</span></b><span>'+o.s.papers.length+' papers · '+EV.allQuestions(o).length+' questions in pool'+(mockPdfN(o)?' · '+mockPdfN(o)+' free mock PDF'+(mockPdfN(o)>1?'s':''):'')+'</span></button>';};
+  var h='<div class="in page"><div class="pageHead"><span class="eyebrow">Timed mock exam</span><h1>Sit a paper under exam conditions</h1><p class="sub">Pick a subject, then a paper. A real countdown runs while you work; at zero the paper submits itself. Then mark each answer against the worked solution. <b>Mock papers are free</b> with your account.</p></div>'+'<form class="ppSearch" role="search" id="mkF"><label class="field" for="mkQ">Find a subject<input id="mkQ" type="search" autocomplete="off" placeholder="Search Mathematics, 0580, Cambridge, O Level…" value="'+esc(EV.mkQ)+'"></label><button class="btn gold" type="submit">Search</button><button class="btn" type="button" id="mkClear">Clear</button></form><div id="mkRes">'+mockGroups(mockCard,EV.mkQ.trim().toLowerCase())+'</div>';
   if(ST.mocks.length)h+='<section class="sect" style="padding-top:36px"><h2 class="h2" style="font-size:1.4rem;margin:0">Past mocks ('+ST.mocks.length+')</h2><div class="stack" style="margin-top:14px">'+ST.mocks.slice().reverse().map(function(m){return '<div class="card row" style="padding:14px 18px"><span class="grow"><b>'+esc(m.subject)+'</b> · '+esc(m.paper)+' <span class="small muted">'+esc(m.date)+'</span></span><span class="pill">'+m.score+'/'+m.total+' · '+m.pct+'%</span><span class="pill ok">Grade '+esc(m.grade)+'</span></div>';}).join('')+'</div></section>';
   el.innerHTML=h+'</div>';
-  $$('[data-pick]',el).forEach(function(b){b.addEventListener('click',function(){MOCK={stage:'paper',ref:b.dataset.pick};EV.render();window.scrollTo(0,0);});});
+  function mkPaint(){var q=EV.mkQ.trim().toLowerCase();$('#mkRes',el).innerHTML=mockGroups(mockCard,q);}
+  $('#mkQ',el).addEventListener('input',function(){EV.mkQ=this.value;mkPaint();});
+  $('#mkF',el).addEventListener('submit',function(e){e.preventDefault();EV.mkQ=$('#mkQ',el).value;mkPaint();});
+  $('#mkClear',el).addEventListener('click',function(){EV.mkQ='';$('#mkQ',el).value='';mkPaint();$('#mkQ',el).focus();});
+  $('#mkRes',el).addEventListener('click',function(e){
+    if(e.target.closest('[data-mkclear]')){EV.mkQ='';$('#mkQ',el).value='';mkPaint();return;}
+    var b=e.target.closest('[data-pick]');if(!b)return;MOCK={stage:'paper',ref:b.dataset.pick};EV.render();window.scrollTo(0,0);});
 };
 function mockPapers(el){
   var o=EV.BYREF[MOCK.ref];
