@@ -559,16 +559,6 @@ window.EV_NOTES2 = {
   "chapters": 29,
   "sections": 138
  },
- "alevel/law9084": {
-  "files": [
-   "law9084-1.js",
-   "law9084-2.js",
-   "law9084-3.js",
-   "law9084-4.js"
-  ],
-  "chapters": 30,
-  "sections": 140
- },
  "olevel/lit2010": {
   "files": [
    "lit2010-1.js",
@@ -728,5 +718,16 @@ window.EV_NOTES2 = {
   ],
   "chapters": 29,
   "sections": 68
+ },
+ "alevel/law9084": {
+  "files": [
+   "law9084-1.js",
+   "law9084-2.js",
+   "law9084-3.js",
+   "law9084-4.js",
+   "law9084-5.js"
+  ],
+  "chapters": 34,
+  "sections": 140
  }
 };
