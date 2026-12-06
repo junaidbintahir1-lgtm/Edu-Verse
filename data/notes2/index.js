@@ -501,5 +501,33 @@ window.EV_NOTES2 = {
   ],
   "chapters": 56,
   "sections": 521
+ },
+ "olevel/chem5070": {
+  "files": [
+   "chem5070-1.js",
+   "chem5070-2.js",
+   "chem5070-3.js",
+   "chem5070-4.js",
+   "chem5070-5.js",
+   "chem5070-6.js",
+   "chem5070-7.js",
+   "chem5070-8.js"
+  ],
+  "chapters": 61,
+  "sections": 549
+ },
+ "olevel/math4024": {
+  "files": [
+   "math4024-1.js",
+   "math4024-2.js",
+   "math4024-3.js",
+   "math4024-4.js",
+   "math4024-5.js",
+   "math4024-6.js",
+   "math4024-7.js",
+   "math4024-8.js"
+  ],
+  "chapters": 57,
+  "sections": 402
  }
 };
