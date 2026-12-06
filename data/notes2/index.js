@@ -672,5 +672,40 @@ window.EV_NOTES2 = {
   ],
   "chapters": 39,
   "sections": 276
+ },
+ "olevel/stat4040": {
+  "files": [
+   "stat4040-1.js",
+   "stat4040-2.js",
+   "stat4040-3.js",
+   "stat4040-4.js",
+   "stat4040-5.js"
+  ],
+  "chapters": 35,
+  "sections": 269
+ },
+ "olevel/art6090": {
+  "files": [
+   "art6090-1.js",
+   "art6090-2.js",
+   "art6090-3.js",
+   "art6090-4.js",
+   "art6090-5.js",
+   "art6090-6.js"
+  ],
+  "chapters": 41,
+  "sections": 276
+ },
+ "olevel/dt6043": {
+  "files": [
+   "dt6043-1.js",
+   "dt6043-2.js",
+   "dt6043-3.js",
+   "dt6043-4.js",
+   "dt6043-5.js",
+   "dt6043-6.js"
+  ],
+  "chapters": 41,
+  "sections": 322
  }
 };
