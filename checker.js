@@ -136,8 +136,8 @@
 
     /* ---------- written ---------- */
     function drawWritten() {
-      root.innerHTML = head() + '<label class="mute" for="ckQ">Which question? (optional, for example 2(a). Leave blank to mark everything you wrote.)</label><input type="text" id="ckQ" autocomplete="off">' +
-        '<label class="mute" for="ckA">Type your answer, or add photos / a PDF of your written work below.</label><textarea id="ckA" placeholder="Type your answer here…"></textarea>' +
+      root.innerHTML = head() + '<div class="r" style="align-items:flex-end"><div><label class="mute" for="ckQ">Question number <b>(optional)</b></label><input type="text" id="ckQ" autocomplete="off" placeholder="e.g. 2(a)" style="width:130px"></div><div class="mute" style="flex:1;min-width:180px">Only fill this in if you are answering one particular question. Leave it empty and the checker works out which questions you answered.</div></div>' +
+        '<label class="mute" for="ckA"><b>Your answer.</b> Type it here, or skip this box and add a photo or PDF of your written work instead.</label><textarea id="ckA" placeholder="Type your answer here…"></textarea>' +
         '<div class="r"><label class="b">📷 Take photo<input type="file" id="ckCam" accept="image/*" capture="environment" hidden></label><label class="b">Choose photos or PDF<input type="file" id="ckFl" accept="image/*,application/pdf" multiple hidden></label><input type="text" id="ckPg" placeholder="PDF pages, e.g. 1-3" style="max-width:150px" hidden aria-label="PDF pages"></div>' +
         '<div class="th" id="ckTh"></div><div class="r"><button class="go" id="ckGo">Check my answer</button><span class="mute" id="ckCost"></span></div><div id="ckP" class="mute"></div><div id="ckOut"></div>' + history();
       function more(fl) { [].forEach.call(fl, function (f) { files.push(f); }); thumbs(); }
