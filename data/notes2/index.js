@@ -450,5 +450,30 @@ window.EV_NOTES2 = {
   ],
   "chapters": 41,
   "sections": 438
+ },
+ "olevel/eco2281": {
+  "files": [
+   "eco2281-1.js",
+   "eco2281-2.js",
+   "eco2281-3.js",
+   "eco2281-4.js",
+   "eco2281-5.js",
+   "eco2281-6.js",
+   "eco2281-7.js"
+  ],
+  "chapters": 53,
+  "sections": 475
+ },
+ "olevel/bus7115": {
+  "files": [
+   "bus7115-1.js",
+   "bus7115-2.js",
+   "bus7115-3.js",
+   "bus7115-4.js",
+   "bus7115-5.js",
+   "bus7115-6.js"
+  ],
+  "chapters": 45,
+  "sections": 445
  }
 };
