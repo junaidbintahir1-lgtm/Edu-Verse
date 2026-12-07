@@ -135,7 +135,10 @@ function showPane(p){
   root.querySelectorAll('.wsTabs button').forEach(function(x){x.classList.toggle('on',x.dataset.p===p);});
   Object.keys(map).forEach(function(k){$(map[k],root).hidden=(k!==p);});
   if(p==='calc'&&!$('#pCalc iframe',root)){$('#pCalc',root).innerHTML='<iframe title="Scientific calculator" src="'+BASE+'tools/calculator.html"></iframe>';}
-  if(p==='ms'&&S&&S.ms&&!$('#pMs iframe',root)){$('#pMs',root).innerHTML='<iframe title="Mark scheme" src="'+EV.pdfView(S.ms)+'#view=FitH&navpanes=0"></iframe>';}
+  if(p==='ms'&&S&&S.ms&&!$('#pMs iframe',root)){var pm=$('#pMs',root),want=S.ms;
+    if(/^paid\//.test(want)){pm.innerHTML='<div class="wsMsg">Opening the mark scheme… large files can take a moment.</div>';
+      LV.paidBlob(want).then(function(b){if(!S||S.ms!==want)return;if(S.msUrl)URL.revokeObjectURL(S.msUrl);S.msUrl=URL.createObjectURL(b);pm.innerHTML='<iframe title="Mark scheme" src="'+S.msUrl+'#view=FitH&navpanes=0"></iframe>';},function(){if(S&&S.ms===want)pm.innerHTML='<div class="wsMsg"><b>The mark scheme could not be opened.</b><br>Please sign in again or try later.</div>';});}
+    else pm.innerHTML='<iframe title="Mark scheme" src="'+EV.pdfView(want)+'#view=FitH&navpanes=0"></iframe>';}
   if(p==='chk'&&S&&S.ms&&EV.checker&&!$('#pChk .ck',root)){EV.checker.mount($('#pChk',root),{ms:S.ms,path:S.path,title:S.title});}
   if(p==='graph'&&!$('#pGraph iframe',root)){$('#pGraph',root).innerHTML='<iframe title="Graphing calculator" src="'+BASE+'tools/graphing.html"></iframe>';}
   if(p==='sheet')setTimeout(sizeSheet,20);
@@ -283,7 +286,7 @@ function sessionsMenu(){
 /* ---------------- Open / close ---------------- */
 function openWs(path,title,ms,tab){
   build();
-  if(S){saveNow();if(S.blob&&S.url)URL.revokeObjectURL(S.url);}
+  if(S){saveNow();if(S.blob&&S.url)URL.revokeObjectURL(S.url);if(S.msUrl)URL.revokeObjectURL(S.msUrl);}
   S={ms:ms?String(ms):'',path:String(path),title:String(title||String(path).split('/').pop().replace(/\.pdf$/i,'').replace(/[_]+/g,' ')),url:'',blob:false};
   $('#wsTitle',root).textContent=S.title;
   $('#wsMsTab',root).hidden=!S.ms;$('#wsChkTab',root).hidden=!(S.ms&&EV.checker);var pm=$('#pMs',root);if(pm)pm.innerHTML='';var pc=$('#pChk',root);if(pc)pc.innerHTML='';
