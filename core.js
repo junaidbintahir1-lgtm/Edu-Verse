@@ -732,8 +732,8 @@ document.addEventListener('click',function(e){
 /* Prices: rupees for visitors in Pakistan (browser time zone Asia/Karachi, or Urdu as the language), US dollars elsewhere. */
 EV.inPakistan=function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(tz==='Asia/Karachi')return true;}catch(e){}
   var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);for(var i=0;i<l.length;i++)if(/^ur\b/i.test(l[i]||''))return true;return false;};
-/* Prices are in US dollars for everyone by default. Rupees show only if paintPrices(true) is called. */
-EV.paintPrices=function(pk){pk=pk===true;$$('[data-pkr]').forEach(function(e){e.textContent=pk?e.dataset.pkr:e.dataset.usd;});var c=$('#plansCur');if(c)c.textContent=pk?'Prices in Pakistani rupees':'Prices in US dollars';
+/* Prices are in US dollars for everyone by default. The student picks dollars or rupees themselves; the choice is remembered on this device. */
+EV.paintPrices=function(pk){if(pk===undefined){try{pk=localStorage.getItem('ev_cur')==='pkr';}catch(e){pk=false;}}else{pk=pk===true;try{localStorage.setItem('ev_cur',pk?'pkr':'usd');}catch(e){}}$$('[data-pkr]').forEach(function(e){e.textContent=pk?e.dataset.pkr:e.dataset.usd;});var c=$('#plansCur');if(c)c.textContent=pk?'Prices in Pakistani rupees':'Prices in US dollars';
   $$('[data-cur]').forEach(function(b){b.classList.toggle('on',(b.dataset.cur==='pkr')===pk);});};
 /* Print something on clean white paper: builds a print-only sheet, opens the print window, then removes it.
    parts = [{h: heading or '', html: content}] */

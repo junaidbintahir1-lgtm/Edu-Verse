@@ -242,7 +242,9 @@ V.store=function(el,r){
   var PLANS=[{id:'plan:monthly',t:'Knovo Plus Monthly',d:'1,500 Knovo credits a month, usable on any day. Price is per month.',usd:2.99,kind:'Knovo plan'},
     {id:'plan:season',t:'Exam Season Pass',d:'5,000 Knovo credits in total, usable for 120 days. One-time, no automatic renewal.',usd:7.99,kind:'Knovo plan'},
     {id:'plan:annual',t:'Knovo Plus Annual',d:'1,500 Knovo credits a month, refilled each month for 12 months. Price is per year.',usd:24.99,kind:'Knovo plan'},
-    {id:'plan:topup',t:'Top-up pack',d:'300 extra Knovo credits, valid for 12 months. Works with any plan, including Free.',usd:0.99,kind:'Knovo credits'}];
+    {id:'plan:topup',t:'Top-up pack',d:'300 extra Knovo credits, valid for 12 months. Works with any plan, including Free.',usd:0.99,kind:'Knovo credits'},
+    {id:'plan:papers1',t:'One-Subject Papers',d:'All paid papers of 1 subject of your choice. One-time. EduVerse opens them on your account.',usd:8,kind:'Past papers'},
+    {id:'plan:papers4',t:'Four-Subject Papers',d:'All paid papers of 4 subjects of your choice. One-time. EduVerse opens them on your account.',usd:25,kind:'Past papers'}];
   var CLASS=[];EV.SUBJ.forEach(function(o){var v=EV.classOf(o);if(!v)return;(v.paid||[]).forEach(function(it,i){var p=parseFloat(String(it.price||'').replace(/[^0-9.]/g,''));
     CLASS.push({id:'class:'+o.ref+':'+i,t:it.t,d:((v.teacher&&v.teacher.name)?'With '+v.teacher.name+' · ':'')+o.s.name+' '+o.s.code+(it.d?' · '+it.d:''),usd:isNaN(p)?0:p,kind:'Classroom',slug:o.slug,noPrice:isNaN(p)});});});
   function tile(href,ic,t,d,key,extra){return '<a class="stTile'+(sec===key&&key?' on':'')+'" href="'+href+'"><span class="ti" aria-hidden="true">'+ic+'</span><b>'+t+'</b><span>'+d+'</span>'+(extra||'')+'</a>';}
