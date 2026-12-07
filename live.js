@@ -124,7 +124,7 @@ L.updatePassword=function(pw){
 /* ---- Paid papers are private: they are not in the website's public files. ----
    The website asks the "Papers" server function, which checks the account (owner, developer or an active
    plan, and not banned) and then fetches the PDF from a private GitHub repository. Students never see
-   that repository. If the function is not set up yet, the private Supabase Storage bucket is tried next.
+   that repository. The Storage bucket is never read directly from the browser.
    path: "paid/<folder>/<file>.pdf" as written in data/site-data.js. Resolves a Blob.
    Rejects with code: auth | refused (no plan) | missing | network. */
 /* The function is shown as "Paper" in Supabase; its address there is "smooth-processor". */
@@ -157,15 +157,14 @@ L.paidBlob=function(path){
   function pdf(r){return r.blob().then(function(b){return b.type==="application/pdf"?b:new Blob([b],{type:"application/pdf"});});}
   return L.getSession().then(function(s){if(!s)throw err("auth");
     var H={apikey:SUPA_KEY,Authorization:"Bearer "+s.access_token};
-    function fromBucket(){return fetch(SUPA_URL+"/storage/v1/object/authenticated/"+L.PAID_BUCKET+"/"+key,{headers:H}).catch(function(){throw err("network");})
-      .then(function(r){if(!r.ok)throw err("missing");return pdf(r);});}
     return fetch(L.PAPERS_FN+"?path="+encodeURIComponent(rel),{headers:H}).catch(function(){throw err("network");}).then(function(r){
       if(r.ok)return pdf(r);
       if(r.status===401)throw err("auth");
       return r.json().catch(function(){return null;}).then(function(d){
         var code=d&&d.error;
         if(r.status===403&&(code==="PLAN_REQUIRED"||code==="ACCOUNT_SUSPENDED"))throw err("refused");
-        return fromBucket(); /* function not deployed, not connected, or the file is not in that store */
+        /* Never fall back to a direct Storage read with the student's token: only the server function may serve paid files. */
+        throw err(r.status===404||code==="NOT_FOUND"?"missing":"network");
       });
     });
   });
@@ -362,6 +361,7 @@ L.entryUnlock=function(pw){return rpc("eduverse_admin_unlock",{p_password:pw}).t
 L.entrySet=function(pw){return rpc("eduverse_admin_set_entry_password",{p_password:pw});};
 /* ---- Educator verification. Nothing is granted by choosing "Educator": the owner approves each request. ----
    educatorStatus(): null (no request / not set up) or {status:"pending"|"approved"|"rejected", code, school, ..., verified_until} */
+L.SUPA_URL=SUPA_URL;L.SUPA_KEY=SUPA_KEY;
 L.SUPPORT_EMAIL="educationalverse2027@gmail.com";
 function eduCache(){var c=jsonGet("ev_educator",null),u=L.user();if(!c||!u||c.email!==u.email)return null;return c;}
 L.isEducator=function(){var c=eduCache();return !!(c&&c.status==="approved");}; /* no end date: verified until the owner removes it */

@@ -439,10 +439,8 @@ function eduFields(p,v){v=v||{};return '<div class="grid g2" style="gap:12px"><l
 function eduRead(p){return {school:$('#'+p+'School').value.trim(),city:$('#'+p+'City').value.trim(),subjects:$('#'+p+'Subj').value.trim(),schoolEmail:$('#'+p+'SEmail').value.trim(),contactName:$('#'+p+'CName').value.trim(),contact:$('#'+p+'Contact').value.trim()};}
 /* Tells the owner by email that a new request is waiting. The request itself is saved in the database;
    this is only the notification, so a failure here changes nothing for the teacher. */
-function eduNotify(t,who){try{var d=new FormData();d.append('_subject','New educator request: '+(who.name||who.email||'a teacher'));d.append('_template','table');d.append('_captcha','false');
-  d.append('Name',who.name||'');d.append('Account email',who.email||'');d.append('School',t.school);d.append('City',t.city||'');d.append('Subjects',t.subjects);d.append('School email',t.schoolEmail||'');d.append('School contact',(t.contactName||'')+' · '+t.contact);
-  d.append('What to do','Open your owner site → Educator requests → Approve or Reject.');
-  fetch('https://formsubmit.co/ajax/'+EVLive.SUPPORT_EMAIL,{method:'POST',body:d,headers:{Accept:'application/json'}}).catch(function(){});}catch(e){}}
+function eduNotify(t,who){try{if(!EVLive.hasSession())return;EVLive.getSession().then(function(s){if(!s)return;
+  fetch(EVLive.SUPA_URL+'/functions/v1/eduverse_notify_educator',{method:'POST',headers:{'Content-Type':'application/json',apikey:EVLive.SUPA_KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify({request:true})}).catch(function(){});});}catch(e){}}
 function eduCheck(t){return t.school.length<3?'Please enter the name of your school or institute.':t.subjects.length<2?'Please enter the subjects you teach.':(t.schoolEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t.schoolEmail))?'That school email address does not look right.':t.contact.length<5?'Please give someone at your school we can confirm with (their official email or phone).':'';}
 /* =================== PARTNER AREA ===================
    A partner (a teacher the owner has named for a subject) sets the date, time and time zone of their workshop here. */
