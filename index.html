@@ -804,6 +804,33 @@ a.stTile:hover{border-color:var(--goldline);transform:translateY(-2px)}a.stTile:
 .dots i.cur{background:var(--ivory)}
 .dots i.ok{background:var(--ok)}
 .dots i.ag{background:var(--bad)}
+/* flashcard tiers */
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media (max-width:900px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tiers{gap:8px}.tier{padding:10px;gap:3px}.tier .tag{display:none!important}.tier b{font-size:.92rem}.tier .ti{font-size:1.25rem}.tier small{font-size:.7rem}.tier em{font-size:.72rem}}
+.tier{--tc:#5ee39a;display:grid;gap:5px;text-align:left;font:inherit;color:inherit;padding:14px;border-radius:16px;border:1px solid var(--rim);background:var(--deck2);cursor:pointer;position:relative;overflow:hidden}
+.tier.t1{--tc:#7be0a0}.tier.t2{--tc:#f0b429}.tier.t3{--tc:#7aa7ff}.tier.t4{--tc:#ff5a5f}
+.tier:hover{border-color:var(--tc)}
+.tier.on{border-color:var(--tc);box-shadow:0 0 0 1px var(--tc),0 8px 28px -14px var(--tc)}
+.tier.t4.on{box-shadow:0 0 0 1px var(--tc),0 0 34px -8px var(--tc)}
+.tier:disabled{opacity:.45;cursor:default}
+.tier .ti{font-size:1.6rem}
+.tier b{font-size:1.05rem}
+.tier small{color:var(--dim);font-size:.78rem}
+.tier .tbar{height:7px;border-radius:99px;background:var(--deck3);overflow:hidden;margin-top:4px}
+.tier .tbar i{display:block;height:100%;background:var(--tc);border-radius:99px;transition:width .35s}
+.tier.t4 .tbar{background:rgba(255,90,95,.18)}
+.tier em{font-style:normal;font-size:.8rem;font-weight:600;color:var(--tc)}
+.tier .tag{display:block;font-size:.74rem;color:var(--dim);line-height:1.35;text-transform:none;letter-spacing:0;white-space:normal;font-weight:400}
+.tier.done{background:linear-gradient(160deg,var(--deck2),rgba(94,227,154,.1))}
+.fcard.t1 .front{box-shadow:inset 0 0 0 1px rgba(123,224,160,.35)}
+.fcard.t2 .front{box-shadow:inset 0 0 0 1px rgba(240,180,41,.4)}
+.fcard.t3 .front{box-shadow:inset 0 0 0 1px rgba(122,167,255,.4)}
+.fcard.t4 .front{background:radial-gradient(420px 220px at 50% 0%,rgba(255,60,70,.28),transparent 70%),linear-gradient(160deg,#1c0d10,#0a0507);box-shadow:inset 0 0 0 1px rgba(255,90,95,.55),0 0 36px -10px rgba(255,60,70,.55)}
+.tierTag{font-weight:800;letter-spacing:.12em}
+.combo{color:#ff9f43}
+.badge .nw{font-size:.62rem;letter-spacing:.12em;font-weight:800;color:var(--gold)}
+
 
 /* library */
 .libGroup{display:grid;gap:10px}
@@ -1196,6 +1223,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
 
 <script src="vendor/three-r128.min.js"></script>
 <script src="data/site-data.js"></script>
+<script src="data/flashcards.js"></script>
 <script src="data/pastpapers.js"></script>
 <script src="data/notes-kit.js"></script>
 <script src="data/notes-maths.js"></script>

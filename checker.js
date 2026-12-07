@@ -123,6 +123,7 @@
       root.querySelector('#ckReset').onclick = function () { picks = {}; done = false; paint(); root.querySelector('#ckOut').innerHTML = ''; };
       root.querySelector('#ckGo').onclick = function () {
         done = true; paint(); var got = 0, wrong = [], blank = [];
+        countCheck();
         key.forEach(function (k) { if (!picks[k.n]) blank.push(k); else if (picks[k.n] === k.a) got++; else wrong.push(k); });
         root.querySelector('#ckOut').innerHTML = scoreHtml(got, key.length) + (blank.length ? '<div class="msg">Not answered: ' + blank.map(function (k) { return k.n; }).join(', ') + '.</div>' : '') +
           wrong.map(function (k) { return '<div class="qb"><b><span>Question ' + k.n + '</span><span>0 / 1</span></b><div>You chose <b>' + picks[k.n] + '</b>. The answer is <b>' + k.a + '</b>.</div><div class="mute">' + esc(k.why) + '</div></div>'; }).join('');
@@ -172,6 +173,7 @@
       root.querySelector('#ckGo').onclick = run;
       thumbs();
     }
+    function countCheck() { if (EV.ST) { EV.ST.checks = (EV.ST.checks || 0) + 1; if (EV.save) EV.save(); if (EV.checkBadges) EV.checkBadges(); } }
     function scoreHtml(got, max) { return '<div class="sc"><b>' + got + '</b><span>/ ' + max + ' marks</span></div><div class="bar"><i style="width:' + (max ? Math.round(got / max * 100) : 0) + '%"></i></div>'; }
     function errText(e) {
       var c = e && e.code; if (c === 'auth') return 'Sign in to use the answer checker (it uses your Knovo credits).';
@@ -199,6 +201,7 @@
     }
 
     function show(j, student, fromPhoto, q) {
+      countCheck();
       var Q = (j.questions || []).map(function (qq) {
         var pts = (qq.points || []).map(function (p) {
           var m = Math.max(0, +p.marks || 0), g = Math.min(m, Math.max(0, +p.got || 0)), st = p.status || (g ? 'awarded' : 'missed'), ev = String(p.evidence || '');
