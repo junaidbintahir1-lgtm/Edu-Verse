@@ -393,7 +393,7 @@ L.sqlEditorUrl="https://supabase.com/dashboard/project/"+SUPA_URL.replace(/^http
 
 /* =============================== Knovo =============================== */
 function setChatBlocked(ms){lsSet("knovo_chat_blocked_until",String(Date.now()+Math.max(60000,ms||0)));}
-L.chatBlockedFor=function(){if(L.isOwner())return 0;return Math.max(0,Number(lsGet("knovo_chat_blocked_until")||"0")-Date.now());};
+L.chatBlockedFor=function(){if(L.isOwner())return 0;/* a block saved while the wait was 24 hours is cut to the 5-hour window */return Math.min(5*36e5,Math.max(0,Number(lsGet("knovo_chat_blocked_until")||"0")-Date.now()));};
 /* Knovo credits. 1 credit = 1 normal message. The server keeps the real count; these numbers are for display.
    Free: DAILY_CREDITS per 5-hour window. Paid plans: a pool (PLAN_POOL) with no daily cap. Top-up credits are used last.
    L.lastUsage = {plan, remaining, credits:{plan:"free"|"monthly"|"season"|"annual", left, daily, cost, resetMs,
