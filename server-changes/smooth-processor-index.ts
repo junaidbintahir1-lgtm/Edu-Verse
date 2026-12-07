@@ -1,0 +1,98 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+/* EduVerse · smooth-processor (shown as "Paper")
+   Serves paid PDFs. The website calls:  GET /functions/v1/smooth-processor?path=<folder>/<file>.pdf
+   (the path as written in data/site-data.js without the leading "paid/").
+   Every call checks, on the server and from the database only:
+     1. signed in, 2. not banned, 3. owner / developer, OR an active Pro plan, OR a path the owner opened for this account.
+   Files come from the PRIVATE Storage bucket "paid-papers" (service role), then, if you set the two optional
+   secrets below, from a private GitHub repo. Nothing is ever read with the student's own token.
+   Secrets used: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (both are there by default),
+   optional GITHUB_TOKEN (read-only token) and PAPERS_REPO (like "owner/repo"), optional PAPERS_BRANCH (default "main"),
+   optional PAPERS_REPO_PREFIX (folder inside the repo, default "paid"). */
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+};
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+const BUCKET = "paid-papers";
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "GET") return json({ error: "METHOD_NOT_ALLOWED" }, 405);
+
+  try {
+    const url = Deno.env.get("SUPABASE_URL");
+    const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!url || !service) return json({ error: "SERVER_NOT_READY" }, 500);
+    const admin = createClient(url, service);
+
+    /* 1. signed in: the token is verified by Supabase, never decoded by hand */
+    const auth = req.headers.get("Authorization") ?? "";
+    if (!auth.startsWith("Bearer ")) return json({ error: "AUTH_REQUIRED" }, 401);
+    const { data: { user }, error: authError } = await admin.auth.getUser(auth.slice(7));
+    if (authError || !user) return json({ error: "AUTH_REQUIRED" }, 401);
+
+    /* the path: a plain relative PDF path, nothing else */
+    let rel = "";
+    try { rel = decodeURIComponent(new URL(req.url).searchParams.get("path") ?? ""); } catch { rel = ""; }
+    rel = rel.replace(/^paid\//, "");
+    if (!rel || rel.length > 300 || rel.startsWith("/") || rel.includes("..") || rel.includes("\\") ||
+        !/^[A-Za-z0-9._\-\/ ()&,+'%]+\.pdf$/i.test(rel)) {
+      return json({ error: "BAD_PATH" }, 400);
+    }
+
+    /* 2. not banned */
+    const { data: ban } = await admin.from("account_bans").select("user_id").eq("user_id", user.id).maybeSingle();
+    if (ban) return json({ error: "ACCOUNT_SUSPENDED" }, 403);
+
+    /* 3. owner / developer, or an active plan, or a path the owner opened */
+    let allowed = false;
+    const { data: profile } = await admin.from("profiles").select("role").eq("id", user.id).maybeSingle();
+    if (["owner", "co-owner", "deputy"].includes(String(profile?.role ?? ""))) allowed = true;
+
+    if (!allowed) {
+      const { data: lim } = await admin.from("user_limits").select("plan,pro_until").eq("user_id", user.id).maybeSingle();
+      if (lim?.plan === "pro" && (!lim.pro_until || new Date(lim.pro_until).getTime() > Date.now())) allowed = true;
+    }
+    if (!allowed) {
+      const { data: rows } = await admin.from("paper_access").select("path").eq("user_id", user.id);
+      allowed = (rows ?? []).some((r: any) => {
+        const a = String(r?.path ?? "");
+        return a === rel || (a.endsWith("/") && rel.startsWith(a));
+      });
+    }
+    if (!allowed) return json({ error: "PLAN_REQUIRED" }, 403);
+
+    /* the file, from the private store */
+    const headers = {
+      ...cors,
+      "Content-Type": "application/pdf",
+      "Cache-Control": "private, no-store",
+      "Content-Disposition": "inline",
+    };
+    const fromBucket = await admin.storage.from(BUCKET).download(rel);
+    if (!fromBucket.error && fromBucket.data) return new Response(fromBucket.data.stream(), { status: 200, headers });
+
+    const token = Deno.env.get("GITHUB_TOKEN"), repo = Deno.env.get("PAPERS_REPO");
+    if (token && repo) {
+      const branch = Deno.env.get("PAPERS_BRANCH") || "main";
+      const prefix = (Deno.env.get("PAPERS_REPO_PREFIX") ?? "paid").replace(/^\/+|\/+$/g, "");
+      const gitPath = (prefix ? prefix + "/" : "") + rel;
+      const gh = await fetch(
+        `https://api.github.com/repos/${repo}/contents/${gitPath.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(branch)}`,
+        { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw", "User-Agent": "eduverse-papers" } },
+      );
+      if (gh.ok && gh.body) return new Response(gh.body, { status: 200, headers });
+      if (gh.status !== 404) return json({ error: "UPSTREAM" }, 502);
+    }
+    return json({ error: "NOT_FOUND" }, 404);
+  } catch (e) {
+    console.error("smooth-processor", e);
+    return json({ error: "SERVER_ERROR" }, 500);
+  }
+});
