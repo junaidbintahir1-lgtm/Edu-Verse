@@ -389,6 +389,8 @@
         if(!r.ok)return {error:(d&&d.error&&(d.error.message||d.error))||("HTTP "+r.status),status:r.status};
         var txt=replyText(d);
         if(!txt){if(attempt<1){attempt++;continue;}return {error:"empty reply"};}
+        /* show the new credit balance straight away, not only after a reload */
+        if(d&&d.usage){LV.lastUsage=d.usage;if(EV&&EV.onKnovoUsage)try{EV.onKnovoUsage(d.usage);}catch(e){}}
         return {text:txt,status:r.status};
       }catch(e){
         clearTimeout(timer);
