@@ -408,7 +408,7 @@ TAB.cards=function(o,b){
   function paintTiers(){
     var st=EV.tierStats(o);
     $('#tiers').innerHTML=EV.TIERS.map(function(t){var s=st[t.d],pct=s.total?Math.round(100*s.known/s.total):0,done=s.total>0&&s.known===s.total;
-      return '<button class="tier t'+t.d+(cur===t.d?' on':'')+(done?' done':'')+'" type="button" data-tier="'+t.d+'" aria-pressed="'+(cur===t.d)+'"'+(s.total?'':' disabled')+'><span class="ti" aria-hidden="true">'+t.ic+'</span><b>'+esc(t.name)+'</b><small>'+esc(t.lvl)+' · '+s.total+' cards</small><span class="tbar"><i style="width:'+pct+'%"></i></span><em>'+(done?(t.d===4?'💀 Boss defeated':'✓ Tier cleared'):t.d===4?'Boss HP '+(s.total-s.known)+' / '+s.total:s.known+' / '+s.total+' mastered')+'</em><span class="tag">'+esc(t.tag)+'</span></button>';}).join('');
+      return '<button class="tier t'+t.d+(cur===t.d?' on':'')+(done?' done':'')+'" type="button" data-tier="'+t.d+'" aria-pressed="'+(cur===t.d)+'"'+(s.total?'':' disabled')+'><span class="ti" aria-hidden="true">'+t.ic+'</span><b>'+esc(t.name)+'</b><small>'+esc(t.lvl)+' · '+s.total+' cards</small><span class="tbar"><i style="width:'+pct+'%"></i></span><em>'+(done?(t.d===4?'💀 Dethroned':'✓ Tier cleared'):t.d===4?'Demon HP '+(s.total-s.known)+' / '+s.total:s.known+' / '+s.total+' mastered')+'</em><span class="tag">'+esc(t.tag)+'</span></button>';}).join('');
     $('#dk').innerHTML=(all.length?'<button class="btn sm'+(cur===5?' gold':'')+'" type="button" data-tier="5">🎲 All tiers mixed ('+all.length+')</button>':'')+(kn.length?'<button class="btn sm'+(cur===6?' gold':'')+'" type="button" data-tier="6">From Knovo chats ('+kn.length+')</button>':'');
   }
   function show(){
@@ -421,7 +421,7 @@ TAB.cards=function(o,b){
     paintTiers();
     EV.deck($('#deckHost'),cards,title,function(c){
       var before=cur>=1&&cur<=4?null:null;paintTiers();
-      if(c.d){var s=EV.tierStats(o)[c.d];if(s.total&&s.known===s.total&&EV.cardKnown(c.key))EV.toast(c.d===4?'💀 Final Boss defeated! You cleared every card.':'✅ '+EV.TIERS[c.d-1].name+' cleared!');}
+      if(c.d){var s=EV.tierStats(o)[c.d];if(s.total&&s.known===s.total&&EV.cardKnown(c.key))EV.toast(c.d===4?'💀 Demon Lord dethroned! You cleared every card.':'✅ '+EV.TIERS[c.d-1].name+' cleared!');}
     });
   }
   b.addEventListener('click',function(e){var x=e.target.closest('[data-tier]');if(!x||x.disabled)return;cur=+x.dataset.tier;show();});

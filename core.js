@@ -129,15 +129,15 @@ EV.badges=function(raw){
   add(ST.mocks.length>=5,'🥇','Mock Master','Sit 5 timed mocks');
   add(!!F.night,'🌙','Night Owl','Study after 10 at night');
   add(!!F.early,'🌅','Early Bird','Study before 7 in the morning');
-  /* the Flashcard set: four tiers, the Final Boss and the combo */
+  /* the Flashcard set: four tiers, the Demon Lord and the combo */
   var K=[0,0,0,0,0],bossDown=false,idx=EV.cardIndex(),per={};
   Object.keys(ST.cards).forEach(function(k){var m=idx[k];if(!m||ST.cards[k].lv<2)return;K[m.d]++;var p=m.ref+'|'+m.d;per[p]=(per[p]||0)+1;});
   EV.SUBJ.forEach(function(o){var n=0,t=0;EV.cardsFor(o).forEach(function(c){if(c.d===4){t++;if(EV.cardKnown(c.key))n++;}});if(t>0&&n===t)bossDown=true;});
   add(K[1]>=15,'🌱','Fresh Spawn','Master 15 Fresh Spawn cards',2);
   add(K[2]>=15,'✨','Aura Farmer','Master 15 Aura Farmer cards',2);
-  add(K[3]>=15,'🎬','Main Character','Master 15 Main Character cards',2);
-  add(K[4]>=10,'👹','Boss Slayer','Master 10 Final Boss cards',2);
-  add(bossDown,'💀','Final Boss Down','Clear every Final Boss card in one subject',2);
+  add(K[3]>=15,'🐺','Sigma Grind','Master 15 Sigma Grindset cards',2);
+  add(K[4]>=10,'👹','Demon Hunter','Master 10 Demon Lord cards',2);
+  add(bossDown,'💀','Demon Lord Dethroned','Clear every Demon Lord card in one subject',2);
   add((ST.comboBest||0)>=10,'🔥','Combo x10','Get 10 flashcards right in a row',2);
   add((ST.checks||0)>=3,'✔️','Self-Marker','Check your answers against a mark scheme 3 times',2);
   return b;
@@ -223,8 +223,8 @@ EV.reviewCard=function(key,ok){var c=ST.cards[key]||{lv:0,n:0};c.n++;c.lv=ok?Mat
 EV.TIERS=[
  {d:1,id:'spawn',name:'Fresh Spawn',ic:'🌱',lvl:'Beginner',tag:'Warm-up round. Key terms and quick facts.'},
  {d:2,id:'aura',name:'Aura Farmer',ic:'✨',lvl:'Easy',tag:'Build your aura. Connect ideas and explain why.'},
- {d:3,id:'main',name:'Main Character',ic:'🎬',lvl:'Medium',tag:'Exam energy. Apply it and calculate it.'},
- {d:4,id:'boss',name:'Final Boss',ic:'👹',lvl:'Hard',tag:'Traps, tricks and A* thinking. Only legends clear this one.'}];
+ {d:3,id:'main',name:'Sigma Grindset',ic:'🐺',lvl:'Medium',tag:'Exam energy. Apply it and calculate it.'},
+ {d:4,id:'boss',name:'Demon Lord',ic:'👹',lvl:'Hard',tag:'Traps, tricks and A* thinking. Only legends dethrone the Demon Lord.'}];
 EV.cardsFor=function(o){return (o.s.flash||[]).map(function(c,i){return {q:c.q,a:c.a,d:c.d||1,tp:c.tp||'',key:'fc2:'+o.ref+'#'+i};});};
 EV.cardKnown=function(key){var c=ST.cards[key];return !!c&&c.lv>=2;}; /* known = got it twice in a row-ish (level 2 or more) */
 var cardIdx=null;
