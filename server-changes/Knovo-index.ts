@@ -15,13 +15,13 @@ const corsHeaders = {
 };
 
 /* ---- CREDITS (1 credit = 1 normal Knovo message) ----
-   Free:   FREE_DAILY_CREDITS a day (refills 24 hours after the first use), then top-up credits.
+   Free:   FREE_DAILY_CREDITS per window (refills 5 hours after the first use), then top-up credits.
    Paid:   a pool of plan credits (no daily cap), then top-up credits.
            monthly / annual: POOL.monthly credits, refilled every month while the plan is active.
            season: POOL.season credits in total, usable until the plan ends (120 days), no refill.
    Owner:  never charged. Nobody else is unlimited. */
 const FREE_DAILY_CREDITS = 20;
-const CREDIT_WINDOW_MS = 24 * 60 * 60 * 1000;
+const CREDIT_WINDOW_MS = 5 * 60 * 60 * 1000;
 const POOL: Record<string, number> = { monthly: 1500, annual: 1500, season: 5000 };
 const CREDIT_COST: Record<string, number> = {
   chat: 1,         // one message (also: mark my answer, flashcards, a scanned question)
