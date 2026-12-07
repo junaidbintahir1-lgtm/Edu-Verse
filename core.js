@@ -607,7 +607,7 @@ EV.fmtDay=function(d){return d?new Date(d).toLocaleDateString(undefined,{day:'nu
 /* one line of credit text, e.g. "17 / 20 credits today" or "1,420 / 1,500 credits this month, refills on 3 Jan" */
 EV.creditLine=function(a){a=a||EV.allowance();if(a.unlimited)return 'Unlimited (owner)';var n=function(x){return Number(x).toLocaleString('en-US');},t='';
   if(a.paid){t=(a.left==null?n(a.poolSize):n(a.left)+' / '+n(a.poolSize))+(a.type==='season'?' credits on your pass'+(a.poolResetsAt?', until '+EV.fmtDay(a.poolResetsAt):''):' credits this month'+(a.poolResetsAt?', refills on '+EV.fmtDay(a.poolResetsAt):''));}
-  else t=(a.left==null?a.daily+' credits a day':a.left+' / '+a.daily+' credits today');
+  else t=(a.left==null?a.daily+' credits per 5 hours':a.left+' / '+a.daily+' credits');
   return t+(a.topupLeft?' + '+n(a.topupLeft)+' extra credits':'');};
 
 /* Safe Markdown → HTML for AI answers */
@@ -641,7 +641,7 @@ EV.kBubble=function(log,role,html,raw){
   else{d.textContent=raw||'';}
   log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
 };
-function limitBubble(log,ms,cr){EV.kBubble(log,'sys',(cr&&cr.left>0?'<b>Not enough credits for this.</b> It needs '+cr.need+' and you have '+cr.left+' left.':(cr&&cr.plan&&cr.plan!=='free'?'<b>You have used your plan\'s Knovo credits.</b>':'<b>You have used today\'s Knovo credits.</b>'))+(ms?' Your credits refill in <b>'+esc(LV.fmtWait(ms))+'</b>.':'')+' Get more with Knovo Plus or a top-up pack. <div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm teal" type="button" data-plans>See plans</button></div>');}
+function limitBubble(log,ms,cr){EV.kBubble(log,'sys',(cr&&cr.left>0?'<b>Not enough credits for this.</b> It needs '+cr.need+' and you have '+cr.left+' left.':(cr&&cr.plan&&cr.plan!=='free'?'<b>You have used your plan\'s Knovo credits.</b>':'<b>You have used your free Knovo credits.</b>'))+(ms?' Your credits refill in <b>'+esc(LV.fmtWait(ms))+'</b>.':'')+' Get more with Knovo Plus or a top-up pack. <div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm teal" type="button" data-plans>See plans</button></div>');}
 /* Send one message in a conversation.
    conv: {turns:[], log:Element, mode?, onDone?}  text: string
    att: {images:[File], texts:[{name,text}]} from EV.readAttachments, or one photo File */
