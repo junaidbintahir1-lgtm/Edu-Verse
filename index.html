@@ -1011,7 +1011,7 @@ body.inKnovo .dock,body.inMock .dock{display:none}
 .incl .pill{vertical-align:middle;margin-left:4px}
 .inclPrice{margin:0;display:flex;align-items:baseline;gap:10px}.inclPrice b{font-size:1.5rem;color:var(--gold)}.inclPrice span{font-size:.8rem;color:var(--dim)}
 .modalBox .x{position:absolute;top:14px;right:14px;border:1px solid var(--rim);background:transparent;border-radius:10px;width:36px;height:36px;font-size:1.1rem}
-.plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:1180px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .plan{padding:18px;border-radius:16px;border:1px solid var(--rim);background:var(--deck);display:flex;flex-direction:column;gap:8px}
 .plan.best{border-color:var(--tealline);background:rgba(47,224,205,.06)}
@@ -1203,10 +1203,10 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
   <div class="modalBox">
     <button class="x" type="button" data-close aria-label="Close">×</button>
     <div class="stack" style="gap:8px">
-      <span class="eyebrow"><b class="k">✦ Knovo plans</b> · <span id="plansCur">Prices in US dollars</span></span>
+      <span class="eyebrow"><b class="k">✦ Knovo plans</b> · <span id="plansCur">Prices in US dollars</span> · choose your currency below</span>
       <h2 id="plansT" style="font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;line-height:1.05">More Knovo, when you need it.</h2>
       <p class="muted">1 credit = 1 Knovo message. A Live Lesson costs 10 credits and an image 3. Every paid plan also opens the topical past papers. <b>Nothing is on sale yet:</b> EduVerse takes no payments, so these plans cannot be bought.</p>
-      <div class="seg" role="group" aria-label="Currency" style="justify-self:start"><button type="button" data-cur="pkr">Rs · Pakistan</button><button type="button" data-cur="usd" class="on">$ · Other countries</button></div>
+      <div class="seg" role="group" aria-label="Currency" style="justify-self:start"><button type="button" data-cur="usd" class="on">$ · US dollars</button><button type="button" data-cur="pkr">Rs · Pakistani rupees</button></div>
     </div>
     <div class="plans">
       <div class="plan"><span class="eyebrow">Knovo Free</span><b>Built-in tutor</b><div class="pr">Free</div><ul><li>20 free credits</li><li>Resets 5 hours after you start using them</li><li>Photos, zips and voice tools</li></ul><a class="btn" href="#knovo" data-close>Use Knovo free</a></div>
@@ -1214,6 +1214,8 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
       <div class="plan best"><span class="eyebrow">4 months · Best for exams</span><b>Exam Season Pass</b><div class="pr"><span data-pkr="Rs 2,199" data-usd="$7.99">$7.99</span> <small>one-time</small></div><ul><li>5,000 credits in total</li><li>Usable for 120 days</li><li>No automatic renewal</li><li>Topical past papers included</li></ul><button class="btn" type="button" disabled>Not on sale yet</button></div>
       <div class="plan"><span class="eyebrow">12 months</span><b>Knovo Plus Annual</b><div class="pr"><span data-pkr="Rs 5,499" data-usd="$24.99">$24.99</span> <small>/ year</small></div><ul><li>1,500 credits a month</li><li>Refilled each month for 12 months</li><li>Topical past papers included</li></ul><button class="btn" type="button" disabled>Not on sale yet</button></div>
       <div class="plan"><span class="eyebrow">Extra credits</span><b>Top-up pack</b><div class="pr"><span data-pkr="Rs 249" data-usd="$0.99">$0.99</span></div><ul><li>300 credits</li><li>Valid for 12 months</li><li>Used after your daily or plan credits</li><li>Works with any plan, including Free</li></ul><button class="btn" type="button" disabled>Not on sale yet</button></div>
+      <div class="plan"><span class="eyebrow">Past papers · 1 subject</span><b>One-Subject Papers</b><div class="pr"><span data-pkr="Rs 2,299" data-usd="$8">$8</span> <small>one-time</small></div><ul><li>All paid papers of 1 subject</li><li>You choose the subject</li><li>Opened on your account by EduVerse</li></ul><button class="btn" type="button" disabled>Not on sale yet</button></div>
+      <div class="plan"><span class="eyebrow">Past papers · 4 subjects</span><b>Four-Subject Papers</b><div class="pr"><span data-pkr="Rs 6,999" data-usd="$25">$25</span> <small>one-time</small></div><ul><li>All paid papers of 4 subjects</li><li>You choose the 4 subjects</li><li>Opened on your account by EduVerse</li></ul><button class="btn" type="button" disabled>Not on sale yet</button></div>
     </div>
     <p class="small muted">Knovo's answers are study guidance, not an official examination grade.</p>
   </div>
