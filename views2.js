@@ -382,7 +382,8 @@ V.knovo=function(el){
   function playDeck(){var host=document.createElement('div');log.innerHTML='';log.appendChild(host);EV.deck(host,ST.kdeck.map(function(c,i){return {q:c.q,a:c.a,key:'kn:'+c.t+'#'+i}}),'Knovo deck');var back=document.createElement('button');back.className='btn sm';back.type='button';back.textContent='← Back to chat';back.style.alignSelf='center';back.addEventListener('click',paintLog);log.appendChild(back);}
   EV.onDeckChange=paintDeck;EV.onKnovoUsage=function(){paintAllow();};
   paintLog();paintList();paintKnow();paintAllow();paintDeck();paintAi();
-  if(!EVLive.lastUsage)EVLive.loadCredits().then(function(u){if(u&&$('#kAllow'))paintAllow();});
+  /* always ask the server when the page opens, so a gift or reset shows up without sending a message */
+  EVLive.loadCredits().then(function(u){if(u&&$('#kAllow'))paintAllow();}).catch(function(){});
   var att=null;
   function paintAtt(notes){var pv=$('#kPv');if(!pv)return;var n=att?att.images.length+att.texts.length:0;
     if(!n&&!(notes&&notes.length)){pv.hidden=true;pv.innerHTML='';return;}
