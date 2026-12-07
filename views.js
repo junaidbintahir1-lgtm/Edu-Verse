@@ -39,13 +39,14 @@ EV.qCard=function(q,n){
   return h;
 };
 /* Flashcard deck. cards: [{q,a,key}] */
-EV.deck=function(host,cards,title){
+EV.deck=function(host,cards,title,onRev){
   if(!cards.length){host.innerHTML='<div class="empty"><b>No flashcards here yet</b><span>Cards for this subject are being prepared.</span></div>';return;}
   var order=cards.map(function(_,i){return i}),i=0,res={};
   function draw(){
     var c=cards[order[i]];var lv=(ST.cards[c.key]||{}).lv||0;
-    host.innerHTML='<div class="deckWrap"><div class="row" style="justify-content:space-between;width:min(560px,100%)"><span class="pill gold">'+esc(title||'Flashcards')+'</span><span class="small muted">Card '+(i+1)+' of '+cards.length+' · level '+lv+'/4</span></div>'+
-    '<div class="fcard" tabindex="0" role="button" aria-label="Flashcard. Press to flip"><div class="inr"><div class="side front"><small>Question</small><p>'+esc(c.q)+'</p><small style="margin-top:8px">Tap to flip</small></div><div class="side back"><small>Answer</small><p>'+esc(c.a)+'</p></div></div></div>'+
+    var T=c.d?EV.TIERS[c.d-1]:null,cmb=ST.combo||0;
+    host.innerHTML='<div class="deckWrap"><div class="row" style="justify-content:space-between;width:min(560px,100%)"><span class="pill gold">'+esc(title||'Flashcards')+'</span><span class="small muted">'+(cmb>=3?'<b class="combo">🔥 x'+cmb+'</b> · ':'')+'Card '+(i+1)+' of '+cards.length+(EV.cardKnown(c.key)?' · mastered ✓':' · level '+lv+'/4')+'</span></div>'+
+    '<div class="fcard'+(T?' t'+T.d:'')+'" tabindex="0" role="button" aria-label="Flashcard. Press to flip"><div class="inr"><div class="side front"><small>'+(T?'<span class="tierTag">'+T.ic+' '+esc(T.name)+'</span>'+(c.tp?' · '+esc(c.tp):''):'Question')+'</small><p>'+esc(c.q)+'</p><small style="margin-top:8px">Tap to flip</small></div><div class="side back"><small>Answer</small><p>'+esc(c.a)+'</p></div></div></div>'+
     '<div class="deckCtl"><button class="btn sm" type="button" data-d="prev" '+(i?'':'disabled')+'>← Back</button><button class="btn bad" type="button" data-d="again">Again</button><button class="btn ok" type="button" data-d="good">Got it</button><button class="btn sm" type="button" data-d="shuffle">Shuffle</button></div>'+
     '<div class="dots">'+order.slice(0,80).map(function(k,j){return '<i class="'+(j===i?'cur':res[k]==='ok'?'ok':res[k]==='ag'?'ag':'')+'"></i>';}).join('')+'</div></div>';
     var fc=host.querySelector('.fcard');
@@ -55,7 +56,7 @@ EV.deck=function(host,cards,title){
   host.onclick=function(e){var b=e.target.closest('[data-d]');if(!b)return;var d=b.dataset.d,c=cards[order[i]];
     if(d==='prev'&&i>0){i--;draw();return;}
     if(d==='shuffle'){order.sort(function(){return Math.random()-.5});i=0;res={};draw();EV.toast('Deck shuffled');return;}
-    if(d==='again'||d==='good'){EV.reviewCard(c.key,d==='good');res[order[i]]=d==='good'?'ok':'ag';if(i<cards.length-1)i++;else{EV.toast('Deck finished · '+Object.keys(res).filter(function(k){return res[k]==='ok'}).length+' of '+cards.length+' known');i=0;}draw();}
+    if(d==='again'||d==='good'){EV.reviewCard(c.key,d==='good');res[order[i]]=d==='good'?'ok':'ag';if(onRev)onRev(c);if(i<cards.length-1)i++;else{var okn=Object.keys(res).filter(function(k){return res[k]==='ok'}).length;EV.toast('Deck finished · '+okn+' of '+cards.length+' known'+(okn===cards.length&&cards.length>=10?' · flawless 🧊':''));i=0;}draw();}
   };
   draw();
 };
@@ -396,16 +397,35 @@ TAB.questions=function(o,b){
   paint('All');
 };
 TAB.cards=function(o,b){
-  var subj=(o.s.flash||[]).map(function(c,i){return {q:c.q,a:c.a,key:o.ref+'#f'+i}}),topic=[];
-  if(o.db)o.db.chapters.forEach(function(c){c.topics.forEach(function(t){(t.cards||[]).forEach(function(x,i){topic.push({q:x.q,a:x.a,key:'db:'+t.id+'#c'+i});});});});
-  var kn=ST.kdeck.filter(function(c){return c.ref===o.ref}).map(function(c,i){return {q:c.q,a:c.a,key:'kn:'+c.t+'#'+i}});
-  var decks=[['Subject cards',subj]];if(topic.length)decks.push(['All topic cards',topic]);if(kn.length)decks.push(['From Knovo chats',kn]);
-  var h='<div class="hd"><div><h2 class="h2" style="margin:0;font-size:1.7rem">Flashcards</h2><p class="sub" style="margin-top:6px">Flip, then be honest. "Again" sends a card back to level 0; "Got it" moves it up a level.</p></div></div>';
-  if(decks.length>1)h+='<div class="row" id="dk" style="margin-top:16px">'+decks.map(function(d,i){return '<button class="btn sm'+(i?'':' gold')+'" type="button" data-dk="'+i+'">'+d[0]+' ('+d[1].length+')</button>';}).join('')+'</div>';
-  h+='<div id="deckHost" style="margin-top:12px"></div>';
+  var all=EV.cardsFor(o),kn=ST.kdeck.filter(function(c){return c.ref===o.ref}).map(function(c,i){return {q:c.q,a:c.a,key:'kn:'+c.t+'#'+i}});
+  var h='<div class="hd"><div><h2 class="h2" style="margin:0;font-size:1.7rem">Flashcards</h2><p class="sub" style="margin-top:6px">Pick a tier and flip. Press <b>Got it</b> twice on a card and it counts as mastered. Master a whole tier to beat it, and keep a combo going.</p></div></div>';
+  if(!all.length&&!kn.length){b.innerHTML=h+'<div class="empty" style="margin-top:20px"><b>No flashcards here yet</b><span>Cards for this subject are being prepared.</span></div>';return;}
+  h+='<div class="tiers" id="tiers"></div><div class="row" id="dk" style="margin-top:12px"></div><div id="deckHost" style="margin-top:12px"></div>';
   b.innerHTML=h;
-  EV.deck($('#deckHost'),decks[0][1],decks[0][0]);
-  var dk=$('#dk');if(dk)dk.addEventListener('click',function(e){var x=e.target.closest('[data-dk]');if(!x)return;$$('#dk button').forEach(function(y){y.classList.toggle('gold',y===x)});var d=decks[+x.dataset.dk];EV.deck($('#deckHost'),d[1],d[0]);});
+  var cur=0; /* 0 = first tier not yet cleared, 1-4 = a tier, 5 = mixed, 6 = Knovo */
+  function tierCards(d){return all.filter(function(c){return c.d===d;});}
+  function mixed(){return all.slice().sort(function(){return Math.random()-.5;});}
+  function paintTiers(){
+    var st=EV.tierStats(o);
+    $('#tiers').innerHTML=EV.TIERS.map(function(t){var s=st[t.d],pct=s.total?Math.round(100*s.known/s.total):0,done=s.total>0&&s.known===s.total;
+      return '<button class="tier t'+t.d+(cur===t.d?' on':'')+(done?' done':'')+'" type="button" data-tier="'+t.d+'" aria-pressed="'+(cur===t.d)+'"'+(s.total?'':' disabled')+'><span class="ti" aria-hidden="true">'+t.ic+'</span><b>'+esc(t.name)+'</b><small>'+esc(t.lvl)+' · '+s.total+' cards</small><span class="tbar"><i style="width:'+pct+'%"></i></span><em>'+(done?(t.d===4?'💀 Boss defeated':'✓ Tier cleared'):t.d===4?'Boss HP '+(s.total-s.known)+' / '+s.total:s.known+' / '+s.total+' mastered')+'</em><span class="tag">'+esc(t.tag)+'</span></button>';}).join('');
+    $('#dk').innerHTML=(all.length?'<button class="btn sm'+(cur===5?' gold':'')+'" type="button" data-tier="5">🎲 All tiers mixed ('+all.length+')</button>':'')+(kn.length?'<button class="btn sm'+(cur===6?' gold':'')+'" type="button" data-tier="6">From Knovo chats ('+kn.length+')</button>':'');
+  }
+  function show(){
+    var st=EV.tierStats(o);
+    if(cur===0){cur=1;for(var d=1;d<=4;d++){if(st[d].total&&st[d].known<st[d].total){cur=d;break;}}if(!st[cur].total)cur=5;}
+    var cards,title;
+    if(cur>=1&&cur<=4){cards=tierCards(cur);title=EV.TIERS[cur-1].ic+' '+EV.TIERS[cur-1].name;}
+    else if(cur===5){cards=mixed();title='🎲 All tiers mixed';}
+    else{cards=kn;title='From Knovo chats';}
+    paintTiers();
+    EV.deck($('#deckHost'),cards,title,function(c){
+      var before=cur>=1&&cur<=4?null:null;paintTiers();
+      if(c.d){var s=EV.tierStats(o)[c.d];if(s.total&&s.known===s.total&&EV.cardKnown(c.key))EV.toast(c.d===4?'💀 Final Boss defeated! You cleared every card.':'✅ '+EV.TIERS[c.d-1].name+' cleared!');}
+    });
+  }
+  b.addEventListener('click',function(e){var x=e.target.closest('[data-tier]');if(!x||x.disabled)return;cur=+x.dataset.tier;show();});
+  show();
 };
 EV.ladder=[['✗ Weak answer (1–2 / 8)','"Inflation is bad because prices go up."','No definition, no mechanism, no development.','bad'],
  ['🙂 Good answer (4–5 / 8)','"Inflation is a sustained rise in the general price level. It erodes purchasing power, so households can buy less with the same income."','Definition ✓ one mechanism ✓ but no chain and no evidence.',''],

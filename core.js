@@ -38,7 +38,7 @@ EV.openPaid=function(path,download){
 var KEY='ev_design_v1';var LV=window.EVLive;
 var DEF=function(){return {v:1,xp:0,xpLog:[],streak:{last:'',count:0,days:[]},today:{d:'',q:0},goal:10,
   attempts:[],mistakes:[],cards:{},cardsSeen:[],topicsDone:[],mocks:[],lastTest:null,favs:[],recent:[],exam:{},
-  chats:[],chatCur:'',kdeck:[],kn:{msgs:[],scans:[]},profile:null,notesSeen:[]};};
+  chats:[],chatCur:'',kdeck:[],kn:{msgs:[],scans:[]},profile:null,notesSeen:[],combo:0,comboBest:0,checks:0,badgeSeen:null};};
 var ST;
 try{ST=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){ST=null;}
 if(!ST||ST.v!==1)ST=DEF();
@@ -104,9 +104,10 @@ function touchStreak(){
   ST.streak.last=t;ST.streak.days.push(t);if(ST.streak.days.length>60)ST.streak.days=ST.streak.days.slice(-60);
   EV.save(); /* streaks are tracked for motivation; visiting alone earns no XP */
 }
-EV.badges=function(){
+EV.badges=function(raw){
+  /* once earned, an achievement stays earned (ST.badgeSeen); raw=true gives only what the current progress earns */
   var b=[],sN=EV.bestStreak(),F=ST.flags||{},okN=ST.attempts.filter(function(a){return a.ok;}).length,asked=(ST.chats||[]).reduce(function(n,c){return n+(c.turns||[]).filter(function(t){return t.role==='user'||t.r==='u'||t.who==='u';}).length;},0);
-  function add(ok,ic,t,d){b.push({ok:ok,ic:ic,t:t,d:d});}
+  function add(ok,ic,t,d,s){if(!ok&&!raw&&(ST.badgeSeen||[]).indexOf(t)>=0)ok=true;b.push({ok:ok,ic:ic,t:t,d:d,s:s||1});}
   add(ST.topicsDone.length>=1,'🎯','First Steps','Complete your first topic');
   add(ST.topicsDone.length>=10,'📚','Bookworm','Complete 10 topics');
   add(ST.topicsDone.length>=25,'🏆','Scholar','Complete 25 topics');
@@ -117,7 +118,7 @@ EV.badges=function(){
   add(sN>=7,'⚡','Unstoppable','7-day study streak');
   add(ST.cardsSeen.length>=25,'🃏','Card Shark','Review 25 flashcards');
   add(ST.mocks.length>=1,'⏱','Exam Ready','Sit a timed mock exam');
-  add(!!ST.lastTest,'📝','Tested','Finish a full-syllabus test');
+  add(ST.mocks.some(function(m){return m.pct>=50;}),'📝','Tested','Score 50% or more in a timed mock');
   add(okN>=25,'🎯','Sharpshooter','Get 25 answers right');
   add(ST.attempts.length>=200,'💯','Double Century','Attempt 200 questions');
   add(sN>=30,'🗓️','Month Strong','Reach a 30-day streak');
@@ -128,6 +129,17 @@ EV.badges=function(){
   add(ST.mocks.length>=5,'🥇','Mock Master','Sit 5 timed mocks');
   add(!!F.night,'🌙','Night Owl','Study after 10 at night');
   add(!!F.early,'🌅','Early Bird','Study before 7 in the morning');
+  /* the Flashcard set: four tiers, the Final Boss and the combo */
+  var K=[0,0,0,0,0],bossDown=false,idx=EV.cardIndex(),per={};
+  Object.keys(ST.cards).forEach(function(k){var m=idx[k];if(!m||ST.cards[k].lv<2)return;K[m.d]++;var p=m.ref+'|'+m.d;per[p]=(per[p]||0)+1;});
+  EV.SUBJ.forEach(function(o){var n=0,t=0;EV.cardsFor(o).forEach(function(c){if(c.d===4){t++;if(EV.cardKnown(c.key))n++;}});if(t>0&&n===t)bossDown=true;});
+  add(K[1]>=15,'🌱','Fresh Spawn','Master 15 Fresh Spawn cards',2);
+  add(K[2]>=15,'✨','Aura Farmer','Master 15 Aura Farmer cards',2);
+  add(K[3]>=15,'🎬','Main Character','Master 15 Main Character cards',2);
+  add(K[4]>=10,'👹','Boss Slayer','Master 10 Final Boss cards',2);
+  add(bossDown,'💀','Final Boss Down','Clear every Final Boss card in one subject',2);
+  add((ST.comboBest||0)>=10,'🔥','Combo x10','Get 10 flashcards right in a row',2);
+  add((ST.checks||0)>=3,'✔️','Self-Marker','Check your answers against a mark scheme 3 times',2);
   return b;
 };
 /* ---- The achievement wheel. One spin for each complete set of achievements. The server picks the prize;
@@ -135,7 +147,7 @@ EV.badges=function(){
 EV.WHEEL_SET='set-1';
 EV.WHEEL=[50,100,50,250,50,100,50,50]; /* what is drawn on the wheel, clockwise from the top */
 EV.wheelCard=function(){
-  var b=EV.badges(),got=b.filter(function(x){return x.ok;}).length,all=got===b.length,win=(ST.spins||{})[EV.WHEEL_SET],n=function(x){return Number(x).toLocaleString('en-US');};
+  var b=EV.badges().filter(function(x){return x.s!==2;}),got=b.filter(function(x){return x.ok;}).length,all=got===b.length,win=(ST.spins||{})[EV.WHEEL_SET],n=function(x){return Number(x).toLocaleString('en-US');};
   var disc='<div class="whWrap" aria-hidden="true"><span class="whPin"></span><div class="whDisc" id="whDisc"'+(win?' style="transform:rotate('+EV.wheelAngle(win.prize,0)+'deg)"':'')+'>'+EV.WHEEL.map(function(p,i){return '<span class="whLab'+(p===250?' top':'')+'" style="--a:'+(i*45+22.5)+'deg">'+n(p)+'</span>';}).join('')+'<i class="whHub">🎡</i></div></div>';
   var h='<div class="card stack whCard'+(all&&!win?' ready':'')+'" id="wheelCard"><div class="hd"><h3 style="font-size:1.3rem">🎡 Achievement wheel</h3><span class="pill'+(win||all?' gold':'')+'">'+(win?'Prize won':all?'1 spin ready':got+' / '+b.length+' achievements')+'</span></div><div class="whGrid">'+disc+'<div class="stack whSide">';
   if(win)h+='<p class="whWon">You won <b>'+n(win.prize)+' earned credits</b> 🎉</p><p class="small muted" style="margin:0">They sit in your <b>extra credits</b> for Knovo. Knovo uses your daily credits first and these after, so they are never wasted.'+(win.expires?' They disappear on <b>'+esc(new Date(win.expires).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+'</b>.':'')+'</p>';
@@ -204,7 +216,31 @@ EV.checkMastery=function(q){
   var all=T.t.questions.every(function(_,i){var id='db:'+T.t.id+'#'+i;return ST.attempts.some(function(a){return a.id===id&&a.ok;});});
   return all?EV.earn('topic','mastery:'+EV.toLiveId('db:'+T.t.id),false):0;
 };
-EV.reviewCard=function(key,ok){var c=ST.cards[key]||{lv:0,n:0};c.n++;c.lv=ok?Math.min(4,c.lv+1):0;c.t=Date.now();ST.cards[key]=c;if(ST.cardsSeen.indexOf(key)<0)ST.cardsSeen.push(key);EV.save();}; /* flashcards build memory; they earn no XP */
+EV.reviewCard=function(key,ok){var c=ST.cards[key]||{lv:0,n:0};c.n++;c.lv=ok?Math.min(4,c.lv+1):0;c.t=Date.now();ST.cards[key]=c;if(ST.cardsSeen.indexOf(key)<0)ST.cardsSeen.push(key);
+  ST.combo=ok?(ST.combo||0)+1:0;if(ST.combo>(ST.comboBest||0))ST.comboBest=ST.combo;
+  EV.save();EV.checkBadges();}; /* flashcards build memory; they earn no XP */
+/* ---- Flashcard difficulty tiers. A card is {d:1-4, tp, q, a}; its saved key is fc2:<subject ref>#<index>. ---- */
+EV.TIERS=[
+ {d:1,id:'spawn',name:'Fresh Spawn',ic:'🌱',lvl:'Beginner',tag:'Warm-up round. Key terms and quick facts.'},
+ {d:2,id:'aura',name:'Aura Farmer',ic:'✨',lvl:'Easy',tag:'Build your aura. Connect ideas and explain why.'},
+ {d:3,id:'main',name:'Main Character',ic:'🎬',lvl:'Medium',tag:'Exam energy. Apply it and calculate it.'},
+ {d:4,id:'boss',name:'Final Boss',ic:'👹',lvl:'Hard',tag:'Traps, tricks and A* thinking. Only legends clear this one.'}];
+EV.cardsFor=function(o){return (o.s.flash||[]).map(function(c,i){return {q:c.q,a:c.a,d:c.d||1,tp:c.tp||'',key:'fc2:'+o.ref+'#'+i};});};
+EV.cardKnown=function(key){var c=ST.cards[key];return !!c&&c.lv>=2;}; /* known = got it twice in a row-ish (level 2 or more) */
+var cardIdx=null;
+EV.cardIndex=function(){if(cardIdx)return cardIdx;cardIdx={};EV.SUBJ.forEach(function(o){EV.cardsFor(o).forEach(function(c){cardIdx[c.key]={ref:o.ref,d:c.d};});});return cardIdx;};
+EV.tierStats=function(o){var s=[0,0,0,0,0].map(function(){return {total:0,known:0};});EV.cardsFor(o).forEach(function(c){s[c.d].total++;if(EV.cardKnown(c.key))s[c.d].known++;});return s;};
+/* tell the student the moment an achievement is earned (the first run only records what is already earned) */
+EV.checkBadges=function(){
+  if(!EV.ready||!EV.SUBJ.length)return;
+  var earned=EV.badges(true).filter(function(x){return x.ok;}).map(function(x){return x.t;});
+  if(!ST.badgeSeen){ST.badgeSeen=earned;EV.save();return;}
+  var fresh=earned.filter(function(t){return ST.badgeSeen.indexOf(t)<0;});
+  if(!fresh.length)return;
+  ST.badgeSeen=ST.badgeSeen.concat(fresh);EV.save();
+  var b=EV.badges().filter(function(x){return fresh.indexOf(x.t)>=0;})[0];
+  EV.toast('🏆 Achievement unlocked: '+b.ic+' '+b.t+(fresh.length>1?' (+'+(fresh.length-1)+' more)':''));
+};
 EV.touchRecent=function(ref){ST.recent=[ref].concat(ST.recent.filter(function(r){return r!==ref})).slice(0,8);EV.save();};
 EV.toggleFav=function(ref){var i=ST.favs.indexOf(ref);if(i>=0)ST.favs.splice(i,1);else ST.favs.push(ref);EV.save();return i<0;};
 
@@ -297,6 +333,7 @@ EV.load=function(){
       L.subjects.forEach(function(s){
         var ref=lk+'/'+s.id,slug=slugify(lk)+slugify(s.id);
         var o={ref:ref,slug:slug,lk:lk,s:s,level:lv,soon:!!s.comingSoon};
+        s.flash=(window.EV_FLASH||{})[ref]||[]; /* the new tiered decks replace every older card */
         o.deep=EV.D.deep[ref]||null;
         /* paper-by-paper notes (data/notes-*.js) replace the short list: one flat list, each section tagged with its paper */
         EV.attachPapers(o);

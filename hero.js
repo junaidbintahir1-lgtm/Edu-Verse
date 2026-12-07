@@ -103,7 +103,7 @@ EV.tickerHTML=function(st){
   return '<div class="ticker" aria-hidden="true"><div class="tkTrack" style="--tkd:'+Math.round(out.length*3.2)+'s">'+one+one+'</div></div>';
 };
 EV.statsHTML=function(st){
-  var d=[[st.subjN,'subjects','across Cambridge and Pearson Edexcel'],[st.pdfN,'PDF resources','study books, papers and mocks'],[st.cardN,'flashcards','with four levels of recall'],[st.notesN,'notes sections','short and expanded editions']];
+  var d=[[st.subjN,'subjects','across Cambridge and Pearson Edexcel'],[st.pdfN,'PDF resources','study books, papers and mocks'],[st.cardN,'flashcards','in four tiers, up to Final Boss'],[st.notesN,'notes sections','short and expanded editions']];
   return '<div class="statsBand"><div class="in"><div class="sbGrid">'+d.map(function(x){return '<div class="sbi"><b data-count="'+x[0]+'">'+x[0]+'</b><span>'+esc(x[1])+'</span><small>'+esc(x[2])+'</small></div>';}).join('')+'</div></div></div>';
 };
 EV.countUps=function(root){
@@ -348,7 +348,7 @@ EV.mountHero=function(root,st){
   var stage=$('#stage',root),cardsHost=$('#cards',root),chip=$('.kchip',root),hud=$('.hud',root),hudTxt=$('#hudTxt',root),hint=$('#dragHint',root);
   var slides=$$('.slide',root),segs=$$('.hseg',root),n=slides.length,cur=0,holdUser=EV.reduce,hover=false,timers=[];
   var dur=8.5;root.style.setProperty('--dur',dur+'s');
-  var stats=[{v:st.subjN,l:'subjects, ready to study',id:'s1'},{v:st.cardN,l:'flashcards, four levels',id:'s2'},{v:st.pdfN,l:'PDF study resources',id:'s3'},{v:st.qN,l:'questions with answers',id:'s4'}];
+  var stats=[{v:st.subjN,l:'subjects, ready to study',id:'s1'},{v:st.cardN,l:'flashcards, four difficulty tiers',id:'s2'},{v:st.pdfN,l:'PDF study resources',id:'s3'},{v:st.qN,l:'questions with answers',id:'s4'}];
   var cards=new Cards(cardsHost,stats);
 
   /* ---- slides ---- */
