@@ -103,7 +103,7 @@ EV.tickerHTML=function(st){
   return '<div class="ticker" aria-hidden="true"><div class="tkTrack" style="--tkd:'+Math.round(out.length*3.2)+'s">'+one+one+'</div></div>';
 };
 EV.statsHTML=function(st){
-  var d=[[st.subjN,'subjects','across Cambridge and Pearson Edexcel'],[st.pdfN,'PDF resources','study books, papers and mocks'],[st.cardN,'flashcards','in four tiers, up to Final Boss'],[st.notesN,'notes sections','short and expanded editions']];
+  var d=[[st.subjN,'subjects','across Cambridge and Pearson Edexcel'],[st.pdfN,'PDF resources','study books, papers and mocks'],[st.cardN,'flashcards','in four tiers, up to the Demon Lord'],[st.notesN,'notes sections','short and expanded editions']];
   return '<div class="statsBand"><div class="in"><div class="sbGrid">'+d.map(function(x){return '<div class="sbi"><b data-count="'+x[0]+'">'+x[0]+'</b><span>'+esc(x[1])+'</span><small>'+esc(x[2])+'</small></div>';}).join('')+'</div></div></div>';
 };
 EV.countUps=function(root){
