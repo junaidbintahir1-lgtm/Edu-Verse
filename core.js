@@ -193,6 +193,18 @@ EV.cartToggle=function(it){var c=EV.cart(),i=-1;c.forEach(function(x,k){if(x.id=
   if(i>=0)c.splice(i,1);else{if(c.length>=30){EV.toast('Your basket is full (30 items).');return false;}c.push({id:String(it.id).slice(0,80),t:String(it.t).slice(0,90),d:String(it.d||'').slice(0,140),usd:Math.max(0,Number(it.usd)||0),kind:String(it.kind||'')});}
   EV.save();EV.paintCart();return i<0;};
 EV.cartTotal=function(){return EV.cart().reduce(function(n,x){return n+(Number(x.usd)||0);},0);};
+/* Basket discount: students get it with 2 or more items, approved educators with 1 or more. Classroom courses are not included. */
+EV.DISC=[[5,.5,.75],[10,1,1.5],[20,1.5,2],[30,2.5,3],[50,3.5,4.5],[75,5,7],[100,7.5,10]];
+EV.cartDiscount=function(){
+  var items=EV.cart().filter(function(x){return x.kind!=='Classroom'&&Number(x.usd)>0;}),edu=!!(LV&&LV.isEducator&&LV.isEducator()),sub=items.reduce(function(n,x){return n+Number(x.usd);},0),need=edu?1:2;
+  var r={edu:edu,count:items.length,subtotal:sub,off:0,need:need,next:0};
+  if(!ST.profile||items.length<1)return r;
+  var row=null;for(var i=0;i<EV.DISC.length;i++)if(sub<EV.DISC[i][0]){row=EV.DISC[i];break;}
+  var off=row?(edu?row[2]:row[1]):(edu?Math.min(sub*.12,30):Math.min(sub*.10,25));
+  off=Math.round(Math.min(off,sub)*100)/100;
+  if(items.length>=need)r.off=off;else r.next=off; /* what one more item would save */
+  return r;};
+EV.cartNet=function(){return Math.max(0,EV.cartTotal()-EV.cartDiscount().off);};
 EV.money=function(n){return '$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');};
 EV.paintCart=function(){var b=$('#cartN'),n=EV.cart().length;if(b){b.hidden=!n;b.textContent=n;}};
 EV.grade=function(p){return p>=85?'A*':p>=75?'A':p>=65?'B':p>=55?'C':p>=45?'D':p>=35?'E':'U';};

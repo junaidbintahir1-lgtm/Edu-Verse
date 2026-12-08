@@ -247,20 +247,30 @@ V.store=function(el,r){
     {id:'plan:papers4',t:'Four-Subject Papers',d:'All paid papers of 4 subjects of your choice. One-time. EduVerse opens them on your account.',usd:25,kind:'Past papers'}];
   var CLASS=[];EV.SUBJ.forEach(function(o){var v=EV.classOf(o);if(!v)return;(v.paid||[]).forEach(function(it,i){var p=parseFloat(String(it.price||'').replace(/[^0-9.]/g,''));
     CLASS.push({id:'class:'+o.ref+':'+i,t:it.t,d:((v.teacher&&v.teacher.name)?'With '+v.teacher.name+' · ':'')+o.s.name+' '+o.s.code+(it.d?' · '+it.d:''),usd:isNaN(p)?0:p,kind:'Classroom',slug:o.slug,noPrice:isNaN(p)});});});
+  function discountBlock(c){
+    var D=EV.cartDiscount(),who=D.edu?'Educator discount':'Bundle discount';
+    if(!D.count)return '';
+    var h='<div class="stNote" style="margin-top:12px">Subtotal <b>'+EV.money(D.subtotal)+'</b>';
+    if(D.off>0)h+=' · <span style="color:var(--ok)">'+who+' <b>−'+EV.money(D.off)+'</b></span>';
+    else if(D.next>0)h+=' · Add one more item to save <b>'+EV.money(D.next)+'</b>.';
+    return h+(D.count<c.length?' <span class="muted">(Classroom courses are not discounted.)</span>':'')+'</div>';}
+  function offerBanner(){
+    var edu=EV.ST.profile&&EVLive.isEducator&&EVLive.isEducator();
+    return '<div class="stNote" style="margin-top:12px">'+(edu?'🎓 <b>Educator offer:</b> you save $0.75 to $3 on small baskets, and up to 12% on large ones (max $30), on any plan or papers. Applied automatically in your basket.':'🛍️ <b>Bundle offer:</b> put 2 or more items in your basket and save automatically. Classroom courses are not included.')+'</div>';}
   function tile(href,ic,t,d,key,extra){return '<a class="stTile'+(sec===key&&key?' on':'')+'" href="'+href+'"><span class="ti" aria-hidden="true">'+ic+'</span><b>'+t+'</b><span>'+d+'</span>'+(extra||'')+'</a>';}
   function item(it){var inb=EV.cartHas(it.id);
     return '<div class="stItem'+(inb?' in':'')+'"><div><b>'+esc(it.t)+'</b><p>'+esc(it.d)+'</p></div><div class="stBuy">'+(it.noPrice?'<span class="pill">Price to be announced</span>':'<span class="stPrice">'+EV.money(it.usd)+'</span>')+
       (it.slug?'<a class="btn sm" href="#classroom-'+esc(it.slug)+'">Open classroom</a>':'')+'<button class="btn sm'+(inb?'':' gold')+'" type="button" data-cart="'+esc(it.id)+'" aria-pressed="'+inb+'">'+(inb?'✓ In basket · Remove':'🛒 Add to basket')+'</button></div></div>';}
   var h='<div class="in page"><div class="pageHead"><span class="eyebrow">🛍️ EduVerse Store</span><h1>Store</h1><p class="sub">Everything EduVerse offers, in one place. <b>Nothing is on sale yet:</b> EduVerse takes no payments. You can put things in your basket now, and checkout opens at launch.</p></div>'+
-    '<div class="stTiles">'+tile('#store-knovo','✦','Knovo plans','More Knovo credits: monthly, exam season, annual, or a top-up.','knovo')+
+    offerBanner()+'<div class="stTiles">'+tile('#store-knovo','✦','Knovo plans','More Knovo credits: monthly, exam season, annual, or a top-up.','knovo')+
     tile('#papers','📄','Past papers','Topical past papers, subject by subject.','')+
     tile('#store-classrooms','🎓','Classrooms','Full courses from teachers: notes, recordings and workshops.','classrooms')+
     '<div class="stTile soon" aria-disabled="true"><span class="ti" aria-hidden="true">📚</span><b>Library</b><span>Books and study packs.</span><em>Coming after launch</em></div>'+
-    tile('#store-basket','🛒','Your basket',n?n+' item'+(n===1?'':'s')+' · '+EV.money(EV.cartTotal()):'Nothing in it yet.','basket')+'</div>';
+    tile('#store-basket','🛒','Your basket',n?n+' item'+(n===1?'':'s')+' · '+EV.money(EV.cartNet()):'Nothing in it yet.','basket')+'</div>';
   if(sec==='knovo')h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">✦ Knovo plans</h2><p class="sub">1 credit = 1 Knovo message. A Live Lesson costs 10 credits and an image 3. Prices are in US dollars. Knovo Free (20 credits, refilled 5 hours after you start using them) needs no purchase.</p><div class="stList">'+PLANS.map(item).join('')+'</div><div class="row" style="margin-top:14px"><button class="btn sm" type="button" data-plans>Compare the plans</button></div>';
   if(sec==='classrooms')h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">🎓 Classrooms</h2><p class="sub">Full courses from teachers. Free notes and workshop days stay free inside each classroom.</p>'+(CLASS.length?'<div class="stList">'+CLASS.map(item).join('')+'</div>':'<div class="stNote">No paid courses are listed yet. They will appear here as teachers add them.</div>');
   if(sec==='basket'){var c=EV.cart();h+='<h2 class="h2" style="margin-top:30px;font-size:1.5rem">🛒 Your basket</h2>'+(c.length?'<div class="stList">'+c.map(function(x){return '<div class="stItem in"><div><b>'+esc(x.t)+'</b><p>'+esc(x.kind)+(x.d?' · '+esc(x.d):'')+'</p></div><div class="stBuy">'+(x.usd?'<span class="stPrice">'+EV.money(x.usd)+'</span>':'<span class="pill">Price to be announced</span>')+'<button class="btn sm" type="button" data-cart="'+esc(x.id)+'">Remove</button></div></div>';}).join('')+'</div>'+
-      '<div class="stTotal"><span>Total for '+c.length+' item'+(c.length===1?'':'s')+'</span><b id="stSum">'+EV.money(EV.cartTotal())+'</b><button class="btn gold" type="button" id="stPay" disabled aria-disabled="true">Checkout opens at launch</button></div>'
+      discountBlock(c)+'<div class="stTotal"><span>Total for '+c.length+' item'+(c.length===1?'':'s')+'</span><b id="stSum">'+EV.money(EV.cartNet())+'</b><button class="btn gold" type="button" id="stPay" disabled aria-disabled="true">Checkout opens at launch</button></div>'
       :'<div class="stNote">Your basket is empty. Open <a href="#store-knovo">Knovo plans</a> or <a href="#store-classrooms">Classrooms</a> and press "Add to basket".</div>')+
       '<div class="stNote">No payment is taken and nothing is reserved. Your basket is saved on this device so it is ready when checkout opens.</div>';}
   if(!sec)h+='<div class="stNote">Pick a tile above. Past papers are sold paper by paper and are not on sale yet; your teacher or EduVerse can also open one for you.</div>';
