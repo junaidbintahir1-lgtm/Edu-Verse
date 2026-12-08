@@ -49,3 +49,10 @@
 .sqCode{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:1.6rem;letter-spacing:.2em;font-weight:700;color:var(--gold)}
 .sqForm{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
 @media(max-width:560px){.sqForm{grid-template-columns:1fr}}
+
+/* topic practice */
+.tpRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid var(--tealline);background:rgba(47,224,205,.05)}
+.tpRow b{font-size:.85rem}
+.tpGroup{border:1px solid var(--rim);border-radius:14px;padding:10px 12px;margin-top:8px}
+.tpGroup summary{cursor:pointer}
+.tpGroup[open]{display:grid;gap:8px}
