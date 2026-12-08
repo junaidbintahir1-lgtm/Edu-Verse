@@ -38,7 +38,8 @@ EV.openPaid=function(path,download){
 var KEY='ev_design_v1';var LV=window.EVLive;
 var DEF=function(){return {v:1,xp:0,xpLog:[],streak:{last:'',count:0,days:[]},today:{d:'',q:0},goal:10,
   attempts:[],mistakes:[],cards:{},cardsSeen:[],topicsDone:[],mocks:[],lastTest:null,favs:[],recent:[],exam:{},
-  chats:[],chatCur:'',kdeck:[],kn:{msgs:[],scans:[]},profile:null,notesSeen:[],combo:0,comboBest:0,checks:0,badgeSeen:null};};
+  chats:[],chatCur:'',kdeck:[],kn:{msgs:[],scans:[]},profile:null,notesSeen:[],combo:0,comboBest:0,checks:0,badgeSeen:null,
+  plan:{exams:[],done:{},snap:{}},shields:1,bossWins:0,offline:[]};};
 var ST;
 try{ST=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){ST=null;}
 if(!ST||ST.v!==1)ST=DEF();
@@ -94,12 +95,20 @@ EV.streakPop=function(){
 };
 function touchStreak(){
   var t=today();if(ST.streak.last===t)return;
-  if(ST.streak.last&&dayDiff(ST.streak.last,t)===1)ST.streak.count++;
+  var gap=ST.streak.last?dayDiff(ST.streak.last,t):0,missedDays=gap>1?gap-1:0;
+  if(ST.streak.last&&gap===1)ST.streak.count++;
+  else if(missedDays>0&&(ST.streak.count||0)>0&&(ST.shields||0)>=missedDays){ /* streak shields: each one covers one missed day */
+    ST.shields-=missedDays;ST.streak.count++;ST.streak.shielded={d:t,n:missedDays};
+    setTimeout(function(){EV.toast('🛡️ A streak shield saved your '+ST.streak.count+'-day streak!');},900);}
   else{ /* a missed day: pick one kind message at random and keep it for today */
     if(ST.streak.last&&dayDiff(ST.streak.last,t)>1){var M=EV.STREAK_MISS,was=ST.streak.count||1;ST.streak.best=Math.max(ST.streak.best||0,was);ST.streak.comebacks=(ST.streak.comebacks||0)+1;
       ST.streak.miss={d:t,m:M[Math.floor(Math.random()*M.length)].replace('{n}',was),was:was,pop:1};}
     ST.streak.count=1;}
   ST.streak.best=Math.max(ST.streak.best||0,ST.streak.count);
+  /* a new shield for every 7th day of a streak; you can keep 2 */
+  if(ST.streak.count>=7&&ST.streak.count%7===0&&ST.streak.shieldGiven!==ST.streak.count&&(ST.shields||0)<2){
+    ST.shields=(ST.shields||0)+1;ST.streak.shieldGiven=ST.streak.count;
+    setTimeout(function(){EV.toast('🛡️ New streak shield earned for your '+ST.streak.count+'-day streak!');},1500);}
   var hr=new Date().getHours();ST.flags=ST.flags||{};if(hr>=22||hr<4)ST.flags.night=1;if(hr>=4&&hr<7)ST.flags.early=1;
   ST.streak.last=t;ST.streak.days.push(t);if(ST.streak.days.length>60)ST.streak.days=ST.streak.days.slice(-60);
   EV.save(); /* streaks are tracked for motivation; visiting alone earns no XP */
