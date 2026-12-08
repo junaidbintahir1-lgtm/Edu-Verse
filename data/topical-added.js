@@ -952,6 +952,86 @@ window.EV_TOPICAL = {
 ],
 "alevel_edx/edx_chem_ych11": [
 {
+"i": 0,
+"topic": "1.1 Formulae, equations and amount of substance",
+"paper": "Unit 1 (WCH11)",
+"ptype": "Structure, Bonding and Organic Basics",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T01-Unit-1-WCH-Structure-Bonding-1-Formulae-equations-and-amount-of-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "1.2 Atomic structure and the Periodic Table",
+"paper": "Unit 1 (WCH11)",
+"ptype": "Structure, Bonding and Organic Basics",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T02-Unit-1-WCH-Structure-Bonding-2-Atomic-structure-and-the-Periodi-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "1.3 Bonding and structure",
+"paper": "Unit 1 (WCH11)",
+"ptype": "Structure, Bonding and Organic Basics",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T03-Unit-1-WCH-Structure-Bonding-3-Bonding-and-structure-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "1.4 Introductory organic chemistry: alkanes and alkenes",
+"paper": "Unit 1 (WCH11)",
+"ptype": "Structure, Bonding and Organic Basics",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T04-Unit-1-WCH-Structure-Bonding-4-Introductory-organic-chemistry-a-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "2.1 Energetics",
+"paper": "Unit 2 (WCH12)",
+"ptype": "Energetics, Groups and Alcohols",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T05-Unit-2-WCH-Energetics-Groups-1-Energetics-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "2.2 Redox, Groups 1, 2 and 7",
+"paper": "Unit 2 (WCH12)",
+"ptype": "Energetics, Groups and Alcohols",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T06-Unit-2-WCH-Energetics-Groups-2-Redox-Groups-1-2-and-7-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "2.3 Kinetics and equilibria (introduction)",
+"paper": "Unit 2 (WCH12)",
+"ptype": "Energetics, Groups and Alcohols",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T07-Unit-2-WCH-Energetics-Groups-3-Kinetics-and-equilibria-introduc-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "2.4 Halogenoalkanes, alcohols and spectra",
+"paper": "Unit 2 (WCH12)",
+"ptype": "Energetics, Groups and Alcohols",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T08-Unit-2-WCH-Energetics-Groups-4-Halogenoalkanes-alcohols-and-spe-Practice.pdf"
+},
+{
 "i": 9,
 "topic": "4.1 Kinetics",
 "paper": "Unit 4 (WCH14)",
@@ -1166,6 +1246,468 @@ window.EV_TOPICAL = {
 "q": 7,
 "time": "30 min",
 "f": "topicals/alevel_edx_edx_fmaths_yfm01/Edexcel-IAL-YFM01-Further-Mathematics-T05-Option-uni-Mechanics-Statisti-Choosing-your-options-wisely-Practice.pdf"
+}
+],
+"alevel_edx/edx_maths_yma01": [
+{
+"i": 0,
+"topic": "P1.1 Indices, surds and quadratics",
+"paper": "Unit P1 (WMA11)",
+"ptype": "Pure Mathematics 1",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T01-Unit-P1-WM-Pure-Mathematics-1-P1-1-Indices-surds-and-quadratics-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "P1.2 Graphs, transformations and straight lines",
+"paper": "Unit P1 (WMA11)",
+"ptype": "Pure Mathematics 1",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T02-Unit-P1-WM-Pure-Mathematics-1-P1-2-Graphs-transformations-and-st-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "P1.3 Trigonometry and radians",
+"paper": "Unit P1 (WMA11)",
+"ptype": "Pure Mathematics 1",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T03-Unit-P1-WM-Pure-Mathematics-1-P1-3-Trigonometry-and-radians-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "P1.4 Differentiation and integration of xⁿ",
+"paper": "Unit P1 (WMA11)",
+"ptype": "Pure Mathematics 1",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T04-Unit-P1-WM-Pure-Mathematics-1-P1-4-Differentiation-and-integrati-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "P2.1 Proof, algebraic division and the factor theorem",
+"paper": "Unit P2 (WMA12)",
+"ptype": "Pure Mathematics 2",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T05-Unit-P2-WM-Pure-Mathematics-2-P2-1-Proof-algebraic-division-and-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "P2.2 Circles, sequences and the binomial expansion",
+"paper": "Unit P2 (WMA12)",
+"ptype": "Pure Mathematics 2",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T06-Unit-P2-WM-Pure-Mathematics-2-P2-2-Circles-sequences-and-the-bin-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "P2.3 Exponentials, logarithms and trig equations",
+"paper": "Unit P2 (WMA12)",
+"ptype": "Pure Mathematics 2",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T07-Unit-P2-WM-Pure-Mathematics-2-P2-3-Exponentials-logarithms-and-t-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "P2.4 Stationary points, definite integrals and the trapezium rule",
+"paper": "Unit P2 (WMA12)",
+"ptype": "Pure Mathematics 2",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T08-Unit-P2-WM-Pure-Mathematics-2-P2-4-Stationary-points-definite-in-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "P3.1 Functions, modulus and algebraic fractions",
+"paper": "Unit P3 (WMA13)",
+"ptype": "Pure Mathematics 3",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T09-Unit-P3-WM-Pure-Mathematics-3-P3-1-Functions-modulus-and-algebra-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "P3.2 Further trigonometry",
+"paper": "Unit P3 (WMA13)",
+"ptype": "Pure Mathematics 3",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T10-Unit-P3-WM-Pure-Mathematics-3-P3-2-Further-trigonometry-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "P3.3 e, ln and the differentiation rules",
+"paper": "Unit P3 (WMA13)",
+"ptype": "Pure Mathematics 3",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T11-Unit-P3-WM-Pure-Mathematics-3-P3-3-e-ln-and-the-differentiation-Practice.pdf"
+},
+{
+"i": 11,
+"topic": "P3.4 Integration and numerical methods",
+"paper": "Unit P3 (WMA13)",
+"ptype": "Pure Mathematics 3",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T12-Unit-P3-WM-Pure-Mathematics-3-P3-4-Integration-and-numerical-met-Practice.pdf"
+},
+{
+"i": 12,
+"topic": "12. P4.1 Partial fractions and the binomial series",
+"paper": "Unit P4 (WMA14)",
+"ptype": "Pure Mathematics 4",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T13-Unit-P4-WM-Pure-Mathematics-4-P4-1-Partial-fractions-and-the-bin-Practice.pdf"
+},
+{
+"i": 13,
+"topic": "13. P4.2 Parametric and implicit differentiation",
+"paper": "Unit P4 (WMA14)",
+"ptype": "Pure Mathematics 4",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T14-Unit-P4-WM-Pure-Mathematics-4-P4-2-Parametric-and-implicit-diffe-Practice.pdf"
+},
+{
+"i": 14,
+"topic": "14. P4.3 Integration techniques and differential equations",
+"paper": "Unit P4 (WMA14)",
+"ptype": "Pure Mathematics 4",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T15-Unit-P4-WM-Pure-Mathematics-4-P4-3-Integration-techniques-and-di-Practice.pdf"
+},
+{
+"i": 15,
+"topic": "15. P4.4 Vectors and proof by contradiction",
+"paper": "Unit P4 (WMA14)",
+"ptype": "Pure Mathematics 4",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T16-Unit-P4-WM-Pure-Mathematics-4-P4-4-Vectors-and-proof-by-contradi-Practice.pdf"
+},
+{
+"i": 16,
+"topic": "16. M1.1 Kinematics in a straight line",
+"paper": "Unit M1 (WME01)",
+"ptype": "Mechanics 1",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T17-Unit-M1-WM-Mechanics-1-M1-1-Kinematics-in-a-straight-line-Practice.pdf"
+},
+{
+"i": 17,
+"topic": "17. M1.2 Forces, Newton's laws and connected particles",
+"paper": "Unit M1 (WME01)",
+"ptype": "Mechanics 1",
+"marks": 31,
+"q": 7,
+"time": "31 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T18-Unit-M1-WM-Mechanics-1-M1-2-Forces-Newton-s-laws-and-conn-Practice.pdf"
+},
+{
+"i": 18,
+"topic": "18. M1.3 Momentum, impulse and moments",
+"paper": "Unit M1 (WME01)",
+"ptype": "Mechanics 1",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T19-Unit-M1-WM-Mechanics-1-M1-3-Momentum-impulse-and-moments-Practice.pdf"
+},
+{
+"i": 19,
+"topic": "19. M1.4 Vectors in mechanics and statics",
+"paper": "Unit M1 (WME01)",
+"ptype": "Mechanics 1",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T20-Unit-M1-WM-Mechanics-1-M1-4-Vectors-in-mechanics-and-stat-Practice.pdf"
+},
+{
+"i": 20,
+"topic": "20. S1.1 Summarising data",
+"paper": "Unit S1 (WST01)",
+"ptype": "Statistics 1",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T21-Unit-S1-WS-Statistics-1-S1-1-Summarising-data-Practice.pdf"
+},
+{
+"i": 21,
+"topic": "21. S1.2 Probability",
+"paper": "Unit S1 (WST01)",
+"ptype": "Statistics 1",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T22-Unit-S1-WS-Statistics-1-S1-2-Probability-Practice.pdf"
+},
+{
+"i": 22,
+"topic": "22. S1.3 Correlation, regression and discrete random variables",
+"paper": "Unit S1 (WST01)",
+"ptype": "Statistics 1",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T23-Unit-S1-WS-Statistics-1-S1-3-Correlation-regression-and-di-Practice.pdf"
+},
+{
+"i": 23,
+"topic": "23. S1.4 The normal distribution",
+"paper": "Unit S1 (WST01)",
+"ptype": "Statistics 1",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T24-Unit-S1-WS-Statistics-1-S1-4-The-normal-distribution-Practice.pdf"
+},
+{
+"i": 24,
+"topic": "M2.1 Projectiles and motion in a plane",
+"paper": "Unit M2 (WME02)",
+"ptype": "Mechanics M2",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T25-Unit-M2-WM-Mechanics-M2-M2-1-Projectiles-and-motion-in-a-p-Practice.pdf"
+},
+{
+"i": 25,
+"topic": "M2.2 Centres of mass",
+"paper": "Unit M2 (WME02)",
+"ptype": "Mechanics M2",
+"marks": 29,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T26-Unit-M2-WM-Mechanics-M2-M2-2-Centres-of-mass-Practice.pdf"
+},
+{
+"i": 26,
+"topic": "M2.3 Work, energy and power",
+"paper": "Unit M2 (WME02)",
+"ptype": "Mechanics M2",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T27-Unit-M2-WM-Mechanics-M2-M2-3-Work-energy-and-power-Practice.pdf"
+},
+{
+"i": 27,
+"topic": "M2.4 Collisions and statics of rigid bodies",
+"paper": "Unit M2 (WME02)",
+"ptype": "Mechanics M2",
+"marks": 32,
+"q": 7,
+"time": "32 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T28-Unit-M2-WM-Mechanics-M2-M2-4-Collisions-and-statics-of-rig-Practice.pdf"
+},
+{
+"i": 28,
+"topic": "S2.1 Binomial and Poisson distributions",
+"paper": "Unit S2 (WST02)",
+"ptype": "Statistics S2",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T29-Unit-S2-WS-Statistics-S2-S2-1-Binomial-and-Poisson-distribu-Practice.pdf"
+},
+{
+"i": 29,
+"topic": "S2.2 Continuous random variables",
+"paper": "Unit S2 (WST02)",
+"ptype": "Statistics S2",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T30-Unit-S2-WS-Statistics-S2-S2-2-Continuous-random-variables-Practice.pdf"
+},
+{
+"i": 30,
+"topic": "S2.3 Sampling and hypothesis tests",
+"paper": "Unit S2 (WST02)",
+"ptype": "Statistics S2",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T31-Unit-S2-WS-Statistics-S2-S2-3-Sampling-and-hypothesis-tests-Practice.pdf"
+},
+{
+"i": 31,
+"topic": "M3.1 Further kinematics and variable forces",
+"paper": "Unit M3 (WME03)",
+"ptype": "Mechanics M3",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T32-Unit-M3-WM-Mechanics-M3-M3-1-Further-kinematics-and-variab-Practice.pdf"
+},
+{
+"i": 32,
+"topic": "M3.2 Elastic strings and springs",
+"paper": "Unit M3 (WME03)",
+"ptype": "Mechanics M3",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T33-Unit-M3-WM-Mechanics-M3-M3-2-Elastic-strings-and-springs-Practice.pdf"
+},
+{
+"i": 33,
+"topic": "M3.3 Simple harmonic motion",
+"paper": "Unit M3 (WME03)",
+"ptype": "Mechanics M3",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T34-Unit-M3-WM-Mechanics-M3-M3-3-Simple-harmonic-motion-Practice.pdf"
+},
+{
+"i": 34,
+"topic": "M3.4 Motion in a circle",
+"paper": "Unit M3 (WME03)",
+"ptype": "Mechanics M3",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T35-Unit-M3-WM-Mechanics-M3-M3-4-Motion-in-a-circle-Practice.pdf"
+},
+{
+"i": 35,
+"topic": "M3.5 Centres of mass of solids and statics of rigid bodies",
+"paper": "Unit M3 (WME03)",
+"ptype": "Mechanics M3",
+"marks": 27,
+"q": 7,
+"time": "27 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T36-Unit-M3-WM-Mechanics-M3-M3-5-Centres-of-mass-of-solids-and-Practice.pdf"
+},
+{
+"i": 36,
+"topic": "S3.1 Combinations of random variables",
+"paper": "Unit S3 (WST03)",
+"ptype": "Statistics 3",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T37-Unit-S3-WS-Statistics-3-S3-1-Combinations-of-random-variab-Practice.pdf"
+},
+{
+"i": 37,
+"topic": "S3.2 Sampling methods",
+"paper": "Unit S3 (WST03)",
+"ptype": "Statistics 3",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T38-Unit-S3-WS-Statistics-3-S3-2-Sampling-methods-Practice.pdf"
+},
+{
+"i": 38,
+"topic": "S3.3 Estimators, confidence intervals and tests for means",
+"paper": "Unit S3 (WST03)",
+"ptype": "Statistics 3",
+"marks": 33,
+"q": 7,
+"time": "35 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T39-Unit-S3-WS-Statistics-3-S3-3-Estimators-confidence-interva-Practice.pdf"
+},
+{
+"i": 39,
+"topic": "S3.4 Goodness of fit and contingency tables",
+"paper": "Unit S3 (WST03)",
+"ptype": "Statistics 3",
+"marks": 33,
+"q": 7,
+"time": "35 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T40-Unit-S3-WS-Statistics-3-S3-4-Goodness-of-fit-and-contingen-Practice.pdf"
+},
+{
+"i": 40,
+"topic": "S3.5 Correlation: Spearman's rank and testing",
+"paper": "Unit S3 (WST03)",
+"ptype": "Statistics 3",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T41-Unit-S3-WS-Statistics-3-S3-5-Correlation-Spearman-s-rank-a-Practice.pdf"
+},
+{
+"i": 41,
+"topic": "D1.1 Algorithms: sorting, searching and packing",
+"paper": "Unit D1 (WDM11)",
+"ptype": "Decision Mathematics 1",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T42-Unit-D1-WD-Decision-Mathemati-D1-1-Algorithms-sorting-searching-Practice.pdf"
+},
+{
+"i": 42,
+"topic": "D1.2 Graphs and networks: spanning trees and shortest paths",
+"paper": "Unit D1 (WDM11)",
+"ptype": "Decision Mathematics 1",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T43-Unit-D1-WD-Decision-Mathemati-D1-2-Graphs-and-networks-spanning-Practice.pdf"
+},
+{
+"i": 43,
+"topic": "D1.3 Route inspection",
+"paper": "Unit D1 (WDM11)",
+"ptype": "Decision Mathematics 1",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T44-Unit-D1-WD-Decision-Mathemati-D1-3-Route-inspection-Practice.pdf"
+},
+{
+"i": 44,
+"topic": "D1.4 Critical path analysis",
+"paper": "Unit D1 (WDM11)",
+"ptype": "Decision Mathematics 1",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T45-Unit-D1-WD-Decision-Mathemati-D1-4-Critical-path-analysis-Practice.pdf"
+},
+{
+"i": 45,
+"topic": "D1.5 Linear programming",
+"paper": "Unit D1 (WDM11)",
+"ptype": "Decision Mathematics 1",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_maths_yma01/Edexcel-IAL-WMA11-14-Mathematics-T46-Unit-D1-WD-Decision-Mathemati-D1-5-Linear-programming-Practice.pdf"
 }
 ],
 "alevel_edx/edx_phys_yph11": [
@@ -1624,6 +2166,16 @@ window.EV_TOPICAL = {
 "q": 8,
 "time": "30 min",
 "f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T07-Paper-2-Further-Pure-Mathe-Exam-technique-for-9231-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. Exam technique for 9231",
+"paper": "Paper 4",
+"ptype": "Further Probability & Statistics",
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T07-Paper-4-Further-Probabilit-Exam-technique-for-9231-Practice.pdf"
 }
 ],
 "alevel/geo9696": [
@@ -1666,6 +2218,76 @@ window.EV_TOPICAL = {
 "q": 7,
 "time": "30 min",
 "f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T04-Paper-2-Human-Geography-Population-migration-and-settlemen-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "5. Geographical skills",
+"paper": "Paper 1",
+"ptype": "Physical Geography",
+"marks": 27,
+"q": 7,
+"time": "27 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T05-Paper-1-Physical-Geography-Geographical-skills-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "5. Geographical skills",
+"paper": "Paper 2",
+"ptype": "Human Geography",
+"marks": 27,
+"q": 7,
+"time": "27 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T05-Paper-2-Human-Geography-Geographical-skills-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "6. A2 Physical options",
+"paper": "Paper 3",
+"ptype": "Global Environments",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T06-Paper-3-Global-Environment-A2-Physical-options-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. A2 Human options",
+"paper": "Paper 4",
+"ptype": "Global Themes",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T07-Paper-4-Global-Themes-A2-Human-options-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9696",
+"paper": "Paper 1",
+"ptype": "Physical Geography",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T08-Paper-1-Physical-Geography-Exam-technique-for-9696-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9696",
+"paper": "Paper 2",
+"ptype": "Human Geography",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T08-Paper-2-Human-Geography-Exam-technique-for-9696-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9696",
+"paper": "Paper 3",
+"ptype": "Global Environments",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T08-Paper-3-Global-Environment-Exam-technique-for-9696-Practice.pdf"
 }
 ],
 "alevel/gp9239": [
@@ -2754,6 +3376,26 @@ window.EV_TOPICAL = {
 "f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T03-Paper-2-AS-Level-Data-hand-Ecosystems-biodiversity-and-adapta-Practice.pdf"
 },
 {
+"i": 3,
+"topic": "4. Energy flow and nutrient cycles",
+"paper": "Paper 1",
+"ptype": "AS Level Theory",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T04-Paper-1-AS-Level-Theory-Energy-flow-and-nutrient-cycles-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "4. Energy flow and nutrient cycles",
+"paper": "Paper 2",
+"ptype": "AS Level Data-handling and investigative skills",
+"marks": 31,
+"q": 8,
+"time": "31 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T04-Paper-2-AS-Level-Data-hand-Energy-flow-and-nutrient-cycles-Practice.pdf"
+},
+{
 "i": 4,
 "topic": "5. Resources, fisheries and aquaculture",
 "paper": "Paper 1",
@@ -3340,6 +3982,76 @@ window.EV_TOPICAL = {
 "q": 8,
 "time": "35 min",
 "f": "topicals/alevel_ts9694/Cambridge-9694-Thinking-Skills-T04-Paper-3-Problem-Analysis-a-Data-and-numerical-reasoning-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "5. Patterns, spatial reasoning, options and puzzles",
+"paper": "Paper 1",
+"ptype": "Problem Solving",
+"marks": 28,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_ts9694/Cambridge-9694-Thinking-Skills-T05-Paper-1-Problem-Solving-Patterns-spatial-reasoning-options-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "5. Patterns, spatial reasoning, options and puzzles",
+"paper": "Paper 3",
+"ptype": "Problem Analysis and Solution",
+"marks": 25,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ts9694/Cambridge-9694-Thinking-Skills-T05-Paper-3-Problem-Analysis-a-Patterns-spatial-reasoning-options-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "6. A2 evaluation and own argument",
+"paper": "Paper 2",
+"ptype": "Critical Thinking",
+"marks": 28,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_ts9694/Cambridge-9694-Thinking-Skills-T06-Paper-2-Critical-Thinking-A2-evaluation-and-own-argument-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "6. A2 evaluation and own argument",
+"paper": "Paper 4",
+"ptype": "Applied Reasoning",
+"marks": 27,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_ts9694/Cambridge-9694-Thinking-Skills-T06-Paper-4-Applied-Reasoning-A2-evaluation-and-own-argument-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. Exam technique for 9694",
+"paper": "Paper 1",
+"ptype": "Problem Solving",
+"marks": 24,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ts9694/Cambridge-9694-Thinking-Skills-T07-Paper-1-Problem-Solving-Exam-technique-for-9694-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. Exam technique for 9694",
+"paper": "Paper 2",
+"ptype": "Critical Thinking",
+"marks": 24,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_ts9694/Cambridge-9694-Thinking-Skills-T07-Paper-2-Critical-Thinking-Exam-technique-for-9694-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. Exam technique for 9694",
+"paper": "Paper 3",
+"ptype": "Problem Analysis and Solution",
+"marks": 25,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ts9694/Cambridge-9694-Thinking-Skills-T07-Paper-3-Problem-Analysis-a-Exam-technique-for-9694-Practice.pdf"
 }
 ],
 "alevel/tt9395": [
@@ -3432,6 +4144,88 @@ window.EV_TOPICAL = {
 "q": 8,
 "time": "32 min",
 "f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T08-Paper-4-Destination-Develo-Exam-technique-for-9395-Practice.pdf"
+}
+],
+"alevel/urd9686": [
+{
+"i": 0,
+"topic": "1. How the exam works",
+"paper": "Component 2",
+"ptype": "Reading and Writing",
+"marks": 25,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_urd9686/Cambridge-8686-Urdu-Language-AS-T01-Component-Reading-and-Writin-How-the-exam-works-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "2. Noun, pronoun and postposition agreement",
+"paper": "Component 2",
+"ptype": "Reading and Writing",
+"marks": 29,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_urd9686/Cambridge-8686-Urdu-Language-AS-T02-Component-Reading-and-Writin-Noun-pronoun-and-postposition-agre-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "3. Verbs: tenses, ne, passive",
+"paper": "Component 2",
+"ptype": "Reading and Writing",
+"marks": 27,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_urd9686/Cambridge-8686-Urdu-Language-AS-T03-Component-Reading-and-Writin-Verbs-tenses-ne-passive-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "4. Vocabulary, idioms and proverbs",
+"paper": "Component 2",
+"ptype": "Reading and Writing",
+"marks": 28,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_urd9686/Cambridge-8686-Urdu-Language-AS-T04-Component-Reading-and-Writin-Vocabulary-idioms-and-proverbs-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "5. Comprehension and Question 5",
+"paper": "Component 2",
+"ptype": "Reading and Writing",
+"marks": 25,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_urd9686/Cambridge-8686-Urdu-Language-AS-T05-Component-Reading-and-Writin-Comprehension-and-Question-5-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "6. The essay",
+"paper": "Component 3",
+"ptype": "Essay",
+"marks": 27,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_urd9686/Cambridge-8686-Urdu-Language-AS-T06-Component-Essay-The-essay-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. Exam technique for 8686",
+"paper": "Component 2",
+"ptype": "Reading and Writing",
+"marks": 26,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_urd9686/Cambridge-8686-Urdu-Language-AS-T07-Component-Reading-and-Writin-Exam-technique-for-8686-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. Exam technique for 8686",
+"paper": "Component 3",
+"ptype": "Essay",
+"marks": 27,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_urd9686/Cambridge-8686-Urdu-Language-AS-T07-Component-Essay-Exam-technique-for-8686-Practice.pdf"
 }
 ],
 "olevel/acc7707": [
@@ -7526,6 +8320,98 @@ window.EV_TOPICAL = {
 "q": 7,
 "time": "30 min",
 "f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T07-Paper-2-Managing-and-Marke-Exam-technique-for-7096-0471-Practice.pdf"
+}
+],
+"olevel/urd3248": [
+{
+"i": 0,
+"topic": "1. Exam structure and marks",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 22,
+"q": 7,
+"time": "25 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T01-Paper-1-Reading-and-Writin-Exam-structure-and-marks-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "2. Script, spelling and punctuation",
+"paper": "Paper 2",
+"ptype": "Grammar, Writing and Translation",
+"marks": 23,
+"q": 7,
+"time": "25 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T02-Paper-2-Grammar-Writing-an-Script-spelling-and-punctuation-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "3. Nouns, pronouns, adjectives",
+"paper": "Paper 2",
+"ptype": "Grammar, Writing and Translation",
+"marks": 25,
+"q": 7,
+"time": "25 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T03-Paper-2-Grammar-Writing-an-Nouns-pronouns-adjectives-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "4. Verbs and sentence structure",
+"paper": "Paper 2",
+"ptype": "Grammar, Writing and Translation",
+"marks": 24,
+"q": 7,
+"time": "25 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T04-Paper-2-Grammar-Writing-an-Verbs-and-sentence-structure-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "5. Reading tasks (Paper 1 Ex 1 to 4)",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 23,
+"q": 7,
+"time": "25 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T05-Paper-1-Reading-and-Writin-Reading-tasks-Paper-1-Ex-1-to-4-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "6. Writing tasks and registers",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 25,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T06-Paper-1-Reading-and-Writin-Writing-tasks-and-registers-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "6. Writing tasks and registers",
+"paper": "Paper 2",
+"ptype": "Grammar, Writing and Translation",
+"marks": 30,
+"q": 7,
+"time": "35 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T06-Paper-2-Grammar-Writing-an-Writing-tasks-and-registers-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. Translation and vocabulary",
+"paper": "Paper 2",
+"ptype": "Grammar, Writing and Translation",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T07-Paper-2-Grammar-Writing-an-Translation-and-vocabulary-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 3248",
+"paper": "Paper 2",
+"ptype": "Grammar, Writing and Translation",
+"marks": 26,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_urd3248/Cambridge-0539-Urdu-Second-Language-T08-Paper-2-Grammar-Writing-an-Exam-technique-for-3248-Practice.pdf"
 }
 ]
 };
