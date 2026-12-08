@@ -222,13 +222,22 @@
             return '<div class="mp ' + c + '" data-q="' + qi + '" data-p="' + pi + '" role="button" tabindex="0" aria-label="Toggle this mark"><span class="i">' + (p.got ? '✓' : p.status === 'unsure' ? '?' : '✗') + '</span><div>' + esc(p.point) +
               (p.ev ? '<div class="mute">Your words: <mark>' + esc(p.ev) + '</mark>' + (p.photo ? ' (read from your photo, check it is right)' : '') + '</div>' : '') +
               (!p.got && p.missing ? '<div class="mute">To gain this: ' + esc(p.missing) + '</div>' : '') + (p.note ? '<div class="mute">' + esc(p.note) + '</div>' : '') + '</div><b>' + p.got + ' / ' + p.marks + '</b></div>';
-          }).join('') + (qq.fb ? '<div class="mute" style="margin-top:6px">' + esc(qq.fb) + '</div>' : '') + '</div>';
+          }).join('') + (qq.fb ? '<div class="mute" style="margin-top:6px">' + esc(qq.fb) + '</div>' : '') +
+            (window.EV && EV.canSpeak ? '<div class="r"><button type="button" class="hear" data-hear="' + qi + '">🔊 Hear the examiner explain</button></div>' : '') + '</div>';
         }).join('');
         out.innerHTML = scoreHtml(tot, mx) + h + '<div class="mute">Tap any mark point to change it if you disagree. The total updates. This is a guide, not an official mark. ' + (j.unreadable ? '<b>Some of your writing was not readable. Retake the photo in better light.</b>' : '') + '</div>';
         out._tot = [tot, mx]; var sel = root.querySelector('#ckQ'); if (sel && sel.tagName === 'SELECT' && sel.selectedIndex < sel.options.length - 1) out.insertAdjacentHTML('beforeend', '<div class="r"><button class="go" id="ckNext">Next question: ' + esc(sel.options[sel.selectedIndex + 1].text) + ' →</button></div>'); var nx = out.querySelector('#ckNext'); if (nx) nx.onclick = function () { sel.selectedIndex++; root.querySelector('#ckA').value = ''; files.length = 0; var th = root.querySelector('#ckTh'); th.innerHTML = ''; out.innerHTML = ''; root.querySelector('#ckA').focus(); host.scrollTop = 0; };
       }
       render();
-      out.onclick = function (e) { var d = e.target.closest('.mp'); if (!d) return; var p = Q[d.dataset.q].pts[d.dataset.p]; p.got = p.got ? 0 : p.marks; p.status = p.got ? 'awarded' : 'missed'; p.note = p.got ? 'Confirmed by you.' : ''; render(); };
+      function examinerScript(qi) {
+        var qq = Q[qi], g = Math.min(qq.max, qq.pts.reduce(function (s, p) { return s + p.got; }, 0)), s = 'Question ' + qq.q + '. You scored ' + g + ' out of ' + qq.max + '. ';
+        var won = qq.pts.filter(function (p) { return p.got; }), lost = qq.pts.filter(function (p) { return !p.got && p.status !== 'unsure'; });
+        if (won.length) s += 'Marks you earned: ' + won.map(function (p) { return p.point; }).join('. ') + '. ';
+        lost.slice(0, 4).forEach(function (p) { s += 'You missed: ' + p.point + '. ' + (p.missing ? 'To gain this mark, ' + p.missing + '. ' : ''); });
+        if (qq.fb) s += qq.fb;
+        return s;
+      }
+      out.onclick = function (e) { var hb = e.target.closest('[data-hear]'); if (hb) { EV.speak(examinerScript(+hb.dataset.hear), hb); return; } var d = e.target.closest('.mp'); if (!d) return; var p = Q[d.dataset.q].pts[d.dataset.p]; p.got = p.got ? 0 : p.marks; p.status = p.got ? 'awarded' : 'missed'; p.note = p.got ? 'Confirmed by you.' : ''; render(); };
     }
   }
   EV.checker = { mount: mount, parseKey: parseKey };
