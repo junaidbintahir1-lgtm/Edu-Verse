@@ -56,3 +56,5 @@
 .tpGroup{border:1px solid var(--rim);border-radius:14px;padding:10px 12px;margin-top:8px}
 .tpGroup summary{cursor:pointer}
 .tpGroup[open]{display:grid;gap:8px}
+
+.tpList{display:grid;gap:8px}.tpUnit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:11px 14px;border:1px solid var(--rim);border-radius:12px;background:rgba(255,255,255,.02)}.tpUnit>b{font-size:.95rem}.tpChips{display:flex;flex-wrap:wrap;gap:6px}.tpChip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--tealline);background:rgba(47,224,205,.07);font-size:.82rem;text-decoration:none;color:inherit}.tpChip:hover{background:rgba(47,224,205,.16)}.tpChip small{opacity:.6;font-size:.72rem}
