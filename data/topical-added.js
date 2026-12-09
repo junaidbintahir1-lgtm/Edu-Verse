@@ -3,561 +3,861 @@ window.EV_TOPICAL = {
 "alevel/acc9706": [
 {
 "i": 0,
-"topic": "1. Financial accounting core",
+"topic": "AS · Double entry and assets",
 "paper": "Paper 1",
 "ptype": "Multiple Choice (AS)",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T01-Paper-1-Multiple-Choice-AS-Financial-accounting-core-Practice.pdf"
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T01-Paper-1-Multiple-Choice-AS-AS-Double-entry-and-assets-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. Financial accounting core",
+"topic": "AS · Double entry and assets",
+"paper": "Paper 2",
+"ptype": "Fundamentals of Accounting (AS)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T01-Paper-2-Fundamentals-of-Ac-AS-Double-entry-and-assets-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "A2 · Manufacturing, NFP and partnerships",
+"paper": "Paper 3",
+"ptype": "Financial Accounting (A Level)",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T02-Paper-3-Financial-Accounti-A2-Manufacturing-NFP-and-partnersh-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "A2 · Analysis and management accounting",
+"paper": "Paper 4",
+"ptype": "Cost & Management Accounting (A Level)",
+"marks": 28,
+"q": 8,
+"time": "28 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T03-Paper-4-Cost-Management-Ac-A2-Analysis-and-management-account-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · Reconciliation and adjustments",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T04-Paper-1-Multiple-Choice-AS-AS-Reconciliation-and-adjustments-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · Reconciliation and adjustments",
 "paper": "Paper 2",
 "ptype": "Fundamentals of Accounting (AS)",
 "marks": 31,
 "q": 7,
 "time": "31 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T01-Paper-2-Fundamentals-of-Ac-Financial-accounting-core-Practice.pdf"
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T04-Paper-2-Fundamentals-of-Ac-AS-Reconciliation-and-adjustments-Practice.pdf"
 },
 {
-"i": 0,
-"topic": "1. Financial accounting core",
+"i": 4,
+"topic": "AS · Financial statements",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T05-Paper-1-Multiple-Choice-AS-AS-Financial-statements-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "AS · Financial statements",
+"paper": "Paper 2",
+"ptype": "Fundamentals of Accounting (AS)",
+"marks": 31,
+"q": 7,
+"time": "31 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T05-Paper-2-Fundamentals-of-Ac-AS-Financial-statements-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "AS · Incomplete records and analysis",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T06-Paper-1-Multiple-Choice-AS-AS-Incomplete-records-and-analysis-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "AS · Incomplete records and analysis",
+"paper": "Paper 2",
+"ptype": "Fundamentals of Accounting (AS)",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T06-Paper-2-Fundamentals-of-Ac-AS-Incomplete-records-and-analysis-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "AS · Costing and budgeting",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T07-Paper-1-Multiple-Choice-AS-AS-Costing-and-budgeting-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "AS · Costing and budgeting",
+"paper": "Paper 2",
+"ptype": "Fundamentals of Accounting (AS)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T07-Paper-2-Fundamentals-of-Ac-AS-Costing-and-budgeting-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "A2 · Company reporting and standards",
+"paper": "Paper 3",
+"ptype": "Financial Accounting (A Level)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T08-Paper-3-Financial-Accounti-A2-Company-reporting-and-standards-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Purchase, consignment and computers",
+"paper": "Paper 3",
+"ptype": "Financial Accounting (A Level)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T09-Paper-3-Financial-Accounti-A2-Purchase-consignment-and-comput-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9706",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T10-Paper-1-Multiple-Choice-AS-Exam-technique-for-9706-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9706",
+"paper": "Paper 2",
+"ptype": "Fundamentals of Accounting (AS)",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T10-Paper-2-Fundamentals-of-Ac-Exam-technique-for-9706-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9706",
 "paper": "Paper 3",
 "ptype": "Financial Accounting (A Level)",
 "marks": 28,
 "q": 7,
-"time": "28 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T01-Paper-3-Financial-Accounti-Financial-accounting-core-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T10-Paper-3-Financial-Accounti-Exam-technique-for-9706-Practice.pdf"
 },
 {
-"i": 1,
-"topic": "2. Analysis & interpretation",
-"paper": "Paper 1",
-"ptype": "Multiple Choice (AS)",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T02-Paper-1-Multiple-Choice-AS-Analysis-interpretation-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Analysis & interpretation",
-"paper": "Paper 2",
-"ptype": "Fundamentals of Accounting (AS)",
-"marks": 29,
-"q": 7,
-"time": "29 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T02-Paper-2-Fundamentals-of-Ac-Analysis-interpretation-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Analysis & interpretation",
+"i": 9,
+"topic": "Exam technique for 9706",
 "paper": "Paper 4",
-"ptype": "Cost and Management Accounting (A Level)",
-"marks": 29,
-"q": 7,
-"time": "29 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T02-Paper-4-Cost-and-Managemen-Analysis-interpretation-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Cost & management accounting",
-"paper": "Paper 1",
-"ptype": "Multiple Choice (AS)",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T03-Paper-1-Multiple-Choice-AS-Cost-management-accounting-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Cost & management accounting",
-"paper": "Paper 2",
-"ptype": "Fundamentals of Accounting (AS)",
-"marks": 30,
+"ptype": "Cost & Management Accounting (A Level)",
+"marks": 28,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T03-Paper-2-Fundamentals-of-Ac-Cost-management-accounting-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Cost & management accounting",
-"paper": "Paper 4",
-"ptype": "Cost and Management Accounting (A Level)",
-"marks": 30,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T03-Paper-4-Cost-and-Managemen-Cost-management-accounting-Practice.pdf"
+"f": "topicals/alevel_acc9706/Cambridge-9706-Accounting-T10-Paper-4-Cost-Management-Ac-Exam-technique-for-9706-Practice.pdf"
 }
 ],
 "alevel/art9479": [
 {
 "i": 0,
-"topic": "1. How 9479 is assessed",
-"paper": "Component 3",
-"ptype": "Written practice",
-"marks": 30,
+"topic": "AS · Component 1: How the qualification works",
+"paper": "Component 2",
+"ptype": "Externally Set Assignment",
+"marks": 28,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T01-Component-Written-practice-How-9479-is-assessed-Practice.pdf"
+"time": "28 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T01-Component-Externally-Set-Ass-AS-Component-1-How-the-qualificati-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. The four assessment objectives",
+"topic": "AS · Component 1: Elements, principles and colour",
 "paper": "Component 2",
-"ptype": "Written practice",
-"marks": 32,
+"ptype": "Externally Set Assignment",
+"marks": 29,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T02-Component-Written-practice-The-four-assessment-objectives-Practice.pdf"
+"time": "29 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T02-Component-Externally-Set-Ass-AS-Component-1-Elements-principles-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Visual elements and principles",
+"topic": "AS · Component 1: Drawing, painting and printmaking",
 "paper": "Component 2",
-"ptype": "Written practice",
-"marks": 32,
+"ptype": "Externally Set Assignment",
+"marks": 28,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T03-Component-Written-practice-Visual-elements-and-principles-Practice.pdf"
+"time": "28 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T03-Component-Externally-Set-Ass-AS-Component-1-Drawing-painting-an-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Colour, composition and space",
-"paper": "Component 3",
-"ptype": "Written practice",
-"marks": 32,
+"topic": "AS · Component 1: Photography, 3D, digital and textiles",
+"paper": "Component 2",
+"ptype": "Externally Set Assignment",
+"marks": 28,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T04-Component-Written-practice-Colour-composition-and-space-Practice.pdf"
+"time": "28 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T04-Component-Externally-Set-Ass-AS-Component-1-Photography-3D-digi-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Media and areas of study",
+"topic": "AS · Component 1: Research, development and AOs",
 "paper": "Component 2",
 "ptype": "Externally Set Assignment",
-"marks": 32,
+"marks": 28,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T05-Component-Externally-Set-Ass-Media-and-areas-of-study-Practice.pdf"
+"time": "28 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T05-Component-Externally-Set-Ass-AS-Component-1-Research-developmen-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Building the portfolio and set assignment",
+"topic": "AS · Component 1: The Portfolio",
 "paper": "Component 2",
 "ptype": "Externally Set Assignment",
-"marks": 31,
+"marks": 27,
 "q": 8,
-"time": "31 min",
-"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T06-Component-Externally-Set-Ass-Building-the-portfolio-and-set-ass-Practice.pdf"
+"time": "27 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T06-Component-Externally-Set-Ass-AS-Component-1-The-Portfolio-Practice.pdf"
 },
 {
 "i": 6,
-"topic": "7. Personal Investigation (A Level)",
-"paper": "Component 3",
-"ptype": "Personal Investigation",
-"marks": 32,
+"topic": "AS · Component 2: Externally Set Assignment",
+"paper": "Component 2",
+"ptype": "Externally Set Assignment",
+"marks": 29,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T07-Component-Personal-Investiga-Personal-Investigation-A-Level-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T07-Component-Externally-Set-Ass-AS-Component-2-Externally-Set-Assi-Practice.pdf"
 },
 {
 "i": 7,
-"topic": "8. Exam technique for 9479",
+"topic": "A2 · Component 3: Personal Investigation and research",
+"paper": "Component 3",
+"ptype": "Personal Investigation (A Level only)",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T08-Component-Personal-Investiga-A2-Component-3-Personal-Investigat-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Component 3: Writing, integration and practice",
+"paper": "Component 3",
+"ptype": "Personal Investigation (A Level only)",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T09-Component-Personal-Investiga-A2-Component-3-Writing-integration-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9479",
 "paper": "Component 2",
 "ptype": "Externally Set Assignment",
-"marks": 31,
+"marks": 29,
 "q": 8,
-"time": "31 min",
-"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T08-Component-Externally-Set-Ass-Exam-technique-for-9479-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T10-Component-Externally-Set-Ass-Exam-technique-for-9479-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9479",
+"paper": "Component 3",
+"ptype": "Personal Investigation (A Level only)",
+"marks": 29,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_art9479/Cambridge-9479-Art-Design-T10-Component-Personal-Investiga-Exam-technique-for-9479-Practice.pdf"
 }
 ],
 "alevel/bio9700": [
 {
 "i": 0,
-"topic": "1. Cell biology & membranes",
+"topic": "AS · Cell structure and biomolecules",
 "paper": "Paper 1",
 "ptype": "Multiple Choice (AS)",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T01-Paper-1-Multiple-Choice-AS-Cell-biology-membranes-Practice.pdf"
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T01-Paper-1-Multiple-Choice-AS-AS-Cell-structure-and-biomolecules-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. Cell biology & membranes",
+"topic": "AS · Cell structure and biomolecules",
 "paper": "Paper 2",
 "ptype": "Structured Questions (AS)",
-"marks": 31,
+"marks": 29,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T01-Paper-2-Structured-Questio-Cell-biology-membranes-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. Cell biology & membranes",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 30,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T01-Paper-5-Planning-Analysis-Cell-biology-membranes-Practice.pdf"
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T01-Paper-2-Structured-Questio-AS-Cell-structure-and-biomolecules-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Biochemistry & transport",
-"paper": "Paper 1",
-"ptype": "Multiple Choice (AS)",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T02-Paper-1-Multiple-Choice-AS-Biochemistry-transport-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Biochemistry & transport",
-"paper": "Paper 2",
-"ptype": "Structured Questions (AS)",
-"marks": 30,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T02-Paper-2-Structured-Questio-Biochemistry-transport-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Biochemistry & transport",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 30,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T02-Paper-5-Planning-Analysis-Biochemistry-transport-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Energy (A2 core)",
-"paper": "Paper 4",
-"ptype": "Structured Questions (A2)",
+"topic": "AS · Advanced practical skills",
+"paper": "Paper 3",
+"ptype": "Advanced Practical Skills",
 "marks": 32,
 "q": 8,
 "time": "35 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T03-Paper-4-Structured-Questio-Energy-A2-core-Practice.pdf"
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T02-Paper-3-Advanced-Practical-AS-Advanced-practical-skills-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Energy (A2 core)",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 28,
+"topic": "A2 · Energy and homeostasis",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 31,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T03-Paper-5-Planning-Analysis-Energy-A2-core-Practice.pdf"
+"time": "35 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T03-Paper-4-Structured-Questio-A2-Energy-and-homeostasis-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Control, inheritance & evolution (A2)",
-"paper": "Paper 4",
-"ptype": "Structured Questions (A2)",
+"topic": "A2 · Planning, analysis and evaluation",
+"paper": "Paper 5",
+"ptype": "Planning, Analysis & Evaluation",
 "marks": 32,
 "q": 8,
 "time": "35 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T04-Paper-4-Structured-Questio-Control-inheritance-evolution-A2-Practice.pdf"
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T04-Paper-5-Planning-Analysis-A2-Planning-analysis-and-evaluatio-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Exam technique for 9700",
+"topic": "AS · Membranes, cell cycle and DNA",
 "paper": "Paper 1",
 "ptype": "Multiple Choice (AS)",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T05-Paper-1-Multiple-Choice-AS-Exam-technique-for-9700-Practice.pdf"
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T05-Paper-1-Multiple-Choice-AS-AS-Membranes-cell-cycle-and-DNA-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Exam technique for 9700",
+"topic": "AS · Membranes, cell cycle and DNA",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T05-Paper-2-Structured-Questio-AS-Membranes-cell-cycle-and-DNA-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "AS · Transport and gas exchange",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T06-Paper-1-Multiple-Choice-AS-AS-Transport-and-gas-exchange-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "AS · Transport and gas exchange",
 "paper": "Paper 2",
 "ptype": "Structured Questions (AS)",
 "marks": 32,
 "q": 8,
-"time": "35 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T05-Paper-2-Structured-Questio-Exam-technique-for-9700-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T06-Paper-2-Structured-Questio-AS-Transport-and-gas-exchange-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Exam technique for 9700",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis and Evaluation",
+"i": 6,
+"topic": "AS · Disease and immunity",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T07-Paper-1-Multiple-Choice-AS-AS-Disease-and-immunity-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "AS · Disease and immunity",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T07-Paper-2-Structured-Questio-AS-Disease-and-immunity-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "A2 · Control and inheritance",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T08-Paper-4-Structured-Questio-A2-Control-and-inheritance-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Evolution and genetics",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
 "marks": 32,
 "q": 8,
-"time": "35 min",
-"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T05-Paper-5-Planning-Analysis-Exam-technique-for-9700-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T09-Paper-4-Structured-Questio-A2-Evolution-and-genetics-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9700",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T10-Paper-2-Structured-Questio-Exam-technique-for-9700-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9700",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T10-Paper-4-Structured-Questio-Exam-technique-for-9700-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9700",
+"paper": "Paper 5",
+"ptype": "Planning, Analysis & Evaluation",
+"marks": 29,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bio9700/Cambridge-9700-Biology-T10-Paper-5-Planning-Analysis-Exam-technique-for-9700-Practice.pdf"
 }
 ],
 "alevel/bus9609": [
 {
 "i": 0,
-"topic": "1. Enterprise & human resources",
+"topic": "AS · Business and its environment",
 "paper": "Paper 1",
-"ptype": "Business Concepts 1",
+"ptype": "Short Answer and Essay",
 "marks": 29,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T01-Paper-1-Business-Concepts-Enterprise-human-resources-Practice.pdf"
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T01-Paper-1-Short-Answer-and-E-AS-Business-and-its-environment-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. Enterprise & human resources",
+"topic": "AS · Business and its environment",
 "paper": "Paper 2",
-"ptype": "Business Concepts 2",
-"marks": 30,
+"ptype": "Data Response",
+"marks": 28,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T01-Paper-2-Business-Concepts-Enterprise-human-resources-Practice.pdf"
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T01-Paper-2-Data-Response-AS-Business-and-its-environment-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Marketing & operations",
+"topic": "AS · People in organisations",
 "paper": "Paper 1",
-"ptype": "Business Concepts 1",
+"ptype": "Short Answer and Essay",
 "marks": 29,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T02-Paper-1-Business-Concepts-Marketing-operations-Practice.pdf"
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T02-Paper-1-Short-Answer-and-E-AS-People-in-organisations-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Marketing & operations",
+"topic": "AS · People in organisations",
 "paper": "Paper 2",
-"ptype": "Business Concepts 2",
-"marks": 30,
+"ptype": "Data Response",
+"marks": 28,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T02-Paper-2-Business-Concepts-Marketing-operations-Practice.pdf"
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T02-Paper-2-Data-Response-AS-People-in-organisations-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Finance & strategic analysis (A2)",
+"topic": "AS · Marketing",
+"paper": "Paper 1",
+"ptype": "Short Answer and Essay",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T03-Paper-1-Short-Answer-and-E-AS-Marketing-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "AS · Marketing",
+"paper": "Paper 2",
+"ptype": "Data Response",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T03-Paper-2-Data-Response-AS-Marketing-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · Operations management",
+"paper": "Paper 1",
+"ptype": "Business Concepts 1",
+"marks": 26,
+"q": 7,
+"time": "26 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T04-Paper-1-Business-Concepts-AS-Operations-management-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · Operations management",
+"paper": "Paper 2",
+"ptype": "Business Concepts 2",
+"marks": 25,
+"q": 7,
+"time": "25 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T04-Paper-2-Business-Concepts-AS-Operations-management-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "AS · Finance and accounting",
+"paper": "Paper 1",
+"ptype": "Business Concepts 1",
+"marks": 26,
+"q": 7,
+"time": "26 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T05-Paper-1-Business-Concepts-AS-Finance-and-accounting-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "AS · Finance and accounting",
+"paper": "Paper 2",
+"ptype": "Business Concepts 2",
+"marks": 26,
+"q": 7,
+"time": "26 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T05-Paper-2-Business-Concepts-AS-Finance-and-accounting-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Business and Its Environment",
 "paper": "Paper 3",
 "ptype": "Business Decision-Making",
-"marks": 31,
+"marks": 27,
 "q": 7,
-"time": "35 min",
-"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T03-Paper-3-Business-Decision-Finance-strategic-analysis-A2-Practice.pdf"
+"time": "27 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T06-Paper-3-Business-Decision-A2-Business-and-Its-Environment-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Finance & strategic analysis (A2)",
+"i": 5,
+"topic": "A2 · Business and Its Environment",
 "paper": "Paper 4",
 "ptype": "Business Strategy",
-"marks": 31,
+"marks": 27,
 "q": 7,
-"time": "35 min",
-"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T03-Paper-4-Business-Strategy-Finance-strategic-analysis-A2-Practice.pdf"
+"time": "27 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T06-Paper-4-Business-Strategy-A2-Business-and-Its-Environment-Practice.pdf"
 },
 {
-"i": 3,
-"topic": "4. Exam technique for 9609",
-"paper": "Paper 1",
-"ptype": "Business Concepts 1",
+"i": 6,
+"topic": "A2 · People in Organisations",
+"paper": "Paper 3",
+"ptype": "Business Decision-Making",
 "marks": 29,
-"q": 7,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T04-Paper-1-Business-Concepts-Exam-technique-for-9609-Practice.pdf"
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T07-Paper-3-Business-Decision-A2-People-in-Organisations-Practice.pdf"
 },
 {
-"i": 3,
-"topic": "4. Exam technique for 9609",
+"i": 6,
+"topic": "A2 · People in Organisations",
 "paper": "Paper 4",
 "ptype": "Business Strategy",
 "marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T07-Paper-4-Business-Strategy-A2-People-in-Organisations-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "A2 · Marketing",
+"paper": "Paper 3",
+"ptype": "Business Decision-Making",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T08-Paper-3-Business-Decision-A2-Marketing-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "A2 · Marketing",
+"paper": "Paper 4",
+"ptype": "Business Strategy",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T08-Paper-4-Business-Strategy-A2-Marketing-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Operations Management",
+"paper": "Paper 3",
+"ptype": "Business Decision-Making",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T09-Paper-3-Business-Decision-A2-Operations-Management-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Operations Management",
+"paper": "Paper 4",
+"ptype": "Business Strategy",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T09-Paper-4-Business-Strategy-A2-Operations-Management-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "A2 · Finance and Accounting",
+"paper": "Paper 3",
+"ptype": "Business Decision-Making",
+"marks": 29,
 "q": 7,
-"time": "35 min",
-"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T04-Paper-4-Business-Strategy-Exam-technique-for-9609-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T10-Paper-3-Business-Decision-A2-Finance-and-Accounting-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "A2 · Finance and Accounting",
+"paper": "Paper 4",
+"ptype": "Business Strategy",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T10-Paper-4-Business-Strategy-A2-Finance-and-Accounting-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9609",
+"paper": "Paper 1",
+"ptype": "Business Concepts 1",
+"marks": 26,
+"q": 7,
+"time": "25 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T11-Paper-1-Business-Concepts-Exam-technique-for-9609-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9609",
+"paper": "Paper 2",
+"ptype": "Business Concepts 2",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T11-Paper-2-Business-Concepts-Exam-technique-for-9609-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9609",
+"paper": "Paper 3",
+"ptype": "Business Decision-Making",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T11-Paper-3-Business-Decision-Exam-technique-for-9609-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9609",
+"paper": "Paper 4",
+"ptype": "Business Strategy",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_bus9609/Cambridge-9609-Business-T11-Paper-4-Business-Strategy-Exam-technique-for-9609-Practice.pdf"
 }
 ],
 "alevel/ch9701": [
 {
 "i": 0,
-"topic": "AS.1 Physical chemistry: atoms, moles and bonding",
+"topic": "AS · Atoms, bonding and states",
 "paper": "Paper 1",
 "ptype": "Multiple Choice (AS)",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T01-Paper-1-Multiple-Choice-AS-AS-1-Physical-chemistry-atoms-mole-Practice.pdf"
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T01-Paper-1-Multiple-Choice-AS-AS-Atoms-bonding-and-states-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "AS.1 Physical chemistry: atoms, moles and bonding",
+"topic": "AS · Atoms, bonding and states",
 "paper": "Paper 2",
 "ptype": "Structured Questions (AS)",
 "marks": 32,
 "q": 8,
 "time": "32 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T01-Paper-2-Structured-Questio-AS-1-Physical-chemistry-atoms-mole-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "AS.1 Physical chemistry: atoms, moles and bonding",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 30,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T01-Paper-5-Planning-Analysis-AS-1-Physical-chemistry-atoms-mole-Practice.pdf"
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T01-Paper-2-Structured-Questio-AS-Atoms-bonding-and-states-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "AS.2 Physical chemistry: energetics, redox, equilibria and kinetics",
+"topic": "A2 · Physical chemistry",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T02-Paper-4-Structured-Questio-A2-Physical-chemistry-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "AS · Advanced practical skills",
+"paper": "Paper 3",
+"ptype": "Advanced Practical Skills",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T03-Paper-3-Advanced-Practical-AS-Advanced-practical-skills-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "A2 · Planning, analysis and evaluation",
+"paper": "Paper 5",
+"ptype": "Planning, Analysis & Evaluation",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T04-Paper-5-Planning-Analysis-A2-Planning-analysis-and-evaluatio-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "AS · Energetics, equilibria, kinetics",
 "paper": "Paper 1",
 "ptype": "Multiple Choice (AS)",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T02-Paper-1-Multiple-Choice-AS-AS-2-Physical-chemistry-energetics-Practice.pdf"
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T05-Paper-1-Multiple-Choice-AS-AS-Energetics-equilibria-kinetics-Practice.pdf"
 },
 {
-"i": 1,
-"topic": "AS.2 Physical chemistry: energetics, redox, equilibria and kinetics",
+"i": 4,
+"topic": "AS · Energetics, equilibria, kinetics",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T05-Paper-2-Structured-Questio-AS-Energetics-equilibria-kinetics-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "AS · Periodicity and groups",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T06-Paper-1-Multiple-Choice-AS-AS-Periodicity-and-groups-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "AS · Periodicity and groups",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
+"marks": 33,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T06-Paper-2-Structured-Questio-AS-Periodicity-and-groups-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "AS · Organic chemistry",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T07-Paper-1-Multiple-Choice-AS-AS-Organic-chemistry-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "AS · Organic chemistry",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T07-Paper-2-Structured-Questio-AS-Organic-chemistry-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "AS · Polymers, synthesis, analysis",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T08-Paper-1-Multiple-Choice-AS-AS-Polymers-synthesis-analysis-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "AS · Polymers, synthesis, analysis",
 "paper": "Paper 2",
 "ptype": "Structured Questions (AS)",
 "marks": 29,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T02-Paper-2-Structured-Questio-AS-2-Physical-chemistry-energetics-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "AS.2 Physical chemistry: energetics, redox, equilibria and kinetics",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 31,
-"q": 8,
-"time": "31 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T02-Paper-5-Planning-Analysis-AS-2-Physical-chemistry-energetics-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "AS.3 Inorganic chemistry",
-"paper": "Paper 1",
-"ptype": "Multiple Choice (AS)",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T03-Paper-1-Multiple-Choice-AS-AS-3-Inorganic-chemistry-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "AS.3 Inorganic chemistry",
-"paper": "Paper 2",
-"ptype": "Structured Questions (AS)",
-"marks": 32,
-"q": 8,
-"time": "32 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T03-Paper-2-Structured-Questio-AS-3-Inorganic-chemistry-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "AS.4 Organic chemistry",
-"paper": "Paper 1",
-"ptype": "Multiple Choice (AS)",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T04-Paper-1-Multiple-Choice-AS-AS-4-Organic-chemistry-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "AS.4 Organic chemistry",
-"paper": "Paper 2",
-"ptype": "Structured Questions (AS)",
-"marks": 30,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T04-Paper-2-Structured-Questio-AS-4-Organic-chemistry-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "Practical skills",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 27,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T05-Paper-5-Planning-Analysis-Practical-skills-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "A2.1 Energetics, entropy and electrochemistry",
-"paper": "Paper 4",
-"ptype": "Structured Questions (A2)",
-"marks": 32,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T06-Paper-4-Structured-Questio-A2-1-Energetics-entropy-and-electr-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "A2.2 Equilibria and reaction kinetics",
-"paper": "Paper 4",
-"ptype": "Structured Questions (A2)",
-"marks": 32,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T07-Paper-4-Structured-Questio-A2-2-Equilibria-and-reaction-kinet-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "A2.2 Equilibria and reaction kinetics",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 26,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T07-Paper-5-Planning-Analysis-A2-2-Equilibria-and-reaction-kinet-Practice.pdf"
-},
-{
-"i": 7,
-"topic": "A2.3 Transition elements",
-"paper": "Paper 4",
-"ptype": "Structured Questions (A2)",
-"marks": 32,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T08-Paper-4-Structured-Questio-A2-3-Transition-elements-Practice.pdf"
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T08-Paper-2-Structured-Questio-AS-Polymers-synthesis-analysis-Practice.pdf"
 },
 {
 "i": 8,
-"topic": "A2.4 Organic chemistry and analysis",
+"topic": "A2 · Group 2 and transition elements",
 "paper": "Paper 4",
 "ptype": "Structured Questions (A2)",
-"marks": 31,
+"marks": 32,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T09-Paper-4-Structured-Questio-A2-4-Organic-chemistry-and-analysi-Practice.pdf"
-},
-{
-"i": 8,
-"topic": "A2.4 Organic chemistry and analysis",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T09-Paper-5-Planning-Analysis-A2-4-Organic-chemistry-and-analysi-Practice.pdf"
+"time": "35 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T09-Paper-4-Structured-Questio-A2-Group-2-and-transition-elements-Practice.pdf"
 },
 {
 "i": 9,
-"topic": "Planning an investigation and handling data",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 31,
+"topic": "A2 · Organic compounds",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T10-Paper-4-Structured-Questio-A2-Organic-compounds-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "A2 · Polymers, synthesis and analysis",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T10-Paper-5-Planning-Analysis-Planning-an-investigation-and-hand-Practice.pdf"
+"f": "topicals/alevel_ch9701/Cambridge-9701-Chemistry-T11-Paper-4-Structured-Questio-A2-Polymers-synthesis-and-analysis-Practice.pdf"
 }
 ],
 "alevel/cs9618": [
@@ -665,143 +965,183 @@ window.EV_TOPICAL = {
 "alevel/eco9708": [
 {
 "i": 0,
-"topic": "1. Micro — markets & elasticity",
+"topic": "AS · Microeconomics",
 "paper": "Paper 1",
-"ptype": "AS Level Multiple Choice",
+"ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T01-Paper-1-AS-Level-Multiple-Micro-markets-elasticity-Practice.pdf"
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T01-Paper-1-Multiple-Choice-AS-Microeconomics-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. Micro — markets & elasticity",
+"topic": "AS · Microeconomics",
 "paper": "Paper 2",
-"ptype": "AS Level Data Response & Essays",
-"marks": 28,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T01-Paper-2-AS-Level-Data-Resp-Micro-markets-elasticity-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. Micro — markets & elasticity",
-"paper": "Paper 3",
-"ptype": "A Level Multiple Choice",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T01-Paper-3-A-Level-Multiple-C-Micro-markets-elasticity-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Micro — market failure & the firm",
-"paper": "Paper 1",
-"ptype": "AS Level Multiple Choice",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T02-Paper-1-AS-Level-Multiple-Micro-market-failure-the-firm-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Micro — market failure & the firm",
-"paper": "Paper 2",
-"ptype": "AS Level Data Response & Essays",
-"marks": 28,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T02-Paper-2-AS-Level-Data-Resp-Micro-market-failure-the-firm-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Micro — market failure & the firm",
-"paper": "Paper 4",
-"ptype": "A Level Data Response & Essays",
-"marks": 31,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T02-Paper-4-A-Level-Data-Respo-Micro-market-failure-the-firm-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Macro — the big models",
-"paper": "Paper 2",
-"ptype": "AS Level Data Response & Essays",
+"ptype": "Data Response & Essays",
 "marks": 29,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T03-Paper-2-AS-Level-Data-Resp-Macro-the-big-models-Practice.pdf"
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T01-Paper-2-Data-Response-Essa-AS-Microeconomics-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Macro — the big models",
+"i": 1,
+"topic": "A2 · Firms and markets",
 "paper": "Paper 3",
-"ptype": "A Level Multiple Choice",
+"ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T03-Paper-3-A-Level-Multiple-C-Macro-the-big-models-Practice.pdf"
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T02-Paper-3-Multiple-Choice-A2-Firms-and-markets-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Macro — the big models",
+"i": 1,
+"topic": "A2 · Firms and markets",
 "paper": "Paper 4",
-"ptype": "A Level Data Response & Essays",
-"marks": 31,
+"ptype": "Data Response & Essays",
+"marks": 30,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T03-Paper-4-A-Level-Data-Respo-Macro-the-big-models-Practice.pdf"
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T02-Paper-4-Data-Response-Essa-A2-Firms-and-markets-Practice.pdf"
 },
 {
-"i": 3,
-"topic": "4. Policy & the global economy (A2)",
-"paper": "Paper 3",
-"ptype": "A Level Multiple Choice",
+"i": 2,
+"topic": "AS · Macroeconomics",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T04-Paper-3-A-Level-Multiple-C-Policy-the-global-economy-A2-Practice.pdf"
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T03-Paper-1-Multiple-Choice-AS-Macroeconomics-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "AS · Macroeconomics",
+"paper": "Paper 2",
+"ptype": "Data Response & Essays",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T03-Paper-2-Data-Response-Essa-AS-Macroeconomics-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Policy & the global economy (A2)",
-"paper": "Paper 4",
-"ptype": "A Level Data Response and Essays",
-"marks": 32,
+"topic": "AS · International economics",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T04-Paper-1-Multiple-Choice-AS-International-economics-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · International economics",
+"paper": "Paper 2",
+"ptype": "Data Response and Essays",
+"marks": 30,
 "q": 7,
-"time": "32 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T04-Paper-4-A-Level-Data-Respo-Policy-the-global-economy-A2-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T04-Paper-2-Data-Response-and-AS-International-economics-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Exam technique for 9708",
+"topic": "A2 · Market failure and labour",
+"paper": "Paper 3",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T05-Paper-3-Multiple-Choice-A2-Market-failure-and-labour-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "A2 · Market failure and labour",
+"paper": "Paper 4",
+"ptype": "Data Response and Essays",
+"marks": 32,
+"q": 7,
+"time": "32 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T05-Paper-4-Data-Response-and-A2-Market-failure-and-labour-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Macroeconomics",
+"paper": "Paper 3",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T06-Paper-3-Multiple-Choice-A2-Macroeconomics-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Macroeconomics",
+"paper": "Paper 4",
+"ptype": "Data Response and Essays",
+"marks": 32,
+"q": 7,
+"time": "32 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T06-Paper-4-Data-Response-and-A2-Macroeconomics-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · International and development",
+"paper": "Paper 3",
+"ptype": "A Level Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T07-Paper-3-A-Level-Multiple-C-A2-International-and-development-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · International and development",
+"paper": "Paper 4",
+"ptype": "A Level Data Response & Essays",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T07-Paper-4-A-Level-Data-Respo-A2-International-and-development-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9708",
 "paper": "Paper 1",
 "ptype": "AS Level Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T05-Paper-1-AS-Level-Multiple-Exam-technique-for-9708-Practice.pdf"
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T08-Paper-1-AS-Level-Multiple-Exam-technique-for-9708-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Exam technique for 9708",
+"i": 7,
+"topic": "Exam technique for 9708",
 "paper": "Paper 2",
-"ptype": "AS Level Data Response and Essays",
-"marks": 30,
+"ptype": "AS Level Data Response & Essays",
+"marks": 27,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T05-Paper-2-AS-Level-Data-Resp-Exam-technique-for-9708-Practice.pdf"
+"time": "27 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T08-Paper-2-AS-Level-Data-Resp-Exam-technique-for-9708-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Exam technique for 9708",
+"i": 7,
+"topic": "Exam technique for 9708",
+"paper": "Paper 3",
+"ptype": "A Level Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T08-Paper-3-A-Level-Multiple-C-Exam-technique-for-9708-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9708",
 "paper": "Paper 4",
-"ptype": "A Level Data Response and Essays",
+"ptype": "A Level Data Response & Essays",
 "marks": 32,
-"q": 7,
+"q": 8,
 "time": "32 min",
-"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T05-Paper-4-A-Level-Data-Respo-Exam-technique-for-9708-Practice.pdf"
+"f": "topicals/alevel_eco9708/Cambridge-9708-Economics-T08-Paper-4-A-Level-Data-Respo-Exam-technique-for-9708-Practice.pdf"
 }
 ],
 "alevel_edx/edx_acct_yac11": [
@@ -859,43 +1199,63 @@ window.EV_TOPICAL = {
 "alevel_edx/edx_bio_ybi11": [
 {
 "i": 0,
-"topic": "1. Molecules & diet (Unit 1)",
+"topic": "Unit 1 · WBI11",
 "paper": "Unit 1 (WBI11)",
 "ptype": "Molecules, Diet, Transport and Health",
-"marks": 30,
-"q": 7,
+"marks": 31,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T01-Unit-1-WBI-Molecules-Diet-Tra-Molecules-diet-Unit-1-Practice.pdf"
+"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T01-Unit-1-WBI-Molecules-Diet-Tra-Unit-1-WBI11-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Cells & biodiversity (Unit 2)",
+"topic": "Unit 2 · WBI12",
 "paper": "Unit 2 (WBI12)",
-"ptype": "Cells, Development, Biodiversity and Conservation",
+"ptype": "Cells, Development, Plants and Biodiversity",
 "marks": 30,
-"q": 7,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T02-Unit-2-WBI-Cells-Development-Cells-biodiversity-Unit-2-Practice.pdf"
+"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T02-Unit-2-WBI-Cells-Development-Unit-2-WBI12-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Energy & immunity (Unit 4)",
-"paper": "Unit 4 (WBI14)",
-"ptype": "Energy, Environment, Microbiology and Immunity",
-"marks": 30,
-"q": 7,
+"topic": "Unit 3 · WBI13",
+"paper": "Unit 3 (WBI13)",
+"ptype": "Practical Skills in Biology I",
+"marks": 31,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T03-Unit-4-WBI-Energy-Environment-Energy-immunity-Unit-4-Practice.pdf"
+"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T03-Unit-3-WBI-Practical-Skills-i-Unit-3-WBI13-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Coordination & gene tech (Unit 5)",
-"paper": "Unit 5 (WBI15)",
-"ptype": "Respiration, Coordination and Gene Technology",
-"marks": 30,
-"q": 7,
+"topic": "Unit 4 · WBI14",
+"paper": "Unit 4 (WBI14)",
+"ptype": "Energy, Environment, Microbiology and Immunity",
+"marks": 31,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T04-Unit-5-WBI-Respiration-Coordi-Coordination-gene-tech-Unit-5-Practice.pdf"
+"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T04-Unit-4-WBI-Energy-Environment-Unit-4-WBI14-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Unit 5 · WBI15",
+"paper": "Unit 5 (WBI15)",
+"ptype": "Respiration, Internal Environment, Coordination and Gene Technology",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T05-Unit-5-WBI-Respiration-Intern-Unit-5-WBI15-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "Unit 6 · WBI16",
+"paper": "Unit 6 (WBI16)",
+"ptype": "Practical Skills in Biology II",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_bio_ybi11/Edexcel-IAL-YBI11-Biology-T06-Unit-6-WBI-Practical-Skills-i-Unit-6-WBI16-Practice.pdf"
 }
 ],
 "alevel_edx/edx_biz_ybs11": [
@@ -1032,6 +1392,16 @@ window.EV_TOPICAL = {
 "f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T08-Unit-2-WCH-Energetics-Groups-4-Halogenoalkanes-alcohols-and-spe-Practice.pdf"
 },
 {
+"i": 8,
+"topic": "Practical skills",
+"paper": "Unit 3 (WCH13)",
+"ptype": "Practical Skills in Chemistry I",
+"marks": 32,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T09-Unit-3-WCH-Practical-Skills-i-Practical-skills-Practice.pdf"
+},
+{
 "i": 9,
 "topic": "4.1 Kinetics",
 "paper": "Unit 4 (WCH14)",
@@ -1090,6 +1460,16 @@ window.EV_TOPICAL = {
 "q": 7,
 "time": "30 min",
 "f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T15-Unit-5-WCH-Transition-Metals-3-Arenes-and-organic-nitrogen-comp-Practice.pdf"
+},
+{
+"i": 15,
+"topic": "Advanced practical skills",
+"paper": "Unit 6 (WCH16)",
+"ptype": "Practical Skills in Chemistry II",
+"marks": 32,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_chem_ych11/Edexcel-IAL-YCH11-Chemistry-T16-Unit-6-WCH-Practical-Skills-i-Advanced-practical-skills-Practice.pdf"
 }
 ],
 "alevel_edx/edx_econ_yec11": [
@@ -1772,6 +2152,16 @@ window.EV_TOPICAL = {
 "f": "topicals/alevel_edx_edx_phys_yph11/Edexcel-IAL-YPH11-Physics-T06-Unit-2-WPH-Waves-and-Electric-3-Electric-circuits-Practice.pdf"
 },
 {
+"i": 6,
+"topic": "Practical skills",
+"paper": "Unit 3 (WPH13)",
+"ptype": "Practical Skills in Physics I",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_edx_edx_phys_yph11/Edexcel-IAL-YPH11-Physics-T07-Unit-3-WPH-Practical-Skills-i-Practical-skills-Practice.pdf"
+},
+{
 "i": 7,
 "topic": "4.1 Further mechanics",
 "paper": "Unit 4 (WPH14)",
@@ -1830,6 +2220,16 @@ window.EV_TOPICAL = {
 "q": 7,
 "time": "29 min",
 "f": "topicals/alevel_edx_edx_phys_yph11/Edexcel-IAL-YPH11-Physics-T13-Unit-5-WPH-Thermodynamics-Rad-3-Gravitational-fields-and-cosmolo-Practice.pdf"
+},
+{
+"i": 13,
+"topic": "Advanced practical skills",
+"paper": "Unit 6 (WPH16)",
+"ptype": "Practical Skills in Physics II",
+"marks": 31,
+"q": 7,
+"time": "31 min",
+"f": "topicals/alevel_edx_edx_phys_yph11/Edexcel-IAL-YPH11-Physics-T14-Unit-6-WPH-Practical-Skills-i-Advanced-practical-skills-Practice.pdf"
 }
 ],
 "alevel/em8291": [
@@ -1977,713 +2377,783 @@ window.EV_TOPICAL = {
 "alevel/eng9093": [
 {
 "i": 0,
-"topic": "1. Textual analysis toolkit",
+"topic": "AS · Paper 1",
 "paper": "Paper 1",
-"ptype": "Reading",
+"ptype": "Reading (AS)",
+"marks": 24,
+"q": 7,
+"time": "25 min",
+"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T01-Paper-1-Reading-AS-AS-Paper-1-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "AS · Paper 2",
+"paper": "Paper 2",
+"ptype": "Writing (AS)",
+"marks": 25,
+"q": 7,
+"time": "25 min",
+"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T02-Paper-2-Writing-AS-AS-Paper-2-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "A2 · Paper 3",
+"paper": "Paper 3",
+"ptype": "Language Analysis (A Level)",
+"marks": 29,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T03-Paper-3-Language-Analysis-A2-Paper-3-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "A2 · Paper 4",
+"paper": "Paper 4",
+"ptype": "Language Topics (A Level)",
+"marks": 29,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T04-Paper-4-Language-Topics-A-A2-Paper-4-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Exam technique for 9093",
+"paper": "Paper 1",
+"ptype": "Reading (AS)",
+"marks": 24,
+"q": 7,
+"time": "25 min",
+"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T05-Paper-1-Reading-AS-Exam-technique-for-9093-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Exam technique for 9093",
+"paper": "Paper 2",
+"ptype": "Writing (AS)",
+"marks": 24,
+"q": 7,
+"time": "25 min",
+"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T05-Paper-2-Writing-AS-Exam-technique-for-9093-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Exam technique for 9093",
+"paper": "Paper 3",
+"ptype": "Language Analysis (A Level)",
 "marks": 23,
 "q": 7,
 "time": "25 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T01-Paper-1-Reading-Textual-analysis-toolkit-Practice.pdf"
+"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T05-Paper-3-Language-Analysis-Exam-technique-for-9093-Practice.pdf"
 },
 {
-"i": 0,
-"topic": "1. Textual analysis toolkit",
-"paper": "Paper 3",
-"ptype": "Language Analysis",
-"marks": 24,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T01-Paper-3-Language-Analysis-Textual-analysis-toolkit-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Writing & directed tasks",
-"paper": "Paper 1",
-"ptype": "Reading",
-"marks": 25,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T02-Paper-1-Reading-Writing-directed-tasks-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Writing & directed tasks",
-"paper": "Paper 2",
-"ptype": "Writing",
-"marks": 26,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T02-Paper-2-Writing-Writing-directed-tasks-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Language topics — global English & acquisition",
-"paper": "Paper 3",
-"ptype": "Language Analysis",
-"marks": 24,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T03-Paper-3-Language-Analysis-Language-topics-global-English-acq-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Language topics — global English & acquisition",
+"i": 4,
+"topic": "Exam technique for 9093",
 "paper": "Paper 4",
-"ptype": "Language Topics",
-"marks": 25,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T03-Paper-4-Language-Topics-Language-topics-global-English-acq-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Exam technique for 9093",
-"paper": "Paper 1",
-"ptype": "Reading",
-"marks": 24,
+"ptype": "Language Topics (A Level)",
+"marks": 23,
 "q": 7,
 "time": "25 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T04-Paper-1-Reading-Exam-technique-for-9093-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Exam technique for 9093",
-"paper": "Paper 2",
-"ptype": "Writing",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T04-Paper-2-Writing-Exam-technique-for-9093-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Exam technique for 9093",
-"paper": "Paper 4",
-"ptype": "Language Topics",
-"marks": 24,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T04-Paper-4-Language-Topics-Exam-technique-for-9093-Practice.pdf"
+"f": "topicals/alevel_eng9093/Cambridge-9093-English-Language-T05-Paper-4-Language-Topics-A-Exam-technique-for-9093-Practice.pdf"
 }
 ],
 "alevel/fm9231": [
 {
 "i": 0,
-"topic": "1. Roots, rational functions and series",
+"topic": "AS · Polynomials, series and induction",
 "paper": "Paper 1",
 "ptype": "Further Pure Mathematics 1",
-"marks": 30,
-"q": 7,
-"time": "45 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T01-Paper-1-Further-Pure-Mathe-Roots-rational-functions-and-serie-Practice.pdf"
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T01-Paper-1-Further-Pure-Mathe-AS-Polynomials-series-and-inductio-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Induction and matrices",
+"topic": "AS · Matrices, polar coordinates and vectors",
 "paper": "Paper 1",
 "ptype": "Further Pure Mathematics 1",
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T02-Paper-1-Further-Pure-Mathe-AS-Matrices-polar-coordinates-and-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "AS · Projectiles, equilibrium and circular motion",
+"paper": "Paper 3",
+"ptype": "Further Mechanics",
 "marks": 31,
-"q": 7,
-"time": "45 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T02-Paper-1-Further-Pure-Mathe-Induction-and-matrices-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Induction and matrices",
-"paper": "Paper 2",
-"ptype": "Further Pure Mathematics 2",
-"marks": 29,
-"q": 7,
-"time": "45 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T02-Paper-2-Further-Pure-Mathe-Induction-and-matrices-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Vectors, polar curves and complex numbers",
-"paper": "Paper 1",
-"ptype": "Further Pure Mathematics 1",
-"marks": 29,
-"q": 7,
-"time": "45 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T03-Paper-1-Further-Pure-Mathe-Vectors-polar-curves-and-complex-n-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Vectors, polar curves and complex numbers",
-"paper": "Paper 2",
-"ptype": "Further Pure Mathematics 2",
-"marks": 30,
-"q": 7,
-"time": "45 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T03-Paper-2-Further-Pure-Mathe-Vectors-polar-curves-and-complex-n-Practice.pdf"
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T03-Paper-3-Further-Mechanics-AS-Projectiles-equilibrium-and-cir-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Hyperbolic functions and differential equations",
-"paper": "Paper 2",
-"ptype": "Further Pure Mathematics 2",
+"topic": "AS · Hooke's law, variable force and momentum",
+"paper": "Paper 3",
+"ptype": "Further Mechanics",
 "marks": 30,
 "q": 7,
-"time": "45 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T04-Paper-2-Further-Pure-Mathe-Hyperbolic-functions-and-different-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T04-Paper-3-Further-Mechanics-AS-Hooke-s-law-variable-force-and-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Further Mechanics",
-"paper": "Paper 3",
-"ptype": "Further Mechanics",
-"marks": 32,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T05-Paper-3-Further-Mechanics-Further-Mechanics-Practice.pdf"
+"topic": "AS · Continuous random variables and inference",
+"paper": "Paper 4",
+"ptype": "Further Probability & Statistics",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T05-Paper-4-Further-Probabilit-AS-Continuous-random-variables-and-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Further Probability & Statistics",
+"topic": "AS · Chi-squared, non-parametric, PGFs",
 "paper": "Paper 4",
 "ptype": "Further Probability & Statistics",
-"marks": 32,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T06-Paper-4-Further-Probabilit-Further-Probability-Statistics-Practice.pdf"
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T06-Paper-4-Further-Probabilit-AS-Chi-squared-non-parametric-PGFs-Practice.pdf"
 },
 {
 "i": 6,
-"topic": "7. Exam technique for 9231",
+"topic": "A2 · Hyperbolic, Maclaurin, matrices II",
+"paper": "Paper 2",
+"ptype": "Further Pure Mathematics 2",
+"marks": 32,
+"q": 8,
+"time": "50 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T07-Paper-2-Further-Pure-Mathe-A2-Hyperbolic-Maclaurin-matrices-I-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "A2 · Integration, complex numbers, ODEs",
+"paper": "Paper 2",
+"ptype": "Further Pure Mathematics 2",
+"marks": 32,
+"q": 8,
+"time": "50 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T08-Paper-2-Further-Pure-Mathe-A2-Integration-complex-numbers-ODE-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "Exam technique for 9231",
 "paper": "Paper 1",
 "ptype": "Further Pure Mathematics 1",
-"marks": 32,
+"marks": 30,
 "q": 8,
-"time": "35 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T07-Paper-1-Further-Pure-Mathe-Exam-technique-for-9231-Practice.pdf"
+"time": "48 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T09-Paper-1-Further-Pure-Mathe-Exam-technique-for-9231-Practice.pdf"
 },
 {
-"i": 6,
-"topic": "7. Exam technique for 9231",
+"i": 8,
+"topic": "Exam technique for 9231",
 "paper": "Paper 2",
 "ptype": "Further Pure Mathematics 2",
 "marks": 31,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T07-Paper-2-Further-Pure-Mathe-Exam-technique-for-9231-Practice.pdf"
+"time": "50 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T09-Paper-2-Further-Pure-Mathe-Exam-technique-for-9231-Practice.pdf"
 },
 {
-"i": 6,
-"topic": "7. Exam technique for 9231",
+"i": 8,
+"topic": "Exam technique for 9231",
+"paper": "Paper 3",
+"ptype": "Further Mechanics",
+"marks": 31,
+"q": 8,
+"time": "56 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T09-Paper-3-Further-Mechanics-Exam-technique-for-9231-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "Exam technique for 9231",
 "paper": "Paper 4",
 "ptype": "Further Probability & Statistics",
 "marks": 32,
 "q": 8,
-"time": "35 min",
-"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T07-Paper-4-Further-Probabilit-Exam-technique-for-9231-Practice.pdf"
+"time": "58 min",
+"f": "topicals/alevel_fm9231/Cambridge-9231-Further-Mathematics-T09-Paper-4-Further-Probabilit-Exam-technique-for-9231-Practice.pdf"
 }
 ],
 "alevel/geo9696": [
 {
 "i": 0,
-"topic": "1. Hydrology and fluvial geomorphology",
+"topic": "AS · Hydrology and river processes",
 "paper": "Paper 1",
 "ptype": "Physical Geography",
-"marks": 29,
-"q": 7,
+"marks": 31,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T01-Paper-1-Physical-Geography-Hydrology-and-fluvial-geomorpholog-Practice.pdf"
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T01-Paper-1-Physical-Geography-AS-Hydrology-and-river-processes-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Atmosphere and weather",
+"topic": "AS · Atmosphere and climate change",
 "paper": "Paper 1",
 "ptype": "Physical Geography",
-"marks": 29,
-"q": 7,
+"marks": 32,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T02-Paper-1-Physical-Geography-Atmosphere-and-weather-Practice.pdf"
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T02-Paper-1-Physical-Geography-AS-Atmosphere-and-climate-change-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Rocks and weathering",
+"topic": "AS · Earth processes and mass movements",
 "paper": "Paper 1",
 "ptype": "Physical Geography",
-"marks": 29,
-"q": 7,
+"marks": 31,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T03-Paper-1-Physical-Geography-Rocks-and-weathering-Practice.pdf"
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T03-Paper-1-Physical-Geography-AS-Earth-processes-and-mass-moveme-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Population, migration and settlement",
+"topic": "AS · Population and migration",
 "paper": "Paper 2",
 "ptype": "Human Geography",
-"marks": 29,
-"q": 7,
+"marks": 31,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T04-Paper-2-Human-Geography-Population-migration-and-settlemen-Practice.pdf"
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T04-Paper-2-Human-Geography-AS-Population-and-migration-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Geographical skills",
-"paper": "Paper 1",
-"ptype": "Physical Geography",
-"marks": 27,
-"q": 7,
-"time": "27 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T05-Paper-1-Physical-Geography-Geographical-skills-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Geographical skills",
+"topic": "AS · Water resources and urban areas",
 "paper": "Paper 2",
 "ptype": "Human Geography",
-"marks": 27,
-"q": 7,
-"time": "27 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T05-Paper-2-Human-Geography-Geographical-skills-Practice.pdf"
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T05-Paper-2-Human-Geography-AS-Water-resources-and-urban-areas-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. A2 Physical options",
+"topic": "A2 · Tropical and coastal environments",
 "paper": "Paper 3",
 "ptype": "Global Environments",
-"marks": 29,
-"q": 7,
-"time": "29 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T06-Paper-3-Global-Environment-A2-Physical-options-Practice.pdf"
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T06-Paper-3-Global-Environment-A2-Tropical-and-coastal-environmen-Practice.pdf"
 },
 {
 "i": 6,
-"topic": "7. A2 Human options",
-"paper": "Paper 4",
-"ptype": "Global Themes",
-"marks": 28,
-"q": 7,
-"time": "28 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T07-Paper-4-Global-Themes-A2-Human-options-Practice.pdf"
+"topic": "A2 · Hazardous and arid environments",
+"paper": "Paper 3",
+"ptype": "Global Environments",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T07-Paper-3-Global-Environment-A2-Hazardous-and-arid-environments-Practice.pdf"
 },
 {
 "i": 7,
+"topic": "A2 · Climate change and environmental issues",
+"paper": "Paper 4",
+"ptype": "Global Themes",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T08-Paper-4-Global-Themes-A2-Climate-change-and-environmenta-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Trade, aid, tourism and disease",
+"paper": "Paper 4",
+"ptype": "Global Themes",
+"marks": 32,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T09-Paper-4-Global-Themes-A2-Trade-aid-tourism-and-disease-Practice.pdf"
+},
+{
+"i": 9,
 "topic": "Exam technique for 9696",
 "paper": "Paper 1",
 "ptype": "Physical Geography",
-"marks": 28,
-"q": 7,
-"time": "28 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T08-Paper-1-Physical-Geography-Exam-technique-for-9696-Practice.pdf"
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T10-Paper-1-Physical-Geography-Exam-technique-for-9696-Practice.pdf"
 },
 {
-"i": 7,
+"i": 9,
 "topic": "Exam technique for 9696",
 "paper": "Paper 2",
 "ptype": "Human Geography",
-"marks": 29,
-"q": 7,
-"time": "29 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T08-Paper-2-Human-Geography-Exam-technique-for-9696-Practice.pdf"
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T10-Paper-2-Human-Geography-Exam-technique-for-9696-Practice.pdf"
 },
 {
-"i": 7,
+"i": 9,
 "topic": "Exam technique for 9696",
 "paper": "Paper 3",
 "ptype": "Global Environments",
-"marks": 29,
-"q": 7,
-"time": "29 min",
-"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T08-Paper-3-Global-Environment-Exam-technique-for-9696-Practice.pdf"
+"marks": 32,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T10-Paper-3-Global-Environment-Exam-technique-for-9696-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9696",
+"paper": "Paper 4",
+"ptype": "Global Themes",
+"marks": 32,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_geo9696/Cambridge-9696-Geography-T10-Paper-4-Global-Themes-Exam-technique-for-9696-Practice.pdf"
 }
 ],
 "alevel/gp9239": [
 {
 "i": 0,
-"topic": "1. The Critical Path",
+"topic": "AS · The Critical Path and global issues",
 "paper": "Component 1",
 "ptype": "Written Exam",
 "marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T01-Component-Written-Exam-The-Critical-Path-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. The Critical Path",
-"paper": "Component 2",
-"ptype": "Essay",
-"marks": 30,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T01-Component-Essay-The-Critical-Path-Practice.pdf"
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T01-Component-Written-Exam-AS-The-Critical-Path-and-global-is-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Arguments and evidence",
+"topic": "AS · Arguments, flaws and evidence",
 "paper": "Component 1",
 "ptype": "Written Exam",
-"marks": 30,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T02-Component-Written-Exam-Arguments-and-evidence-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Arguments and evidence",
-"paper": "Component 2",
-"ptype": "Essay",
 "marks": 28,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T02-Component-Essay-Arguments-and-evidence-Practice.pdf"
+"time": "28 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T02-Component-Written-Exam-AS-Arguments-flaws-and-evidence-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Sources and perspectives",
+"topic": "AS · Data, sources and perspectives",
 "paper": "Component 1",
 "ptype": "Written Exam",
-"marks": 30,
+"marks": 26,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T03-Component-Written-Exam-Sources-and-perspectives-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Sources and perspectives",
-"paper": "Component 2",
-"ptype": "Essay",
-"marks": 28,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T03-Component-Essay-Sources-and-perspectives-Practice.pdf"
+"time": "27 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T03-Component-Written-Exam-AS-Data-sources-and-perspectives-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Component 1: Written Exam (45 marks, 1 h 30)",
+"topic": "AS · Written Exam (Component 1)",
 "paper": "Component 1",
 "ptype": "Written Exam",
-"marks": 30,
+"marks": 27,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T04-Component-Written-Exam-Component-1-Written-Exam-45-marks-Practice.pdf"
+"time": "27 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T04-Component-Written-Exam-AS-Written-Exam-Component-1-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Components 2 and 3",
+"topic": "AS · Essay (Component 2)",
 "paper": "Component 2",
 "ptype": "Essay",
-"marks": 27,
+"marks": 30,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T05-Component-Essay-Components-2-and-3-Practice.pdf"
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T05-Component-Essay-AS-Essay-Component-2-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "AS · Team Project (Component 3)",
+"paper": "Component 3",
+"ptype": "Team Project",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T06-Component-Team-Project-AS-Team-Project-Component-3-Practice.pdf"
 },
 {
 "i": 6,
-"topic": "7. Global topics",
+"topic": "AS · Global topics",
 "paper": "Component 1",
 "ptype": "Written Exam",
-"marks": 25,
+"marks": 31,
 "q": 7,
-"time": "25 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T07-Component-Written-Exam-Global-topics-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T07-Component-Written-Exam-AS-Global-topics-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "AS · Global topics",
+"paper": "Component 2",
+"ptype": "Essay",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T07-Component-Essay-AS-Global-topics-Practice.pdf"
 },
 {
 "i": 7,
-"topic": "8. Exam technique for 9239",
+"topic": "AS · Coursework practice",
+"paper": "Component 2",
+"ptype": "Essay",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T08-Component-Essay-AS-Coursework-practice-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "AS · Coursework practice",
+"paper": "Component 3",
+"ptype": "Team Project",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T08-Component-Team-Project-AS-Coursework-practice-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Research Report question and methods",
+"paper": "Component 4",
+"ptype": "Cambridge Research Report (A Level only)",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T09-Component-Cambridge-Research-A2-Research-Report-question-and-me-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "A2 · Research log, writing and final checks",
+"paper": "Component 4",
+"ptype": "Cambridge Research Report (A Level only)",
+"marks": 27,
+"q": 7,
+"time": "27 min",
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T10-Component-Cambridge-Research-A2-Research-log-writing-and-final-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9239",
 "paper": "Component 1",
 "ptype": "Written Exam",
 "marks": 25,
 "q": 7,
 "time": "25 min",
-"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T08-Component-Written-Exam-Exam-technique-for-9239-Practice.pdf"
+"f": "topicals/alevel_gp9239/Cambridge-9239-Global-Perspectives-Rese-T11-Component-Written-Exam-Exam-technique-for-9239-Practice.pdf"
 }
 ],
 "alevel/his9489": [
 {
 "i": 0,
-"topic": "1. How the exam works",
+"topic": "AS · Source skills",
 "paper": "Paper 1",
 "ptype": "Historical Sources",
-"marks": 30,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T01-Paper-1-Historical-Sources-How-the-exam-works-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. How the exam works",
-"paper": "Paper 2",
-"ptype": "Outline Study",
-"marks": 30,
-"q": 8,
+"marks": 31,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T01-Paper-2-Outline-Study-How-the-exam-works-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. How the exam works",
-"paper": "Paper 3",
-"ptype": "Historical Interpretations",
-"marks": 30,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T01-Paper-3-Historical-Interpr-How-the-exam-works-Practice.pdf"
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T01-Paper-1-Historical-Sources-AS-Source-skills-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. France, 1774-1814",
+"topic": "AS · Skills and France 1774-1814",
 "paper": "Paper 1",
 "ptype": "Historical Sources",
-"marks": 30,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T02-Paper-1-Historical-Sources-France-1774-1814-Practice.pdf"
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T02-Paper-1-Historical-Sources-AS-Skills-and-France-1774-1814-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. France, 1774-1814",
+"topic": "AS · Skills and France 1774-1814",
 "paper": "Paper 2",
 "ptype": "Outline Study",
 "marks": 30,
 "q": 7,
 "time": "30 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T02-Paper-2-Outline-Study-France-1774-1814-Practice.pdf"
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T02-Paper-2-Outline-Study-AS-Skills-and-France-1774-1814-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Germany, 1815-71",
+"topic": "AS · Germany 1815-71",
+"paper": "Paper 1",
+"ptype": "Historical Sources",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T03-Paper-1-Historical-Sources-AS-Germany-1815-71-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "AS · Germany 1815-71",
+"paper": "Paper 2",
+"ptype": "Outline Study",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T03-Paper-2-Outline-Study-AS-Germany-1815-71-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · Russia 1881-1924",
 "paper": "Paper 1",
 "ptype": "Historical Sources",
 "marks": 30,
 "q": 8,
-"time": "35 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T03-Paper-1-Historical-Sources-Germany-1815-71-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Germany, 1815-71",
-"paper": "Paper 2",
-"ptype": "Outline Study",
-"marks": 30,
-"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T03-Paper-2-Outline-Study-Germany-1815-71-Practice.pdf"
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T04-Paper-1-Historical-Sources-AS-Russia-1881-1924-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Russia, 1881-1924",
-"paper": "Paper 1",
-"ptype": "Historical Sources",
-"marks": 30,
+"topic": "AS · Russia 1881-1924",
+"paper": "Paper 2",
+"ptype": "Outline Study",
+"marks": 29,
 "q": 8,
-"time": "35 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T04-Paper-1-Historical-Sources-Russia-1881-1924-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Russia, 1881-1924",
-"paper": "Paper 2",
-"ptype": "Outline Study",
-"marks": 30,
-"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T04-Paper-2-Outline-Study-Russia-1881-1924-Practice.pdf"
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T04-Paper-2-Outline-Study-AS-Russia-1881-1924-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Paper 3: Interpretations",
-"paper": "Paper 3",
-"ptype": "Historical Interpretations",
-"marks": 28,
+"topic": "AS · Other options and practice",
+"paper": "Paper 1",
+"ptype": "Historical Sources",
+"marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T05-Paper-3-Historical-Interpr-Paper-3-Interpretations-Practice.pdf"
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T05-Paper-1-Historical-Sources-AS-Other-options-and-practice-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "AS · Other options and practice",
+"paper": "Paper 2",
+"ptype": "Outline Study",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T05-Paper-2-Outline-Study-AS-Other-options-and-practice-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Paper 4: Depth study (European)",
+"topic": "A2 · Interpretations skills and topics",
+"paper": "Paper 3",
+"ptype": "Historical Interpretations",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T06-Paper-3-Historical-Interpr-A2-Interpretations-skills-and-topi-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Skills and Mussolini's Italy",
 "paper": "Paper 4",
 "ptype": "Depth Study",
 "marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T06-Paper-4-Depth-Study-Paper-4-Depth-study-European-Practice.pdf"
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T07-Paper-4-Depth-Study-A2-Skills-and-Mussolini-s-Italy-Practice.pdf"
 },
 {
-"i": 6,
-"topic": "7. Exam technique for 9489",
+"i": 7,
+"topic": "A2 · Stalin's Russia 1924-41",
+"paper": "Paper 4",
+"ptype": "Depth Study",
+"marks": 31,
+"q": 8,
+"time": "31 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T08-Paper-4-Depth-Study-A2-Stalin-s-Russia-1924-41-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Hitler's Germany and other options",
+"paper": "Paper 4",
+"ptype": "Depth Study",
+"marks": 31,
+"q": 8,
+"time": "31 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T09-Paper-4-Depth-Study-A2-Hitler-s-Germany-and-other-opti-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9489",
 "paper": "Paper 1",
 "ptype": "Historical Sources",
-"marks": 32,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T07-Paper-1-Historical-Sources-Exam-technique-for-9489-Practice.pdf"
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T10-Paper-1-Historical-Sources-Exam-technique-for-9489-Practice.pdf"
 },
 {
-"i": 6,
-"topic": "7. Exam technique for 9489",
+"i": 9,
+"topic": "Exam technique for 9489",
 "paper": "Paper 2",
 "ptype": "Outline Study",
-"marks": 30,
-"q": 8,
+"marks": 27,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T07-Paper-2-Outline-Study-Exam-technique-for-9489-Practice.pdf"
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T10-Paper-2-Outline-Study-Exam-technique-for-9489-Practice.pdf"
 },
 {
-"i": 6,
-"topic": "7. Exam technique for 9489",
+"i": 9,
+"topic": "Exam technique for 9489",
+"paper": "Paper 3",
+"ptype": "Historical Interpretations",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T10-Paper-3-Historical-Interpr-Exam-technique-for-9489-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9489",
 "paper": "Paper 4",
 "ptype": "Depth Study",
-"marks": 30,
+"marks": 31,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_his9489/Cambridge-9489-History-T07-Paper-4-Depth-Study-Exam-technique-for-9489-Practice.pdf"
+"f": "topicals/alevel_his9489/Cambridge-9489-History-T10-Paper-4-Depth-Study-Exam-technique-for-9489-Practice.pdf"
 }
 ],
 "alevel/it9626": [
 {
 "i": 0,
-"topic": "1. Data, hardware and software",
+"topic": "AS · Data, processing and eSecurity",
 "paper": "Paper 1",
 "ptype": "Theory",
-"marks": 30,
-"q": 7,
+"marks": 31,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T01-Paper-1-Theory-Data-hardware-and-software-Practice.pdf"
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T01-Paper-1-Theory-AS-Data-processing-and-eSecurity-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Monitoring, control and algorithms",
+"topic": "AS · Systems, control and algorithms",
 "paper": "Paper 1",
 "ptype": "Theory",
-"marks": 27,
-"q": 7,
-"time": "27 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T02-Paper-1-Theory-Monitoring-control-and-algorithms-Practice.pdf"
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T02-Paper-1-Theory-AS-Systems-control-and-algorithms-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Networks and e-security",
+"topic": "AS · Spreadsheets and modelling",
+"paper": "Paper 1",
+"ptype": "Theory",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T03-Paper-1-Theory-AS-Spreadsheets-and-modelling-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "AS · Spreadsheets and modelling",
+"paper": "Paper 2",
+"ptype": "Practical",
+"marks": 30,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T03-Paper-2-Practical-AS-Spreadsheets-and-modelling-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · Databases and video/audio editing",
+"paper": "Paper 1",
+"ptype": "Theory",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T04-Paper-1-Theory-AS-Databases-and-video-audio-editi-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · Databases and video/audio editing",
+"paper": "Paper 2",
+"ptype": "Practical",
+"marks": 31,
+"q": 8,
+"time": "31 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T04-Paper-2-Practical-AS-Databases-and-video-audio-editi-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "A2 · IT in society and networks",
+"paper": "Paper 3",
+"ptype": "Advanced Theory",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T05-Paper-3-Advanced-Theory-A2-IT-in-society-and-networks-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Wireless, security and life cycle",
+"paper": "Paper 3",
+"ptype": "Advanced Theory",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T06-Paper-3-Advanced-Theory-A2-Wireless-security-and-life-cycl-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Analysis, graphics, animation, web",
+"paper": "Paper 3",
+"ptype": "Advanced Theory",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T07-Paper-3-Advanced-Theory-A2-Analysis-graphics-animation-web-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Analysis, graphics, animation, web",
+"paper": "Paper 4",
+"ptype": "Advanced Practical",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T07-Paper-4-Advanced-Practical-A2-Analysis-graphics-animation-web-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9626",
 "paper": "Paper 1",
 "ptype": "Theory",
 "marks": 29,
-"q": 7,
+"q": 8,
 "time": "29 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T03-Paper-1-Theory-Networks-and-e-security-Practice.pdf"
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T08-Paper-1-Theory-Exam-technique-for-9626-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Networks and e-security",
-"paper": "Paper 3",
-"ptype": "Advanced Theory",
-"marks": 27,
-"q": 7,
-"time": "27 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T03-Paper-3-Advanced-Theory-Networks-and-e-security-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Spreadsheets, databases and SQL",
-"paper": "Paper 1",
-"ptype": "Theory",
-"marks": 28,
-"q": 7,
-"time": "28 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T04-Paper-1-Theory-Spreadsheets-databases-and-SQL-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Spreadsheets, databases and SQL",
+"i": 7,
+"topic": "Exam technique for 9626",
 "paper": "Paper 2",
 "ptype": "Practical",
-"marks": 27,
-"q": 7,
-"time": "40 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T04-Paper-2-Practical-Spreadsheets-databases-and-SQL-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Spreadsheets, databases and SQL",
-"paper": "Paper 4",
-"ptype": "Advanced Practical",
-"marks": 27,
-"q": 7,
-"time": "40 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T04-Paper-4-Advanced-Practical-Spreadsheets-databases-and-SQL-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Web authoring and applications",
-"paper": "Paper 1",
-"ptype": "Theory",
 "marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T05-Paper-1-Theory-Web-authoring-and-applications-Practice.pdf"
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T08-Paper-2-Practical-Exam-technique-for-9626-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Web authoring and applications",
+"i": 7,
+"topic": "Exam technique for 9626",
 "paper": "Paper 3",
 "ptype": "Advanced Theory",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T05-Paper-3-Advanced-Theory-Web-authoring-and-applications-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Web authoring and applications",
-"paper": "Paper 4",
-"ptype": "Advanced Practical",
-"marks": 29,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T05-Paper-4-Advanced-Practical-Web-authoring-and-applications-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. A2 content",
-"paper": "Paper 3",
-"ptype": "Advanced Theory",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T06-Paper-3-Advanced-Theory-A2-content-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. A2 content",
-"paper": "Paper 4",
-"ptype": "Advanced Practical",
 "marks": 30,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T06-Paper-4-Advanced-Practical-A2-content-Practice.pdf"
+"time": "31 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T08-Paper-3-Advanced-Theory-Exam-technique-for-9626-Practice.pdf"
 },
 {
-"i": 6,
-"topic": "7. Exam technique for 9626",
-"paper": "Paper 1",
-"ptype": "Theory",
-"marks": 30,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T07-Paper-1-Theory-Exam-technique-for-9626-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 9626",
-"paper": "Paper 2",
-"ptype": "Practical",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T07-Paper-2-Practical-Exam-technique-for-9626-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 9626",
+"i": 7,
+"topic": "Exam technique for 9626",
 "paper": "Paper 4",
 "ptype": "Advanced Practical",
 "marks": 31,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T07-Paper-4-Advanced-Practical-Exam-technique-for-9626-Practice.pdf"
+"time": "32 min",
+"f": "topicals/alevel_it9626/Cambridge-9626-Information-Technology-T08-Paper-4-Advanced-Practical-Exam-technique-for-9626-Practice.pdf"
 }
 ],
 "alevel/law9084": [
@@ -2791,233 +3261,133 @@ window.EV_TOPICAL = {
 "alevel/lit9695": [
 {
 "i": 0,
-"topic": "1. The assessment objectives",
+"topic": "AS · Drama",
 "paper": "Paper 1",
 "ptype": "Drama and Poetry",
-"marks": 26,
+"marks": 25,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T01-Paper-1-Drama-and-Poetry-The-assessment-objectives-Practice.pdf"
+"time": "25 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T01-Paper-1-Drama-and-Poetry-AS-Drama-Practice.pdf"
 },
 {
-"i": 0,
-"topic": "1. The assessment objectives",
+"i": 1,
+"topic": "AS · Prose",
 "paper": "Paper 2",
 "ptype": "Prose and Unseen",
 "marks": 25,
 "q": 7,
-"time": "28 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T01-Paper-2-Prose-and-Unseen-The-assessment-objectives-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. The assessment objectives",
-"paper": "Paper 3",
-"ptype": "Shakespeare and Drama",
-"marks": 26,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T01-Paper-3-Shakespeare-and-Dr-The-assessment-objectives-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. The assessment objectives",
-"paper": "Paper 4",
-"ptype": "Pre- and Post-1900 Poetry and Prose",
-"marks": 26,
-"q": 7,
-"time": "28 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T01-Paper-4-Pre-and-Post-1900-The-assessment-objectives-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Reading poetry",
-"paper": "Paper 1",
-"ptype": "Drama and Poetry",
-"marks": 26,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T02-Paper-1-Drama-and-Poetry-Reading-poetry-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Reading poetry",
-"paper": "Paper 2",
-"ptype": "Prose and Unseen",
-"marks": 26,
-"q": 7,
-"time": "27 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T02-Paper-2-Prose-and-Unseen-Reading-poetry-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Reading poetry",
-"paper": "Paper 4",
-"ptype": "Pre- and Post-1900 Poetry and Prose",
-"marks": 25,
-"q": 7,
-"time": "27 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T02-Paper-4-Pre-and-Post-1900-Reading-poetry-Practice.pdf"
+"time": "25 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T02-Paper-2-Prose-and-Unseen-AS-Prose-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Reading prose",
+"topic": "AS · Unseen passages",
+"paper": "Paper 2",
+"ptype": "Prose and Unseen",
+"marks": 25,
+"q": 7,
+"time": "25 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T03-Paper-2-Prose-and-Unseen-AS-Unseen-passages-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "A2 · Shakespeare and drama",
+"paper": "Paper 3",
+"ptype": "Shakespeare and Drama",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T04-Paper-3-Shakespeare-and-Dr-A2-Shakespeare-and-drama-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "A2 · Pre- and post-1900 poetry and prose",
+"paper": "Paper 4",
+"ptype": "Pre- and Post-1900 Poetry and Prose",
+"marks": 26,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T05-Paper-4-Pre-and-Post-1900-A2-Pre-and-post-1900-poetry-and-pr-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Critical perspectives and essays",
+"paper": "Paper 3",
+"ptype": "Shakespeare and Drama",
+"marks": 26,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T06-Paper-3-Shakespeare-and-Dr-A2-Critical-perspectives-and-essay-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Critical perspectives and essays",
+"paper": "Paper 4",
+"ptype": "Pre- and Post-1900 Poetry and Prose",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T06-Paper-4-Pre-and-Post-1900-A2-Critical-perspectives-and-essay-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Practice sets",
+"paper": "Paper 3",
+"ptype": "Shakespeare and Drama",
+"marks": 26,
+"q": 7,
+"time": "26 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T07-Paper-3-Shakespeare-and-Dr-A2-Practice-sets-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Practice sets",
+"paper": "Paper 4",
+"ptype": "Pre- and Post-1900 Poetry and Prose",
+"marks": 26,
+"q": 7,
+"time": "26 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T07-Paper-4-Pre-and-Post-1900-A2-Practice-sets-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9695",
+"paper": "Paper 1",
+"ptype": "Drama and Poetry",
+"marks": 26,
+"q": 7,
+"time": "26 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T08-Paper-1-Drama-and-Poetry-Exam-technique-for-9695-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9695",
 "paper": "Paper 2",
 "ptype": "Prose and Unseen",
 "marks": 26,
 "q": 7,
-"time": "28 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T03-Paper-2-Prose-and-Unseen-Reading-prose-Practice.pdf"
+"time": "26 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T08-Paper-2-Prose-and-Unseen-Exam-technique-for-9695-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Reading prose",
-"paper": "Paper 4",
-"ptype": "Pre- and Post-1900 Poetry and Prose",
-"marks": 25,
-"q": 7,
-"time": "27 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T03-Paper-4-Pre-and-Post-1900-Reading-prose-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Reading drama",
-"paper": "Paper 1",
-"ptype": "Drama and Poetry",
-"marks": 24,
-"q": 7,
-"time": "28 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T04-Paper-1-Drama-and-Poetry-Reading-drama-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Reading drama",
+"i": 7,
+"topic": "Exam technique for 9695",
 "paper": "Paper 3",
 "ptype": "Shakespeare and Drama",
-"marks": 25,
+"marks": 26,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T04-Paper-3-Shakespeare-and-Dr-Reading-drama-Practice.pdf"
+"time": "26 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T08-Paper-3-Shakespeare-and-Dr-Exam-technique-for-9695-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Writing the essay",
-"paper": "Paper 1",
-"ptype": "Drama and Poetry",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T05-Paper-1-Drama-and-Poetry-Writing-the-essay-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Writing the essay",
-"paper": "Paper 2",
-"ptype": "Prose and Unseen",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T05-Paper-2-Prose-and-Unseen-Writing-the-essay-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Writing the essay",
-"paper": "Paper 3",
-"ptype": "Shakespeare and Drama",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T05-Paper-3-Shakespeare-and-Dr-Writing-the-essay-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Writing the essay",
+"i": 7,
+"topic": "Exam technique for 9695",
 "paper": "Paper 4",
 "ptype": "Pre- and Post-1900 Poetry and Prose",
-"marks": 25,
+"marks": 26,
 "q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T05-Paper-4-Pre-and-Post-1900-Writing-the-essay-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Passage-based, comparison and perspectives",
-"paper": "Paper 1",
-"ptype": "Drama and Poetry",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T06-Paper-1-Drama-and-Poetry-Passage-based-comparison-and-persp-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Passage-based, comparison and perspectives",
-"paper": "Paper 2",
-"ptype": "Prose and Unseen",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T06-Paper-2-Prose-and-Unseen-Passage-based-comparison-and-persp-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Passage-based, comparison and perspectives",
-"paper": "Paper 3",
-"ptype": "Shakespeare and Drama",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T06-Paper-3-Shakespeare-and-Dr-Passage-based-comparison-and-persp-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Passage-based, comparison and perspectives",
-"paper": "Paper 4",
-"ptype": "Pre- and Post-1900 Poetry and Prose",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T06-Paper-4-Pre-and-Post-1900-Passage-based-comparison-and-persp-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 9695",
-"paper": "Paper 1",
-"ptype": "Drama and Poetry",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T07-Paper-1-Drama-and-Poetry-Exam-technique-for-9695-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 9695",
-"paper": "Paper 2",
-"ptype": "Prose and Unseen",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T07-Paper-2-Prose-and-Unseen-Exam-technique-for-9695-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 9695",
-"paper": "Paper 3",
-"ptype": "Shakespeare and Drama",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T07-Paper-3-Shakespeare-and-Dr-Exam-technique-for-9695-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 9695",
-"paper": "Paper 4",
-"ptype": "Pre- and Post-1900 Poetry and Prose",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T07-Paper-4-Pre-and-Post-1900-Exam-technique-for-9695-Practice.pdf"
+"time": "26 min",
+"f": "topicals/alevel_lit9695/Cambridge-9695-Literature-in-English-T08-Paper-4-Pre-and-Post-1900-Exam-technique-for-9695-Practice.pdf"
 }
 ],
 "alevel/m9709": [
@@ -3225,681 +3595,781 @@ window.EV_TOPICAL = {
 "alevel/med9607": [
 {
 "i": 0,
-"topic": "1. Key concepts and exam structure",
+"topic": "AS · Component 2: Course and key concepts",
 "paper": "Component 2",
 "ptype": "Media texts and contexts",
-"marks": 26,
-"q": 7,
+"marks": 29,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T01-Component-Media-texts-and-co-Key-concepts-and-exam-structure-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. Key concepts and exam structure",
-"paper": "Component 4",
-"ptype": "Critical perspectives",
-"marks": 26,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T01-Component-Critical-perspecti-Key-concepts-and-exam-structure-Practice.pdf"
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T01-Component-Media-texts-and-co-AS-Component-2-Course-and-key-conc-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Analysing moving image",
+"topic": "AS · Component 2: Analysing TV drama (textual analysis)",
 "paper": "Component 2",
 "ptype": "Media texts and contexts",
-"marks": 26,
-"q": 7,
+"marks": 29,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T02-Component-Media-texts-and-co-Analysing-moving-image-Practice.pdf"
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T02-Component-Media-texts-and-co-AS-Component-2-Analysing-TV-drama-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Genre, narrative and representation",
+"topic": "AS · Component 2: Genre, narrative and representation",
 "paper": "Component 2",
 "ptype": "Media texts and contexts",
-"marks": 25,
-"q": 7,
+"marks": 29,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T03-Component-Media-texts-and-co-Genre-narrative-and-representation-Practice.pdf"
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T03-Component-Media-texts-and-co-AS-Component-2-Genre-narrative-and-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Industry and audience",
+"topic": "AS · Component 2: Institutions and media areas",
 "paper": "Component 2",
 "ptype": "Media texts and contexts",
-"marks": 25,
-"q": 7,
+"marks": 30,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T04-Component-Media-texts-and-co-Industry-and-audience-Practice.pdf"
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T04-Component-Media-texts-and-co-AS-Component-2-Institutions-and-me-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. A Level debates",
-"paper": "Component 4",
-"ptype": "Critical perspectives",
-"marks": 31,
+"topic": "AS · Component 2: Audiences, technology and Section B",
+"paper": "Component 2",
+"ptype": "Media texts and contexts",
+"marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T05-Component-Critical-perspecti-A-Level-debates-Practice.pdf"
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T05-Component-Media-texts-and-co-AS-Component-2-Audiences-technolog-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Changing media environments",
-"paper": "Component 4",
-"ptype": "Critical perspectives",
-"marks": 31,
+"topic": "AS · Component 1: Foundation Portfolio",
+"paper": "Component 1",
+"ptype": "Foundation Portfolio (written practice)",
+"marks": 29,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T06-Component-Critical-perspecti-Changing-media-environments-Practice.pdf"
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T06-Component-Foundation-Portfol-AS-Component-1-Foundation-Portfoli-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Component 4: Regulation, postmodernism and power",
+"paper": "Component 4",
+"ptype": "Critical perspectives",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T07-Component-Critical-perspecti-A2-Component-4-Regulation-postmode-Practice.pdf"
 },
 {
 "i": 7,
-"topic": "8. Exam technique for 9607",
+"topic": "A2 · Component 4: Changing media environments",
+"paper": "Component 4",
+"ptype": "Critical perspectives",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T08-Component-Critical-perspecti-A2-Component-4-Changing-media-envi-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Component 3: Advanced Portfolio",
+"paper": "Component 3",
+"ptype": "Advanced Portfolio (written practice)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T09-Component-Advanced-Portfolio-A2-Component-3-Advanced-Portfolio-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9607",
 "paper": "Component 2",
 "ptype": "Media texts and contexts",
-"marks": 29,
+"marks": 32,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T08-Component-Media-texts-and-co-Exam-technique-for-9607-Practice.pdf"
+"time": "32 min",
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T10-Component-Media-texts-and-co-Exam-technique-for-9607-Practice.pdf"
 },
 {
-"i": 7,
-"topic": "8. Exam technique for 9607",
+"i": 9,
+"topic": "Exam technique for 9607",
 "paper": "Component 4",
 "ptype": "Critical perspectives",
-"marks": 29,
+"marks": 32,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T08-Component-Critical-perspecti-Exam-technique-for-9607-Practice.pdf"
+"time": "32 min",
+"f": "topicals/alevel_med9607/Cambridge-9607-Media-Studies-T10-Component-Critical-perspecti-Exam-technique-for-9607-Practice.pdf"
 }
 ],
 "alevel/ms9693": [
 {
 "i": 0,
-"topic": "1. Oceans, plate tectonics and seawater",
+"topic": "AS · Water and Earth processes",
 "paper": "Paper 1",
 "ptype": "AS Level Theory",
-"marks": 31,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T01-Paper-1-AS-Level-Theory-Oceans-plate-tectonics-and-seawate-Practice.pdf"
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T01-Paper-1-AS-Level-Theory-AS-Water-and-Earth-processes-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. Oceans, plate tectonics and seawater",
+"topic": "AS · Water and Earth processes",
 "paper": "Paper 2",
 "ptype": "AS Level Data-handling and investigative skills",
-"marks": 32,
-"q": 8,
-"time": "32 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T01-Paper-2-AS-Level-Data-hand-Oceans-plate-tectonics-and-seawate-Practice.pdf"
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T01-Paper-2-AS-Level-Data-hand-AS-Water-and-Earth-processes-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Currents, waves and tides",
+"topic": "AS · Tides, currents and energy flow",
 "paper": "Paper 1",
 "ptype": "AS Level Theory",
-"marks": 31,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T02-Paper-1-AS-Level-Theory-Currents-waves-and-tides-Practice.pdf"
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T02-Paper-1-AS-Level-Theory-AS-Tides-currents-and-energy-flow-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Currents, waves and tides",
+"topic": "AS · Tides, currents and energy flow",
 "paper": "Paper 2",
 "ptype": "AS Level Data-handling and investigative skills",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T02-Paper-2-AS-Level-Data-hand-AS-Tides-currents-and-energy-flow-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "AS · Classification and marine ecosystems",
+"paper": "Paper 1",
+"ptype": "AS Level Theory",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T03-Paper-1-AS-Level-Theory-AS-Classification-and-marine-ecosy-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "AS · Classification and marine ecosystems",
+"paper": "Paper 2",
+"ptype": "AS Level Data-handling and investigative skills",
+"marks": 31,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T03-Paper-2-AS-Level-Data-hand-AS-Classification-and-marine-ecosy-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "AS · Practical skills and data handling",
+"paper": "Paper 2",
+"ptype": "Data-handling and investigative skills",
 "marks": 32,
 "q": 8,
 "time": "32 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T02-Paper-2-AS-Level-Data-hand-Currents-waves-and-tides-Practice.pdf"
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T04-Paper-2-Data-handling-and-AS-Practical-skills-and-data-handl-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Ecosystems, biodiversity and adaptations",
+"i": 4,
+"topic": "AS · Practice set",
 "paper": "Paper 1",
 "ptype": "AS Level Theory",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T03-Paper-1-AS-Level-Theory-Ecosystems-biodiversity-and-adapta-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Ecosystems, biodiversity and adaptations",
-"paper": "Paper 2",
-"ptype": "AS Level Data-handling and investigative skills",
 "marks": 31,
 "q": 8,
 "time": "31 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T03-Paper-2-AS-Level-Data-hand-Ecosystems-biodiversity-and-adapta-Practice.pdf"
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T05-Paper-1-AS-Level-Theory-AS-Practice-set-Practice.pdf"
 },
 {
-"i": 3,
-"topic": "4. Energy flow and nutrient cycles",
-"paper": "Paper 1",
-"ptype": "AS Level Theory",
-"marks": 30,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T04-Paper-1-AS-Level-Theory-Energy-flow-and-nutrient-cycles-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Energy flow and nutrient cycles",
+"i": 4,
+"topic": "AS · Practice set",
 "paper": "Paper 2",
-"ptype": "AS Level Data-handling and investigative skills",
+"ptype": "Data-handling and investigative skills",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T05-Paper-2-Data-handling-and-AS-Practice-set-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Cells, gas exchange and energy",
+"paper": "Paper 3",
+"ptype": "A Level Theory",
 "marks": 31,
 "q": 8,
 "time": "31 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T04-Paper-2-AS-Level-Data-hand-Energy-flow-and-nutrient-cycles-Practice.pdf"
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T06-Paper-3-A-Level-Theory-A2-Cells-gas-exchange-and-energy-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Resources, fisheries and aquaculture",
-"paper": "Paper 1",
-"ptype": "AS Level Theory",
-"marks": 27,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T05-Paper-1-AS-Level-Theory-Resources-fisheries-and-aquacultur-Practice.pdf"
+"i": 5,
+"topic": "A2 · Cells, gas exchange and energy",
+"paper": "Paper 4",
+"ptype": "Data-handling and investigative skills",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T06-Paper-4-Data-handling-and-A2-Cells-gas-exchange-and-energy-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Resources, fisheries and aquaculture",
+"i": 6,
+"topic": "A2 · Fisheries and aquaculture",
 "paper": "Paper 3",
 "ptype": "A Level Theory",
 "marks": 29,
-"q": 7,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T05-Paper-3-A-Level-Theory-Resources-fisheries-and-aquacultur-Practice.pdf"
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T07-Paper-3-A-Level-Theory-A2-Fisheries-and-aquaculture-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Resources, fisheries and aquaculture",
+"i": 6,
+"topic": "A2 · Fisheries and aquaculture",
 "paper": "Paper 4",
 "ptype": "A Level Data-handling and investigative skills",
-"marks": 29,
-"q": 7,
+"marks": 31,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T05-Paper-4-A-Level-Data-handl-Resources-fisheries-and-aquacultur-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Pollution, climate change and acidification",
-"paper": "Paper 1",
-"ptype": "AS Level Theory",
-"marks": 29,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T06-Paper-1-AS-Level-Theory-Pollution-climate-change-and-acidi-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Pollution, climate change and acidification",
-"paper": "Paper 2",
-"ptype": "AS Level Data-handling and investigative skills",
-"marks": 29,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T06-Paper-2-AS-Level-Data-hand-Pollution-climate-change-and-acidi-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Pollution, climate change and acidification",
-"paper": "Paper 3",
-"ptype": "A Level Theory",
-"marks": 29,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T06-Paper-3-A-Level-Theory-Pollution-climate-change-and-acidi-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Conservation, management and practical skills",
-"paper": "Paper 2",
-"ptype": "AS Level Data-handling and investigative skills",
-"marks": 29,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T07-Paper-2-AS-Level-Data-hand-Conservation-management-and-practi-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Conservation, management and practical skills",
-"paper": "Paper 3",
-"ptype": "A Level Theory",
-"marks": 30,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T07-Paper-3-A-Level-Theory-Conservation-management-and-practi-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Conservation, management and practical skills",
-"paper": "Paper 4",
-"ptype": "A Level Data-handling and investigative skills",
-"marks": 29,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T07-Paper-4-A-Level-Data-handl-Conservation-management-and-practi-Practice.pdf"
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T07-Paper-4-A-Level-Data-handl-A2-Fisheries-and-aquaculture-Practice.pdf"
 },
 {
 "i": 7,
-"topic": "Exam technique for 9693",
-"paper": "Paper 1",
-"ptype": "AS Level Theory",
-"marks": 29,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T08-Paper-1-AS-Level-Theory-Exam-technique-for-9693-Practice.pdf"
-},
-{
-"i": 7,
-"topic": "Exam technique for 9693",
+"topic": "A2 · Human impacts and conservation",
 "paper": "Paper 3",
 "ptype": "A Level Theory",
 "marks": 29,
-"q": 7,
+"q": 8,
 "time": "30 min",
-"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T08-Paper-3-A-Level-Theory-Exam-technique-for-9693-Practice.pdf"
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T08-Paper-3-A-Level-Theory-A2-Human-impacts-and-conservation-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "A2 · Human impacts and conservation",
+"paper": "Paper 4",
+"ptype": "A Level Data-handling and investigative skills",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T08-Paper-4-A-Level-Data-handl-A2-Human-impacts-and-conservation-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Data handling, statistics and planning",
+"paper": "Paper 4",
+"ptype": "A Level Data-handling and investigative skills",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T09-Paper-4-A-Level-Data-handl-A2-Data-handling-statistics-and-pl-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "A2 · Practice set",
+"paper": "Paper 3",
+"ptype": "A Level Theory",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T10-Paper-3-A-Level-Theory-A2-Practice-set-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "A2 · Practice set",
+"paper": "Paper 4",
+"ptype": "A Level Data-handling and investigative skills",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T10-Paper-4-A-Level-Data-handl-A2-Practice-set-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9693",
+"paper": "Paper 1",
+"ptype": "AS Level Theory",
+"marks": 24,
+"q": 7,
+"time": "24 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T11-Paper-1-AS-Level-Theory-Exam-technique-for-9693-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9693",
+"paper": "Paper 2",
+"ptype": "AS Level Data-handling and investigative skills",
+"marks": 23,
+"q": 7,
+"time": "23 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T11-Paper-2-AS-Level-Data-hand-Exam-technique-for-9693-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9693",
+"paper": "Paper 3",
+"ptype": "A Level Theory",
+"marks": 24,
+"q": 7,
+"time": "24 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T11-Paper-3-A-Level-Theory-Exam-technique-for-9693-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 9693",
+"paper": "Paper 4",
+"ptype": "A Level Data-handling and investigative skills",
+"marks": 24,
+"q": 7,
+"time": "24 min",
+"f": "topicals/alevel_ms9693/Cambridge-9693-Marine-Science-T11-Paper-4-A-Level-Data-handl-Exam-technique-for-9693-Practice.pdf"
 }
 ],
 "alevel/ph9702": [
 {
 "i": 0,
-"topic": "AS.1 Quantities, kinematics and dynamics",
+"topic": "AS · Measurement and mechanics",
 "paper": "Paper 1",
 "ptype": "Multiple Choice (AS)",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T01-Paper-1-Multiple-Choice-AS-AS-1-Quantities-kinematics-and-dyn-Practice.pdf"
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T01-Paper-1-Multiple-Choice-AS-AS-Measurement-and-mechanics-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "AS.1 Quantities, kinematics and dynamics",
+"topic": "AS · Measurement and mechanics",
 "paper": "Paper 2",
 "ptype": "Structured Questions (AS)",
 "marks": 32,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T01-Paper-2-Structured-Questio-AS-1-Quantities-kinematics-and-dyn-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "AS.1 Quantities, kinematics and dynamics",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T01-Paper-5-Planning-Analysis-AS-1-Quantities-kinematics-and-dyn-Practice.pdf"
+"time": "32 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T01-Paper-2-Structured-Questio-AS-Measurement-and-mechanics-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "AS.2 Forces, energy and deformation",
-"paper": "Paper 1",
-"ptype": "Multiple Choice (AS)",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T02-Paper-1-Multiple-Choice-AS-AS-2-Forces-energy-and-deformation-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "AS.2 Forces, energy and deformation",
-"paper": "Paper 2",
-"ptype": "Structured Questions (AS)",
-"marks": 32,
-"q": 8,
+"topic": "AS · Advanced practical skills",
+"paper": "Paper 3",
+"ptype": "Advanced Practical Skills",
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T02-Paper-2-Structured-Questio-AS-2-Forces-energy-and-deformation-Practice.pdf"
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T02-Paper-3-Advanced-Practical-AS-Advanced-practical-skills-Practice.pdf"
 },
 {
-"i": 1,
-"topic": "AS.2 Forces, energy and deformation",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
+"i": 2,
+"topic": "A2 · Circular motion and gravitation",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
 "marks": 31,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T02-Paper-5-Planning-Analysis-AS-2-Forces-energy-and-deformation-Practice.pdf"
+"time": "31 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T03-Paper-4-Structured-Questio-A2-Circular-motion-and-gravitation-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "AS.3 Waves and superposition",
-"paper": "Paper 1",
-"ptype": "Multiple Choice (AS)",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T03-Paper-1-Multiple-Choice-AS-AS-3-Waves-and-superposition-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "AS.3 Waves and superposition",
-"paper": "Paper 2",
-"ptype": "Structured Questions (AS)",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T03-Paper-2-Structured-Questio-AS-3-Waves-and-superposition-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "AS.3 Waves and superposition",
+"i": 3,
+"topic": "A2 · Planning, analysis and evaluation",
 "paper": "Paper 5",
 "ptype": "Planning, Analysis & Evaluation",
-"marks": 32,
+"marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T03-Paper-5-Planning-Analysis-AS-3-Waves-and-superposition-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "AS.4 Electricity, d.c. circuits and particles",
-"paper": "Paper 1",
-"ptype": "Multiple Choice (AS)",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T04-Paper-1-Multiple-Choice-AS-AS-4-Electricity-d-c-circuits-and-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "AS.4 Electricity, d.c. circuits and particles",
-"paper": "Paper 2",
-"ptype": "Structured Questions (AS)",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T04-Paper-2-Structured-Questio-AS-4-Electricity-d-c-circuits-and-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "AS.4 Electricity, d.c. circuits and particles",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis & Evaluation",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T04-Paper-5-Planning-Analysis-AS-4-Electricity-d-c-circuits-and-Practice.pdf"
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T04-Paper-5-Planning-Analysis-A2-Planning-analysis-and-evaluatio-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "Practical skills",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis and Evaluation",
-"marks": 32,
+"topic": "AS · Energy and materials",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T05-Paper-5-Planning-Analysis-Practical-skills-Practice.pdf"
+"time": "10 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T05-Paper-1-Multiple-Choice-AS-AS-Energy-and-materials-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "AS · Energy and materials",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T05-Paper-2-Structured-Questio-AS-Energy-and-materials-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "A2.1 Circular motion, gravitation and oscillations",
-"paper": "Paper 4",
-"ptype": "Structured Questions (A2)",
-"marks": 32,
+"topic": "AS · Waves",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T06-Paper-4-Structured-Questio-A2-1-Circular-motion-gravitation-a-Practice.pdf"
+"time": "10 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T06-Paper-1-Multiple-Choice-AS-AS-Waves-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "AS · Waves",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T06-Paper-2-Structured-Questio-AS-Waves-Practice.pdf"
 },
 {
 "i": 6,
-"topic": "A2.2 Thermal physics and ideal gases",
-"paper": "Paper 4",
-"ptype": "Structured Questions (A2)",
+"topic": "AS · Electricity and particles",
+"paper": "Paper 1",
+"ptype": "Multiple Choice (AS)",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T07-Paper-1-Multiple-Choice-AS-AS-Electricity-and-particles-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "AS · Electricity and particles",
+"paper": "Paper 2",
+"ptype": "Structured Questions (AS)",
 "marks": 32,
 "q": 8,
 "time": "32 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T07-Paper-4-Structured-Questio-A2-2-Thermal-physics-and-ideal-gas-Practice.pdf"
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T07-Paper-2-Structured-Questio-AS-Electricity-and-particles-Practice.pdf"
 },
 {
 "i": 7,
-"topic": "A2.3 Electric fields, capacitance and magnetic fields",
+"topic": "A2 · Thermal physics",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T08-Paper-4-Structured-Questio-A2-Thermal-physics-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Oscillations and electric fields",
 "paper": "Paper 4",
 "ptype": "Structured Questions (A2)",
 "marks": 32,
 "q": 8,
 "time": "32 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T08-Paper-4-Structured-Questio-A2-3-Electric-fields-capacitance-a-Practice.pdf"
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T09-Paper-4-Structured-Questio-A2-Oscillations-and-electric-field-Practice.pdf"
 },
 {
-"i": 8,
-"topic": "A2.4 Quantum, nuclear, medical physics and astronomy",
+"i": 9,
+"topic": "A2 · Magnetism and AC",
 "paper": "Paper 4",
 "ptype": "Structured Questions (A2)",
 "marks": 32,
 "q": 8,
-"time": "35 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T09-Paper-4-Structured-Questio-A2-4-Quantum-nuclear-medical-physi-Practice.pdf"
+"time": "32 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T10-Paper-4-Structured-Questio-A2-Magnetism-and-AC-Practice.pdf"
 },
 {
-"i": 9,
-"topic": "Planning an experiment and analysing data",
-"paper": "Paper 5",
-"ptype": "Planning, Analysis and Evaluation",
-"marks": 30,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T10-Paper-5-Planning-Analysis-Planning-an-experiment-and-analysi-Practice.pdf"
+"i": 10,
+"topic": "A2 · Quantum and nuclear physics",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T11-Paper-4-Structured-Questio-A2-Quantum-and-nuclear-physics-Practice.pdf"
+},
+{
+"i": 11,
+"topic": "A2 · Medical physics and astronomy",
+"paper": "Paper 4",
+"ptype": "Structured Questions (A2)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_ph9702/Cambridge-9702-Physics-T12-Paper-4-Structured-Questio-A2-Medical-physics-and-astronomy-Practice.pdf"
 }
 ],
 "alevel/psy9990": [
 {
 "i": 0,
-"topic": "1. Approaches & core studies",
-"paper": "Paper 1",
-"ptype": "Approaches, Issues & Debates",
-"marks": 32,
-"q": 8,
-"time": "35 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T01-Paper-1-Approaches-Issues-Approaches-core-studies-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. Approaches & core studies",
+"topic": "AS · Research methods",
 "paper": "Paper 2",
 "ptype": "Research Methods",
-"marks": 26,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T01-Paper-2-Research-Methods-Approaches-core-studies-Practice.pdf"
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T01-Paper-2-Research-Methods-AS-Research-methods-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Research methods in depth",
-"paper": "Paper 2",
-"ptype": "Research Methods",
-"marks": 31,
+"topic": "AS · Approaches, issues and debates",
+"paper": "Paper 1",
+"ptype": "Approaches, Issues and Debates",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T02-Paper-1-Approaches-Issues-AS-Approaches-issues-and-debates-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "A2 · Issues, debates and methods",
+"paper": "Paper 3",
+"ptype": "Specialist Options: Approaches, Issues and Debates",
+"marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T02-Paper-2-Research-Methods-Research-methods-in-depth-Practice.pdf"
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T03-Paper-3-Specialist-Options-A2-Issues-debates-and-methods-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Specialist options — abnormal & health",
+"topic": "A2 · Issues, debates and methods",
+"paper": "Paper 4",
+"ptype": "Specialist Options: Application and Research Methods",
+"marks": 31,
+"q": 8,
+"time": "31 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T03-Paper-4-Specialist-Options-A2-Issues-debates-and-methods-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "A2 · Clinical Psychology",
 "paper": "Paper 3",
 "ptype": "Specialist Options: Approaches, Issues & Debates",
-"marks": 32,
+"marks": 30,
 "q": 7,
 "time": "35 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T03-Paper-3-Specialist-Options-Specialist-options-abnormal-health-Practice.pdf"
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T04-Paper-3-Specialist-Options-A2-Clinical-Psychology-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Specialist options — abnormal & health",
+"i": 3,
+"topic": "A2 · Clinical Psychology",
 "paper": "Paper 4",
 "ptype": "Specialist Options: Application & Research Methods",
 "marks": 30,
 "q": 7,
-"time": "35 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T03-Paper-4-Specialist-Options-Specialist-options-abnormal-health-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T04-Paper-4-Specialist-Options-A2-Clinical-Psychology-Practice.pdf"
 },
 {
-"i": 3,
-"topic": "4. Specialist options — sport, work & more",
+"i": 4,
+"topic": "A2 · Consumer Psychology",
 "paper": "Paper 3",
 "ptype": "Specialist Options: Approaches, Issues & Debates",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T04-Paper-3-Specialist-Options-Specialist-options-sport-work-more-Practice.pdf"
+"marks": 30,
+"q": 7,
+"time": "35 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T05-Paper-3-Specialist-Options-A2-Consumer-Psychology-Practice.pdf"
 },
 {
-"i": 3,
-"topic": "4. Specialist options — sport, work & more",
+"i": 4,
+"topic": "A2 · Consumer Psychology",
 "paper": "Paper 4",
 "ptype": "Specialist Options: Application & Research Methods",
-"marks": 31,
-"q": 8,
+"marks": 30,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T04-Paper-4-Specialist-Options-Specialist-options-sport-work-more-Practice.pdf"
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T05-Paper-4-Specialist-Options-A2-Consumer-Psychology-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Exam technique for 9990",
-"paper": "Paper 1",
-"ptype": "Approaches, Issues & Debates",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T05-Paper-1-Approaches-Issues-Exam-technique-for-9990-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Exam technique for 9990",
-"paper": "Paper 2",
-"ptype": "Research Methods",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T05-Paper-2-Research-Methods-Exam-technique-for-9990-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Exam technique for 9990",
+"i": 5,
+"topic": "A2 · Health Psychology",
 "paper": "Paper 3",
 "ptype": "Specialist Options: Approaches, Issues & Debates",
-"marks": 31,
+"marks": 30,
+"q": 7,
+"time": "35 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T06-Paper-3-Specialist-Options-A2-Health-Psychology-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Health Psychology",
+"paper": "Paper 4",
+"ptype": "Specialist Options: Application & Research Methods",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T06-Paper-4-Specialist-Options-A2-Health-Psychology-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Organisational Psychology",
+"paper": "Paper 3",
+"ptype": "Specialist Options: Approaches, Issues & Debates",
+"marks": 30,
+"q": 7,
+"time": "45 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T07-Paper-3-Specialist-Options-A2-Organisational-Psychology-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Organisational Psychology",
+"paper": "Paper 4",
+"ptype": "Specialist Options: Application & Research Methods",
+"marks": 30,
+"q": 8,
+"time": "45 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T07-Paper-4-Specialist-Options-A2-Organisational-Psychology-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9990",
+"paper": "Paper 1",
+"ptype": "Approaches, Issues & Debates",
+"marks": 29,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T08-Paper-1-Approaches-Issues-Exam-technique-for-9990-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9990",
+"paper": "Paper 2",
+"ptype": "Research Methods",
+"marks": 29,
+"q": 8,
+"time": "35 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T08-Paper-2-Research-Methods-Exam-technique-for-9990-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9990",
+"paper": "Paper 3",
+"ptype": "Specialist Options: Approaches, Issues & Debates",
+"marks": 26,
 "q": 8,
 "time": "30 min",
-"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T05-Paper-3-Specialist-Options-Exam-technique-for-9990-Practice.pdf"
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T08-Paper-3-Specialist-Options-Exam-technique-for-9990-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 9990",
+"paper": "Paper 4",
+"ptype": "Specialist Options: Application & Research Methods",
+"marks": 28,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_psy9990/Cambridge-9990-Psychology-T08-Paper-4-Specialist-Options-Exam-technique-for-9990-Practice.pdf"
 }
 ],
 "alevel/soc9699": [
 {
 "i": 0,
-"topic": "1. Socialisation, culture and identity",
+"topic": "AS · Socialisation and identity",
 "paper": "Paper 1",
 "ptype": "Socialisation, Identity and Methods of Research",
-"marks": 27,
+"marks": 60,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T01-Paper-1-Socialisation-Iden-Socialisation-culture-and-identity-Practice.pdf"
+"time": "60 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T01-Paper-1-Socialisation-Iden-AS-Socialisation-and-identity-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Methods of research",
+"topic": "AS · Methods of research",
 "paper": "Paper 1",
 "ptype": "Socialisation, Identity and Methods of Research",
-"marks": 28,
+"marks": 60,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T02-Paper-1-Socialisation-Iden-Methods-of-research-Practice.pdf"
+"time": "60 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T02-Paper-1-Socialisation-Iden-AS-Methods-of-research-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. The family and education",
+"topic": "AS · Family theories and diversity",
 "paper": "Paper 2",
 "ptype": "The Family",
-"marks": 26,
+"marks": 60,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T03-Paper-2-The-Family-The-family-and-education-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. The family and education",
-"paper": "Paper 3",
-"ptype": "Education",
-"marks": 25,
-"q": 7,
-"time": "25 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T03-Paper-3-Education-The-family-and-education-Practice.pdf"
+"time": "60 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T03-Paper-2-The-Family-AS-Family-theories-and-diversity-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Crime and deviance, and the media",
-"paper": "Paper 4",
-"ptype": "Globalisation, Media and Religion",
-"marks": 26,
+"topic": "AS · Family roles and relationships",
+"paper": "Paper 2",
+"ptype": "The Family",
+"marks": 37,
 "q": 7,
-"time": "25 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T04-Paper-4-Globalisation-Medi-Crime-and-deviance-and-the-media-Practice.pdf"
+"time": "40 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T04-Paper-2-The-Family-AS-Family-roles-and-relationships-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Globalisation",
+"topic": "A2 · Education and society",
+"paper": "Paper 3",
+"ptype": "Education",
+"marks": 39,
+"q": 7,
+"time": "40 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T05-Paper-3-Education-A2-Education-and-society-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "A2 · Education and inequality",
+"paper": "Paper 3",
+"ptype": "Education",
+"marks": 39,
+"q": 7,
+"time": "40 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T06-Paper-3-Education-A2-Education-and-inequality-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "A2 · Globalisation",
 "paper": "Paper 4",
 "ptype": "Globalisation, Media and Religion",
-"marks": 30,
+"marks": 32,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T05-Paper-4-Globalisation-Medi-Globalisation-Practice.pdf"
+"time": "32 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T07-Paper-4-Globalisation-Medi-A2-Globalisation-Practice.pdf"
 },
 {
-"i": 5,
-"topic": "6. Social inequality and theory",
+"i": 7,
+"topic": "A2 · Media",
+"paper": "Paper 4",
+"ptype": "Globalisation, Media and Religion",
+"marks": 32,
+"q": 7,
+"time": "32 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T08-Paper-4-Globalisation-Medi-A2-Media-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Religion",
+"paper": "Paper 4",
+"ptype": "Globalisation, Media and Religion",
+"marks": 32,
+"q": 7,
+"time": "32 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T09-Paper-4-Globalisation-Medi-A2-Religion-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9699",
 "paper": "Paper 1",
 "ptype": "Socialisation, Identity and Methods of Research",
-"marks": 31,
+"marks": 69,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T06-Paper-1-Socialisation-Iden-Social-inequality-and-theory-Practice.pdf"
+"time": "70 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T10-Paper-1-Socialisation-Iden-Exam-technique-for-9699-Practice.pdf"
 },
 {
-"i": 5,
-"topic": "6. Social inequality and theory",
-"paper": "Paper 3",
-"ptype": "Education",
-"marks": 31,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T06-Paper-3-Education-Social-inequality-and-theory-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 9699",
-"paper": "Paper 1",
-"ptype": "Socialisation, Identity and Methods of Research",
-"marks": 27,
-"q": 7,
-"time": "30 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T07-Paper-1-Socialisation-Iden-Exam-technique-for-9699-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 9699",
+"i": 9,
+"topic": "Exam technique for 9699",
 "paper": "Paper 2",
 "ptype": "The Family",
-"marks": 28,
+"marks": 69,
 "q": 7,
-"time": "30 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T07-Paper-2-The-Family-Exam-technique-for-9699-Practice.pdf"
+"time": "70 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T10-Paper-2-The-Family-Exam-technique-for-9699-Practice.pdf"
 },
 {
-"i": 6,
-"topic": "7. Exam technique for 9699",
+"i": 9,
+"topic": "Exam technique for 9699",
 "paper": "Paper 3",
 "ptype": "Education",
-"marks": 27,
+"marks": 59,
 "q": 7,
-"time": "25 min",
-"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T07-Paper-3-Education-Exam-technique-for-9699-Practice.pdf"
+"time": "60 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T10-Paper-3-Education-Exam-technique-for-9699-Practice.pdf"
 }
 ],
 "alevel/ts9694": [
@@ -4057,93 +4527,123 @@ window.EV_TOPICAL = {
 "alevel/tt9395": [
 {
 "i": 0,
-"topic": "1. The changing nature of travel and tourism",
+"topic": "AS · Travel and tourism industry",
 "paper": "Paper 1",
 "ptype": "Themes and Concepts",
-"marks": 31,
-"q": 8,
+"marks": 27,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T01-Paper-1-Themes-and-Concept-The-changing-nature-of-travel-and-Practice.pdf"
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T01-Paper-1-Themes-and-Concept-AS-Travel-and-tourism-industry-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Destinations",
+"topic": "AS · Destinations",
 "paper": "Paper 1",
 "ptype": "Themes and Concepts",
-"marks": 31,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T02-Paper-1-Themes-and-Concept-Destinations-Practice.pdf"
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T02-Paper-1-Themes-and-Concept-AS-Destinations-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Trends and sustainable tourism",
+"topic": "AS · Global tourism flows",
 "paper": "Paper 1",
 "ptype": "Themes and Concepts",
-"marks": 31,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T03-Paper-1-Themes-and-Concept-Trends-and-sustainable-tourism-Practice.pdf"
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T03-Paper-1-Themes-and-Concept-AS-Global-tourism-flows-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Customer service",
+"topic": "AS · Sustainable tourism",
 "paper": "Paper 1",
 "ptype": "Themes and Concepts",
 "marks": 31,
 "q": 8,
-"time": "30 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T04-Paper-1-Themes-and-Concept-Customer-service-Practice.pdf"
+"time": "31 min",
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T04-Paper-1-Themes-and-Concept-AS-Sustainable-tourism-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "AS · Customer service and technique",
+"paper": "Paper 1",
+"ptype": "Themes and Concepts",
+"marks": 31,
+"q": 8,
+"time": "31 min",
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T05-Paper-1-Themes-and-Concept-AS-Customer-service-and-technique-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Destination marketing (Paper 3)",
-"paper": "Paper 3",
-"ptype": "Destination Marketing",
+"topic": "AS · Event coursework",
+"paper": "Paper 2",
+"ptype": "Planning and Managing a Travel and Tourism Event",
 "marks": 32,
 "q": 8,
 "time": "32 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T06-Paper-3-Destination-Market-Destination-marketing-Paper-3-Practice.pdf"
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T06-Paper-2-Planning-and-Manag-AS-Event-coursework-Practice.pdf"
 },
 {
 "i": 6,
-"topic": "7. Destination development and management (Paper 4)",
-"paper": "Paper 4",
-"ptype": "Destination Development and Management",
-"marks": 32,
-"q": 8,
-"time": "32 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T07-Paper-4-Destination-Develo-Destination-development-and-manage-Practice.pdf"
-},
-{
-"i": 7,
-"topic": "8. Exam technique for 9395",
-"paper": "Paper 1",
-"ptype": "Themes and Concepts",
-"marks": 32,
-"q": 8,
-"time": "32 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T08-Paper-1-Themes-and-Concept-Exam-technique-for-9395-Practice.pdf"
-},
-{
-"i": 7,
-"topic": "8. Exam technique for 9395",
+"topic": "A2 · Destination marketing",
 "paper": "Paper 3",
 "ptype": "Destination Marketing",
 "marks": 32,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T08-Paper-3-Destination-Market-Exam-technique-for-9395-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T07-Paper-3-Destination-Market-A2-Destination-marketing-Practice.pdf"
 },
 {
 "i": 7,
-"topic": "8. Exam technique for 9395",
+"topic": "A2 · Destination management and development",
 "paper": "Paper 4",
 "ptype": "Destination Development and Management",
 "marks": 32,
 "q": 8,
-"time": "32 min",
-"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T08-Paper-4-Destination-Develo-Exam-technique-for-9395-Practice.pdf"
+"time": "30 min",
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T08-Paper-4-Destination-Develo-A2-Destination-management-and-deve-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "A2 · Impacts of tourism",
+"paper": "Paper 4",
+"ptype": "Destination Development and Management",
+"marks": 32,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T09-Paper-4-Destination-Develo-A2-Impacts-of-tourism-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9395",
+"paper": "Paper 1",
+"ptype": "Themes and Concepts",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T10-Paper-1-Themes-and-Concept-Exam-technique-for-9395-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9395",
+"paper": "Paper 3",
+"ptype": "Destination Marketing",
+"marks": 31,
+"q": 8,
+"time": "31 min",
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T10-Paper-3-Destination-Market-Exam-technique-for-9395-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9395",
+"paper": "Paper 4",
+"ptype": "Destination Development and Management",
+"marks": 27,
+"q": 7,
+"time": "27 min",
+"f": "topicals/alevel_tt9395/Cambridge-9395-Travel-Tourism-T10-Paper-4-Destination-Develo-Exam-technique-for-9395-Practice.pdf"
 }
 ],
 "alevel/urd9686": [
@@ -4231,123 +4731,203 @@ window.EV_TOPICAL = {
 "olevel/acc7707": [
 {
 "i": 0,
-"topic": "1. The double-entry engine",
+"topic": "Introduction to accounting",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T01-Paper-1-Multiple-Choice-The-double-entry-engine-Practice.pdf"
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T01-Paper-1-Multiple-Choice-Introduction-to-accounting-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. The double-entry engine",
+"topic": "Introduction to accounting",
 "paper": "Paper 2",
 "ptype": "Structured Written Paper",
 "marks": 30,
-"q": 7,
+"q": 8,
 "time": "30 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T01-Paper-2-Structured-Written-The-double-entry-engine-Practice.pdf"
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T01-Paper-2-Structured-Written-Introduction-to-accounting-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Bank reconciliation & control accounts",
+"topic": "Double entry and books of account",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T02-Paper-1-Multiple-Choice-Bank-reconciliation-control-accoun-Practice.pdf"
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T02-Paper-1-Multiple-Choice-Double-entry-and-books-of-account-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Bank reconciliation & control accounts",
+"topic": "Double entry and books of account",
+"paper": "Paper 2",
+"ptype": "Structured Written Paper",
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T02-Paper-2-Structured-Written-Double-entry-and-books-of-account-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "Trial balance and control checks",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T03-Paper-1-Multiple-Choice-Trial-balance-and-control-checks-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "Trial balance and control checks",
+"paper": "Paper 2",
+"ptype": "Structured Written Paper",
+"marks": 31,
+"q": 8,
+"time": "35 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T03-Paper-2-Structured-Written-Trial-balance-and-control-checks-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "Adjustments and valuation",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T04-Paper-1-Multiple-Choice-Adjustments-and-valuation-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "Adjustments and valuation",
+"paper": "Paper 2",
+"ptype": "Structured Written Paper",
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T04-Paper-2-Structured-Written-Adjustments-and-valuation-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Sole trader final accounts",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T05-Paper-1-Multiple-Choice-Sole-trader-final-accounts-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Sole trader final accounts",
+"paper": "Paper 2",
+"ptype": "Structured Written Paper",
+"marks": 31,
+"q": 8,
+"time": "35 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T05-Paper-2-Structured-Written-Sole-trader-final-accounts-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "Partnerships and companies",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T06-Paper-1-Multiple-Choice-Partnerships-and-companies-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "Partnerships and companies",
+"paper": "Paper 2",
+"ptype": "Structured Written Paper",
+"marks": 32,
+"q": 8,
+"time": "35 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T06-Paper-2-Structured-Written-Partnerships-and-companies-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Manufacturing, clubs, incomplete records",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T07-Paper-1-Multiple-Choice-Manufacturing-clubs-incomplete-rec-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Manufacturing, clubs, incomplete records",
 "paper": "Paper 2",
 "ptype": "Structured Written Paper",
 "marks": 29,
 "q": 7,
 "time": "30 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T02-Paper-2-Structured-Written-Bank-reconciliation-control-accoun-Practice.pdf"
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T07-Paper-2-Structured-Written-Manufacturing-clubs-incomplete-rec-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Depreciation & year-end adjustments",
+"i": 7,
+"topic": "Ratios and interpretation",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T03-Paper-1-Multiple-Choice-Depreciation-year-end-adjustments-Practice.pdf"
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T08-Paper-1-Multiple-Choice-Ratios-and-interpretation-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Depreciation & year-end adjustments",
-"paper": "Paper 2",
-"ptype": "Structured Written Paper",
-"marks": 31,
-"q": 7,
-"time": "30 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T03-Paper-2-Structured-Written-Depreciation-year-end-adjustments-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Financial statements mastery",
-"paper": "Paper 1",
-"ptype": "Multiple Choice",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T04-Paper-1-Multiple-Choice-Financial-statements-mastery-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Financial statements mastery",
-"paper": "Paper 2",
-"ptype": "Structured Written Paper",
-"marks": 31,
-"q": 7,
-"time": "30 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T04-Paper-2-Structured-Written-Financial-statements-mastery-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Incomplete records & ratios",
-"paper": "Paper 1",
-"ptype": "Multiple Choice",
-"marks": 8,
-"q": 8,
-"time": "10 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T05-Paper-1-Multiple-Choice-Incomplete-records-ratios-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Incomplete records & ratios",
+"i": 7,
+"topic": "Ratios and interpretation",
 "paper": "Paper 2",
 "ptype": "Structured Written Paper",
 "marks": 29,
 "q": 7,
 "time": "30 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T05-Paper-2-Structured-Written-Incomplete-records-ratios-Practice.pdf"
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T08-Paper-2-Structured-Written-Ratios-and-interpretation-Practice.pdf"
 },
 {
-"i": 5,
-"topic": "6. Exam technique for 7707",
+"i": 8,
+"topic": "Concepts, ethics and technology",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T06-Paper-1-Multiple-Choice-Exam-technique-for-7707-Practice.pdf"
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T09-Paper-1-Multiple-Choice-Concepts-ethics-and-technology-Practice.pdf"
 },
 {
-"i": 5,
-"topic": "6. Exam technique for 7707",
+"i": 8,
+"topic": "Concepts, ethics and technology",
 "paper": "Paper 2",
 "ptype": "Structured Written Paper",
-"marks": 31,
-"q": 7,
-"time": "30 min",
-"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T06-Paper-2-Structured-Written-Exam-technique-for-7707-Practice.pdf"
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T09-Paper-2-Structured-Written-Concepts-ethics-and-technology-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 7707",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T10-Paper-1-Multiple-Choice-Exam-technique-for-7707-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 7707",
+"paper": "Paper 2",
+"ptype": "Structured Written Paper",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/olevel_acc7707/Cambridge-7707-Accounting-T10-Paper-2-Structured-Written-Exam-technique-for-7707-Practice.pdf"
 }
 ],
 "olevel/am4037": [
@@ -5019,123 +5599,143 @@ window.EV_TOPICAL = {
 "olevel/bus7115": [
 {
 "i": 0,
-"topic": "1. Enterprise & business organisation",
+"topic": "Business activity and objectives",
 "paper": "Paper 1",
 "ptype": "Short Answer and Data Response",
-"marks": 28,
+"marks": 27,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T01-Paper-1-Short-Answer-and-D-Enterprise-business-organisation-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T01-Paper-1-Short-Answer-and-D-Business-activity-and-objectives-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. Enterprise & business organisation",
+"topic": "Business activity and objectives",
 "paper": "Paper 2",
 "ptype": "Case Study",
-"marks": 27,
+"marks": 26,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T01-Paper-2-Case-Study-Enterprise-business-organisation-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T01-Paper-2-Case-Study-Business-activity-and-objectives-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Marketing",
+"topic": "People in business",
 "paper": "Paper 1",
 "ptype": "Short Answer and Data Response",
-"marks": 28,
+"marks": 26,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T02-Paper-1-Short-Answer-and-D-Marketing-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T02-Paper-1-Short-Answer-and-D-People-in-business-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Marketing",
+"topic": "People in business",
 "paper": "Paper 2",
 "ptype": "Case Study",
-"marks": 28,
+"marks": 26,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T02-Paper-2-Case-Study-Marketing-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T02-Paper-2-Case-Study-People-in-business-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Finance & accounting",
+"topic": "Marketing",
 "paper": "Paper 1",
 "ptype": "Short Answer and Data Response",
-"marks": 28,
+"marks": 27,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T03-Paper-1-Short-Answer-and-D-Finance-accounting-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T03-Paper-1-Short-Answer-and-D-Marketing-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Finance & accounting",
+"topic": "Marketing",
 "paper": "Paper 2",
 "ptype": "Case Study",
-"marks": 27,
+"marks": 26,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T03-Paper-2-Case-Study-Finance-accounting-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T03-Paper-2-Case-Study-Marketing-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. People in business (HRM)",
+"topic": "Operations management",
 "paper": "Paper 1",
 "ptype": "Short Answer and Data Response",
-"marks": 28,
+"marks": 27,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T04-Paper-1-Short-Answer-and-D-People-in-business-HRM-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T04-Paper-1-Short-Answer-and-D-Operations-management-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. People in business (HRM)",
+"topic": "Operations management",
 "paper": "Paper 2",
 "ptype": "Case Study",
-"marks": 27,
+"marks": 26,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T04-Paper-2-Case-Study-People-in-business-HRM-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T04-Paper-2-Case-Study-Operations-management-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Operations & the external environment",
+"topic": "Finance and accounting",
 "paper": "Paper 1",
 "ptype": "Short Answer and Data Response",
-"marks": 28,
+"marks": 27,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T05-Paper-1-Short-Answer-and-D-Operations-the-external-environmen-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T05-Paper-1-Short-Answer-and-D-Finance-and-accounting-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Operations & the external environment",
+"topic": "Finance and accounting",
 "paper": "Paper 2",
 "ptype": "Case Study",
-"marks": 27,
+"marks": 26,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T05-Paper-2-Case-Study-Operations-the-external-environmen-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T05-Paper-2-Case-Study-Finance-and-accounting-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Exam technique for 7115",
+"topic": "External influences",
 "paper": "Paper 1",
 "ptype": "Short Answer and Data Response",
-"marks": 28,
+"marks": 27,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T06-Paper-1-Short-Answer-and-D-Exam-technique-for-7115-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T06-Paper-1-Short-Answer-and-D-External-influences-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Exam technique for 7115",
+"topic": "External influences",
+"paper": "Paper 2",
+"ptype": "Case Study",
+"marks": 26,
+"q": 7,
+"time": "25 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T06-Paper-2-Case-Study-External-influences-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Exam technique for 7115",
+"paper": "Paper 1",
+"ptype": "Short Answer and Data Response",
+"marks": 31,
+"q": 8,
+"time": "30 min",
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T07-Paper-1-Short-Answer-and-D-Exam-technique-for-7115-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Exam technique for 7115",
 "paper": "Paper 2",
 "ptype": "Case Study",
 "marks": 28,
 "q": 7,
 "time": "30 min",
-"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T06-Paper-2-Case-Study-Exam-technique-for-7115-Practice.pdf"
+"f": "topicals/olevel_bus7115/Cambridge-0450-Business-T07-Paper-2-Case-Study-Exam-technique-for-7115-Practice.pdf"
 }
 ],
 "olevel/chem5070": [
@@ -5533,163 +6133,183 @@ window.EV_TOPICAL = {
 "olevel/com7100": [
 {
 "i": 0,
-"topic": "1. Production and trade",
+"topic": "Trade, production and enterprises",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T01-Paper-1-Multiple-Choice-Production-and-trade-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T01-Paper-1-Multiple-Choice-Trade-production-and-enterprises-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. Production and trade",
+"topic": "Trade, production and enterprises",
 "paper": "Paper 2",
 "ptype": "Written",
-"marks": 31,
-"q": 8,
+"marks": 30,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T01-Paper-2-Written-Production-and-trade-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T01-Paper-2-Written-Trade-production-and-enterprises-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Retail and wholesale",
+"topic": "Retail and distribution",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T02-Paper-1-Multiple-Choice-Retail-and-wholesale-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T02-Paper-1-Multiple-Choice-Retail-and-distribution-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Retail and wholesale",
+"topic": "Retail and distribution",
 "paper": "Paper 2",
 "ptype": "Written",
-"marks": 31,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T02-Paper-2-Written-Retail-and-wholesale-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T02-Paper-2-Written-Retail-and-distribution-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Banking and finance",
+"topic": "Documents and communication",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T03-Paper-1-Multiple-Choice-Banking-and-finance-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T03-Paper-1-Multiple-Choice-Documents-and-communication-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Banking and finance",
+"topic": "Documents and communication",
 "paper": "Paper 2",
 "ptype": "Written",
-"marks": 28,
+"marks": 29,
 "q": 7,
 "time": "30 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T03-Paper-2-Written-Banking-and-finance-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T03-Paper-2-Written-Documents-and-communication-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Insurance",
+"topic": "International trade",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T04-Paper-1-Multiple-Choice-Insurance-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T04-Paper-1-Multiple-Choice-International-trade-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Insurance",
+"topic": "International trade",
 "paper": "Paper 2",
 "ptype": "Written",
-"marks": 31,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T04-Paper-2-Written-Insurance-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T04-Paper-2-Written-International-trade-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Transport, warehousing and communications",
+"topic": "Transport and warehousing",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T05-Paper-1-Multiple-Choice-Transport-warehousing-and-communic-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T05-Paper-1-Multiple-Choice-Transport-and-warehousing-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Transport, warehousing and communications",
+"topic": "Transport and warehousing",
 "paper": "Paper 2",
 "ptype": "Written",
-"marks": 27,
+"marks": 29,
 "q": 7,
-"time": "27 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T05-Paper-2-Written-Transport-warehousing-and-communic-Practice.pdf"
+"time": "30 min",
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T05-Paper-2-Written-Transport-and-warehousing-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Advertising, promotion and consumer protection",
+"topic": "Advertising and promotion",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T06-Paper-1-Multiple-Choice-Advertising-promotion-and-consumer-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T06-Paper-1-Multiple-Choice-Advertising-and-promotion-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Advertising, promotion and consumer protection",
+"topic": "Advertising and promotion",
 "paper": "Paper 2",
 "ptype": "Written",
-"marks": 27,
+"marks": 29,
 "q": 7,
-"time": "27 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T06-Paper-2-Written-Advertising-promotion-and-consumer-Practice.pdf"
+"time": "30 min",
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T06-Paper-2-Written-Advertising-and-promotion-Practice.pdf"
 },
 {
 "i": 6,
-"topic": "7. Documents, calculations and government",
+"topic": "Banking, insurance and finance",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T07-Paper-1-Multiple-Choice-Documents-calculations-and-governm-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T07-Paper-1-Multiple-Choice-Banking-insurance-and-finance-Practice.pdf"
 },
 {
 "i": 6,
-"topic": "7. Documents, calculations and government",
+"topic": "Banking, insurance and finance",
 "paper": "Paper 2",
 "ptype": "Written",
-"marks": 26,
+"marks": 29,
 "q": 7,
-"time": "26 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T07-Paper-2-Written-Documents-calculations-and-governm-Practice.pdf"
+"time": "30 min",
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T07-Paper-2-Written-Banking-insurance-and-finance-Practice.pdf"
 },
 {
 "i": 7,
+"topic": "Costs, ethics and consumers",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T08-Paper-1-Multiple-Choice-Costs-ethics-and-consumers-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Costs, ethics and consumers",
+"paper": "Paper 2",
+"ptype": "Written",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T08-Paper-2-Written-Costs-ethics-and-consumers-Practice.pdf"
+},
+{
+"i": 8,
 "topic": "Exam technique for 7100",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T08-Paper-1-Multiple-Choice-Exam-technique-for-7100-Practice.pdf"
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T09-Paper-1-Multiple-Choice-Exam-technique-for-7100-Practice.pdf"
 },
 {
-"i": 7,
+"i": 8,
 "topic": "Exam technique for 7100",
 "paper": "Paper 2",
 "ptype": "Written",
-"marks": 26,
+"marks": 29,
 "q": 7,
-"time": "26 min",
-"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T08-Paper-2-Written-Exam-technique-for-7100-Practice.pdf"
+"time": "30 min",
+"f": "topicals/olevel_com7100/Cambridge-7100-Commerce-T09-Paper-2-Written-Exam-technique-for-7100-Practice.pdf"
 }
 ],
 "olevel/cs2210": [
@@ -5797,205 +6417,425 @@ window.EV_TOPICAL = {
 "olevel/dt6043": [
 {
 "i": 0,
-"topic": "1. Design process and the project",
-"paper": "Paper 1",
-"ptype": "Product Design",
-"marks": 27,
-"q": 7,
-"time": "27 min",
-"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T01-Paper-1-Product-Design-Design-process-and-the-project-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Design theory, human factors and society",
+"topic": "The design process",
 "paper": "Paper 1",
 "ptype": "Product Design",
 "marks": 28,
 "q": 7,
 "time": "28 min",
-"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T02-Paper-1-Product-Design-Design-theory-human-factors-and-so-Practice.pdf"
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T01-Paper-1-Product-Design-The-design-process-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Production, CAD/CAM and control",
-"paper": "Paper 1",
-"ptype": "Product Design",
-"marks": 29,
-"q": 7,
-"time": "29 min",
-"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T03-Paper-1-Product-Design-Production-CAD-CAM-and-control-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Resistant Materials option",
+"i": 0,
+"topic": "The design process",
 "paper": "Paper 3",
 "ptype": "Resistant Materials (specialist option)",
-"marks": 31,
-"q": 8,
-"time": "31 min",
-"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T04-Paper-3-Resistant-Material-Resistant-Materials-option-Practice.pdf"
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T01-Paper-3-Resistant-Material-The-design-process-Practice.pdf"
 },
 {
-"i": 4,
-"topic": "5. Systems & Control: structures and mechanisms",
+"i": 0,
+"topic": "The design process",
 "paper": "Paper 4",
-"ptype": "Systems and Control",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_dt6043/Cambridge-6043-Design-Technology-T05-Paper-4-Systems-and-Contro-Systems-Control-structures-and-mec-Practice.pdf"
+"ptype": "Systems & Control (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T01-Paper-4-Systems-Control-sp-The-design-process-Practice.pdf"
 },
 {
-"i": 5,
-"topic": "6. Systems & Control: electronics",
-"paper": "Paper 4",
-"ptype": "Systems and Control",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_dt6043/Cambridge-6043-Design-Technology-T06-Paper-4-Systems-and-Contro-Systems-Control-electronics-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Graphic Products option",
+"i": 0,
+"topic": "The design process",
 "paper": "Paper 5",
-"ptype": "Graphic Products",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_dt6043/Cambridge-6043-Design-Technology-T07-Paper-5-Graphic-Products-Graphic-Products-option-Practice.pdf"
+"ptype": "Graphic Products (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T01-Paper-5-Graphic-Products-s-The-design-process-Practice.pdf"
 },
 {
-"i": 7,
-"topic": "8. Exam technique for 6043",
+"i": 1,
+"topic": "Design theory and society",
 "paper": "Paper 1",
 "ptype": "Product Design",
 "marks": 28,
 "q": 7,
-"time": "25 min",
-"f": "topicals/olevel_dt6043/Cambridge-6043-Design-Technology-T08-Paper-1-Product-Design-Exam-technique-for-6043-Practice.pdf"
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T02-Paper-1-Product-Design-Design-theory-and-society-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "Design theory and society",
+"paper": "Paper 3",
+"ptype": "Resistant Materials (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T02-Paper-3-Resistant-Material-Design-theory-and-society-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "Design theory and society",
+"paper": "Paper 4",
+"ptype": "Systems & Control (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T02-Paper-4-Systems-Control-sp-Design-theory-and-society-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "Design theory and society",
+"paper": "Paper 5",
+"ptype": "Graphic Products (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T02-Paper-5-Graphic-Products-s-Design-theory-and-society-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "Communication and project",
+"paper": "Paper 1",
+"ptype": "Product Design",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T03-Paper-1-Product-Design-Communication-and-project-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "Communication and project",
+"paper": "Paper 3",
+"ptype": "Resistant Materials (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T03-Paper-3-Resistant-Material-Communication-and-project-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "Communication and project",
+"paper": "Paper 4",
+"ptype": "Systems & Control (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T03-Paper-4-Systems-Control-sp-Communication-and-project-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "Communication and project",
+"paper": "Paper 5",
+"ptype": "Graphic Products (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T03-Paper-5-Graphic-Products-s-Communication-and-project-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "Materials",
+"paper": "Paper 1",
+"ptype": "Product Design",
+"marks": 27,
+"q": 7,
+"time": "27 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T04-Paper-1-Product-Design-Materials-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "Materials",
+"paper": "Paper 3",
+"ptype": "Resistant Materials",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T04-Paper-3-Resistant-Material-Materials-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Tools and processes",
+"paper": "Paper 1",
+"ptype": "Product Design",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T05-Paper-1-Product-Design-Tools-and-processes-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Tools and processes",
+"paper": "Paper 3",
+"ptype": "Resistant Materials",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T05-Paper-3-Resistant-Material-Tools-and-processes-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "Structures and mechanisms",
+"paper": "Paper 4",
+"ptype": "Systems and Control",
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T06-Paper-4-Systems-and-Contro-Structures-and-mechanisms-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Electronics",
+"paper": "Paper 4",
+"ptype": "Systems & Control (specialist option)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T07-Paper-4-Systems-Control-sp-Electronics-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Technical drawing",
+"paper": "Paper 5",
+"ptype": "Graphic Products (specialist option)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T08-Paper-5-Graphic-Products-s-Technical-drawing-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "Graphic presentation and materials",
+"paper": "Paper 5",
+"ptype": "Graphic Products (specialist option)",
+"marks": 32,
+"q": 8,
+"time": "32 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T09-Paper-5-Graphic-Products-s-Graphic-presentation-and-materials-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 6043",
+"paper": "Paper 1",
+"ptype": "Product Design",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T10-Paper-1-Product-Design-Exam-technique-for-6043-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 6043",
+"paper": "Paper 3",
+"ptype": "Resistant Materials (specialist option)",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T10-Paper-3-Resistant-Material-Exam-technique-for-6043-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 6043",
+"paper": "Paper 4",
+"ptype": "Systems & Control (specialist option)",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T10-Paper-4-Systems-Control-sp-Exam-technique-for-6043-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 6043",
+"paper": "Paper 5",
+"ptype": "Graphic Products (specialist option)",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_dt6043/Cambridge-0445-Design-Technology-T10-Paper-5-Graphic-Products-s-Exam-technique-for-6043-Practice.pdf"
 }
 ],
 "olevel/eco2281": [
 {
 "i": 0,
-"topic": "1. The basic economic problem",
+"topic": "Demand, supply and elasticity",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T01-Paper-1-Multiple-Choice-The-basic-economic-problem-Practice.pdf"
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T01-Paper-1-Multiple-Choice-Demand-supply-and-elasticity-Practice.pdf"
 },
 {
 "i": 0,
-"topic": "1. The basic economic problem",
+"topic": "Demand, supply and elasticity",
 "paper": "Paper 2",
 "ptype": "Structured Questions",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T01-Paper-2-Structured-Questio-The-basic-economic-problem-Practice.pdf"
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T01-Paper-2-Structured-Questio-Demand-supply-and-elasticity-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. The allocation of resources",
+"topic": "Market systems and failure",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T02-Paper-1-Multiple-Choice-The-allocation-of-resources-Practice.pdf"
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T02-Paper-1-Multiple-Choice-Market-systems-and-failure-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. The allocation of resources",
+"topic": "Market systems and failure",
 "paper": "Paper 2",
 "ptype": "Structured Questions",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T02-Paper-2-Structured-Questio-The-allocation-of-resources-Practice.pdf"
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T02-Paper-2-Structured-Questio-Market-systems-and-failure-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Microeconomic decision makers",
+"topic": "Money and banking",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T03-Paper-1-Multiple-Choice-Microeconomic-decision-makers-Practice.pdf"
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T03-Paper-1-Multiple-Choice-Money-and-banking-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Microeconomic decision makers",
+"topic": "Money and banking",
 "paper": "Paper 2",
 "ptype": "Structured Questions",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T03-Paper-2-Structured-Questio-Microeconomic-decision-makers-Practice.pdf"
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T03-Paper-2-Structured-Questio-Money-and-banking-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Government and the macroeconomy",
+"topic": "Labour markets",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T04-Paper-1-Multiple-Choice-Government-and-the-macroeconomy-Practice.pdf"
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T04-Paper-1-Multiple-Choice-Labour-markets-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Government and the macroeconomy",
+"topic": "Labour markets",
 "paper": "Paper 2",
 "ptype": "Structured Questions",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T04-Paper-2-Structured-Questio-Government-and-the-macroeconomy-Practice.pdf"
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T04-Paper-2-Structured-Questio-Labour-markets-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Economic development",
+"topic": "Firms and production",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T05-Paper-1-Multiple-Choice-Economic-development-Practice.pdf"
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T05-Paper-1-Multiple-Choice-Firms-and-production-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Economic development",
+"topic": "Firms and production",
 "paper": "Paper 2",
 "ptype": "Structured Questions",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T05-Paper-2-Structured-Questio-Economic-development-Practice.pdf"
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T05-Paper-2-Structured-Questio-Firms-and-production-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. International trade and globalisation",
+"topic": "Macro aims and policies",
 "paper": "Paper 1",
 "ptype": "Multiple Choice",
 "marks": 8,
 "q": 8,
 "time": "10 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T06-Paper-1-Multiple-Choice-International-trade-and-globalisat-Practice.pdf"
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T06-Paper-1-Multiple-Choice-Macro-aims-and-policies-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. International trade and globalisation",
+"topic": "Macro aims and policies",
 "paper": "Paper 2",
 "ptype": "Structured Questions",
-"marks": 32,
+"marks": 29,
+"q": 7,
+"time": "29 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T06-Paper-2-Structured-Questio-Macro-aims-and-policies-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Macro performance and living standards",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
 "q": 8,
+"time": "10 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T07-Paper-1-Multiple-Choice-Macro-performance-and-living-stand-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Macro performance and living standards",
+"paper": "Paper 2",
+"ptype": "Structured Questions",
+"marks": 28,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T06-Paper-2-Structured-Questio-International-trade-and-globalisat-Practice.pdf"
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T07-Paper-2-Structured-Questio-Macro-performance-and-living-stand-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Population and development",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T08-Paper-1-Multiple-Choice-Population-and-development-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Population and development",
+"paper": "Paper 2",
+"ptype": "Structured Questions",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T08-Paper-2-Structured-Questio-Population-and-development-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "International trade and exchange",
+"paper": "Paper 1",
+"ptype": "Multiple Choice",
+"marks": 8,
+"q": 8,
+"time": "10 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T09-Paper-1-Multiple-Choice-International-trade-and-exchange-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "International trade and exchange",
+"paper": "Paper 2",
+"ptype": "Structured Questions",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_eco2281/Cambridge-2281-Economics-T09-Paper-2-Structured-Questio-International-trade-and-exchange-Practice.pdf"
 }
 ],
 "olevel/em5014": [
@@ -6143,105 +6983,205 @@ window.EV_TOPICAL = {
 "olevel/eng0500": [
 {
 "i": 0,
-"topic": "1. Paper 1 Reading — question map",
+"topic": "Reading: meaning and short answers",
 "paper": "Paper 1",
 "ptype": "Reading",
-"marks": 27,
+"marks": 22,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T01-Paper-1-Reading-Paper-1-Reading-question-map-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T01-Paper-1-Reading-Reading-meaning-and-short-answers-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. The writer's effect formula (Q2)",
+"topic": "Writer's effects and persuasion",
 "paper": "Paper 1",
 "ptype": "Reading",
-"marks": 25,
+"marks": 23,
 "q": 7,
 "time": "25 min",
-"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T02-Paper-1-Reading-The-writer-s-effect-formula-Q2-Practice.pdf"
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T02-Paper-1-Reading-Writer-s-effects-and-persuasion-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Summary (Q1f) discipline",
+"topic": "Summary",
 "paper": "Paper 1",
 "ptype": "Reading",
-"marks": 26,
+"marks": 31,
 "q": 7,
-"time": "25 min",
-"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T03-Paper-1-Reading-Summary-Q1f-discipline-Practice.pdf"
+"time": "35 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T03-Paper-1-Reading-Summary-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Q3 — the extended response",
+"topic": "Extended reading responses",
 "paper": "Paper 1",
 "ptype": "Reading",
-"marks": 26,
+"marks": 28,
 "q": 7,
-"time": "25 min",
-"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T04-Paper-1-Reading-Q3-the-extended-response-Practice.pdf"
+"time": "30 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T04-Paper-1-Reading-Extended-reading-responses-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "Extended reading responses",
+"paper": "Paper 2",
+"ptype": "Directed Writing and Composition",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T04-Paper-2-Directed-Writing-a-Extended-reading-responses-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Paper 2 — Directed Writing & Composition",
+"topic": "Writing foundations and composition",
 "paper": "Paper 2",
 "ptype": "Directed Writing and Composition",
-"marks": 32,
-"q": 8,
+"marks": 27,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T05-Paper-2-Directed-Writing-a-Paper-2-Directed-Writing-Compositi-Practice.pdf"
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T05-Paper-2-Directed-Writing-a-Writing-foundations-and-compositio-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Exam-day checklist",
+"topic": "Directed writing forms",
+"paper": "Paper 2",
+"ptype": "Directed Writing and Composition",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T06-Paper-2-Directed-Writing-a-Directed-writing-forms-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Language accuracy",
 "paper": "Paper 1",
 "ptype": "Reading",
-"marks": 24,
-"q": 7,
-"time": "25 min",
-"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T06-Paper-1-Reading-Exam-day-checklist-Practice.pdf"
+"marks": 27,
+"q": 8,
+"time": "27 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T07-Paper-1-Reading-Language-accuracy-Practice.pdf"
 },
 {
-"i": 5,
-"topic": "6. Exam-day checklist",
+"i": 6,
+"topic": "Language accuracy",
 "paper": "Paper 2",
 "ptype": "Directed Writing and Composition",
-"marks": 24,
-"q": 7,
-"time": "25 min",
-"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T06-Paper-2-Directed-Writing-a-Exam-day-checklist-Practice.pdf"
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T07-Paper-2-Directed-Writing-a-Language-accuracy-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Coursework, speaking and strategy",
+"paper": "Paper 1",
+"ptype": "Reading",
+"marks": 26,
+"q": 8,
+"time": "26 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T08-Paper-1-Reading-Coursework-speaking-and-strategy-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Coursework, speaking and strategy",
+"paper": "Paper 2",
+"ptype": "Directed Writing and Composition",
+"marks": 27,
+"q": 8,
+"time": "27 min",
+"f": "topicals/olevel_eng0500/Cambridge-0500-English-First-Language-T08-Paper-2-Directed-Writing-a-Coursework-speaking-and-strategy-Practice.pdf"
 }
 ],
 "olevel/eng0510": [
 {
 "i": 0,
-"topic": "1. Core/Extended routes & paper anatomy",
+"topic": "Exam and reading strategies",
 "paper": "Paper 1",
 "ptype": "Reading and Writing",
-"marks": 30,
+"marks": 26,
 "q": 7,
-"time": "35 min",
-"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T01-Paper-1-Reading-and-Writin-Core-Extended-routes-paper-anatomy-Practice.pdf"
+"time": "30 min",
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T01-Paper-1-Reading-and-Writin-Exam-and-reading-strategies-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Skill drills",
+"topic": "Reading exercises",
 "paper": "Paper 1",
 "ptype": "Reading and Writing",
-"marks": 29,
+"marks": 21,
 "q": 7,
-"time": "30 min",
-"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T02-Paper-1-Reading-and-Writin-Skill-drills-Practice.pdf"
+"time": "25 min",
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T02-Paper-1-Reading-and-Writin-Reading-exercises-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Common pitfalls",
+"topic": "Meaning and how texts connect",
 "paper": "Paper 1",
 "ptype": "Reading and Writing",
-"marks": 29,
+"marks": 26,
+"q": 8,
+"time": "30 min",
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T03-Paper-1-Reading-and-Writin-Meaning-and-how-texts-connect-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "Writing planning and emails",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 23,
 "q": 7,
 "time": "30 min",
-"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T03-Paper-1-Reading-and-Writin-Common-pitfalls-Practice.pdf"
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T04-Paper-1-Reading-and-Writin-Writing-planning-and-emails-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Articles, reports and essays",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 24,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T05-Paper-1-Reading-and-Writin-Articles-reports-and-essays-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "Grammar",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T06-Paper-1-Reading-and-Writin-Grammar-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Vocabulary and mixed test",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T07-Paper-1-Reading-and-Writin-Vocabulary-and-mixed-test-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Listening",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 26,
+"q": 7,
+"time": "25 min",
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T08-Paper-1-Reading-and-Writin-Listening-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "Speaking and pronunciation",
+"paper": "Paper 1",
+"ptype": "Reading and Writing",
+"marks": 26,
+"q": 7,
+"time": "25 min",
+"f": "topicals/olevel_eng0510/Cambridge-0510-English-as-a-Second-Lang-T09-Paper-1-Reading-and-Writin-Speaking-and-pronunciation-Practice.pdf"
 }
 ],
 "olevel/eng1123": [
@@ -6369,245 +7309,255 @@ window.EV_TOPICAL = {
 "olevel/fn6065": [
 {
 "i": 0,
-"topic": "1. Nutrition terms and nutrients",
+"topic": "Nutrition terms",
 "paper": "Paper 1",
 "ptype": "Theory",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_fn6065/Cambridge-6065-Food-Nutrition-T01-Paper-1-Theory-Nutrition-terms-and-nutrients-Practice.pdf"
+"marks": 26,
+"q": 7,
+"time": "26 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T01-Paper-1-Theory-Nutrition-terms-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Vitamins, minerals, water and fibre",
+"topic": "Proteins, carbohydrates and fats",
 "paper": "Paper 1",
 "ptype": "Theory",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_fn6065/Cambridge-6065-Food-Nutrition-T02-Paper-1-Theory-Vitamins-minerals-water-and-fibre-Practice.pdf"
+"marks": 27,
+"q": 7,
+"time": "27 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T02-Paper-1-Theory-Proteins-carbohydrates-and-fats-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Digestion and absorption",
+"topic": "Vitamins, minerals and water",
 "paper": "Paper 1",
 "ptype": "Theory",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_fn6065/Cambridge-6065-Food-Nutrition-T03-Paper-1-Theory-Digestion-and-absorption-Practice.pdf"
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T03-Paper-1-Theory-Vitamins-minerals-and-water-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Meal planning and dietary guidelines",
+"topic": "Energy and digestion",
 "paper": "Paper 1",
 "ptype": "Theory",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_fn6065/Cambridge-6065-Food-Nutrition-T04-Paper-1-Theory-Meal-planning-and-dietary-guidelin-Practice.pdf"
+"marks": 27,
+"q": 7,
+"time": "27 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T04-Paper-1-Theory-Energy-and-digestion-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Main foods and cooking",
-"paper": "Paper 1",
-"ptype": "Theory",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_fn6065/Cambridge-6065-Food-Nutrition-T05-Paper-1-Theory-Main-foods-and-cooking-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Convenience foods, methods of making and raising agents",
-"paper": "Paper 1",
-"ptype": "Theory",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_fn6065/Cambridge-6065-Food-Nutrition-T06-Paper-1-Theory-Convenience-foods-methods-of-makin-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Hygiene, preservation, kitchens and safety",
-"paper": "Paper 1",
-"ptype": "Theory",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_fn6065/Cambridge-6065-Food-Nutrition-T07-Paper-1-Theory-Hygiene-preservation-kitchens-and-Practice.pdf"
-},
-{
-"i": 7,
-"topic": "Exam technique for 6065",
+"topic": "Diets and meal planning",
 "paper": "Paper 1",
 "ptype": "Theory",
 "marks": 30,
-"q": 8,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_fn6065/Cambridge-6065-Food-Nutrition-T08-Paper-1-Theory-Exam-technique-for-6065-Practice.pdf"
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T05-Paper-1-Theory-Diets-and-meal-planning-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "Commodities: foods we eat",
+"paper": "Paper 1",
+"ptype": "Theory",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T06-Paper-1-Theory-Commodities-foods-we-eat-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Cooking and food processing",
+"paper": "Paper 1",
+"ptype": "Theory",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T07-Paper-1-Theory-Cooking-and-food-processing-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Baking and raising agents",
+"paper": "Paper 1",
+"ptype": "Theory",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T08-Paper-1-Theory-Baking-and-raising-agents-Practice.pdf"
+},
+{
+"i": 8,
+"topic": "Hygiene, preservation and kitchen",
+"paper": "Paper 1",
+"ptype": "Theory",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T09-Paper-1-Theory-Hygiene-preservation-and-kitchen-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Practical test",
+"paper": "Paper 1",
+"ptype": "Theory",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T10-Paper-1-Theory-Practical-test-Practice.pdf"
+},
+{
+"i": 10,
+"topic": "Exam technique for 6065",
+"paper": "Paper 1",
+"ptype": "Theory",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_fn6065/Cambridge-0648-Food-Nutrition-T11-Paper-1-Theory-Exam-technique-for-6065-Practice.pdf"
 }
 ],
 "olevel/geo2217": [
 {
 "i": 0,
-"topic": "1. Population and settlement",
-"paper": "Paper 2",
-"ptype": "Human Geography",
-"marks": 29,
-"q": 7,
-"time": "30 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T01-Paper-2-Human-Geography-Population-and-settlement-Practice.pdf"
-},
-{
-"i": 0,
-"topic": "1. Population and settlement",
-"paper": "Paper 3",
-"ptype": "Geographical Investigations",
-"marks": 28,
-"q": 7,
-"time": "30 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T01-Paper-3-Geographical-Inves-Population-and-settlement-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Tectonics, rivers and coasts",
-"paper": "Paper 1",
-"ptype": "Physical Geography",
-"marks": 31,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T02-Paper-1-Physical-Geography-Tectonics-rivers-and-coasts-Practice.pdf"
-},
-{
-"i": 1,
-"topic": "2. Tectonics, rivers and coasts",
-"paper": "Paper 3",
-"ptype": "Geographical Investigations",
-"marks": 28,
-"q": 7,
-"time": "30 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T02-Paper-3-Geographical-Inves-Tectonics-rivers-and-coasts-Practice.pdf"
-},
-{
-"i": 2,
-"topic": "3. Weather, climate and ecosystems",
+"topic": "Rivers",
 "paper": "Paper 1",
 "ptype": "Physical Geography",
 "marks": 27,
 "q": 7,
-"time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T03-Paper-1-Physical-Geography-Weather-climate-and-ecosystems-Practice.pdf"
+"time": "30 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T01-Paper-1-Physical-Geography-Rivers-Practice.pdf"
+},
+{
+"i": 0,
+"topic": "Rivers",
+"paper": "Paper 3",
+"ptype": "Geographical Investigations",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T01-Paper-3-Geographical-Inves-Rivers-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "Coasts",
+"paper": "Paper 1",
+"ptype": "Physical Geography",
+"marks": 28,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T02-Paper-1-Physical-Geography-Coasts-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "Coasts",
+"paper": "Paper 3",
+"ptype": "Geographical Investigations",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T02-Paper-3-Geographical-Inves-Coasts-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Weather, climate and ecosystems",
+"topic": "Ecosystems",
+"paper": "Paper 1",
+"ptype": "Physical Geography",
+"marks": 27,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T03-Paper-1-Physical-Geography-Ecosystems-Practice.pdf"
+},
+{
+"i": 2,
+"topic": "Ecosystems",
 "paper": "Paper 3",
 "ptype": "Geographical Investigations",
-"marks": 28,
+"marks": 26,
 "q": 7,
-"time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T03-Paper-3-Geographical-Inves-Weather-climate-and-ecosystems-Practice.pdf"
+"time": "30 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T03-Paper-3-Geographical-Inves-Ecosystems-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Development, agriculture, industry and tourism",
-"paper": "Paper 2",
-"ptype": "Human Geography",
-"marks": 28,
+"topic": "Tectonics and climate change",
+"paper": "Paper 1",
+"ptype": "Physical Geography",
+"marks": 27,
 "q": 7,
 "time": "30 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T04-Paper-2-Human-Geography-Development-agriculture-industry-a-Practice.pdf"
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T04-Paper-1-Physical-Geography-Tectonics-and-climate-change-Practice.pdf"
 },
 {
 "i": 3,
-"topic": "4. Development, agriculture, industry and tourism",
+"topic": "Tectonics and climate change",
 "paper": "Paper 3",
 "ptype": "Geographical Investigations",
-"marks": 28,
+"marks": 26,
 "q": 7,
 "time": "30 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T04-Paper-3-Geographical-Inves-Development-agriculture-industry-a-Practice.pdf"
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T04-Paper-3-Geographical-Inves-Tectonics-and-climate-change-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Energy, water and environmental risks",
-"paper": "Paper 1",
-"ptype": "Physical Geography",
-"marks": 28,
-"q": 7,
-"time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T05-Paper-1-Physical-Geography-Energy-water-and-environmental-ris-Practice.pdf"
-},
-{
-"i": 4,
-"topic": "5. Energy, water and environmental risks",
+"topic": "Population and urbanisation",
 "paper": "Paper 2",
 "ptype": "Human Geography",
 "marks": 28,
 "q": 7,
 "time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T05-Paper-2-Human-Geography-Energy-water-and-environmental-ris-Practice.pdf"
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T05-Paper-2-Human-Geography-Population-and-urbanisation-Practice.pdf"
 },
 {
 "i": 5,
-"topic": "6. Geographical skills",
-"paper": "Paper 1",
-"ptype": "Physical Geography",
-"marks": 28,
-"q": 7,
-"time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T06-Paper-1-Physical-Geography-Geographical-skills-Practice.pdf"
-},
-{
-"i": 5,
-"topic": "6. Geographical skills",
+"topic": "Development and tourism",
 "paper": "Paper 2",
 "ptype": "Human Geography",
 "marks": 28,
 "q": 7,
 "time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T06-Paper-2-Human-Geography-Geographical-skills-Practice.pdf"
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T06-Paper-2-Human-Geography-Development-and-tourism-Practice.pdf"
 },
 {
-"i": 5,
-"topic": "6. Geographical skills",
+"i": 6,
+"topic": "Food and energy",
+"paper": "Paper 2",
+"ptype": "Human Geography",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T07-Paper-2-Human-Geography-Food-and-energy-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 2217",
+"paper": "Paper 1",
+"ptype": "Physical Geography",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T08-Paper-1-Physical-Geography-Exam-technique-for-2217-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 2217",
+"paper": "Paper 2",
+"ptype": "Human Geography",
+"marks": 28,
+"q": 7,
+"time": "28 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T08-Paper-2-Human-Geography-Exam-technique-for-2217-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 2217",
 "paper": "Paper 3",
 "ptype": "Geographical Investigations",
 "marks": 28,
 "q": 7,
-"time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T06-Paper-3-Geographical-Inves-Geographical-skills-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 2217",
-"paper": "Paper 1",
-"ptype": "Physical Geography",
-"marks": 28,
-"q": 7,
-"time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T07-Paper-1-Physical-Geography-Exam-technique-for-2217-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 2217",
-"paper": "Paper 2",
-"ptype": "Human Geography",
-"marks": 28,
-"q": 7,
-"time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T07-Paper-2-Human-Geography-Exam-technique-for-2217-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 2217",
-"paper": "Paper 3",
-"ptype": "Geographical Investigations",
-"marks": 28,
-"q": 7,
-"time": "28 min",
-"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T07-Paper-3-Geographical-Inves-Exam-technique-for-2217-Practice.pdf"
+"time": "35 min",
+"f": "topicals/olevel_geo2217/Cambridge-0460-Geography-T08-Paper-3-Geographical-Inves-Exam-technique-for-2217-Practice.pdf"
 }
 ],
 "olevel/gp2069": [
@@ -6660,6 +7610,26 @@ window.EV_TOPICAL = {
 "q": 8,
 "time": "30 min",
 "f": "topicals/olevel_gp2069/Cambridge-0457-Global-Perspectives-T05-Component-Written-Exam-The-Written-Exam-questions-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "6. Individual Report (60 marks)",
+"paper": "Component 2",
+"ptype": "Individual Report",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/olevel_gp2069/Cambridge-0457-Global-Perspectives-T06-Component-Individual-Report-Individual-Report-60-marks-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "7. Team Project (70 marks)",
+"paper": "Component 3",
+"ptype": "Team Project",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/olevel_gp2069/Cambridge-0457-Global-Perspectives-T07-Component-Team-Project-Team-Project-70-marks-Practice.pdf"
 },
 {
 "i": 7,
@@ -8223,103 +9193,103 @@ window.EV_TOPICAL = {
 "olevel/tt7096": [
 {
 "i": 0,
-"topic": "1. Definitions and concepts",
+"topic": "Tourism types and tourists",
 "paper": "Paper 1",
 "ptype": "Key Terms and Concepts",
-"marks": 30,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T01-Paper-1-Key-Terms-and-Conc-Definitions-and-concepts-Practice.pdf"
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T01-Paper-1-Key-Terms-and-Conc-Tourism-types-and-tourists-Practice.pdf"
 },
 {
 "i": 1,
-"topic": "2. Sustainability and global tourism",
+"topic": "Destinations and demand",
 "paper": "Paper 1",
 "ptype": "Key Terms and Concepts",
-"marks": 30,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T02-Paper-1-Key-Terms-and-Conc-Sustainability-and-global-tourism-Practice.pdf"
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T02-Paper-1-Key-Terms-and-Conc-Destinations-and-demand-Practice.pdf"
+},
+{
+"i": 1,
+"topic": "Destinations and demand",
+"paper": "Paper 2",
+"ptype": "Managing and Marketing Destinations",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T02-Paper-2-Managing-and-Marke-Destinations-and-demand-Practice.pdf"
 },
 {
 "i": 2,
-"topic": "3. Impacts of tourism",
+"topic": "Impacts of tourism",
 "paper": "Paper 1",
 "ptype": "Key Terms and Concepts",
-"marks": 31,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
 "f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T03-Paper-1-Key-Terms-and-Conc-Impacts-of-tourism-Practice.pdf"
 },
 {
-"i": 2,
-"topic": "3. Impacts of tourism",
+"i": 3,
+"topic": "Tourism organisations",
 "paper": "Paper 2",
 "ptype": "Managing and Marketing Destinations",
-"marks": 31,
-"q": 8,
+"marks": 29,
+"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T03-Paper-2-Managing-and-Marke-Impacts-of-tourism-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Travel and tourism organisations",
-"paper": "Paper 1",
-"ptype": "Key Terms and Concepts",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T04-Paper-1-Key-Terms-and-Conc-Travel-and-tourism-organisations-Practice.pdf"
-},
-{
-"i": 3,
-"topic": "4. Travel and tourism organisations",
-"paper": "Paper 2",
-"ptype": "Managing and Marketing Destinations",
-"marks": 32,
-"q": 8,
-"time": "30 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T04-Paper-2-Managing-and-Marke-Travel-and-tourism-organisations-Practice.pdf"
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T04-Paper-2-Managing-and-Marke-Tourism-organisations-Practice.pdf"
 },
 {
 "i": 4,
-"topic": "5. Customer service",
+"topic": "Transport",
+"paper": "Paper 2",
+"ptype": "Managing and Marketing Destinations",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T05-Paper-2-Managing-and-Marke-Transport-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "Customer service and skills",
+"paper": "Paper 1",
+"ptype": "Key Terms and Concepts",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T06-Paper-1-Key-Terms-and-Conc-Customer-service-and-skills-Practice.pdf"
+},
+{
+"i": 6,
+"topic": "Marketing and market research",
+"paper": "Paper 2",
+"ptype": "Managing and Marketing Destinations",
+"marks": 30,
+"q": 8,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T07-Paper-2-Managing-and-Marke-Marketing-and-market-research-Practice.pdf"
+},
+{
+"i": 7,
+"topic": "Exam technique for 7096 / 0471",
 "paper": "Paper 1",
 "ptype": "Key Terms and Concepts",
 "marks": 30,
 "q": 8,
 "time": "30 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T05-Paper-1-Key-Terms-and-Conc-Customer-service-Practice.pdf"
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T08-Paper-1-Key-Terms-and-Conc-Exam-technique-for-7096-0471-Practice.pdf"
 },
 {
-"i": 5,
-"topic": "6. Destination marketing",
+"i": 7,
+"topic": "Exam technique for 7096 / 0471",
 "paper": "Paper 2",
 "ptype": "Managing and Marketing Destinations",
-"marks": 31,
+"marks": 30,
 "q": 8,
-"time": "35 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T06-Paper-2-Managing-and-Marke-Destination-marketing-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 7096 / 0471",
-"paper": "Paper 1",
-"ptype": "Key Terms and Concepts",
-"marks": 26,
-"q": 7,
 "time": "30 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T07-Paper-1-Key-Terms-and-Conc-Exam-technique-for-7096-0471-Practice.pdf"
-},
-{
-"i": 6,
-"topic": "7. Exam technique for 7096 / 0471",
-"paper": "Paper 2",
-"ptype": "Managing and Marketing Destinations",
-"marks": 27,
-"q": 7,
-"time": "30 min",
-"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T07-Paper-2-Managing-and-Marke-Exam-technique-for-7096-0471-Practice.pdf"
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T08-Paper-2-Managing-and-Marke-Exam-technique-for-7096-0471-Practice.pdf"
 }
 ],
 "olevel/urd3248": [
