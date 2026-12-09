@@ -636,7 +636,7 @@ function canonSubjectRef(ref){return (ref&&EV_SUBJECT_ALIASES[ref])||ref;}
     {primary:"bio5090",secondaryId:"bio0610",dbCode:"0610",launch:12.5,standard:21},
     {primary:"cs2210",secondaryId:"cs0478",dbCode:"0478",launch:12.5,standard:21},
     {primary:"acc7707",secondaryId:"acc0452",dbCode:"0452",launch:9,standard:16},
-    {primary:"bus7115",secondaryId:"bus0450",dbCode:"0264",launch:10.5,standard:17.5},
+    {primary:"bus7115",secondaryId:"bus0450",dbCode:"0450",launch:10.5,standard:17.5},
     {primary:"eco2281",secondaryId:"eco0455",dbCode:"0455",launch:10.5,standard:17.5}
   ];
   const removeSubjectIds=new Set();
