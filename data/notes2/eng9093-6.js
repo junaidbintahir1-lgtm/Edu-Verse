@@ -214,7 +214,7 @@
         `<b>Pragmatic development</b>: learning to use language appropriately to get things done with other people.`,
         `Skills: <b>turn-taking</b>, responding to questions, starting and changing <b>topics</b>, <b>politeness</b> forms, adjusting to the listener, understanding <b>implied meaning</b>, telling jokes and stories.`,
         `<b>John Dore</b> listed early speech acts: labelling, repeating, answering, requesting action, requesting an answer, calling, greeting, protesting, practising.`,
-        `<b>Halliday's seven functions</b> (see P3.6.6) classify what children use language for.`,
+        `<b>Halliday's seven functions</b> (see P3.6.5) classify what children use language for.`,
         `Young children's talk is often <b>egocentric</b> (Piaget): they assume the listener shares their knowledge.`,
         `Politeness words are taught <b>explicitly</b> by adults ("what do you say?"), unlike grammar.`]) +
         `<h4>Dore's speech acts in the one-word stage</h4>` +
@@ -338,7 +338,7 @@
           ['Adult gives the biscuit when child says "biccy please"', 'Reinforcement by result: the utterance works'],
           ['Adult says "no, it\'s not a cat, it\'s a rabbit"', 'Negative feedback / correction'],
           ['Child says "I breaked it"', 'Evidence against imitation: a rule-based form not present in the input']]) +
-        ex(`<p>Extract (written for these notes): Mother: "say ta" / Child (1;5): "ta" / Mother: "good boy (.) here you are" [gives toy]. Later: Child: "me wented" / Mother: "you went" / Child: "me wented nana house". Evaluate behaviourism with this data.</p><p><b>Model paragraph.</b> The first exchange fits Skinner's model closely. The mother provides a model with the imperative "say ta", the child imitates, and the response is doubly reinforced by praise ("good boy") and by a tangible reward. Politeness formulas are often taught in this explicit way, so behaviourism explains this part of pragmatic development well. The second exchange is harder for the theory. "Wented" is not a form the child can have heard; it adds the regular past inflection to an irregular past, showing that he is applying a rule. When the mother recasts with "you went", he does not imitate the correction but repeats his own form in a longer utterance. Imitation and reinforcement therefore cannot be the whole explanation: the child appears to be constructing grammar actively, as Chomsky argued, and to be unable to adopt a correction that lies beyond his current system. <b>Techniques: match data to the theory, then find data that challenges it, then name the alternative.</b></p>`) +
+        ex(`<p>Extract (written for these notes): Mother: "say ta" / Child (2;5): "ta" / Mother: "good boy (.) here you are" [gives toy]. Later: Child: "me wented" / Mother: "you went" / Child: "me wented nana house". Evaluate behaviourism with this data.</p><p><b>Model paragraph.</b> The first exchange fits Skinner's model closely. The mother provides a model with the imperative "say ta", the child imitates, and the response is doubly reinforced by praise ("good boy") and by a tangible reward. Politeness formulas are often taught in this explicit way, so behaviourism explains this part of pragmatic development well. The second exchange is harder for the theory. "Wented" is not a form the child can have heard; it adds the regular past inflection to an irregular past, showing that he is applying a rule. When the mother recasts with "you went", he does not imitate the correction but repeats his own form in a longer utterance. Imitation and reinforcement therefore cannot be the whole explanation: the child appears to be constructing grammar actively, as Chomsky argued, and to be unable to adopt a correction that lies beyond his current system. <b>Techniques: match data to the theory, then find data that challenges it, then name the alternative.</b></p>`) +
         tip(`<p>Give behaviourism its due. Saying "Skinner was wrong" is too simple. A balanced line is: it explains <b>what</b> is learned (the particular language, words, routines) better than <b>how</b> grammar develops.</p>`) +
         trap(`<p>Negative reinforcement is not punishment. In Skinner's terms it means strengthening a behaviour by removing something unpleasant. If an adult simply corrects a child, call it correction or negative feedback.</p>`) },
 
@@ -520,7 +520,7 @@
           ['Control', 'Who chooses the topic; following the child\'s lead', 'Vygotsky (MKO); LASS']]) +
         `<h4>Paragraph pattern</h4>` +
         fig(410, 80, bx(4, 20, 74, 40, 'Observe', 'g', 'what?') + A(78, 40, 88, 40, 'd') + bx(88, 20, 74, 40, 'Quote', '', 'line, words') + A(162, 40, 172, 40, 'd') + bx(172, 20, 74, 40, 'Label', '', 'term') + A(246, 40, 256, 40, 'd') + bx(256, 20, 74, 40, 'Theorise', 'b', 'who? why?') + A(330, 40, 340, 40, 'd') + bx(340, 20, 66, 40, 'Weigh', 'g', 'fits?'), 'Five moves for each paragraph of a child language answer.') +
-        `<h4>A plan for 60 minutes</h4>` +
+        `<h4>A plan for 65 minutes</h4>` +
         tb([['Minutes', 'Activity'],
           ['0–10', 'Read context, key and transcript; annotate child and adult'],
           ['10–15', 'Plan paragraphs; choose the theory for each'],

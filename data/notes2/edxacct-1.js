@@ -247,7 +247,7 @@
         `<h4>Which column?</h4><p>Debit column: assets, expenses, drawings, sales returns, discount allowed, carriage, opening inventory, bank (if money in the bank). Credit column: liabilities, capital, sales, purchases returns, discount received, other income, allowance for doubtful debts, accumulated depreciation, bank overdraft.</p>` +
         ex(`<p>A trial balance has debit total £84,300 and credit total £83,900. It is found that the Rent received account balance of £400 was left out. Does this explain the difference?</p><p>Rent received is income, a credit balance. Adding £400 to credits gives 84,300. <b>Yes</b>, the totals now agree.</p>`) +
         `<h4>Uses and limits</h4><ul><li>Use: finds errors that break the double entry, such as a one-sided entry or an addition error.</li><li>Use: gives a tidy list of balances for the final accounts.</li><li>Limit: it does not prove that the right accounts were used or that the amounts were right.</li><li>Limit: it does not show transactions that were never recorded.</li></ul>` +
-        tip(`<p>Closing inventory is not in the trial balance, because it is valued after the year end. It appears as a note below. Opening inventory is in the debit column.</p>`) +
+        tip(`<p>Closing inventory is not in the trial balance, because it is counted and valued at the year end and has not yet been recorded in the ledger. It appears as a note below. Opening inventory is in the debit column.</p>`) +
         trap(`<p>Carriage inwards and carriage outwards are <b>both</b> debit balances. Students often put carriage outwards on the credit side because of the word "out".</p>`) }
     ] },
     { g: U1, n: 'Control accounts', s: [
