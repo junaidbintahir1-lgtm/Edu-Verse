@@ -1,0 +1,3 @@
+*.pdf binary -diff linguist-generated=true
+topicals/** -diff linguist-generated=true
+mocks/** -diff linguist-generated=true
