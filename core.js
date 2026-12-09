@@ -380,7 +380,7 @@ EV.allQuestions=function(o){
 };
 
 /* ---------------- Router ---------------- */
-EV.TABS=['overview','notes','topics','questions','cards','technique','library','tools','classroom'];
+EV.TABS=['overview','questions','library','notes','topics','cards','technique','tools','classroom'];
 /* Workshop days. A classroom may carry  workshop: {date:"2027-01-20", time:"6:00 pm (Pakistan time)", title:"…", where:"…"}
    or  workshop: null  while the date is not fixed. A workshop is announced from 7 days before until the day itself. */
 /* minutes that a time zone is ahead of UTC at a given moment */
