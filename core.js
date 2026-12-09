@@ -479,7 +479,7 @@ EV.freshGifts=function(force){
   if(!EV.ready||!ST.profile||!LV.hasSession())return;var now=Date.now();if(!force&&now-giftAt<10000)return;giftAt=now;
   var before=JSON.stringify(LV.paperAccess());
   LV.loadPaperAccess().then(function(p){var after=JSON.stringify(p||[]);if(after===before)return;
-    if((p||[]).length>JSON.parse(before).length)EV.toast('🎁 A paper has been opened for you. It is in Papers and in the PDF library.');
+    if((p||[]).length>JSON.parse(before).length)EV.toast('🎁 A paper has been opened for you. It is in Papers and in Practice.');
     if(/^(papers|paperSubj|subject)$/.test(EV.route.name))EV.render();}).catch(function(){});
   LV.loadPlan().then(function(p){EV.paintProfile();if(p&&p.gained){if(!LV.isOwner())EV.toast('🎁 You have been given a plan!');EV.render();}}).catch(function(){});
   EV.streakReset();

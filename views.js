@@ -245,7 +245,7 @@ V.level=function(el,r){
 };
 
 /* =================== SUBJECT HUB =================== */
-var TABNAME={overview:'Overview',notes:'Notes',topics:'Topics',questions:'Questions',cards:'Flashcards',technique:'Exam technique',library:'PDF library',tools:'Study tools',classroom:'Classroom'};
+var TABNAME={overview:'Overview',notes:'Notes',topics:'Topics',questions:'Questions',cards:'Flashcards',technique:'Exam technique',library:'Practice',tools:'Study tools',classroom:'Classroom'};
 var RESCAT=[['mockpapers','Mock papers · question paper + mark scheme'],['detailed','Study notes by paper · PDFs'],['premium','Premium notes'],['quickref','Quick reference sheets'],['topical','Topical question banks'],['compiled','Compiled topical papers'],['tests','Topic tests'],['mixed','Mixed-topic tests'],['yearly','Yearly practice papers'],['assess','Full-syllabus assessment'],['mocks','Challenge mocks + marking guides']];
 V.subject=function(el,r){
   var o=r.o,s=o.s,tab=r.tab;
@@ -328,6 +328,7 @@ TAB.notes=function(o,b){
     if(askedI==null){for(var fi=0;fi<notes.length;fi++)if(notes[fi].gi===selC){openI=fi;break;}}
   }
   var h='<div class="hd"><div><h2 class="h2" style="margin:0;font-size:1.7rem">'+esc(o.s.name)+' notes</h2><p class="sub" style="margin-top:6px">'+(o.papersN?(o.big?'Choose a paper, then a chapter: '+o.papersN.length+' chapters in all. Short notes give the key points; detailed notes add full explanations, diagrams, worked examples, exam tips and common mistakes, and are in the study book below as one PDF.':'Paper by paper: '+o.papersN.length+' chapters across the papers. Short notes give the key points; detailed notes add diagrams, worked examples and exam tips, and are also in the study books below.'):o.deep?'Expanded edition: '+notes.length+' detailed chapters.':notes.length+' chapters covering the syllabus.')+' Mark a section as learned when you could teach it back from memory.</p></div><span class="pill ok">Free</span></div>';
+  if(o.res&&o.res.quickref&&o.res.quickref.length)h+='<div class="libGroup" style="margin-top:18px"><h3>🗒 Quick reference sheets <span class="pill ok">Free</span></h3>'+o.res.quickref.map(EV.pdfRow).join('')+'</div>';
   if(o.res&&o.res.detailed)h+='<div class="libGroup" style="margin-top:18px"><h3>📚 Study notes, paper by paper (PDF) <span class="pill ok">Free</span></h3>'+o.res.detailed.map(EV.pdfRow).join('')+'</div>';
   /* Premium notes sit directly under the free study book. Shown only when a subject has some. */
   var prem=o.res&&o.res.premium&&o.res.premium.length?o.res.premium:null;
@@ -403,7 +404,7 @@ TAB.questions=function(o,b){
   var pdfs=[].concat(o.res&&o.res.topical||[],o.res&&o.res.compiled||[]);
   if(pdfs.length)h+='<div class="libGroup" style="margin-top:18px"><h3>📘 Topical question bank PDFs <span class="pill gold">Paid</span></h3>'+(EVLive.isPro()?pdfs.map(EV.pdfRow).join(''):'<p class="small muted" style="margin:0">🔒 '+pdfs.length+' topical PDF'+(pdfs.length>1?'s are':' is')+' sold one by one and not on sale yet. The questions below are free.</p>')+'</div>';
   var tn=EV.topicSets(o).length,mn=((o.res&&o.res.mockpapers)||[]).length;
-  if(tn||mn)h+='<div class="row" style="margin-top:18px;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#library-'+o.slug+'">📝 Free topic worksheets in the PDF library'+(tn?' ('+tn+')':'')+'</a>'+(mn?'<button class="btn sm gold" type="button" data-openmock="'+esc(o.ref)+'">🎯 Mock papers</button>':'')+'</div>';
+  if(tn||mn)h+='<div class="row" style="margin-top:18px;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#library-'+o.slug+'">📝 Free topic worksheets in Practice'+(tn?' ('+tn+')':'')+'</a>'+(mn?'<button class="btn sm gold" type="button" data-openmock="'+esc(o.ref)+'">🎯 Mock papers</button>':'')+'</div>';
   h+='<div class="row" style="margin-top:22px" id="qf">'+kinds.map(function(k,i){return '<button class="btn sm'+(i?'':' gold')+'" type="button" data-f="'+k+'">'+k+' ('+(k==='All'?all.length:all.filter(function(q){return q.kind===k}).length)+')</button>';}).join('')+'</div><div class="stack" id="qList" style="margin-top:16px"></div>';
   b.innerHTML=h;
   b.addEventListener('click',function(e){var k=e.target.closest('[data-openmock]');if(k)EV.openMock(k.dataset.openmock);});
@@ -488,10 +489,11 @@ TAB.classroom=function(o,b){
     EV.info(esc(it.t),'<p class="sub" style="margin:0">'+(t.name?'With '+esc(t.name)+'. ':'')+'This course includes:</p><ul class="incl">'+it.includes.map(function(n){return '<li><span aria-hidden="true">'+esc(n.i||'✓')+'</span><div><b>'+esc(n.t)+(n.free?' <span class="pill ok">Free accounts can join</span>':'')+'</b><small>'+esc(n.d||'')+'</small></div></li>';}).join('')+'</ul>'+(it.price?'<p class="inclPrice"><b>'+esc(it.price)+'</b><span>US dollars · not on sale yet</span></p>':''));});
 };
 TAB.library=function(o,b){
-  var h='<h2 class="h2" style="margin:0;font-size:1.7rem">PDF library</h2><p class="sub">Original EduVerse practice resources for '+esc(o.s.name)+' '+esc(o.s.code)+'. PDFs open in a new tab.</p>';
+  var h='<h2 class="h2" style="margin:0;font-size:1.7rem">Practice</h2><p class="sub">Questions to practise for '+esc(o.s.name)+' '+esc(o.s.code)+': mock papers, topic worksheets and practice papers, all with mark schemes. PDFs open in a new tab.</p>';
   if(!o.res){h+='<div class="empty" style="margin-top:20px"><b>PDFs for this subject are being prepared</b><span>Notes, flashcards and questions are ready now.</span><a class="btn gold sm" href="#notes-'+o.slug+'">Open notes</a></div>';b.innerHTML=h;return;}
-  var cats=RESCAT.filter(function(c){return o.res[c[0]]&&o.res[c[0]].length});
-  Object.keys(o.res).forEach(function(k){if(!RESCAT.some(function(c){return c[0]===k}))cats.push([k,k]);});
+  var NOTE_CATS={detailed:1,premium:1,quickref:1};
+  var cats=RESCAT.filter(function(c){return !NOTE_CATS[c[0]]&&o.res[c[0]]&&o.res[c[0]].length});
+  Object.keys(o.res).forEach(function(k){if(!NOTE_CATS[k]&&!RESCAT.some(function(c){return c[0]===k}))cats.push([k,k]);});
   /* Only the topical material is Pro. Mock-style papers (yearly, mixed, full-syllabus, challenge mocks) are free. */
   var pro=EVLive.isPro(),PRO_CATS={premium:1,topical:1,compiled:1,tests:1},FREE_CATS={detailed:1,quickref:1,yearly:1,mixed:1,assess:1,mocks:1,mockpapers:1};
   var paidCats=cats.filter(function(c){return PRO_CATS[c[0]];}),freeCats=cats.filter(function(c){return !PRO_CATS[c[0]]&&c[0]!=='mockpapers';});
