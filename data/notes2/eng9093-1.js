@@ -188,7 +188,7 @@
           ['Non-finite clause', '-ing, -ed or to + verb', '<i>Clutching the ticket</i>, she ran.']]) +
         ex(`<p><b>Example sentence (written for these notes):</b> "Behind the locked door of the smallest office on the third floor, a decision was being made."</p><p><b>Analysis.</b> The sentence opens with a long fronted adverbial of place made of stacked prepositional phrases ("Behind... of... on..."). This delays the main clause, so the reader moves through the building before learning what happens there. The delay creates suspense. The main clause is passive ("was being made") with no agent, which hides who is deciding and adds to the sense of secrecy. <b>Syntax, not only lexis, produces the mysterious tone.</b></p>`) +
         tip(`<p>You do not need to label every clause. Choose two or three sentences where the structure clearly does something, and analyse those well.</p>`) +
-        trap(`<p>A phrase has no finite verb. "After the long meeting" is a prepositional phrase. "After the meeting ended" is a clause, because "ended" is a finite verb with a subject.</p>`) },
+        trap(`<p>A phrase has no subject-plus-finite-verb structure of its own. "After the long meeting" is a prepositional phrase. "After the meeting ended" is a clause, because "ended" is a finite verb with a subject.</p>`) },
 
       { t: 'P1.1.8 Sentence types, sentence functions and syntactic patterns', b: ul([
         `By structure: <b>minor</b> (no full clause), <b>simple</b> (one clause), <b>compound</b> (main clauses joined by and/but/or), <b>complex</b> (main + subordinate), <b>compound-complex</b>.`,
