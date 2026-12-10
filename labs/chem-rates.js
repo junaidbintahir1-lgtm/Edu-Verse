@@ -44,7 +44,7 @@ L.add({
     function vTrue(t) { return run ? run.vmax * (1 - Math.exp(-run.k * t)) : 0; }
     function condText(c, T, size) { return c.toFixed(2) + ' ' + UC + ', ' + T + ' °C, ' + NAME[size]; }
 
-    var T = b.timer({ label: 'Lab clock', speed: 5, max: 900,
+    var T = b.timer({ label: 'Lab clock', speed: 8, max: 900,
       onTick: function (t) { if (phase === 'run' && t >= mark) { T.pause(); phase = 'read'; settle(); ui(); } },
       onEnd: function () { if (phase === 'run') { mark = 900; settle(); } phase = 'done'; ui(); b.note('The lab clock has reached its limit of 900 s. Empty the flask and set up a new run.', 'gold'); }
     });
@@ -78,7 +78,7 @@ L.add({
       var V = phase === 'run' ? Math.max(run.last, Math.min(100, vTrue(T.t()))) : shown;
       var rate = run && (phase === 'run' || phase === 'read') ? run.k * (run.vmax - vTrue(T.t())) : 0, i;
       /* clamp stand and gas syringe */
-      A.stand(g, 400, 34, 352, 84, -14);
+      A.stand(g, 456, 34, 352, 84, -30);
       var x0 = 236, y = 84, k = 1.9, hx = x0 + k * V;
       A.label(g, 'gas syringe / cm³', x0 + 95, 48, { align: 'center', size: 11 });
       A.line(g, [[222, y], [x0, y]], C.glass, 5);
@@ -90,7 +90,7 @@ L.add({
       A.rect(g, hx + 7, y - 4, 190, 8, 'rgba(200,228,255,.3)', C.glass);
       A.rect(g, hx, y - 15, 7, 30, C.metal);
       A.rect(g, hx + 197, y - 16, 5, 32, C.metal, null, 2);
-      A.label(g, 'plunger', hx + 200, y + 28, { align: 'right', size: 11 });
+      A.label(g, 'plunger', hx + 202, y - 27, { align: 'right', size: 11 });
       /* water bath, thermometer and flask */
       var hot = tC - 20, bath = 'rgba(' + Math.round(90 + 5 * hot) + ',' + Math.round(170 - 1.5 * hot) + ',' + Math.round(255 - 4 * hot) + ',.24)';
       A.beaker(g, 84, 250, 162, 95, { level: 0.74, liquid: bath });
@@ -123,6 +123,10 @@ L.add({
       /* magnified syringe scale */
       A.line(g, [[hx, y + 34], [522, 284]], C.faint, 1, [3, 4]);
       A.zoom(g, 522, 196, { value: V, minor: 1, major: 10, unit: 'cm³', title: 'Syringe scale', w: 100, h: 176 });
+      /* the scale runs from 0 to 100 only: cover the divisions the zoom would draw beyond its ends */
+      var zp = 160 / 24, z0 = 284 + V * zp + 7, z1 = 284 - (100 - V) * zp - 7;
+      if (z0 < 370) A.rect(g, 524, z0, 96, 370 - z0, '#0d1117');
+      if (z1 > 198) A.rect(g, 524, 198, 96, z1 - 198, '#0d1117');
     });
 
     var start = b.action('Add the marble and start the clock', function () {
@@ -183,27 +187,35 @@ L.add({
         R.pts.sort(function (p, q) { return p.t - q.t; });
         var timed = R.pts.filter(function (p) { return p.t > 0; }), at20 = timed.filter(function (p) { return p.t === 20; })[0];
         if (!timed.length) return false;
-        R.first = at20 || timed[0]; R.rate = R.first.V / R.first.t; R.end = R.pts[R.pts.length - 1]; R.exp = expected(R.c);
+        R.end = R.pts[R.pts.length - 1]; R.exp = expected(R.c);
+        /* O Level: the average rate up to the 20 s reading. A Level: the gradient at t = 0 of the curve through
+           the origin and the first two readings, which is (4V1 - V2) / (2 dt) when the readings are dt apart. */
+        R.first = AL ? timed[0] : at20 || timed[0]; R.second = timed[1]; R.rate = R.first.V / R.first.t; R.tangent = false;
+        if (AL && R.second && Math.abs(R.second.t - 2 * R.first.t) < 1e-6 && 4 * R.first.V - R.second.V > 0) { R.tangent = true; R.rate = (4 * R.first.V - R.second.V) / (2 * R.first.t); }
+        R.fast = R.first.V > 0.4 * (R.done ? R.end.V : R.exp);
         return true;
       });
     }
-    function rateRow(r) { var R = analyse(b.rows()).filter(function (x) { return x.n === r.n; })[0]; return !!R && R.first.t === parseFloat(r.t); }
+    /* the initial rate of a run, given on the row of its first timed reading only (one point for each run on the rate graph) */
+    function rateOf(r) { var R = analyse(b.rows()).filter(function (x) { return x.n === r.n; })[0]; return R && R.first.t === parseFloat(r.t) ? R.rate : NaN; }
 
     b.graph({ title: 'Graph of volume of gas against time', x: 't', y: 'V', xLabel: 'time t / s', yLabel: 'volume of gas V / cm³', fit: 'smooth', series: 'run', seriesLabel: 'Run ' });
-    if (AL) b.graph({ title: 'Graph of initial rate against concentration of acid', x: 'c', y: function (r) { return parseFloat(r.V) / parseFloat(r.t); }, filter: rateRow, xLabel: '[HCl] / mol dm⁻³', yLabel: 'initial rate / cm³ s⁻¹', fit: 'origin', series: 'cond' });
+    if (AL) b.graph({ title: 'Graph of initial rate against concentration of acid', x: 'c', y: function (r) { return rateOf(r); }, filter: function (r) { return isFinite(rateOf(r)); }, xLabel: '[HCl] / mol dm⁻³', yLabel: 'initial rate / cm³ s⁻¹', fit: 'origin', series: 'cond' });
 
     b.conclusion(function (rows) {
       var Rs = analyse(rows), h = '', i, j;
       if (!Rs.length) return '<span class="muted">Record the volume at 0 s, start a run and keep recording until the volume stops changing. The initial rate and the final volume of each run then appear here.</span>';
-      function tag(R) { return '<b>Run ' + R.n + '</b> (' + condText(R.c, R.T, R.size) + ')'; }
+      function tag(R) { return '<strong>Run ' + R.n + '</strong> (' + condText(R.c, R.T, R.size) + ')'; }
       Rs.forEach(function (R) {
-        h += tag(R) + ': ' + R.first.V + ' cm³ in the first ' + R.first.t + ' s, so initial rate ≈ ' + R.first.V + ' ÷ ' + R.first.t + ' = <b>' + R.rate.toFixed(2) + ' ' + UR + '</b>. ' +
+        h += tag(R) + ': ' + (R.tangent ? 'readings of ' + R.first.V + ' and ' + R.second.V + ' cm³ at ' + R.first.t + ' and ' + R.second.t + ' s give a gradient at t = 0 of (4 × ' + R.first.V + ' − ' + R.second.V + ') ÷ (2 × ' + R.first.t + ') = <b>' + R.rate.toFixed(2) + ' ' + UR + '</b>. '
+          : R.first.V + ' cm³ in the first ' + R.first.t + ' s, so initial rate ≈ ' + R.first.V + ' ÷ ' + R.first.t + ' = <b>' + R.rate.toFixed(2) + ' ' + UR + '</b>. ') +
+          (R.fast ? 'More than 40% of the gas had been collected by the first reading, so the true initial rate is higher than this. ' : '') +
           (R.done ? 'Final volume = <b>' + R.end.V + ' cm³</b>.' : 'The volume was still rising at the last reading (' + R.end.V + ' cm³ at ' + R.end.t + ' s), so the final volume is not known.') + '<br>';
       });
       var D = Rs.filter(function (R) { return R.done; })[0];
       if (D) {
         var nH = D.c * VACID / 1000;
-        h += '<br><b>Check on the final volume of Run ' + D.n + '.</b> Moles of HCl = ' + D.c.toFixed(2) + ' × ' + VACID + ' ÷ 1000 = ' + b.sig(nH, 3) + ' mol. Moles of CO₂ = ' + b.sig(nH, 3) + ' ÷ 2 = ' + b.sig(nH / 2, 3) + ' mol. Volume at r.t.p. = ' + b.sig(nH / 2, 3) + ' × 24 000 = <b>' + D.exp.toFixed(0) + ' cm³</b>. Your syringe gave ' + D.end.V + ' cm³, so the acid was the limiting reagent and all of it reacted.<br>';
+        h += '<br><strong>Check on the final volume of Run ' + D.n + '.</strong> Moles of HCl = ' + D.c.toFixed(2) + ' × ' + VACID + ' ÷ 1000 = ' + nH.toFixed(4) + ' mol. Moles of CO₂ = ' + nH.toFixed(4) + ' ÷ 2 = ' + (nH / 2).toFixed(4) + ' mol. Volume at r.t.p. = ' + (nH / 2).toFixed(4) + ' × 24 000 = <b>' + D.exp.toFixed(0) + ' cm³</b>. Your syringe gave ' + D.end.V + ' cm³. ' + (Math.abs(D.end.V - D.exp) <= 2.5 ? 'The two agree within the error of the syringe, so the acid was the limiting reagent and all of it reacted.' : 'Check your last readings for this run: the two should agree to within about 2 cm³.') + '<br>';
       }
       /* fair comparisons: two runs that differ in one variable only */
       var said = {}, lines = [];
@@ -226,7 +238,8 @@ L.add({
         }
         lines.push(s);
       }
-      if (lines.length) h += '<br><b>What the comparison shows.</b> ' + lines.join('<br>');
+      if (AL && Rs.some(function (R) { return R.tangent; })) h += 'The gradient at t = 0 is taken from the curve through the origin and the first two readings, (4V₁ − V₂) ÷ 2Δt. A tangent drawn on your graph at t = 0 should agree with it.<br>';
+      if (lines.length) h += '<br><strong>What the comparison shows.</strong> ' + lines.join('<br>');
       else h += '<br>' + (Rs.length > 1 ? 'None of your runs differ in one variable only, so they cannot be compared fairly. Do a run that changes one variable and keeps the other two the same.' : 'Now empty the flask and do another run. Change one variable only, then compare the two curves.');
       if (AL) {
         var groups = {}, names = [], o = '';
@@ -239,7 +252,7 @@ L.add({
           o += 'At ' + nm + ': a graph of log(initial rate) against log[HCl] has gradient ' + lf.m.toFixed(2) + ', so the order with respect to HCl is ' +
             (Math.abs(lf.m - 1) < 0.25 ? '<b>1</b>. The initial rate is proportional to [HCl], so rate = k[HCl], and the line through the origin has gradient ' + b.sig(of.m, 3) + ' cm³ s⁻¹ per mol dm⁻³.' : 'not clear from these runs. Repeat them, taking readings every 10 s, and check that only the concentration changes.') + '<br>';
         });
-        h += '<br><br><b>Order of reaction.</b> ' + (o || 'Do runs at two or more concentrations, with the same temperature and the same marble, to find the order with respect to HCl.');
+        h += '<br><br><strong>Order of reaction.</strong> ' + (o || 'Do runs at two or more concentrations, with the same temperature and the same marble, to find the order with respect to HCl.');
       }
       return h;
     });
