@@ -215,7 +215,7 @@ L.add({
       }
       g.globalAlpha = 1;
       /* the pointer in the centre of the field of view, and marks at the two ends of the cell under it */
-      var dir = AL ? 1 : -1; g.fillStyle = MARK; g.beginPath(); g.moveTo(cx, cy + dir * 2); g.lineTo(cx - 4, cy + dir * 10); g.lineTo(cx + 4, cy + dir * 10); g.closePath(); g.fill();
+      var dir = AL ? 1 : -1; g.fillStyle = st.slide === 'mic' ? 'rgba(0,0,0,0)' : MARK; g.beginPath(); g.moveTo(cx, cy + dir * 2); g.lineTo(cx - 4, cy + dir * 10); g.lineTo(cx + 4, cy + dir * 10); g.closePath(); g.fill();
       if (tg) { g.strokeStyle = MARK; g.lineWidth = 1.4; g.beginPath(); g.moveTo(tg.L, cy + dir * 1); g.lineTo(tg.L, cy + dir * 8); g.moveTo(tg.R, cy + dir * 1); g.lineTo(tg.R, cy + dir * 8); g.stroke(); }
       g.restore();
     }
@@ -271,7 +271,7 @@ L.add({
       A.label(g, sl.name + ': ' + sl.stain, cx, cy + R + 16, { align: 'center', size: 11 });
       if (isMic) {
         lens(g, LENS[0], 'Magnified: the scales at eyepiece division 0', gx0, null, null, bl, lt);
-        lens(g, LENS[1], 'Magnified: near eyepiece division ' + st.tap + ' (tap the view to move)', gx0 + st.tap * 2, null, null, bl, lt);
+        lens(g, LENS[1], 'Magnified: near division ' + st.tap + ' (tap the view to move it)', gx0 + st.tap * 2, null, null, bl, lt);
       } else if (tg) {
         lens(g, LENS[0], AL ? 'Magnified: left-hand end of the cell' : 'Magnified: left-hand end (zero of the ruler)', tg.L, tg, tg.L, bl, lt);
         lens(g, LENS[1], AL ? 'Magnified: right-hand end of the cell' : 'Magnified: right-hand end. Read the ruler / mm', tg.R, tg, tg.R, bl, lt);

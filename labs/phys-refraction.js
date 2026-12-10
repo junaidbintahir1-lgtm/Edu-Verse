@@ -183,10 +183,10 @@ L.add({
 
     /* ---------- results ---------- */
     function sinOf(v) { return v == null || v === '' || !isFinite(v) ? NaN : Math.sin(v * RAD); }
-    var rCol = { id: 'r', head: 'Angle of refraction r / °', dp: 1, read: { tol: 1, hint: 'Read the scale where the refracted ray crosses it. Each small division is 1°.' } };
+    var rCol = { id: 'r', head: lvA ? 'r / °' : 'Angle of refraction r / °', dp: 1, read: { tol: 1, hint: 'Read the scale where the refracted ray crosses it. Each small division is 1°.' } };
     var sCols = [{ id: 'si', head: 'sin i', dp: 3, calc: function (r) { return sinOf(r.i); } }, { id: 'sr', head: 'sin r', dp: 3, calc: function (r) { return sinOf(r.r); } }];
     b.table({ columns: lvA
-      ? [{ id: 'blk', head: 'Block', text: true }, { id: 'i', head: 'Angle of incidence i / °', dp: 1 }, rCol].concat(sCols, [{ id: 'obs', head: 'Observation', text: true }])
+      ? [{ id: 'blk', head: 'Block', text: true }, { id: 'i', head: 'i / °', dp: 1 }, rCol].concat(sCols, [{ id: 'obs', head: 'Observation', text: true }])
       : [{ id: 'mat', head: 'Material', text: true }, { id: 'i', head: 'Angle of incidence i / °', dp: 0 }, rCol].concat(sCols),
       empty: 'No readings yet. Set the angle of incidence, read the angle of refraction on the protractor, then record the reading.' });
     b.graph({ title: lvA ? 'Graph of sin i against sin r (rectangular block)' : 'Graph of sin i against sin r', x: 'sr', y: 'si', xLabel: 'sin r', yLabel: 'sin i', fit: 'origin', series: 'mat', filter: function (r) { return r.shape !== 'semi'; } });

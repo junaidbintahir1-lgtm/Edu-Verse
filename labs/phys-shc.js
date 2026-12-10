@@ -97,10 +97,10 @@ L.add({
       A.label(g, st.ended ? 'heater off: it was on for ' + st.ton.toFixed(0) + ' s' : st.on ? 'heater on' : 'heater not switched on yet', 30, 326, { size: 11, color: st.on ? C.teal : C.dim });
       A.label(g, 'Run ' + label(), 628, 22, { align: 'right', color: C.ink });
       /* magnified thermometer scale */
-      A.line(g, [[tx + 4, 104], [538, 150]], C.faint, 1, [3, 4]);
-      A.zoom(g, 538, 84, { value: st.Tt, minor: 1, major: 10, unit: '°C', title: 'Thermometer', h: 200, divs: 16, color: C.bad });
-      A.rect(g, 538 + 72, 184, 6, 98, 'rgba(255,107,107,.75)');
-      A.label(g, 'Read the top of\nthe red thread', 586, 300, { align: 'center', size: 11 });
+      A.line(g, [[tx + 4, 104], [534, 150]], C.faint, 1, [3, 4]);
+      A.zoom(g, 534, 66, { value: st.Tt, minor: 1, major: 10, unit: '°C', title: 'Thermometer', w: 100, h: 230, divs: 12, color: C.bad });
+      A.rect(g, 534 + 76, 181, 6, 113, 'rgba(255,107,107,.75)');
+      A.label(g, 'Read the top of\nthe red thread', 584, 312, { align: 'center', size: 11 });
     });
 
     T = b.timer({ label: 'Stop clock', speed: SPEED, max: TMAX, onTick: function (t) {

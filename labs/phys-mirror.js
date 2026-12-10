@@ -170,7 +170,8 @@ L.add({
       g.restore();
     }
     function eyeView(g, s, name) {
-      var bx = 496, by = 36, bw = 176, bh = 158, cx = bx + bw / 2, K = 16, mid = (s.f1 + s.fI) / 2;
+      var bx = 496, by = 36, bw = 176, bh = 158, cx = bx + bw / 2, mid = (s.f1 + s.fI) / 2;
+      var K = Math.min(16, 64 / Math.max(0.01, Math.abs(s.f1 - s.fI) / 2));   /* the view zooms in as the pins come into line */
       function off(f) { return (f - mid) * K; }
       function stick(o, top, bot, w, col, head) { if (Math.abs(o) > bw / 2 - 6) return; A.line(g, [[cx + o, by + top], [cx + o, by + bot]], col, w); A.circle(g, cx + o, by + top, head, col); }
       A.label(g, 'View from behind pin ' + name, cx, by - 12, { align: 'center', size: 11 });

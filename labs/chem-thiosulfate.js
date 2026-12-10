@@ -66,7 +66,7 @@ L.add({
     /* how clearly the cross shows: 1 at the start, about 0.02 (just gone) when t = the end time */
     function vis(k) { return Math.exp(-3.9 * k * k); }
 
-    var cInv = b.control({ id: 'inv', label: 'Investigation', type: 'select', value: 'A', options: [['A', '1: change the concentration'], ['B', '2: change the temperature']], onChange: function (v) {
+    var cInv = b.control({ id: 'inv', label: 'Investigation', type: 'select', value: 'A', options: [['A', '1: concentration'], ['B', '2: temperature']], onChange: function (v) {
       if (v === 'B') { cVt.set(FIXT); cVw.set(FIXW); b.note('Investigation 2: every run uses 20 cm³ of thiosulfate and 30 cm³ of water. Change only the temperature of the water bath.'); }
       else { cT.set(20); b.note('Investigation 1: every run is at room temperature. Change the volumes of thiosulfate and water, and keep the total at 50 cm³.'); }
       ui();

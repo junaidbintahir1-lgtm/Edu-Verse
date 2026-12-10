@@ -41,8 +41,8 @@ L.add({
     function refocus() { eps = Math.max(-0.02, Math.min(0.02, b.noise(0.008))); lo = hi = s; msg = null; advise(); }
 
     var cLens = b.control({ id: 'lens', label: 'Lens', type: 'select', options: [['A', 'Lens A'], ['B', 'Lens B'], ['C', 'Lens C']], value: 'A', onChange: function (v) { lens = FS[v] ? v : 'A'; refocus(); } });
-    var cObj = b.control({ id: 'obj', label: 'Object', type: 'select', options: [['bench', 'Illuminated crosswires on the bench'], ['far', 'Distant tree and building (quick method)']], value: 'bench', onChange: function (v) { far = v === 'far'; refocus(); } });
-    var cP = b.control({ id: 'u', label: 'Lens position (object distance)', type: 'range', min: 8, max: 80, step: 1, value: 30, unit: 'cm', dp: 1, onChange: setLens });
+    var cObj = b.control({ id: 'obj', label: 'Object', type: 'select', options: [['bench', 'Crosswires on the bench'], ['far', 'Distant tree (quick method)']], value: 'bench', onChange: function (v) { far = v === 'far'; refocus(); } });
+    var cP = b.control({ id: 'u', label: 'Position of the lens', type: 'range', min: 8, max: 80, step: 1, value: 30, unit: 'cm', dp: 1, onChange: setLens });
     var cS = b.control({ id: 'screen', label: 'Slide the screen', type: 'range', min: 0, max: 100, step: 0.1, value: 80, onChange: setScreen });
     /* the screen position must be read from the metre rule, so the slider does not show it */
     cS.el.parentNode.firstChild.textContent = 'Slide the screen along the bench';
@@ -164,12 +164,12 @@ L.add({
     function vOf(r) { var v = parseFloat(r.s) - parseFloat(r.p); return v > 0 ? v : NaN; }
     b.table({ columns: [
       { id: 'lens', head: 'Lens', text: true },
-      { id: 'u', head: 'Object distance u / cm', dp: 1 },
+      { id: 'u', head: 'u / cm', dp: 1 },
       { id: 's', head: 'Screen position / cm', dp: 1, read: { tol: 0.2, hint: 'Read the metre rule at the screen. Each small division on the magnified scale is 0.1 cm.' } },
-      { id: 'v', head: 'Image distance v / cm', dp: 1, calc: vOf },
+      { id: 'v', head: 'v / cm', dp: 1, calc: vOf },
       { id: 'iu', head: '1/u / cm⁻¹', dp: 4, calc: function (r) { return typeof r.u === 'number' && r.u > 0 ? 1 / r.u : NaN; } },
       { id: 'iv', head: '1/v / cm⁻¹', dp: 4, calc: function (r) { return 1 / vOf(r); } },
-      { id: 'm', head: 'Magnification v/u', dp: 2, calc: function (r) { return typeof r.u === 'number' && r.u > 0 ? vOf(r) / r.u : NaN; } }
+      { id: 'm', head: 'Magnification', dp: 2, calc: function (r) { return typeof r.u === 'number' && r.u > 0 ? vOf(r) / r.u : NaN; } }
     ], empty: 'No readings yet. Set the object distance, move the screen until the image is sharp, then record the reading.' });
     b.graph({ title: 'Graph of 1/v against 1/u', x: 'iu', y: 'iv', xLabel: '1/u / cm⁻¹', yLabel: '1/v / cm⁻¹', fit: 'linear', series: 'lens', seriesLabel: 'Lens ' });
     b.conclusion(function (rows) {
