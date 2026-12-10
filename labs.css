@@ -101,3 +101,5 @@
 .lbPre{margin:0;font:400 13px/1.6 var(--mono);overflow-x:auto;white-space:pre;font-variant-ligatures:none}
 @media(min-width:901px){.lbBench.sci>.lbCol:first-child{position:sticky;top:74px;max-height:calc(100vh - 86px);overflow:auto;scrollbar-width:thin}}
 .lbSplit.on .lbBench.sci>.lbCol:first-child{position:static;max-height:none;overflow:visible}
+.lbBar .pill,.lbBox .pill{white-space:normal;text-align:left}
+.lbTop{min-width:0}

@@ -141,3 +141,16 @@ Levels: **O** = O Level / IGCSE, **A** = A Level. A lab marked "O and A" must gi
   and a trace table builds row by row. In "do it yourself" mode the student fills the trace table and the lab marks
   every cell against a real run (a small interpreter over the node data; no `eval`).
 - Show the equivalent pseudocode on request, and one "what is the purpose of this algorithm?" question per flowchart.
+
+## Labs with a file that needs fixing (hidden with `soon: 1` until fixed)
+
+### `phys-sound` (O and A): Speed of sound
+The file exists. At O Level the two-microphone view throws `Cannot read properties of null (reading 'toFixed')`
+in `drawMics` when the controls are changed before a reading exists. Fix that, then do a full run at both levels
+(echo method and two microphones at O Level; resonance tube at A Level) and check the speed lands near
+331 + 0.6θ m/s.
+
+### `chem-reactivity` (O): Reactivity of metals
+The file exists. Changing the selects before a run throws `Cannot read properties of undefined (reading 'col')`
+in the stage drawing. Fix that, then do a full run of both parts (metals with acid; displacement grid) and check
+every observation against the Cambridge 5070 / 0620 syllabus.
