@@ -1,0 +1,370 @@
+/* EduVerse Labs: virtual practicals for Physics, Chemistry, Biology and Computer Science.
+   Flow: #lab (choose subject) -> #lab-physics (choose level) -> #lab-physics-o (choose a lab) -> #lab-open-<id>-<o|a>.
+   Each experiment lives in labs/<id>.js and is loaded only when a student opens it.
+   Free: one starter lab per subject. Lab Pass (or any EduVerse plan, or a verified educator) opens the rest,
+   the paper-beside-the-lab pane, "your own practical" and teacher-made experiments.
+   Server steps (Lab Pass gifts, teacher experiments): server-changes/labs.sql. Everything works without them except those two. */
+(function () {
+"use strict";
+var EV = window.EV; if (!EV) return;
+var $ = EV.$, esc = EV.esc, V = EV.views, LV = window.EVLive;
+var L = window.EVLab = window.EVLab || {};
+var BASE = (function () { var s = document.querySelector('script[src$="labs.js"]'); return s && s.src ? s.src.replace(/[^\/]*$/, '') : ''; })();
+
+var SUBJ = L.SUBJ = [
+  { k: 'physics', name: 'Physics', ic: '⚛️', codes: { o: '5054 · 0625', a: '9702 · Edexcel IAL' }, refs: { o: 'olevel/phys5054', a: 'alevel/ph9702' } },
+  { k: 'chemistry', name: 'Chemistry', ic: '🧪', codes: { o: '5070 · 0620', a: '9701 · Edexcel IAL' }, refs: { o: 'olevel/chem5070', a: 'alevel/ch9701' } },
+  { k: 'biology', name: 'Biology', ic: '🧬', codes: { o: '5090 · 0610', a: '9700 · Edexcel IAL' }, refs: { o: 'olevel/bio5090', a: 'alevel/bio9700' } },
+  { k: 'cs', name: 'Computer Science', ic: '💻', codes: { o: '2210 · 0478', a: '9618' }, refs: { o: 'olevel/cs2210', a: 'alevel/cs9618' } }
+];
+var LEVELS = { o: 'O Level & IGCSE', a: 'A Level' };
+function subj(k) { return SUBJ.filter(function (s) { return s.k === k; })[0]; }
+
+/* Every lab. lv: 'o', 'a' or 'oa'. free: open to every account. kw: words that match a pasted question to this lab. */
+var CAT = L.CAT = [
+  { id: 'phys-pendulum', s: 'physics', lv: 'oa', free: 1, min: 15, t: 'Simple pendulum and g', d: 'Time the swings yourself, plot T² against length and find the acceleration of free fall.', kw: ['pendulum', 'oscillation', 'period', 'bob', 'free fall'] },
+  { id: 'phys-ohm', s: 'physics', lv: 'oa', min: 15, t: 'Resistance of a wire', d: 'Measure current and p.d., plot V against I, then see how resistance changes with length.', kw: ['resistance', 'ammeter', 'voltmeter', 'ohm', 'resistivity', 'wire', 'current'] },
+  { id: 'phys-hooke', s: 'physics', lv: 'oa', min: 12, t: 'Stretching a spring', d: 'Load a spring, measure the extension and find the spring constant and the limit of proportionality.', kw: ['spring', 'extension', 'hooke', 'load', 'spring constant'] },
+  { id: 'phys-density', s: 'physics', lv: 'o', min: 12, t: 'Density of solids and liquids', d: 'Use a balance, a ruler and a measuring cylinder to find the density of regular and irregular objects.', kw: ['density', 'measuring cylinder', 'displacement', 'balance', 'volume'] },
+  { id: 'phys-instruments', s: 'physics', lv: 'oa', min: 10, t: 'Micrometer and vernier calipers', d: 'Practise reading a micrometer screw gauge and vernier calipers, with zero errors.', kw: ['micrometer', 'vernier', 'calipers', 'zero error', 'diameter'] },
+  { id: 'phys-shc', s: 'physics', lv: 'oa', min: 15, t: 'Specific heat capacity', d: 'Heat a metal block with an electrical heater and use the temperature rise to find its specific heat capacity.', kw: ['specific heat', 'heater', 'temperature rise', 'joulemeter', 'thermal'] },
+  { id: 'phys-refraction', s: 'physics', lv: 'oa', min: 12, t: 'Refraction in a glass block', d: 'Trace a ray through a glass block, measure the angles and find the refractive index.', kw: ['refraction', 'refractive index', 'glass block', 'angle of incidence', 'snell'] },
+  { id: 'phys-lens', s: 'physics', lv: 'o', min: 12, t: 'Focal length of a converging lens', d: 'Move the object and the screen to get a sharp image, then find the focal length.', kw: ['lens', 'focal length', 'image distance', 'object distance', 'converging'] },
+  { id: 'phys-moments', s: 'physics', lv: 'o', min: 10, t: 'Principle of moments', d: 'Balance a metre rule with weights on each side and test the principle of moments.', kw: ['moment', 'pivot', 'metre rule', 'balance', 'turning effect'] },
+  { id: 'phys-capacitor', s: 'physics', lv: 'a', min: 15, t: 'Discharging a capacitor', d: 'Record the p.d. as a capacitor discharges and use a graph of ln V against t to find the time constant.', kw: ['capacitor', 'discharge', 'time constant', 'capacitance'] },
+  { id: 'phys-young', s: 'physics', lv: 'a', min: 15, t: 'Young modulus of a wire', d: 'Load a long wire, measure its extension and diameter, and find the Young modulus.', kw: ['young modulus', 'stress', 'strain', 'extension of a wire'] },
+  { id: 'phys-emf', s: 'physics', lv: 'a', min: 12, t: 'E.m.f. and internal resistance', d: 'Vary the load on a cell, plot V against I and read off the e.m.f. and the internal resistance.', kw: ['internal resistance', 'e.m.f', 'emf', 'terminal p.d', 'cell'] },
+
+  { id: 'chem-titration', s: 'chemistry', lv: 'oa', free: 1, min: 20, t: 'Acid–base titration', d: 'Fill the burette, run in acid to the end point, get concordant titres and calculate the concentration.', kw: ['titration', 'burette', 'pipette', 'indicator', 'titre', 'end point', 'neutralis'] },
+  { id: 'chem-salts', s: 'chemistry', lv: 'oa', min: 20, t: 'Identifying an unknown salt', d: 'Carry out the tests for cations, anions and gases, record what you see and name the salt.', kw: ['precipitate', 'qualitative', 'cation', 'anion', 'sodium hydroxide', 'ammonia', 'silver nitrate', 'barium', 'unknown'] },
+  { id: 'chem-rates', s: 'chemistry', lv: 'oa', min: 15, t: 'Rate of reaction', d: 'Collect gas from marble chips and acid, change the concentration, temperature or surface area and compare the curves.', kw: ['rate of reaction', 'gas syringe', 'marble chips', 'concentration', 'catalyst', 'surface area'] },
+  { id: 'chem-enthalpy', s: 'chemistry', lv: 'oa', min: 15, t: 'Enthalpy change of a reaction', d: 'Measure the temperature change in a polystyrene cup and calculate the energy change per mole.', kw: ['enthalpy', 'temperature change', 'exothermic', 'endothermic', 'calorimet', 'polystyrene'] },
+  { id: 'chem-chromatography', s: 'chemistry', lv: 'o', min: 10, t: 'Paper chromatography', d: 'Separate the dyes in inks, measure the distances and calculate Rf values.', kw: ['chromatography', 'rf value', 'solvent front', 'dye', 'baseline'] },
+  { id: 'chem-electrolysis', s: 'chemistry', lv: 'o', min: 12, t: 'Electrolysis', d: 'Choose the electrolyte and electrodes, see what forms at each electrode and write the half-equations.', kw: ['electrolysis', 'electrode', 'anode', 'cathode', 'electrolyte'] },
+  { id: 'chem-redox', s: 'chemistry', lv: 'a', min: 20, t: 'Redox titration with manganate(VII)', d: 'Titrate iron(II) with potassium manganate(VII), which acts as its own indicator, and find the percentage of iron.', kw: ['manganate', 'redox titration', 'iron(ii)', 'permanganate', 'thiosulfate'] },
+
+  { id: 'bio-microscope', s: 'biology', lv: 'oa', free: 1, min: 12, t: 'Microscope and magnification', d: 'Focus on a specimen, measure cells with a scale and calculate magnification and actual size.', kw: ['magnification', 'microscope', 'actual size', 'graticule', 'scale bar', 'image size'] },
+  { id: 'bio-foodtests', s: 'biology', lv: 'oa', min: 12, t: 'Food tests', d: 'Test food samples for starch, reducing sugar, protein and fat, and record the colour changes.', kw: ['benedict', 'biuret', 'iodine', 'starch', 'reducing sugar', 'food test', 'emulsion'] },
+  { id: 'bio-osmosis', s: 'biology', lv: 'oa', min: 15, t: 'Osmosis in potato tissue', d: 'Put potato cylinders in sugar solutions, find the percentage change in mass and the point of no change.', kw: ['osmosis', 'potato', 'water potential', 'sucrose', 'percentage change in mass', 'plasmolysis'] },
+  { id: 'bio-enzyme', s: 'biology', lv: 'oa', min: 15, t: 'Enzyme activity', d: 'Time how long amylase takes to digest starch at different temperatures or pH values and find the optimum.', kw: ['enzyme', 'amylase', 'catalase', 'optimum', 'denature', 'ph'] },
+  { id: 'bio-photosynthesis', s: 'biology', lv: 'oa', min: 12, t: 'Rate of photosynthesis', d: 'Count the bubbles from pondweed as you move the lamp and plot the rate against light intensity.', kw: ['photosynthesis', 'pondweed', 'light intensity', 'bubbles', 'elodea', 'limiting factor'] },
+  { id: 'bio-potometer', s: 'biology', lv: 'oa', min: 12, t: 'Transpiration with a potometer', d: 'Measure how fast the bubble moves in a potometer in still air, wind, humidity and darkness.', kw: ['transpiration', 'potometer', 'water uptake', 'humidity', 'stomata'] },
+  { id: 'bio-quadrat', s: 'biology', lv: 'a', min: 15, t: 'Sampling with quadrats', d: 'Place random quadrats, count the species and calculate Simpson’s index of diversity.', kw: ['quadrat', 'simpson', 'biodiversity', 'sampling', 'transect', 'species'] },
+
+  { id: 'cs-pseudocode', s: 'cs', lv: 'oa', free: 1, min: 20, t: 'Pseudocode lab', d: 'Write Cambridge-style pseudocode, run it, check it against test data and see the trace table.', kw: ['pseudocode', 'algorithm', 'procedure', 'function', 'array', 'loop', 'program'] },
+  { id: 'cs-trace', s: 'cs', lv: 'oa', min: 12, t: 'Trace table drills', d: 'Dry-run an algorithm by hand: fill in the trace table yourself, then check every cell.', kw: ['trace table', 'dry run', 'dry-run'] },
+  { id: 'cs-logic', s: 'cs', lv: 'oa', min: 12, t: 'Logic gates and truth tables', d: 'Build a logic circuit from a statement, switch the inputs and complete its truth table.', kw: ['logic gate', 'truth table', 'nand', 'nor', 'xor', 'logic circuit'] },
+  { id: 'cs-assembly', s: 'cs', lv: 'a', min: 15, t: 'Assembly language tracer', d: 'Step through assembly language code and watch the accumulator, index register and memory change.', kw: ['assembly', 'accumulator', 'opcode', 'ldm', 'ldd', 'index register'] }
+];
+function cat(id) { return CAT.filter(function (c) { return c.id === id; })[0]; }
+function labsFor(k, lv) { return CAT.filter(function (c) { return c.s === k && c.lv.indexOf(lv) >= 0; }); }
+
+/* ---------- loading experiment files ---------- */
+var DEFS = {}, loading = {};
+L.add = function (def) { DEFS[def.id] = def; };
+L.script = function (file) {
+  if (loading[file]) return loading[file];
+  return loading[file] = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = BASE + 'labs/' + file + '.js?v=' + (L.VER || 1); s.onload = function () { ok(); }; s.onerror = function () { delete loading[file]; no(new Error('load')); }; document.head.appendChild(s); });
+};
+function loadDef(id) { if (DEFS[id]) return Promise.resolve(DEFS[id]); return L.script(id).then(function () { if (!DEFS[id]) throw new Error('missing'); return DEFS[id]; }); }
+
+/* ---------- access ---------- */
+function store() { try { return JSON.parse(localStorage.getItem('ev_lab_v1') || '{}') || {}; } catch (e) { return {}; } }
+function setStore(fn) { try { var s = store(); fn(s); localStorage.setItem('ev_lab_v1', JSON.stringify(s)); } catch (e) {} }
+function email() { var u = LV && LV.user && LV.user(); return (u && u.email) || ''; }
+function passUntil() { var p = store().pass; return p && p.email === email() && p.until > Date.now() ? p.until : 0; }
+L.hasPass = function () { return !!(LV && ((LV.isOwner && LV.isOwner()) || (LV.isPro && LV.isPro()) || (LV.isEducator && LV.isEducator()))) || !!passUntil(); };
+L.isEducator = function () { return !!(LV && ((LV.isEducator && LV.isEducator()) || (LV.isOwner && LV.isOwner()))); };
+function rpc(name, body) {
+  if (!LV || !LV.rpc || !LV.hasSession || !LV.hasSession()) return Promise.reject({ setup: true });
+  return LV.rpc(name, body || {}).catch(function (e) { var missing = e.status === 404 || e.code === 'PGRST202' || /could not find|schema cache/i.test(e.message || ''); var x = new Error(e.message || 'Something went wrong'); x.setup = missing; throw x; });
+}
+var passAsked = 0;
+L.loadPass = function () {
+  if (Date.now() - passAsked < 60000) return; passAsked = Date.now();
+  rpc('eduverse_my_lab').then(function (r) { if (Array.isArray(r)) r = r[0]; if (r && typeof r === 'object') r = r.until || r.eduverse_my_lab; var t = r ? Date.parse(r) : 0, had = !!passUntil(); setStore(function (s) { s.pass = { until: t || 0, email: email() }; }); if (!had && t > Date.now() && EV.route.name === 'lab') { EV.toast('🧪 Your Lab Pass is active'); EV.render(); } }).catch(function () {});
+};
+function passLine() {
+  var u = passUntil();
+  if (u) return 'Your Lab Pass is active until ' + new Date(u).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + '.';
+  if (L.hasPass()) return 'Every lab is open on your account.';
+  return '';
+}
+function lockHTML(what) {
+  return '<div class="lbLock"><b>🔒 ' + esc(what) + ' needs a Lab Pass</b><span class="muted">A Lab Pass opens every lab in all four subjects, lets you put a past paper beside the lab, and unlocks teacher-made experiments. The starter lab in each subject is free.</span><div class="row"><a class="btn gold sm" href="#store-labs">See the Lab Pass</a><a class="btn sm" href="#lab">All labs</a></div></div>';
+}
+
+/* ---------- hub pages ---------- */
+function head(eyebrow, h1, sub, crumbs) {
+  return '<div class="pageHead">' + (crumbs ? '<div class="lbCrumbs">' + crumbs + '</div>' : '<span class="eyebrow"><b>' + eyebrow + '</b></span>') + '<h1>' + h1 + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div>';
+}
+function crumbs(parts) { return parts.map(function (p) { return p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : '<span>' + esc(p[0]) + '</span>'; }).join('<span aria-hidden="true">›</span>'); }
+function hubHome(el) {
+  var pl = passLine();
+  var h = '<div class="in page">' + head('🧪 Virtual practicals', 'Labs', 'Do the practical before the practical. Set up the apparatus, take your own readings, plot the graph and answer the questions examiners ask. Choose your subject to begin.') +
+    '<div class="lbTiles">' + SUBJ.map(function (s) { var n = CAT.filter(function (c) { return c.s === s.k; }).length; return '<a class="lbTile" href="#lab-' + s.k + '"><span class="ic" aria-hidden="true">' + s.ic + '</span><b>' + esc(s.name) + '</b><span>' + n + ' labs · O Level, IGCSE and A Level</span></a>'; }).join('') + '</div>' +
+    '<div class="lbBand"><p>' + (pl ? '🧪 <b>' + esc(pl) + '</b>' : '<b>One starter lab in every subject is free.</b> A Lab Pass opens all ' + CAT.length + ' labs, puts your past paper beside the lab, and unlocks teacher-made experiments.') + '</p>' + (pl ? '' : '<a class="btn gold sm" href="#store-labs">See the Lab Pass</a>') + '</div>';
+  if (L.isEducator()) h += '<h2 class="lbH">For educators</h2><div class="lbList"><div class="lbCard"><h3>Create an experiment for your students</h3><p>Write your own practical: the aim, the method, the results table and the questions. You can attach one of the EduVerse simulations to it.</p><div class="row"><a class="btn gold sm" href="#lab-make">Create an experiment</a></div></div></div>';
+  el.innerHTML = h + '</div>';
+}
+function hubSubject(el, s) {
+  el.innerHTML = '<div class="in page">' + head('', esc(s.name) + ' labs', 'Which course are you studying?', crumbs([['Labs', '#lab'], [s.name]])) +
+    '<div class="lbTiles">' + ['o', 'a'].map(function (lv) { return '<a class="lbTile" href="#lab-' + s.k + '-' + lv + '"><span class="ic" aria-hidden="true">' + (lv === 'o' ? '📘' : '📗') + '</span><b>' + LEVELS[lv] + '</b><span>' + esc(s.codes[lv]) + ' · ' + labsFor(s.k, lv).length + ' labs</span></a>'; }).join('') + '</div></div>';
+}
+var teacherCache = {};
+function hubList(el, s, lv) {
+  var pass = L.hasPass(), list = labsFor(s.k, lv);
+  function card(c) {
+    var open = c.free || pass;
+    return '<div class="lbCard' + (open ? '' : ' lock') + '"><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p><div class="row"><span class="pill ' + (c.free ? 'ok' : 'gold') + '">' + (c.free ? 'Free' : pass ? 'Lab Pass · open' : '🔒 Lab Pass') + '</span><span class="pill">about ' + c.min + ' min</span></div><div class="row"><a class="btn sm' + (open ? ' gold' : '') + '" href="#lab-open-' + c.id + '-' + lv + '">' + (open ? 'Open the lab' : 'Preview') + '</a></div></div>';
+  }
+  var h = '<div class="in page">' + head('', esc(s.name) + ' · ' + LEVELS[lv], esc(s.codes[lv]) + '. Each lab has the method, the apparatus to work with, a results table, a graph and examiner questions.', crumbs([['Labs', '#lab'], [s.name, '#lab-' + s.k], [LEVELS[lv]]])) +
+    '<div class="lbList">' + list.map(card).join('') + '</div>' +
+    '<h2 class="lbH">Your own practical</h2><div class="lbList"><div class="lbCard"><h3>Work from a past paper or any question</h3><p>' + (s.k === 'cs' ? 'Open your paper beside the pseudocode editor, or paste the question, and write and test your answer.' : 'Open your paper beside a blank bench: a results table you design, a graph plotter with best-fit line and gradient, a stopwatch and notes. EduVerse suggests the matching simulation.') + '</p><div class="row"><span class="pill gold">' + (pass ? 'Lab Pass · open' : '🔒 Lab Pass') + '</span></div><div class="row"><a class="btn sm' + (pass ? ' gold' : '') + '" href="#lab-own-' + s.k + '-' + lv + '">' + (pass ? 'Start' : 'Preview') + '</a></div></div></div>' +
+    '<h2 class="lbH">From teachers</h2><div class="lbList" id="lbTeach"><div class="lbCard"><p>Looking for experiments from teachers…</p></div></div></div>';
+  el.innerHTML = h;
+  var ck = s.k + ':' + lv;
+  function paintT(items, note) {
+    var box = $('#lbTeach', el); if (!box) return;
+    var mine = (store().mine || []).filter(function (m) { return m.subject === s.k && m.level === lv && !items.some(function (i) { return i.id === m.id; }); });
+    var all = mine.map(function (m) { return { id: m.id, title: m.title, teacher: 'You (saved on this device)', local: 1 }; }).concat(items);
+    box.innerHTML = all.length ? all.map(function (t) { return '<div class="lbCard"><h3>' + esc(t.title) + '</h3><p>By ' + esc(t.teacher || 'an EduVerse educator') + '</p><div class="row"><a class="btn sm gold" href="#lab-t-' + esc(t.id) + '">Open</a>' + (t.local || t.mine ? '<a class="btn sm" href="#lab-make-' + esc(t.id) + '">Edit</a>' : '') + '</div></div>'; }).join('') : '<div class="lbCard"><p>' + esc(note || 'No teacher has added an experiment for this course yet.') + (L.isEducator() ? ' You are a verified educator, so you can add the first one.' : '') + '</p>' + (L.isEducator() ? '<div class="row"><a class="btn sm gold" href="#lab-make">Create an experiment</a></div>' : '') + '</div>';
+  }
+  if (teacherCache[ck]) paintT(teacherCache[ck]);
+  rpc('eduverse_lab_list', { p_subject: s.k, p_level: lv }).then(function (r) { teacherCache[ck] = (Array.isArray(r) ? r : []).map(function (x) { teacherBodies[x.id] = x; return x; }); paintT(teacherCache[ck]); }, function () { paintT([], ''); });
+}
+var teacherBodies = {};
+
+/* ---------- the lab page frame: title, tools, optional paper pane, then the lab ---------- */
+var docUrls = [];
+function frame(el, o) {
+  var pass = L.hasPass();
+  el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs(o.crumbs) + '</div><h1>' + esc(o.title) + '</h1>' + (o.sub ? '<p class="sub">' + esc(o.sub) + '</p>' : '') +
+    '<div class="lbBar">' + (o.pills || '') + '<button type="button" class="btn sm" id="lbDocBtn">📄 Put a paper beside the lab' + (pass ? '' : ' 🔒') + '</button>' + (o.method ? '<button type="button" class="btn sm" id="lbMethodBtn" aria-expanded="true">Hide the method</button>' : '') + (o.onReset ? '<button type="button" class="btn sm" id="lbResetBtn">Start again</button>' : '') + '</div></div>' +
+    (o.method ? '<div class="lbBox" id="lbMethod" style="margin-bottom:14px">' + o.method + '</div>' : '') +
+    '<div class="lbSplit" id="lbSplit"><aside class="lbDoc" id="lbDoc" hidden></aside><div class="lbMain" id="lbMain"></div></div>' +
+    '<div class="lbBox" style="margin-top:14px"><h3><span>My notes for this lab</span><button type="button" class="btn sm teal" id="lbAsk">✦ Ask Knovo about this lab</button></h3><textarea class="lbNotes" id="lbNotes" placeholder="Write your conclusion, sources of error and improvements here. Saved on this device."></textarea></div></div>';
+  var nk = o.key, notes = $('#lbNotes', el);
+  notes.value = (store().notes || {})[nk] || '';
+  notes.addEventListener('input', function () { setStore(function (s) { s.notes = s.notes || {}; s.notes[nk] = notes.value.slice(0, 6000); }); });
+  $('#lbAsk', el).addEventListener('click', function () { EV.askKnovo('I am doing the "' + o.title + '" practical (' + o.course + ') in the EduVerse lab. ' + (notes.value.trim() ? 'My notes so far: ' + notes.value.trim().slice(0, 600) + '\n\n' : '') + 'Explain what examiners want to see for this practical: the variables, the main sources of error and how to improve accuracy.'); });
+  if (o.method) $('#lbMethodBtn', el).addEventListener('click', function () { var m = $('#lbMethod', el); m.hidden = !m.hidden; this.textContent = m.hidden ? 'Show the method' : 'Hide the method'; this.setAttribute('aria-expanded', String(!m.hidden)); });
+  if (o.onReset) $('#lbResetBtn', el).addEventListener('click', function () { o.onReset(); EV.toast('Lab reset'); });
+  var doc = $('#lbDoc', el), split = $('#lbSplit', el);
+  function closeDoc() { doc.hidden = true; split.classList.remove('on'); }
+  function openDoc() {
+    if (!pass) { doc.hidden = false; split.classList.add('on'); doc.innerHTML = '<div class="lbDocBar"><b>Paper beside the lab</b><button type="button" class="btn sm" data-x>Close</button></div><div class="lbDocBody"><div class="pad">' + lockHTML('Putting a paper beside the lab') + '</div></div>'; doc.querySelector('[data-x]').addEventListener('click', closeDoc); return; }
+    doc.hidden = false; split.classList.add('on');
+    var sets = practicalSets(o.subject, o.level);
+    doc.innerHTML = '<div class="lbDocBar"><b id="lbDocT">Your paper or question</b><button type="button" class="btn sm" data-new hidden>Change</button><button type="button" class="btn sm" data-x>Close</button></div><div class="lbDocBody" id="lbDocBody"></div>';
+    doc.querySelector('[data-x]').addEventListener('click', closeDoc);
+    var body = $('#lbDocBody', doc), chg = doc.querySelector('[data-new]');
+    function chooser() {
+      chg.hidden = true; $('#lbDocT', doc).textContent = 'Your paper or question';
+      body.innerHTML = '<div class="pad"><label class="field">Open a PDF or a photo from this device<input type="file" id="lbFile" accept="application/pdf,image/*"></label>' +
+        (sets.length ? '<label class="field">Or open an EduVerse practice set<select id="lbSet"><option value="">Choose a set…</option>' + sets.map(function (x, i) { return '<option value="' + i + '">' + esc(x.topic + ' · ' + x.paper) + '</option>'; }).join('') + '</select></label>' : '') +
+        '<label class="field">Or paste or type the question<textarea id="lbPaste" placeholder="Paste the question here. It stays beside the lab while you work."></textarea></label><div class="row"><button type="button" class="btn sm gold" id="lbPasteGo">Keep this question beside the lab</button></div><p class="small muted" style="margin:0">Your file stays on this device. Nothing is uploaded.</p></div>';
+      var saved = (store().docs || {})[nk]; if (saved) $('#lbPaste', body).value = saved;
+      $('#lbFile', body).addEventListener('change', function () { var f = this.files && this.files[0]; if (!f) return; var u = URL.createObjectURL(f); docUrls.push(u); show(f.name, /^image\//.test(f.type) ? '<img src="' + u + '" alt="Your question paper">' : '<iframe src="' + u + '" title="' + esc(f.name) + '"></iframe>'); });
+      var st = $('#lbSet', body); if (st) st.addEventListener('change', function () { var x = sets[parseInt(this.value, 10)]; if (x) show(x.topic + ' · ' + x.paper, '<iframe src="' + esc(EV.pdfView(x.f)) + '" title="' + esc(x.topic) + '"></iframe>'); });
+      $('#lbPasteGo', body).addEventListener('click', function () { var t = $('#lbPaste', body).value.trim(); if (!t) { EV.toast('Paste or type a question first'); return; } setStore(function (s) { s.docs = s.docs || {}; s.docs[nk] = t.slice(0, 8000); }); showText(t); });
+    }
+    function show(title, html) { $('#lbDocT', doc).textContent = title; chg.hidden = false; body.innerHTML = html; }
+    function showText(t) {
+      var sug = suggest(t, o.subject, o.level).filter(function (c) { return c.id !== o.labId; });
+      show('Your question', '<div class="lbDocText">' + esc(t) + '</div><div class="lbPlan"><div class="row">' + sug.map(function (c) { return '<a class="btn sm" href="#lab-open-' + c.id + '-' + o.level + '">Matching lab: ' + esc(c.t) + '</a>'; }).join('') + '<button type="button" class="btn sm teal" id="lbPlanGo">✦ Plan this practical with Knovo</button></div><div id="lbPlanOut"></div></div>');
+      $('#lbPlanGo', body).addEventListener('click', function () { planWithKnovo(t, o, $('#lbPlanOut', body), this); });
+    }
+    chg.addEventListener('click', chooser);
+    chooser();
+    if (o.startText) showText(o.startText);
+  }
+  $('#lbDocBtn', el).addEventListener('click', function () { if (doc.hidden) openDoc(); else closeDoc(); });
+  return { main: $('#lbMain', el), openDoc: openDoc, showText: function (t) { o.startText = t; openDoc(); } };
+}
+/* EduVerse's own free practice sets for the practical papers of this course */
+function practicalSets(k, lv) {
+  var s = subj(k), sets = (window.EV_TOPICAL || {})[s.refs[lv]] || [];
+  if (k === 'cs') return sets.filter(function (x) { return /2|4/.test(String(x.paper)); }).slice(0, 40);
+  return sets.filter(function (x) { return /practical|planning|investigat|experiment|alternative/i.test(x.ptype + ' ' + x.topic); }).slice(0, 40);
+}
+function suggest(text, k, lv) {
+  var t = String(text).toLowerCase();
+  return labsFor(k, lv).map(function (c) { var n = 0; (c.kw || []).forEach(function (w) { if (t.indexOf(w) >= 0) n++; }); return { c: c, n: n }; }).filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 2).map(function (x) { return x.c; });
+}
+function planWithKnovo(text, o, out, btn) {
+  btn.disabled = true; out.innerHTML = '<p class="muted small">Knovo is writing your plan…</p>';
+  var ask = o.subject === 'cs'
+    ? 'A student is about to answer this ' + o.course + ' question in a pseudocode editor. Do not write the full answer. Give a short plan: 1) what the inputs, processing and outputs are, 2) the variables and data structures needed with their data types, 3) numbered steps for the algorithm in plain English, 4) three sets of test data (normal, boundary, erroneous) with the expected output. Under 220 words.\n\nQuestion:\n' + text.slice(0, 3500)
+    : 'A student is about to do this ' + o.course + ' practical question in a virtual lab with a results table and a graph plotter. Give a short plan: 1) the independent, dependent and control variables, 2) the apparatus, 3) a numbered method, 4) the results table headings with units, 5) the graph to plot and what its gradient or shape shows, 6) two precautions for accuracy and one safety point. Under 250 words.\n\nQuestion:\n' + text.slice(0, 3500);
+  EV.knovoAsk([{ role: 'user', content: ask }], {}).then(function (r) { out.innerHTML = EV.md(r.text || ''); btn.disabled = false; btn.textContent = '✦ Plan it again'; }, function (e) { out.innerHTML = '<p class="lbNote bad">' + esc(EV.knovoErr ? EV.knovoErr(e) : 'Knovo could not be reached. Try again.') + '</p>'; btn.disabled = false; });
+}
+function methodHTML(d) {
+  function list(a, ord) { return a && a.length ? '<' + (ord ? 'ol' : 'ul') + '>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + (ord ? 'ol' : 'ul') + '>' : ''; }
+  var h = '<div class="lbMethod">';
+  if (d.aim) h += '<div><h4>Aim</h4><p>' + esc(d.aim) + '</p>' + (d.theory ? '<h4 style="margin-top:12px">The idea</h4><p>' + d.theory + '</p>' : '') + '</div>';
+  if (d.apparatus && d.apparatus.length) h += '<div><h4>Apparatus</h4>' + list(d.apparatus) + '</div>';
+  if (d.method && d.method.length) h += '<div><h4>Method</h4>' + list(d.method, true) + '</div>';
+  if (d.safety && d.safety.length) h += '<div><h4>Accuracy and safety</h4>' + list(d.safety) + '</div>';
+  return h + '</div>';
+}
+function pick(v, lv) { return v && typeof v === 'object' && !Array.isArray(v) && (v.o || v.a) ? (v[lv] || v.o || v.a) : v; }
+
+/* ---------- running one EduVerse lab ---------- */
+function runLab(el, id, lv, teacher) {
+  var c = cat(id), s = c && subj(c.s);
+  if (!c || c.lv.indexOf(lv) < 0) { el.innerHTML = '<div class="in page"><div class="empty"><b>That lab was not found</b><a class="btn gold sm" href="#lab">All labs</a></div></div>'; return; }
+  var open = c.free || L.hasPass(), course = s.name + ' ' + s.codes[lv];
+  var cr = [['Labs', '#lab'], [s.name, '#lab-' + s.k], [LEVELS[lv], '#lab-' + s.k + '-' + lv], [teacher ? teacher.title : c.t]];
+  if (!open) { el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs(cr) + '</div><h1>' + esc(c.t) + '</h1><p class="sub">' + esc(c.d) + '</p></div>' + lockHTML('This lab') + '</div>'; return; }
+  el.innerHTML = '<div class="in page"><div class="empty"><b>Setting up the lab…</b></div></div>';
+  loadDef(id).then(function (def) {
+    if (!el.isConnected || EV.route.name !== 'lab') return;
+    var d = { aim: pick(def.aim, lv), theory: pick(def.theory, lv), apparatus: pick(def.apparatus, lv), method: pick(def.method, lv), safety: pick(def.safety, lv) };
+    if (teacher) { var tb = teacher.body || {}; d = { aim: tb.aim || d.aim, theory: '', apparatus: tb.apparatus && tb.apparatus.length ? tb.apparatus : d.apparatus, method: tb.method && tb.method.length ? tb.method : d.method, safety: tb.safety && tb.safety.length ? tb.safety : d.safety }; }
+    var bench = null, F = frame(el, {
+      crumbs: cr, title: teacher ? teacher.title : (pick(def.title, lv) || c.t), sub: teacher ? 'By ' + (teacher.teacher || 'an EduVerse educator') + ' · uses the ' + c.t + ' simulation' : c.d, key: (teacher ? 't:' + teacher.id : id) + ':' + lv, labId: id, subject: s.k, level: lv, course: course,
+      pills: '<span class="pill teal">' + esc(course) + '</span>' + (def.papers ? '<span class="pill">' + esc(pick(def.papers, lv)) + '</span>' : ''),
+      method: (d.aim || d.method) ? methodHTML(d) : '', onReset: function () { if (bench && bench.reset) bench.reset(); else if (def.reset) def.reset(); }
+    });
+    var ctx = { level: lv, subject: s.k, course: course, hasPass: L.hasPass(), frame: F, teacher: teacher || null };
+    if (def.setup) { bench = L.Bench(def, F.main, ctx); def.setup(bench, ctx); EV.cleanup = function () { bench.destroy(); freeDocs(); }; if (teacher && teacher.body && teacher.body.questions && teacher.body.questions.length) bench.questions(teacher.body.questions.map(function (q) { return { q: 'Your teacher asks: ' + q.q, a: q.a }; })); }
+    else if (def.mount) { var un = def.mount(F.main, ctx); EV.cleanup = function () { if (typeof un === 'function') un(); freeDocs(); }; }
+  }, function () { el.innerHTML = '<div class="in page"><div class="empty"><b>This lab is still being prepared</b><span>Please check back soon.</span><a class="btn gold sm" href="#lab-' + s.k + '-' + lv + '">Other ' + esc(s.name) + ' labs</a></div></div>'; });
+}
+function freeDocs() { docUrls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); docUrls = []; }
+
+/* ---------- a blank bench: a table the student designs, a graph plotter, a stopwatch ---------- */
+L.dataBench = function (host, key, preset) {
+  var st = (store().own || {})[key] || { cols: (preset && preset.columns) || ['x', 'y'], rows: [['', ''], ['', ''], ['', ''], ['', ''], ['', '']], gx: (preset && preset.gx) || 0, gy: (preset && preset.gy != null ? preset.gy : 1), fit: (preset && preset.fit) || 'linear' };
+  function save() { setStore(function (s) { s.own = s.own || {}; s.own[key] = st; }); }
+  host.innerHTML = '<div class="lbBench"><div class="lbCol"><div class="lbBox"><h3><span>Results table</span></h3><p class="small muted" style="margin:0">Type your own column headings with units, like <b>length / cm</b>. Numbers only in the cells you want on the graph.</p><div class="lbScroll"><table class="lbTable" id="obT"></table></div><div class="lbActions"><button type="button" class="btn sm" id="obRow">Add a row</button><button type="button" class="btn sm" id="obCol">Add a column</button><button type="button" class="btn sm" id="obColX">Remove the last column</button></div></div>' +
+    '<div class="lbBox"><h3><span>Stopwatch</span><span class="lbWatch" id="obW">0.00 s</span></h3><div class="lbActions"><button type="button" class="btn sm gold" id="obGo">Start timing</button><button type="button" class="btn sm" id="obR">Reset</button></div></div></div>' +
+    '<div class="lbCol"><div class="lbBox"><h3><span>Graph</span></h3><div class="lbControls"><label class="lbCtl"><span>x-axis</span><select id="obX"></select></label><label class="lbCtl"><span>y-axis</span><select id="obY"></select></label><label class="lbCtl"><span>Line</span><select id="obF"><option value="linear">Best-fit straight line</option><option value="origin">Straight line through the origin</option><option value="smooth">Smooth curve through the points</option><option value="none">Points only</option></select></label></div><canvas class="lbGraph" id="obG"></canvas><p class="lbResult" id="obRes"></p></div></div></div>';
+  var T = $('#obT', host);
+  function table() {
+    T.innerHTML = '<tr>' + st.cols.map(function (c, i) { return '<th><input data-h="' + i + '" value="' + esc(c) + '" aria-label="Column ' + (i + 1) + ' heading"></th>'; }).join('') + '<th></th></tr>' + st.rows.map(function (r, i) { return '<tr>' + st.cols.map(function (c, j) { return '<td><input data-c="' + i + '|' + j + '" value="' + esc(r[j] == null ? '' : r[j]) + '" inputmode="decimal" aria-label="' + esc(c) + ' row ' + (i + 1) + '"></td>'; }).join('') + '<td><button type="button" class="x" data-del="' + i + '" aria-label="Delete this row">✕</button></td></tr>'; }).join('');
+    ['#obX', '#obY'].forEach(function (id, k) { var sel = $(id, host), v = k ? st.gy : st.gx; sel.innerHTML = st.cols.map(function (c, i) { return '<option value="' + i + '"' + (i === v ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join(''); });
+    $('#obF', host).value = st.fit;
+  }
+  function graph() {
+    var pts = []; st.rows.forEach(function (r) { var x = parseFloat(r[st.gx]), y = parseFloat(r[st.gy]); if (isFinite(x) && isFinite(y)) pts.push({ x: x, y: y }); });
+    var f = L.plot($('#obG', host), [{ name: '', pts: pts }], { xLabel: st.cols[st.gx], yLabel: st.cols[st.gy], fit: st.fit })[0], res = $('#obRes', host);
+    res.innerHTML = f ? 'Gradient = <b>' + L.sig(f.m, 3) + '</b>' + (st.fit === 'origin' ? '' : ', y-intercept = <b>' + L.sig(f.c, 3) + '</b>') + ' (from ' + f.n + ' points). Remember to give the gradient its unit: the y unit divided by the x unit.' : '<span class="muted">' + (pts.length ? 'Add points at three or more different x values to get a best-fit line.' : 'Type numbers into two columns and they are plotted here.') + '</span>';
+  }
+  T.addEventListener('input', function (e) { var t = e.target; if (t.dataset.h != null) { st.cols[parseInt(t.dataset.h, 10)] = t.value; } else if (t.dataset.c) { var p = t.dataset.c.split('|'); st.rows[parseInt(p[0], 10)][parseInt(p[1], 10)] = t.value; } save(); graph(); });
+  T.addEventListener('change', function (e) { if (e.target.dataset.h != null) table(); });
+  T.addEventListener('click', function (e) { var x = e.target.closest('[data-del]'); if (x) { st.rows.splice(parseInt(x.dataset.del, 10), 1); save(); table(); graph(); } });
+  $('#obRow', host).addEventListener('click', function () { st.rows.push(st.cols.map(function () { return ''; })); save(); table(); });
+  $('#obCol', host).addEventListener('click', function () { if (st.cols.length >= 8) return; st.cols.push('column ' + (st.cols.length + 1)); st.rows.forEach(function (r) { r.push(''); }); save(); table(); });
+  $('#obColX', host).addEventListener('click', function () { if (st.cols.length <= 2) return; st.cols.pop(); st.rows.forEach(function (r) { r.pop(); }); st.gx = Math.min(st.gx, st.cols.length - 1); st.gy = Math.min(st.gy, st.cols.length - 1); save(); table(); graph(); });
+  $('#obX', host).addEventListener('change', function () { st.gx = parseInt(this.value, 10); save(); graph(); });
+  $('#obY', host).addEventListener('change', function () { st.gy = parseInt(this.value, 10); save(); graph(); });
+  $('#obF', host).addEventListener('change', function () { st.fit = this.value; save(); graph(); });
+  var on = false, t0 = 0, raf = 0, W = $('#obW', host), go = $('#obGo', host);
+  function tick() { if (!on) return; W.textContent = ((performance.now() - t0) / 1000).toFixed(2) + ' s'; raf = requestAnimationFrame(tick); }
+  go.addEventListener('click', function () { on = !on; if (on) { t0 = performance.now(); go.textContent = 'Stop timing'; tick(); } else { go.textContent = 'Start timing'; W.textContent = ((performance.now() - t0) / 1000).toFixed(2) + ' s'; } });
+  $('#obR', host).addEventListener('click', function () { on = false; go.textContent = 'Start timing'; W.textContent = '0.00 s'; });
+  table(); graph();
+  return { reset: function () { st.rows = st.rows.map(function (r) { return r.map(function () { return ''; }); }); save(); table(); graph(); }, destroy: function () { on = false; if (raf) cancelAnimationFrame(raf); } };
+};
+function runOwn(el, s, lv) {
+  var course = s.name + ' ' + s.codes[lv], cr = [['Labs', '#lab'], [s.name, '#lab-' + s.k], [LEVELS[lv], '#lab-' + s.k + '-' + lv], ['Your own practical']];
+  if (!L.hasPass()) { el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs(cr) + '</div><h1>Your own practical</h1><p class="sub">Open a past paper or paste any question, and work on it with the lab tools beside it.</p></div>' + lockHTML('Your own practical') + '</div>'; return; }
+  if (s.k === 'cs') {
+    el.innerHTML = '<div class="in page"><div class="empty"><b>Setting up the editor…</b></div></div>';
+    loadDef('cs-pseudocode').then(function (def) { if (!el.isConnected) return; var F = frame(el, { crumbs: cr, title: 'Your own question', sub: 'Open your paper or paste the question, then write and test your answer.', key: 'own:cs:' + lv, subject: 'cs', level: lv, course: course, pills: '<span class="pill teal">' + esc(course) + '</span>' }); var un = def.mount(F.main, { level: lv, subject: 'cs', course: course, hasPass: true, own: true, frame: F }); EV.cleanup = function () { if (typeof un === 'function') un(); freeDocs(); }; F.openDoc(); });
+    return;
+  }
+  var db = null, F = frame(el, { crumbs: cr, title: 'Your own practical', sub: 'Open your paper or paste the question. Design the results table, plot the graph and get the gradient.', key: 'own:' + s.k + ':' + lv, subject: s.k, level: lv, course: course, pills: '<span class="pill teal">' + esc(course) + '</span>', onReset: function () { if (db) db.reset(); } });
+  db = L.dataBench(F.main, 'own:' + s.k + ':' + lv); EV.cleanup = function () { db.destroy(); freeDocs(); };
+  F.openDoc();
+}
+
+/* ---------- teacher-made experiments ---------- */
+function getTeacher(id) {
+  var loc = (store().mine || []).filter(function (m) { return m.id === id; })[0];
+  if (loc) return Promise.resolve({ id: id, title: loc.title, subject: loc.subject, level: loc.level, teacher: 'You', body: loc.body, local: 1 });
+  if (teacherBodies[id]) return Promise.resolve(teacherBodies[id]);
+  return rpc('eduverse_lab_get', { p_id: id }).then(function (r) { if (Array.isArray(r)) r = r[0]; if (!r) throw new Error('missing'); return r; });
+}
+function runTeacher(el, id) {
+  el.innerHTML = '<div class="in page"><div class="empty"><b>Opening the experiment…</b></div></div>';
+  getTeacher(id).then(function (t) {
+    if (!el.isConnected || EV.route.name !== 'lab') return;
+    var s = subj(t.subject), lv = t.level === 'a' ? 'a' : 'o', b = t.body || {};
+    if (!s) throw new Error('missing');
+    if (!L.hasPass() && !t.local) { el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><h1>' + esc(t.title) + '</h1><p class="sub">By ' + esc(t.teacher || 'an EduVerse educator') + '</p></div>' + lockHTML('A teacher-made experiment') + '</div>'; return; }
+    if (b.base && cat(b.base)) { runLab(el, b.base, cat(b.base).lv.indexOf(lv) >= 0 ? lv : cat(b.base).lv[0], t); return; }
+    var course = s.name + ' ' + s.codes[lv], db = null;
+    var F = frame(el, { crumbs: [['Labs', '#lab'], [s.name, '#lab-' + s.k], [LEVELS[lv], '#lab-' + s.k + '-' + lv], [t.title]], title: t.title, sub: 'By ' + (t.teacher || 'an EduVerse educator'), key: 't:' + id, subject: s.k, level: lv, course: course, pills: '<span class="pill teal">' + esc(course) + '</span>', method: methodHTML(b), onReset: function () { if (db) db.reset(); } });
+    db = L.dataBench(F.main, 't:' + id, { columns: b.columns && b.columns.length >= 2 ? b.columns.slice(0, 8) : null, gx: b.gx, gy: b.gy, fit: b.fit });
+    if (b.questions && b.questions.length) { var q = document.createElement('div'); q.className = 'lbBox'; q.style.marginTop = '14px'; q.innerHTML = '<h3><span>Questions from your teacher</span></h3>' + b.questions.map(function (x) { return '<details class="lbQ"><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>'; }).join(''); F.main.appendChild(q); }
+    if (b.video && /^https:\/\//.test(b.video)) { var v = document.createElement('p'); v.style.marginTop = '12px'; v.innerHTML = '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(b.video) + '">▶ Watch your teacher’s video</a>'; F.main.appendChild(v); }
+    EV.cleanup = function () { db.destroy(); freeDocs(); };
+  }).catch(function () { el.innerHTML = '<div class="in page"><div class="empty"><b>That experiment could not be opened</b><span>It may have been removed, or you may be offline.</span><a class="btn gold sm" href="#lab">All labs</a></div></div>'; });
+}
+function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 30); }
+function makeForm(el, editId) {
+  if (!L.isEducator()) { el.innerHTML = '<div class="in page">' + head('🎓 Educators', 'Create an experiment', 'Verified educators can write experiments for students.') + '<div class="empty"><b>This page is for verified educators</b><span>Apply from your account and EduVerse checks it in about a day.</span><a class="btn gold sm" href="#educator">Educator account</a></div></div>'; return; }
+  var old = editId ? ((store().mine || []).filter(function (m) { return m.id === editId; })[0] || (teacherBodies[editId] && teacherBodies[editId].mine ? { id: editId, title: teacherBodies[editId].title, subject: teacherBodies[editId].subject, level: teacherBodies[editId].level, body: teacherBodies[editId].body, remote: 1 } : null)) : null;
+  var b = (old && old.body) || {};
+  function ta(id, label, val, ph, rows) { return '<label class="field">' + label + '<textarea id="' + id + '" rows="' + (rows || 4) + '" placeholder="' + esc(ph || '') + '">' + esc(val || '') + '</textarea></label>'; }
+  el.innerHTML = '<div class="in page">' + head('', old ? 'Edit your experiment' : 'Create an experiment', 'Students see it under “From teachers” for the subject and level you choose. Write one item per line in the lists.', crumbs([['Labs', '#lab'], [old ? 'Edit experiment' : 'New experiment']])) +
+    '<form class="lbForm" id="mkF"><div class="two"><label class="field">Subject<select id="mkS">' + SUBJ.filter(function (s) { return s.k !== 'cs'; }).map(function (s) { return '<option value="' + s.k + '"' + (old && old.subject === s.k ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label><label class="field">Level<select id="mkL"><option value="o"' + (old && old.level === 'o' ? ' selected' : '') + '>O Level &amp; IGCSE</option><option value="a"' + (old && old.level === 'a' ? ' selected' : '') + '>A Level</option></select></label></div>' +
+    '<label class="field">Title<input id="mkT" maxlength="90" required value="' + esc((old && old.title) || '') + '" placeholder="Example: Finding the density of cooking oil"></label>' +
+    ta('mkAim', 'Aim', b.aim, 'What the students find out', 2) + '<div class="two">' + ta('mkApp', 'Apparatus (one per line)', (b.apparatus || []).join('\n'), 'measuring cylinder\nelectronic balance') + ta('mkSafe', 'Accuracy and safety points (one per line)', (b.safety || []).join('\n'), 'Read the meniscus at eye level') + '</div>' +
+    ta('mkMeth', 'Method (one step per line)', (b.method || []).join('\n'), 'Place the empty cylinder on the balance and record its mass', 6) +
+    '<div class="two">' + ta('mkCols', 'Results table headings with units (one per line, 2 to 8)', (b.columns || []).join('\n'), 'volume / cm³\nmass / g') + '<label class="field">Use an EduVerse simulation (optional)<select id="mkBase"><option value="">No simulation: students type their own readings</option></select><span class="small muted">With a simulation, students get its apparatus with your aim, method and questions.</span></label></div>' +
+    ta('mkQ', 'Questions and answers (a question on one line, its answer on the next)', (b.questions || []).map(function (q) { return q.q + '\n' + q.a; }).join('\n'), 'Why must the cylinder be dry at the start?\nWater left inside adds to the mass, so the density is too high.', 6) +
+    '<label class="field">Link to your video (optional, must start with https://)<input id="mkV" maxlength="200" value="' + esc(b.video || '') + '" placeholder="https://"></label>' +
+    '<div class="row"><button class="btn gold" type="submit">Save and publish</button>' + (old ? '<button class="btn bad" type="button" id="mkDel">Delete this experiment</button>' : '') + '<a class="btn" href="#lab">Cancel</a></div><p class="small muted" id="mkMsg" style="margin:0"></p></form></div>';
+  var selS = $('#mkS', el), selL = $('#mkL', el), base = $('#mkBase', el);
+  function fillBase() { var list = labsFor(selS.value, selL.value); base.innerHTML = '<option value="">No simulation: students type their own readings</option>' + list.map(function (c) { return '<option value="' + c.id + '"' + (b.base === c.id ? ' selected' : '') + '>' + esc(c.t) + '</option>'; }).join(''); }
+  selS.addEventListener('change', fillBase); selL.addEventListener('change', fillBase); fillBase();
+  $('#mkF', el).addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ql = lines($('#mkQ', el).value), qs = []; for (var i = 0; i + 1 < ql.length; i += 2) qs.push({ q: ql[i].slice(0, 300), a: ql[i + 1].slice(0, 600) });
+    var cols = lines($('#mkCols', el).value).slice(0, 8), vid = $('#mkV', el).value.trim();
+    var rec = { id: (old && old.id) || ('loc' + Date.now().toString(36)), title: $('#mkT', el).value.trim().slice(0, 90), subject: selS.value, level: selL.value, body: { aim: $('#mkAim', el).value.trim().slice(0, 600), apparatus: lines($('#mkApp', el).value), safety: lines($('#mkSafe', el).value), method: lines($('#mkMeth', el).value), columns: cols.length >= 2 ? cols : [], base: base.value, questions: qs.slice(0, 12), video: /^https:\/\//.test(vid) ? vid : '' } };
+    if (!rec.title) return;
+    var msg = $('#mkMsg', el); msg.textContent = 'Saving…';
+    rpc('eduverse_lab_save', { p_id: old && !/^loc/.test(old.id) ? old.id : null, p_subject: rec.subject, p_level: rec.level, p_title: rec.title, p_body: rec.body }).then(function (newId) {
+      if (Array.isArray(newId)) newId = newId[0]; if (newId && typeof newId === 'object') newId = newId.id || newId.eduverse_lab_save;
+      setStore(function (s) { s.mine = (s.mine || []).filter(function (m) { return m.id !== rec.id; }); }); teacherCache = {};
+      EV.toast('Published. Students can open it now.'); location.hash = '#lab-' + rec.subject + '-' + rec.level;
+    }, function (er) {
+      setStore(function (s) { s.mine = (s.mine || []).filter(function (m) { return m.id !== rec.id; }); s.mine.push(rec); s.mine = s.mine.slice(-40); });
+      EV.toast(er && er.setup ? 'Saved on this device. Publishing to students opens once the lab database step is done.' : 'Saved on this device. It could not be published: ' + ((er && er.message) || 'try again later'));
+      location.hash = '#lab-' + rec.subject + '-' + rec.level;
+    });
+  });
+  var del = $('#mkDel', el); if (del) del.addEventListener('click', function () {
+    if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.textContent = 'Press again to delete for good'; return; }
+    setStore(function (s) { s.mine = (s.mine || []).filter(function (m) { return m.id !== old.id; }); }); teacherCache = {};
+    if (!/^loc/.test(old.id)) rpc('eduverse_lab_delete', { p_id: old.id }).catch(function () {});
+    EV.toast('Experiment deleted'); location.hash = '#lab';
+  });
+}
+
+/* ---------- route ---------- */
+V.lab = function (el, r) {
+  var a = String((r && r.arg) || ''), m;
+  if (LV && LV.hasSession && LV.hasSession()) L.loadPass();
+  if (!a) return hubHome(el);
+  if (a === 'make' || /^make-/.test(a)) return makeForm(el, a.slice(5));
+  if ((m = /^open-(.+)-(o|a)$/.exec(a))) return runLab(el, m[1], m[2]);
+  if ((m = /^own-([a-z]+)-(o|a)$/.exec(a)) && subj(m[1])) return runOwn(el, subj(m[1]), m[2]);
+  if ((m = /^t-(.+)$/.exec(a))) return runTeacher(el, m[1]);
+  if ((m = /^([a-z]+)-(o|a)$/.exec(a)) && subj(m[1])) return hubList(el, subj(m[1]), m[2]);
+  if (subj(a)) return hubSubject(el, subj(a));
+  hubHome(el);
+};
+/* what the Store shows for the Lab Pass (prices in US dollars) */
+L.PLANS = [
+  { id: 'lab:40', t: 'Lab Pass · 40 days', d: 'Every lab in Physics, Chemistry, Biology and Computer Science for 40 days. One-time, no automatic renewal.', usd: 2, kind: 'Lab Pass' },
+  { id: 'lab:season', t: 'Lab Pass · Exam session', d: 'Every lab for 4 months (120 days), enough for one full exam session. One-time, no automatic renewal.', usd: 5, kind: 'Lab Pass' },
+  { id: 'lab:annual', t: 'Lab Pass · Annual', d: 'Every lab for 12 months. Price is per year.', usd: 12, kind: 'Lab Pass' }
+];
+L.VER = 1;
+})();

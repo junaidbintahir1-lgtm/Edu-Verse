@@ -427,8 +427,9 @@ EV.parse=function(){
   var i=h.indexOf('-');
   if(i>0){var pre=h.slice(0,i),rest=h.slice(i+1);
     if(pre==='level')return {name:'level',lk:rest};
+    if(pre==='lab')return {name:'lab',arg:rest};
     if(pre==='papers'&&EV.BYSLUG[rest])return {name:'paperSubj',o:EV.BYSLUG[rest]};
-    if(pre==='store'&&/^(knovo|classrooms|basket)$/.test(rest))return {name:'store',sec:rest};
+    if(pre==='store'&&/^(knovo|classrooms|basket|labs)$/.test(rest))return {name:'store',sec:rest};
     if(pre==='topic'&&EV.DBTOPIC[rest])return {name:'topic',id:rest};
     if(pre==='questions')pre='library';
     if(EV.TABS.indexOf(pre)>=0&&EV.BYSLUG[rest])return {name:'subject',tab:pre,o:EV.BYSLUG[rest]};
