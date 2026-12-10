@@ -17,36 +17,36 @@ L.add({
     a: 'R = V/I at each point on a characteristic. It is the ratio of the two readings, not the gradient of the graph. A metallic conductor at constant temperature obeys Ohm’s law (I ∝ V). The resistance of a filament rises as it gets hotter, the resistance of an NTC thermistor falls, and a diode conducts in one direction only.'
   },
   apparatus: {
-    o: ['12 V d.c. supply', 'rheostat connected as a potential divider', 'ammeter and milliammeter', 'voltmeter', '10 Ω fixed resistor', '12 V, 24 W filament lamp', 'silicon diode with a 680 Ω protective resistor', 'connecting leads'],
-    a: ['12 V d.c. supply', 'rheostat connected as a potential divider', 'ammeter and milliammeter', 'voltmeter', '10 Ω fixed resistor', '12 V, 24 W filament lamp', 'silicon diode with a 680 Ω protective resistor', 'NTC thermistor (4.7 kΩ at 25 °C)', 'connecting leads']
+    o: ['12 V d.c. supply and a 1.5 V cell', 'rheostat connected as a potential divider', 'ammeter and milliammeter', 'voltmeter', '10 Ω fixed resistor', '12 V, 24 W filament lamp', 'silicon diode with a 47 Ω protective resistor', 'connecting leads'],
+    a: ['12 V d.c. supply and a 1.5 V cell', 'rheostat connected as a potential divider', 'ammeter and milliammeter', 'voltmeter', '10 Ω fixed resistor', '12 V, 24 W filament lamp', 'silicon diode with a 47 Ω protective resistor', 'NTC thermistor (4.7 kΩ at 25 °C)', 'connecting leads']
   },
   method: {
     o: [
       'The ammeter is in series with the component and the voltmeter is in parallel with it. Choose a component. The sliding contact starts at the 0 V end.',
       'Move the sliding contact to raise the p.d. in steps. At each step record the voltmeter and ammeter readings. Take at least six readings, up to the highest p.d.',
       'Return the contact to the 0 V end, reverse the supply connections and take readings again. These are the negative values of V and I.',
-      'For the diode, move the contact 1 % at a time at first. The current changes very quickly between about 0.5 V and 0.7 V, so you need readings close together there.',
+      'For the diode the supply is a single 1.5 V cell and a milliammeter replaces the ammeter. Move the contact 5 % at a time or less. The current changes very quickly above about 0.5 V, so you need readings close together there.',
       'Repeat for each component. Compare the shapes of the graphs of I against V and work out R = V ÷ I at a low and a high p.d.'
     ],
     a: [
       'The ammeter is in series with the component and the voltmeter is in parallel with it. Choose a component. The sliding contact starts at the 0 V end.',
       'Move the sliding contact to raise the p.d. in steps. At each step record the voltmeter and ammeter readings. Take at least six readings, up to the highest p.d.',
       'Return the contact to the 0 V end, reverse the supply connections and take readings again. These are the negative values of V and I.',
-      'For the diode, move the contact 1 % at a time at first. The current changes very quickly between about 0.5 V and 0.7 V, so you need readings close together there.',
+      'For the diode the supply is a single 1.5 V cell and a milliammeter replaces the ammeter. Move the contact 5 % at a time or less. The current changes very quickly above about 0.5 V, so you need readings close together there.',
       'For the thermistor, wait until the milliammeter reading is steady before you record it. The thermistor takes a few seconds to reach its new temperature.',
       'Compare the characteristics. For each component work out R = V ÷ I at a low and a high p.d. and explain any change.'
     ]
   },
   safety: [
     'Start every component with the sliding contact at the 0 V end, so the p.d. is zero when the circuit is first connected.',
-    'Never connect the diode without its protective resistor. Once the diode conducts, only the resistor limits the current.',
+    'Use the 1.5 V cell for the diode, and never connect the diode without its protective resistor. Once the diode conducts, only the resistor limits the current.',
     'The lamp and the resistor get hot at high p.d. Do not touch them.',
     'Check that both meters read zero when the p.d. is zero, so there is no zero error.',
     'Take more readings where the graph bends, so that the curve can be drawn accurately.'
   ],
   setup: function (b) {
     var C = b.col, A = b.art, AL = b.level === 'a', BG = '#07090c';
-    var EMF = 12, RTRACK = 12, RAM = 0.05, RPROT = 680, TA = 295;
+    var RTRACK = 12, RAM = 0.05, RPROT = 47, TA = 295;
     /* filament: R is proportional to T^1.2 and the power is lost by radiation with a little conduction. 6.0 Ω and 24 W at 12 V (2900 K). */
     var LR0 = 6 / Math.pow(2900 / TA, 1.2), LG = 3e-4, LK = (24 - LG * (2900 - TA)) / (Math.pow(2900, 4) - Math.pow(TA, 4));
     var NVT = 0.045, IS = 0.010 / Math.exp(0.70 / NVT);     /* silicon diode: 10 mA at 0.70 V */
@@ -68,9 +68,10 @@ L.add({
       if (comp === 'diode') return IS * (Math.exp(V / NVT) - 1);
       return V / thermR();
     }
-    /* the loaded potential divider: an e.m.f. of (fraction of the track) × 12 V in series with the two parts of the track in parallel */
+    /* the loaded potential divider: an e.m.f. of (fraction of the track) × supply e.m.f. in series with the two parts of the track in parallel */
+    function emf() { return comp === 'diode' ? 1.5 : 12; }
     function truth() {
-      var x = pos / 100, Vth = (rev ? -1 : 1) * EMF * x, Rth = RTRACK * x * (1 - x) + RAM + (comp === 'diode' ? RPROT : 0);
+      var x = pos / 100, Vth = (rev ? -1 : 1) * emf() * x, Rth = RTRACK * x * (1 - x) + RAM + (comp === 'diode' ? RPROT : 0);
       var lo = Math.min(0, Vth), hi = Math.max(0, Vth), V, i;
       for (i = 0; i < 50; i++) { V = (lo + hi) / 2; if (V + Rth * cur(V) - Vth > 0) hi = V; else lo = V; }
       V = (lo + hi) / 2; return { V: V, I: cur(V) };
@@ -101,7 +102,7 @@ L.add({
       options: [['res', 'Fixed resistor (10 Ω)'], ['lamp', 'Filament lamp (12 V, 24 W)'], ['diode', 'Diode with protective resistor']].concat(AL ? [['therm', 'NTC thermistor']] : []),
       onChange: function (v) {
         comp = COMPS[v] ? v : 'res'; pos = 0; cPos.set(0); rev = false; cRev.set(false); thT = TA; settling = false; b.animate(false); measure();
-        b.note(comp === 'diode' ? 'The diode is in the circuit with its 680 Ω protective resistor, and a milliammeter replaces the ammeter. Move the sliding contact 1 % at a time at first.'
+        b.note(comp === 'diode' ? 'The diode is in the circuit with its 47 Ω protective resistor. The supply is now a 1.5 V cell and a milliammeter replaces the ammeter. Move the sliding contact 5 % at a time or less.'
           : comp === 'therm' ? 'The thermistor is in the circuit and a milliammeter replaces the ammeter. After each change wait until the milliammeter reading is steady, then record it.'
           : 'The ' + COMPS[comp].name + ' is in the circuit. The sliding contact is back at the 0 V end.');
       } });
@@ -114,9 +115,10 @@ L.add({
       var K = COMPS[comp], TX0 = 96, TX1 = 364, xs = TX0 + pos / 100 * (TX1 - TX0), w = pos > 0 ? C.teal : C.ink, cx = 330, cy = 300;
       /* supply: the long thin line of each cell is its positive terminal */
       A.line(g, [[70, 128], [70, 58], [206, 58]], w); A.line(g, [[254, 58], [390, 58], [390, 128]], w);
-      g.save(); g.translate(230, 58); if (!rev) g.scale(-1, 1); A.cell(g, 0, 0, 3); g.restore();
+      g.save(); g.translate(230, 58); if (!rev) g.scale(-1, 1); A.cell(g, 0, 0, comp === 'diode' ? 1 : 3); g.restore();
+      (comp === 'diode' ? [[206, 227], [233, 254]] : [[206, 213], [219, 227], [233, 241], [247, 254]]).forEach(function (s) { A.line(g, [[s[0], 58], [s[1], 58]], w); });
       A.label(g, rev ? '+' : '−', 196, 44, { align: 'center', color: C.ink, bold: true, size: 13 }); A.label(g, rev ? '−' : '+', 264, 44, { align: 'center', color: C.ink, bold: true, size: 13 });
-      A.label(g, '12 V d.c. supply', 230, 24, { align: 'center', size: 11 });
+      A.label(g, comp === 'diode' ? '1.5 V cell' : '12 V d.c. supply', 230, 24, { align: 'center', size: 11 });
       if (rev) A.label(g, 'connections reversed', 230, 84, { align: 'center', size: 11, color: C.gold });
       /* rheostat used as a potential divider */
       A.line(g, [[70, 128], [TX0, 128]], w); A.line(g, [[TX1, 128], [390, 128]], w);
@@ -129,7 +131,7 @@ L.add({
       A.line(g, [[xs, 174], [xs, 190], [467, 190]], w); gauge(g, 480, 190, K.mA);
       A.line(g, [[493, 190], [580, 190], [580, cy], [70, cy], [70, 128]], w);
       A.label(g, K.mA ? 'milliammeter' : 'ammeter', 480, 168, { align: 'center', size: 11 });
-      if (comp === 'diode') { A.resistor(g, 580, 245, 44, true); A.label(g, '680 Ω protective\nresistor', 564, 238, { align: 'right', size: 11 }); }
+      if (comp === 'diode') { A.resistor(g, 580, 245, 44, true); A.label(g, '47 Ω protective\nresistor', 564, 238, { align: 'right', size: 11 }); }
       /* voltmeter in parallel with the component */
       A.line(g, [[250, cy], [250, 356], [317, 356]], w); A.line(g, [[343, 356], [410, 356], [410, cy]], w);
       A.circle(g, 250, cy, 2.6, w); A.circle(g, 410, cy, 2.6, w); A.gauge(g, cx, 356, 'V');
@@ -160,7 +162,7 @@ L.add({
       if (unsteady) { b.note('You recorded the current while it was still changing. The thermistor had not reached its steady temperature. Delete that row, wait until the milliammeter reading is steady and record it again.', 'bad'); return; }
       if (comp === 'diode' && shown.V > 0 && shown.I >= 1) {
         var low = b.rows().filter(function (r) { return r.k === 'diode' && r.V > 0.25 && r.mA < 1; }).length;
-        if (low < 2) { b.note('The diode has started to conduct. Go back and take readings close together between about 0.4 V and 0.7 V, moving the contact 1 % at a time, so that the bend in the curve is clear.', 'gold'); return; }
+        if (low < 2) { b.note('The diode has started to conduct. Go back and take readings close together between about 0.4 V and 0.7 V, so that the bend in the curve is clear.', 'gold'); return; }
       }
       b.note('');
     }, { gold: true, id: 'record' });
@@ -215,13 +217,13 @@ L.add({
         var fw = by.diode.filter(function (p) { return p.V > 0; }).sort(function (p, q) { return p.V - q.V; }), rv = by.diode.filter(function (p) { return p.V < 0; });
         var on = fw.filter(function (p) { return p.I >= 1; }), off = fw.filter(function (p) { return p.I < 1; }), a = off[off.length - 1], c = on[0], top = fw[fw.length - 1];
         s = '<b>Diode.</b> ';
-        if (!fw.length) s += 'Take readings in the forward direction as well, moving the contact 1 % at a time.';
+        if (!fw.length) s += 'Take readings in the forward direction as well, moving the contact 5 % at a time or less.';
         else if (!on.length) s += 'So far the current is below 1 mA at every forward reading (the highest p.d. is ' + top.V.toFixed(2) + ' V). Move the contact further to find where the diode starts to conduct.';
-        else if (!a || a.V > c.V) s += 'The diode is already conducting at your lowest forward reading. Take readings at smaller p.d., moving the contact 1 % at a time from the 0 V end.';
+        else if (!a || a.V > c.V) s += 'The diode is already conducting at your lowest forward reading. Take readings at smaller p.d., starting from the 0 V end.';
         else if (c.V - a.V > 0.12) s += 'The diode starts to conduct somewhere between ' + a.V.toFixed(2) + ' V and ' + c.V.toFixed(2) + ' V. Take readings closer together in this range to find the p.d. more exactly.';
         else {
           var von = a.I > 0 ? a.V + (c.V - a.V) * Math.log(1 / a.I) / Math.log(c.I / a.I) : a.V + (c.V - a.V) / c.I;
-          s += 'In the forward direction the current stays below 1 mA until the p.d. reaches about <b>' + von.toFixed(2) + ' V</b>. Above this the current rises very steeply: at ' + top.V.toFixed(2) + ' V it is ' + top.I.toFixed(2) + ' mA. A silicon diode starts to conduct at about 0.6 V to 0.7 V. Once it conducts, the p.d. across it hardly changes and the 680 Ω protective resistor limits the current.';
+          s += 'In the forward direction the current stays below 1 mA until the p.d. reaches about <b>' + von.toFixed(2) + ' V</b>. Above this the current rises very steeply: at ' + top.V.toFixed(2) + ' V it is ' + top.I.toFixed(2) + ' mA. A silicon diode starts to conduct at about 0.6 V to 0.7 V. Once it conducts, the p.d. across it hardly changes and the 47 Ω protective resistor limits the current.';
         }
         if (rv.length) { var big = 0, far = 0; rv.forEach(function (p) { big = Math.max(big, Math.abs(p.I)); far = Math.min(far, p.V); }); s += ' With the supply reversed the current was ' + (big < 0.02 ? 'zero on the milliammeter (less than 0.01 mA)' : 'no more than ' + big.toFixed(2) + ' mA') + ' at every reading, even at ' + far.toFixed(2).replace('-', '−') + ' V. The diode has a very high resistance in the reverse direction, so it conducts in one direction only.'; }
         else s += ' Reverse the supply connections and take readings to see how the diode behaves in the reverse direction.';
@@ -239,7 +241,7 @@ L.add({
       { q: 'Explain why a potential divider is used to vary the p.d. across the component, and not a variable resistor in series with it.', a: 'The potential divider gives any p.d. from zero up to the full p.d. of the supply, so the whole characteristic can be plotted, including the part near the origin. A series variable resistor can only reduce the current to a minimum value that is not zero, because even at its maximum resistance some of the supply p.d. is still across the component.', marks: 2 },
       { q: 'A student finds the resistance of the lamp at 6 V by drawing a tangent to the I–V curve and working out 1 ÷ gradient. Explain why this is wrong and state the correct method.', a: 'Resistance is defined as the ratio V/I, not as the rate of change of V with I. Read the current at 6 V from the curve and calculate R = V ÷ I. This is 1 ÷ gradient of the straight line from the origin to the point, not of the tangent. The two are equal only for an ohmic conductor, whose graph is a straight line through the origin.', marks: 3 },
       { q: 'Explain, in terms of charge carriers, why the resistance of the filament rises with temperature but the resistance of the thermistor falls.', a: 'In the metal filament the number density of free electrons does not change. At a higher temperature the lattice ions vibrate with greater amplitude, so the electrons collide with them more often and the resistance rises. In the semiconductor thermistor a rise in temperature frees many more charge carriers. This increase in the number density of charge carriers has a greater effect than the extra lattice vibrations, so the resistance falls.', marks: 4 },
-      { q: 'The diode must not carry more than 20 mA. When it conducts, the p.d. across it is about 0.7 V. Calculate the smallest protective resistor that can be used with the 12 V supply.', a: 'The resistor takes the rest of the supply p.d.: 12 − 0.7 = 11.3 V. R = V ÷ I = 11.3 ÷ 0.020 = 565 Ω. Any larger value is safe, for example the 680 Ω resistor used here, which limits the current to about 17 mA.', marks: 3 }
+      { q: 'The diode must not carry more than 20 mA. When it conducts, the p.d. across it is about 0.7 V. Calculate the smallest protective resistor that can be used with the 1.5 V cell.', a: 'The resistor takes the rest of the supply p.d.: 1.5 − 0.7 = 0.8 V. R = V ÷ I = 0.8 ÷ 0.020 = 40 Ω. Any larger value is safe, for example the 47 Ω resistor used here, which limits the current to about 17 mA.', marks: 3 }
     ] : [
       { q: 'Why is the rheostat (variable resistor) needed in this circuit?', a: 'It changes the p.d. across the component, and so the current in it, so that several pairs of readings can be taken for the graph. Connected as a potential divider it can take the p.d. all the way down to zero.', marks: 2 },
       { q: 'Describe the I–V graph for the filament lamp and explain its shape.', a: 'It is a curve through the origin that gets less steep as the p.d. increases. As the current increases the filament gets hotter. The resistance of a metal increases as its temperature rises, so each extra volt gives a smaller increase in current.', marks: 3 },

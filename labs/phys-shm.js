@@ -13,9 +13,9 @@ L.add({
   apparatus: ['steel spring (mass 30 g, found with a balance)', 'clamp stand, boss and clamp, with a G-clamp to hold the stand to the bench', '100 g mass hanger and 50 g slotted masses', 'half-metre rule clamped vertically, and a pointer fixed to the bottom of the spring', 'fiducial marker (a pin in a cork) level with the pointer at the equilibrium position', 'stopwatch', 'light card disc to act as a damper'],
   method: [
     'Choose the mass m on the spring. This is the total mass of the hanger and the slotted masses.',
-    'With the mass at rest, the pointer shows the equilibrium position on the rule. The magnified scale shows the reading, which is recorded with your timing.',
+    'With the mass at rest, the pointer shows the equilibrium position on the rule. The magnified scale shows this rest reading x, which is recorded with your timing.',
     'Pull the mass down a small distance and release it. It oscillates up and down about the fiducial marker.',
-    'Start the stopwatch as the pointer passes the fiducial marker. Count the oscillations and stop the stopwatch as the pointer passes the marker, in the same direction, at the end of the last one.',
+    'Start the stopwatch as the pointer passes the fiducial marker. Count N oscillations (10 or 20) and stop the stopwatch as the pointer passes the marker, in the same direction, at the end of the last one.',
     'Record the reading. Repeat for at least six masses, and repeat a timing if it looks wrong.',
     'Plot T² against m to find k, and plot the pointer reading against m to find k by the static method.',
     'Fit the card damper and repeat one mass. Compare the traces and the period with and without the damper.'
@@ -139,12 +139,12 @@ L.add({
 
     b.table({ columns: [
       { id: 'm', head: 'Mass m / g', dp: 0 },
-      { id: 'x', head: 'Pointer reading at rest x / cm', dp: 1, read: { tol: 0.1, hint: 'The mass is now at rest. Each small division on the magnified scale is 0.1 cm. Read the scale at the gold line, to the nearest 0.1 cm.' } },
-      { id: 'N', head: 'Oscillations N', dp: 0 },
+      { id: 'x', head: 'Rest reading x / cm', dp: 1, read: { tol: 0.1, hint: 'The mass is now at rest. Each small division on the magnified scale is 0.1 cm. Read the scale at the gold line, to the nearest 0.1 cm.' } },
+      { id: 'N', head: 'Number N', dp: 0 },
       { id: 't', head: 'Time t / s', dp: 2 },
       { id: 'T', head: 'Period T / s', dp: 3, calc: function (r) { return r.t / r.N; } },
       { id: 'T2', head: 'T² / s²', dp: 3, calc: function (r) { return Math.pow(r.t / r.N, 2); } },
-      { id: 'card', head: 'Card damper', text: true }
+      { id: 'card', head: 'Damper', text: true }
     ], empty: 'No readings yet. Release the mass, time your oscillations, then record the reading.' });
     b.graph({ title: 'Static graph: pointer reading against mass', x: function (r) { return r.m / 1000; }, y: 'x', xLabel: 'mass m / kg', yLabel: 'pointer reading x / cm', fit: 'linear' });
     b.graph({ title: 'Graph of T² against mass', x: function (r) { return r.m / 1000; }, y: 'T2', xLabel: 'mass m / kg', yLabel: 'T² / s²', fit: 'linear' });

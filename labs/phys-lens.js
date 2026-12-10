@@ -38,7 +38,7 @@ L.add({
     function setLens(v) { p = Math.max(8, Math.min(80, Math.round(v))); cP.set(p); if (s < p + 2) { s = p + 2; cS.set(s); } refocus(); }
     function setScreen(v) { s = Math.max(p + 2, Math.min(100, Math.round(v * 10) / 10)); cS.set(s); lo = Math.min(lo, s); hi = Math.max(hi, s); msg = null; advise(); }
     /* a new setting: the exact position of best focus shifts a little each time, as it does when a lens is moved */
-    function refocus() { eps = Math.max(-0.008, Math.min(0.008, b.noise(0.003))); lo = hi = s; msg = null; advise(); }
+    function refocus() { eps = Math.max(-0.02, Math.min(0.02, b.noise(0.008))); lo = hi = s; msg = null; advise(); }
 
     var cLens = b.control({ id: 'lens', label: 'Lens', type: 'select', options: [['A', 'Lens A'], ['B', 'Lens B'], ['C', 'Lens C']], value: 'A', onChange: function (v) { lens = FS[v] ? v : 'A'; refocus(); } });
     var cObj = b.control({ id: 'obj', label: 'Object', type: 'select', options: [['bench', 'Illuminated crosswires on the bench'], ['far', 'Distant tree and building (quick method)']], value: 'bench', onChange: function (v) { far = v === 'far'; refocus(); } });
@@ -186,7 +186,7 @@ L.add({
           fit = b.linfit(pts);
           if (fit && fit.m < 0 && fit.c > 0) {
             f1 = 1 / fit.c; f2 = -fit.m / fit.c; fm = (f1 + f2) / 2; d = (fm - FS[k]) / FS[k] * 100;
-            t += 'Gradient of the line = <b>' + fit.m.toFixed(2) + '</b> (theory: −1). The line cuts the 1/v axis at ' + fit.c.toFixed(4) + ' cm⁻¹ and the 1/u axis at ' + (1 / f2).toFixed(4) + ' cm⁻¹. Each intercept is 1/f, giving f = ' + f1.toFixed(1) + ' cm and ' + f2.toFixed(1) + ' cm, so the focal length is <b>f = ' + fm.toFixed(1) + ' cm</b>. The lens is marked ' + FS[k].toFixed(1) + ' cm: your value is ' + (Math.abs(d) < 0.05 ? 'in agreement with it.' : Math.abs(d).toFixed(1) + '% ' + (d > 0 ? 'above' : 'below') + ' it.');
+            t += 'Gradient of the line = <b>−' + Math.abs(fit.m).toFixed(2) + '</b> (theory: −1). The line cuts the 1/v axis at ' + fit.c.toFixed(4) + ' cm⁻¹ and the 1/u axis at ' + (1 / f2).toFixed(4) + ' cm⁻¹. Each intercept is 1/f, giving f = ' + f1.toFixed(1) + ' cm and ' + f2.toFixed(1) + ' cm, so the focal length is <b>f = ' + fm.toFixed(1) + ' cm</b>. The lens is marked ' + FS[k].toFixed(1) + ' cm: your value is ' + (Math.abs(d) < 0.05 ? 'in agreement with it.' : Math.abs(d).toFixed(1) + '% ' + (d > 0 ? 'above' : 'below') + ' it.');
             if (nU < 5) t += ' Take readings at five or more object distances for a reliable line.';
           } else t += 'The points do not lie on a falling straight line. Check that every image was sharp when you recorded it, and delete any reading that does not fit.';
         } else if (pts.length) t += 'Record sharp images at three or more object distances to get the straight line and the focal length.';

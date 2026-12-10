@@ -13,7 +13,7 @@ L.add({
   theory: 'Each beat of the heart sends a wave of pressure along the arteries, so the pulse rate is the same as the heart rate. Pulse rate in beats per minute = beats counted × 60 ÷ counting time in seconds, so a 15 s count is multiplied by 4. During exercise the muscles respire faster. The heart beats faster to bring them more oxygen and glucose and to carry away more carbon dioxide.',
   apparatus: ['a volunteer in good health', 'a firm, low step or bench (about 25 cm high)', 'a chair', 'stopwatch or stop clock', 'a partner to count the breaths'],
   method: [
-    'Choose the volunteer, the intensity of the step-ups and the time of exercise. These stay fixed for the whole run.',
+    'Choose the volunteer, the intensity of the step-ups and the time of exercise. These stay fixed for the whole run. The untrained student and the trained athlete are both 15 years old. The older adult is 60.',
     'With the volunteer sitting at rest, press “Start a 15 s count”. Tap the stage (or press “Count one beat”) once for every beat of the pulse until the time is up. Your partner counts the breaths.',
     'Record the reading. The table multiplies your count by 4 to give the pulse rate in beats per minute. Take three resting readings so that a mean can be found.',
     'Press “Start the exercise”. The clock runs fast while the volunteer does the step-ups.',
@@ -32,9 +32,9 @@ L.add({
     var C = b.col, A = b.art, SKIN = '#e2b991', BACK = 4;       /* BACK: "back to rest" means within 4 beats per minute of the resting mean */
     /* resting rates, the level reached in gentle, moderate and vigorous step-ups, and the recovery time constant in minutes */
     var WHO = {
-      student: { name: 'untrained student', opt: 'Untrained student, 15', rest: 74, br: 15, ex: [104, 134, 164], bx: [21, 29, 39], tau: 1.7, shirt: C.blue, hair: '#5b4636' },
-      athlete: { name: 'trained athlete', opt: 'Trained athlete, 15', rest: 58, br: 12, ex: [84, 108, 138], bx: [17, 24, 33], tau: 0.9, shirt: C.gold, hair: '#30353d' },
-      adult: { name: 'older adult', opt: 'Older adult, 60', rest: 76, br: 16, ex: [102, 124, 144], bx: [22, 30, 38], tau: 2.3, shirt: C.violet, hair: '#c9ced6' }
+      student: { name: 'untrained student', opt: 'Untrained student', rest: 74, br: 15, ex: [104, 134, 164], bx: [21, 29, 39], tau: 1.7, shirt: C.blue, hair: '#5b4636' },
+      athlete: { name: 'trained athlete', opt: 'Trained athlete', rest: 58, br: 12, ex: [84, 108, 138], bx: [17, 24, 33], tau: 0.9, shirt: C.gold, hair: '#30353d' },
+      adult: { name: 'older adult', opt: 'Older adult', rest: 76, br: 16, ex: [102, 124, 144], bx: [22, 30, 38], tau: 2.3, shirt: C.violet, hair: '#c9ced6' }
     };
     var INT = { gentle: { i: 0, name: 'gentle', steps: 15, debt: 0 }, moderate: { i: 1, name: 'moderate', steps: 22, debt: 0.12 }, vigorous: { i: 2, name: 'vigorous', steps: 30, debt: 0.4 } };
     var TAU_ON = 0.7, FF = 20, FFEX = 12;
@@ -44,7 +44,7 @@ L.add({
 
     function plan() { if (run && !run.started) newRun(); }
     var cWho = b.control({ id: 'who', label: 'Volunteer', type: 'select', value: 'student', options: [['student', WHO.student.opt], ['athlete', WHO.athlete.opt], ['adult', WHO.adult.opt]], onChange: plan });
-    var cInt = b.control({ id: 'inten', label: 'Step-ups', type: 'select', value: 'moderate', options: [['gentle', 'Gentle: 15 a minute'], ['moderate', 'Moderate: 22 a minute'], ['vigorous', 'Vigorous: 30 a minute']], onChange: plan });
+    var cInt = b.control({ id: 'inten', label: 'Step-ups a minute', type: 'select', value: 'moderate', options: [['gentle', 'Gentle: 15'], ['moderate', 'Moderate: 22'], ['vigorous', 'Vigorous: 30']], onChange: plan });
     var cDur = b.control({ id: 'dur', label: 'Time of exercise', type: 'select', value: 2, options: [[1, '1 minute'], [2, '2 minutes'], [3, '3 minutes']], onChange: plan });
     var cWin = b.control({ id: 'win', label: 'Count the pulse for', type: 'select', value: 15, options: [[15, '15 s (then × 4)'], [30, '30 s (then × 2)']], onChange: function () { ui(); } });
     var cAuto = b.control({ id: 'auto', label: 'Count the beats for me', type: 'toggle', value: false });

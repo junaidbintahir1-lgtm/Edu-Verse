@@ -129,7 +129,7 @@ L.add({
       g.restore();
       A.label(g, 'protractor', PX + 8, PY + PR - 44, { size: 10, color: C.blue });
       mirror(g, 96, 544, PY);
-      A.label(g, 'plane mirror: its silvered back is on the pencil line', 544, PY - 22, { align: 'right', size: 11 });
+      A.label(g, 'plane mirror: its silvered back is on the pencil line', 544, PY - 40, { align: 'right', size: 11 });
       A.label(g, 'P', PX, PY - 20, { align: 'center', color: C.ink, bold: true });
       A.line(g, [[PX, PY], [PX, PY + PR + 46]], C.teal, 1.2, [6, 5]);
       A.label(g, 'normal', PX, PY + PR + 58, { align: 'center', color: C.teal, size: 11 });

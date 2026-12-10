@@ -123,7 +123,7 @@ var SL = {
 function sketch(sk, dl) {
   var ink = 'fill="none" stroke="#2b2f36" stroke-width="1.6" stroke-linejoin="round"', thin = 'stroke="#2b2f36" stroke-width="1"', tx = 'font-family="Inter, sans-serif" font-size="11" fill="#2b2f36"', body, lab;
   if (sk === 'cheek') { body = '<path d="M30 58 C28 34 66 20 104 24 C140 28 168 40 162 64 C156 88 118 98 82 94 C50 90 32 80 30 58 Z" ' + ink + '/><ellipse cx="98" cy="60" rx="10" ry="8" ' + ink + '/>'; lab = [[150, 42, 'cell membrane', 26], [106, 58, 'nucleus', 58], [128, 80, 'cytoplasm', 90]]; }
-  else if (sk === 'pond') { body = '<rect x="28" y="30" width="136" height="60" rx="3" ' + ink + '/>' + [[44, 40], [70, 38], [98, 41], [128, 39], [150, 52], [146, 78], [116, 81], [86, 79], [56, 80], [40, 62]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="6" ry="4" ' + ink + '/>'; }).join(''); lab = [[150, 31, 'cell wall', 26], [154, 52, 'chloroplast', 58], [104, 62, 'cytoplasm', 90]]; }
+  else if (sk === 'pond') { body = '<rect x="28" y="30" width="136" height="60" rx="3" ' + ink + '/>' + [[44, 40], [70, 38], [98, 41], [128, 39], [150, 52], [142, 82], [116, 81], [86, 79], [56, 80], [40, 62]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="6" ry="4" ' + ink + '/>'; }).join(''); lab = [[150, 31, 'cell wall', 26], [154, 52, 'chloroplast', 58], [104, 62, 'cytoplasm', 90]]; }
   else { body = '<path d="M28 60 L40 36 L150 33 L164 58 L152 84 L38 86 Z" ' + ink + '/><ellipse cx="66" cy="70" rx="10" ry="7" ' + ink + '/>'; lab = [[140, 34, 'cell wall', 26], [74, 68, 'nucleus', 58], [120, 74, 'cytoplasm', 90]]; }
   return '<svg viewBox="0 0 290 128" role="img" aria-label="Pencil drawing of the cell with ruled label lines" style="width:100%;max-width:330px;height:auto;display:block;background:#fbfaf5;border-radius:10px">' + body +
     lab.map(function (l) { return '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="204" y2="' + l[3] + '" ' + thin + '/><text x="208" y="' + (l[3] + 4) + '" ' + tx + '>' + l[2] + '</text>'; }).join('') +
@@ -333,7 +333,7 @@ L.add({
       var id = st.slide + '|' + st.obj + '|' + tg.cell.id;
       if (done[id]) { b.note('You have already measured this cell with this objective lens. Choose a different cell so that your mean is from separate cells.', 'bad'); return; }
       done[id] = 1;
-      b.record(AL ? { slide: sl.name, sk: st.slide, obj: st.obj, e1: half(e1), e2: half(e2), um: '' } : { slide: sl.name, sk: st.slide, obj: st.obj, img: half(len), mm: '', um: '' });
+      b.record(AL ? { slide: sl.name.replace(/ /g, '\u00a0'), sk: st.slide, obj: st.obj, e1: half(e1), e2: half(e2), um: '' } : { slide: sl.name.replace(/ /g, '\u00a0'), sk: st.slide, obj: st.obj, img: half(len), mm: '', um: '' });
       if (len < 10) b.note('Recorded, but the image of this cell covers only about ' + Math.round(len) + ' divisions, so the percentage uncertainty is large. A higher power objective lens gives a bigger image and a more precise measurement.', 'gold');
       else b.note(AL ? 'Recorded. Now convert the length to µm with your calibration for the ×' + st.obj + ' objective lens and type it into the table.' : 'Recorded. Now calculate the actual length (image length ÷ magnification) and type it into the table in mm and in µm.', 'ok');
     }, { gold: true, id: 'record' });
@@ -388,7 +388,7 @@ L.add({
 
     /* ---------- results ---------- */
     var chk = { id: 'chk', head: 'Check', text: true, calc: function (r) { return verdict(r).text; } };
-    var colsO = [{ id: 'slide', head: 'Slide', text: true }, { id: 'M', head: 'Magnification', text: true, calc: function (r) { return '×10 × ×' + r.obj + ' = ×' + 10 * r.obj; } },
+    var colsO = [{ id: 'slide', head: 'Slide', text: true }, { id: 'M', head: 'Magnification', text: true, calc: function (r) { return '10\u00a0×\u00a0' + r.obj + '\u00a0=\u00a0×' + 10 * r.obj; } },
       { id: 'img', head: 'Image length / mm', dp: 1, read: { tol: 0.5, hint: 'The zero of the ruler is at the left-hand end of the cell. Read the ruler at the marker in the right-hand magnified view, to the nearest 0.5 mm.' } },
       { id: 'mm', head: 'Actual length / mm', edit: true, placeholder: 'you calculate' }, { id: 'um', head: 'Actual length / µm', edit: true, placeholder: 'you calculate' }, chk];
     var colsA = [{ id: 'slide', head: 'Slide', text: true }, { id: 'objT', head: 'Objective', text: true, calc: function (r) { return '×' + r.obj; } },

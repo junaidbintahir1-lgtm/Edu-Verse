@@ -107,7 +107,7 @@ L.add({
       A.leader(g, 'thimble', tx + 56, y - 36, tx + 44, y - 14, { size: 11 }); A.leader(g, 'ratchet', tx + 116, y + 30, tx + 96, y + 8, { size: 11 });
     }
     function micScale(g, u) {
-      var S = 28, X0 = 72, DY = 284, R = 108, r = u / 100, edge = X0 + r * S, idx = ((u % 50) + 50) % 50, last = Math.floor(u / 50), k, x, y, d, big, col;
+      var S = 28, X0 = 140, DY = 284, R = 108, r = u / 100, edge = X0 + r * S, idx = ((u % 50) + 50) % 50, last = Math.floor(u / 50), k, x, y, d, big, col;
       A.rect(g, 16, DY - 32, Math.max(2, edge - 14), 64, '#141a22'); ln(g, 16, DY - 32, edge, DY - 32, C.rim); ln(g, 16, DY + 32, edge, DY + 32, C.rim);
       ln(g, 26, DY, edge, DY, C.ink, 1.3);
       for (k = 0; k <= 50 && k / 2 <= r + 1e-6; k++) {
@@ -123,7 +123,7 @@ L.add({
         ln(g, edge + 1, y, edge + (big ? 20 : 12), y, col, done && !k ? 2 : big ? 1.4 : 1);
         if (big) A.label(g, ((d % 50) + 50) % 50, edge + 30, y, { color: col, size: 10 });
       }
-      A.label(g, 'datum line', 30, DY + 46, { size: 10 }); A.label(g, 'sleeve / mm', 30, DY - 46, { size: 10 }); A.label(g, 'thimble', edge + 60, DY - 88, { size: 10 });
+      A.label(g, 'datum line', 26, DY + 14, { size: 10 }); A.label(g, 'sleeve / mm', 26, DY - 18, { size: 10 }); A.label(g, 'thimble', edge + 60, DY - 88, { size: 10 });
     }
     function verView(g, gap) {
       var s = 2.6, x0 = 150, y = 66, g0 = gap * s, xj = x0 + 12 + g0, i;
@@ -136,7 +136,7 @@ L.add({
       if (gap) A.label(g, q.o[0], x0 - 22, y + 24, { align: 'right', color: C.gold, size: 11 });
     }
     function verScale(g, u) {
-      var per = q.per, S = per === 10 ? 20 : 26, V0 = 104, BY = 276, r = u / per, dv = (per - 1) / per, hit = ((u % per) + per) % per, last = Math.floor(u / per), pair = (u + hit * (per - 1)) / per, m, j, x, big, col;
+      var per = q.per, S = per === 10 ? 20 : 28, V0 = per === 10 ? 104 : 64, BY = 276, r = u / per, dv = (per - 1) / per, hit = ((u % per) + per) % per, last = Math.floor(u / per), pair = (u + hit * (per - 1)) / per, m, j, x, big, col;
       function X(v) { return V0 + (v - r) * S; }
       x = Math.max(16, X(-2.5)); A.rect(g, x, BY - 64, 660 - x, 64, '#141a22', C.rim);
       for (m = 0; m <= 160; m++) {

@@ -144,9 +144,9 @@ L.add({
       } else {
         A.leader(g, 'thermometer', 436, 116, cx + 4, 116, { size: 11 });
         A.leader(g, 'boiling tube', 436, 222, tx + tw, 222, { size: 11 });
-        if (phase === 'cool') A.label(g, coldSel ? 'cooling in cold water' : 'cooling in the air', cx, 380 - (coldSel ? 372 - 30 : 0), { align: 'center', size: 11 });
+        if (phase === 'cool' && !coldSel) A.label(g, 'cooling in the air', cx, 354, { align: 'center', size: 11 });
       }
-      if (!clear && form === 'pile') A.leader(g, 'solid salt', inBath ? 130 : 436, ty + th - 30 + (inBath ? 0 : 0), inBath ? tx + 3 : tx + tw - 3, ty + th - 8, { size: 11 });
+      if (!clear && form === 'pile') A.leader(g, 'solid salt', inBath ? 130 : 436, ty + th - 34, inBath ? tx + 4 : tx + tw - 4, ty + th - 8, { size: 11 });
       /* balance and burette readings */
       A.meter(g, 516, 12, { label: 'BALANCE: SALT', value: ms.toFixed(2), unit: 'g', w: 108 });
       A.label(g, 'Water in the tube (burette):', 624, 74, { align: 'right', size: 11 });
@@ -209,6 +209,11 @@ L.add({
     ], empty: 'No readings yet. Heat the tube until the solid dissolves, let it cool, and record the temperature at which crystals first appear.' });
     nRows = b.rows().length;
     weigh();
+    /* the kit keeps table headings on one line; these headings are long, so let them wrap (a style added by this lab only) */
+    function wrapHeads(el) {
+      if (!document.getElementById('lb-wraphead')) { var st = document.createElement('style'); st.id = 'lb-wraphead'; st.textContent = '.lbTable.lbWrapHead th{white-space:normal;min-width:66px;vertical-align:bottom}'; document.head.appendChild(st); }
+      var tb = el.parentNode.parentNode.querySelector('.lbTable'); if (tb) tb.classList.add('lbWrapHead');
+    }
 
     /* the student's own curve for the salt with the most points: readings at the same temperature are averaged */
     function points(rows) {
@@ -270,6 +275,7 @@ L.add({
         : '<span class="small muted">' + range() + 'Extend it to cover 30 °C to 70 °C first: ' + (lo > 34 ? 'use less salt or more water for a point near 30 °C' : '') + (lo > 34 && hi < 66 ? ', and ' : '') + (hi < 66 ? 'use more salt for a point near 70 °C' : '') + '.</span>';
       box.innerHTML = h + '</div>';
     }
+    wrapHeads(box);
     box.addEventListener('click', function (e) {
       var bt = e.target.closest ? e.target.closest('button[data-q]') : null;
       if (!bt || !cur) return;
@@ -298,7 +304,7 @@ L.add({
       { q: 'Why is the temperature at which crystals first appear recorded, and not the temperature at which the last of the solid dissolves on heating?', a: 'Dissolving is slow, and it is hard to judge the moment at which the last tiny crystal disappears. The tube is also being heated, so its temperature is rising quickly and unevenly, and the reading is usually too high. On slow cooling with stirring, the first crystals are easy to see in a clear solution and the temperature is the same throughout.', marks: 3 },
       { q: 'Suggest two sources of error in this experiment and the effect of each on the temperature recorded.', a: 'Supercooling: the solution can cool below its saturation temperature before crystals appear, so the temperature recorded is too low. Heat loss: the small tube loses heat quickly, so the temperature is falling fast when the crystals appear and the reading may be taken late, and the solution near the cold glass is cooler than the solution round the bulb. Also, some water evaporates during heating, so the mass of water is less than the value used in the calculation.', marks: 3 }
     ]);
-    ui();
+    ui(); b.redraw();
   }
 });
 })();

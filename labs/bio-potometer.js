@@ -71,7 +71,7 @@ L.add({
     var clock = b.timer({ label: 'Lab clock', speed: 20, max: 600, onTick: function (t, dt) { if (!running) return; advance(dt); if (pos >= 87) stop(true); else if (t >= cRun() * 60 - 1e-6) stop(false); }, onEnd: function () { if (running) stop(false); } });
 
     /* ----- the apparatus ----- */
-    function glass(g, pts, w) { A.line(g, pts, C.glass, w + 2.4); A.line(g, pts, '#0b1016', w); A.line(g, pts, C.water, w); }
+    function glass(g, pts, w) { A.line(g, pts, '#07090c', w + 2.4); A.line(g, pts, C.glass, w + 2.4); A.line(g, pts, '#0b1016', w); A.line(g, pts, C.water, w); }
     function leaf(g, y, side, len, a, col) { g.save(); g.fillStyle = col; g.beginPath(); g.ellipse(XS + side * Math.cos(a) * len / 2, y - Math.sin(a) * len / 2, len / 2, 6.5, -side * a, 0, 6.2832); g.fill(); g.restore(); }
     b.stageSize(640, 400);
     b.draw(function (g, t) {
@@ -107,7 +107,8 @@ L.add({
       leaf(g, 64, 1, 30, 1.45, lc);
       A.rect(g, XS - 12, 229, 24, 13, '#8a5a44', 'rgba(255,255,255,.25)', 3);
       A.leader(g, 'airtight\nbung', 594, 250, XS + 12, 237, { size: 11 });
-      A.leader(g, 'leafy shoot' + (AL ? '\ntotal leaf area\n' + LEAF + ' cm²' : ''), 512, 172, XS - 30, 172, { size: 11 });
+      A.leader(g, 'leafy shoot', 512, 172, XS - 30, 172, { size: 11 });
+      if (AL) A.label(g, 'total leaf area = ' + LEAF + ' cm²', 306, 132, { align: 'center', size: 11 });
       if (bag) { g.save(); g.beginPath(); g.moveTo(XS - 6, 227); g.quadraticCurveTo(XS - 60, 215, XS - 58, 170); g.lineTo(XS - 58, 58); g.quadraticCurveTo(XS - 58, 34, XS - 30, 34); g.lineTo(XS + 30, 34); g.quadraticCurveTo(XS + 58, 34, XS + 58, 58); g.lineTo(XS + 58, 170); g.quadraticCurveTo(XS + 60, 215, XS + 6, 227); g.closePath(); g.fillStyle = 'rgba(200,228,255,.09)'; g.fill(); g.strokeStyle = C.glass; g.lineWidth = 1.4; g.stroke(); g.restore(); A.label(g, 'clear plastic bag', XS + 8, 22, { align: 'center', size: 11 }); }
       if (light === 'dark') A.label(g, 'in darkness', XS + 8, bag ? 8 : 22, { align: 'center', size: 11, color: C.violet });
       /* magnified scales and the air thermometer */

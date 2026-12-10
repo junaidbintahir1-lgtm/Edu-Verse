@@ -65,6 +65,7 @@ L.add({
     var BY = {}; S.forEach(function (s) { BY[s.k] = s; });
     var cur = S[0], n = 0, nHard = 0, endG = 20, endH = 23, done = false, want = false, stdV = NaN, total = 0, busy = false, last = null, ak = -1, akind = '', ahard = false, barsEl = null;
 
+    function lc(name) { return EV.esc(String(name).toLowerCase().replace('vitamin c', 'vitamin C')); }
     function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
     function mix(a, c, k) { return [a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k, a[2] + (c[2] - a[2]) * k]; }
     function css(c, al) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (al == null ? 1 : al) + ')'; }
@@ -79,7 +80,7 @@ L.add({
     }
     function fresh() {
       n = 0; nHard = 0; done = false; want = false;
-      endG = Math.max(3, Math.round(MASS / cur.c * (1 + b.noise(0.03)) / DROP));
+      endG = Math.max(3, Math.round(MASS / cur.c * (1 + b.noise(0.025)) / DROP));
       endH = Math.round(endG * b.rand(1.1, 1.2)) + 1;
     }
     function vals(r) { return SLOTS.map(function (s) { return parseFloat(r[s]); }).filter(function (v) { return isFinite(v); }); }
@@ -90,7 +91,7 @@ L.add({
 
     var cSample = b.control({ id: 'sample', label: 'Liquid in the burette', type: 'select', value: 'std', options: S.map(function (s) { return [s.k, s.name]; }), onChange: function (k) {
       cur = BY[k] || S[0]; fresh(); ui();
-      b.note('The burette has been rinsed and filled with ' + cur.name.toLowerCase().replace('vitamin c', 'vitamin C') + ' to the 0.00 cm³ mark. A fresh tube holds 1.0 cm³ of DCPIP.' + (cur.k === 'black' ? ' This squash is strongly coloured, so the end point is hard to see. The comparison tube helps.' : ''));
+      b.note('The burette has been rinsed and filled with ' + lc(cur.name) + ' to the 0.00 cm³ mark. A fresh tube holds 1.0 cm³ of DCPIP.' + (cur.k === 'black' ? ' This squash is strongly coloured, so the end point is hard to see. The comparison tube helps.' : ''));
     } });
     var cMix = b.control({ id: 'mix', label: 'After each addition', type: 'select', value: 'gentle', options: [['gentle', 'Shake the tube gently'], ['hard', 'Shake the tube hard']] });
     var cCmp = b.control({ id: 'cmp', label: 'Show a comparison tube: the same liquid with water, no DCPIP', type: 'toggle', value: false });
@@ -244,8 +245,8 @@ L.add({
       if (!juices.length) return h + '<br><span class="muted">Now titrate the juices. A juice with more vitamin C needs a smaller volume.</span>';
       juices = juices.slice().sort(function (p, q) { return q.conc - p.conc; });
       var first = juices[0];
-      h += '<br><b>Example:</b> ' + EV.esc(first.sample.toLowerCase()) + ' needed a mean of ' + f2(first.mean) + ' cm³, so vitamin C = (' + f2(std.mean) + ' ÷ ' + f2(first.mean) + ') × 1.0 = <b>' + f2(first.conc) + ' ' + U + '</b>.<br>';
-      if (juices.length > 1) h += '<br><b>Order of vitamin C content, highest first:</b> ' + juices.map(function (r) { return EV.esc(r.sample.toLowerCase()) + ' (' + f2(r.conc) + ')'; }).join(' &gt; ') + ' ' + U + '. The juice with the most vitamin C needed the smallest volume.<br>';
+      h += '<br><b>Example:</b> ' + lc(first.sample) + ' needed a mean of ' + f2(first.mean) + ' cm³, so vitamin C = (' + f2(std.mean) + ' ÷ ' + f2(first.mean) + ') × 1.0 = <b>' + f2(first.conc) + ' ' + U + '</b>.<br>';
+      if (juices.length > 1) h += '<br><b>Order of vitamin C content, highest first:</b> ' + juices.map(function (r) { return lc(r.sample) + ' (' + f2(r.conc) + ')'; }).join(' &gt; ') + ' ' + U + '. The juice with the most vitamin C needed the smallest volume.<br>';
       var or = juices.filter(function (r) { return r.k === 'orange'; })[0], bo = juices.filter(function (r) { return r.k === 'boiled'; })[0];
       if (or) h += '<br><b>Check:</b> fresh orange juice usually contains about 0.5 ' + U + ' of vitamin C (50 mg in 100 cm³). Your value is ' + f2(or.conc) + ' ' + U + '.';
       if (or && bo) h += '<br><br><b>Effect of boiling:</b> the vitamin C fell from ' + f2(or.conc) + ' to ' + f2(bo.conc) + ' ' + U + ', a loss of ' + Math.round((1 - bo.conc / or.conc) * 100) + '%. Vitamin C is destroyed by heating: it is oxidised quickly at high temperatures, so boiled juice needs a much larger volume to decolourise the DCPIP.';
@@ -253,23 +254,23 @@ L.add({
       if (AL) {
         h += '<br><br><b>From the calibration graph.</b> ';
         if (fit) {
-          h += 'Gradient = <b>' + fit.m.toFixed(2) + ' mg</b>. This is the mass of vitamin C that decolourises 1.0 cm³ of DCPIP, found from ' + fit.n + ' standard solutions. Concentration = gradient ÷ mean volume: ' + juices.map(function (r) { return EV.esc(r.sample.toLowerCase()) + ' <b>' + f2(fit.m / r.mean) + '</b>'; }).join(', ') + ' mg cm⁻³. A value from the line uses all the standards, so it is more reliable than a value from one standard.';
+          h += 'Gradient = <b>' + fit.m.toFixed(2) + ' mg</b>. This is the mass of vitamin C that decolourises 1.0 cm³ of DCPIP, found from ' + fit.n + ' standard solutions. Concentration = gradient ÷ mean volume: ' + juices.map(function (r) { return lc(r.sample) + ' <b>' + f2(fit.m / r.mean) + '</b>'; }).join(', ') + ' mg cm⁻³. A value from the line uses all the standards, so it is more reliable than a value from one standard.';
         } else h += 'Titrate two or more of the diluted standards as well. The line through the origin then gives the concentrations from all the standards together.';
         var small = juices.slice().sort(function (p, q) { return p.mean - q.mean; })[0];
-        h += '<br><br><b>Uncertainty.</b> Each volume comes from two burette readings (0.00 cm³ and the final reading), each ± 0.05 cm³, so each volume is ± 0.10 cm³. For ' + EV.esc(small.sample.toLowerCase()) + ' (' + f2(small.mean) + ' cm³) that is ' + (0.1 / small.mean * 100).toFixed(0) + '%. Small volumes have the largest percentage uncertainty.';
+        h += '<br><br><b>Uncertainty.</b> Each volume comes from two burette readings (0.00 cm³ and the final reading), each ± 0.05 cm³, so each volume is ± 0.10 cm³. For ' + lc(small.sample) + ' (' + f2(small.mean) + ' cm³) that is ' + (0.1 / small.mean * 100).toFixed(0) + '%. Small volumes have the largest percentage uncertainty.';
       }
       /* quality of the readings */
       var few = [], wide = [], hard = 0, late = 0;
       rows.forEach(function (r) {
         var v = vals(r); if (!v.length) return;
-        if (v.length < 3) few.push(r.sample.toLowerCase());
-        if (v.length > 1 && Math.max.apply(null, v) - Math.min.apply(null, v) > Math.max(0.1001, 0.08 * r.mean)) wide.push(r.sample.toLowerCase());
+        if (v.length < 3) few.push(lc(r.sample));
+        if (v.length > 1 && Math.max.apply(null, v) - Math.min.apply(null, v) > Math.max(0.1001, 0.1 * r.mean)) wide.push(lc(r.sample));
         for (i in (r.q || {})) { if (r.q[i] === 'h') hard++; else if (r.q[i] === 'l') late++; }
       });
       if (hard) h += '<br><br>' + hard + ' of your readings ' + (hard === 1 ? 'was' : 'were') + ' taken after shaking the tube hard, so ' + (hard === 1 ? 'it is' : 'they are') + ' too high. Delete and repeat ' + (hard === 1 ? 'it' : 'them') + '.';
       if (late) h += '<br><br>' + late + ' of your readings ' + (late === 1 ? 'was' : 'were') + ' one drop past the end point.';
-      if (wide.length) h += '<br><br>The three volumes do not agree well for: ' + EV.esc(wide.join(', ')) + '. Repeat any reading that is far from the other two and leave it out of the mean.';
-      if (few.length) h += '<br><br>Fewer than three readings so far for: ' + EV.esc(few.join(', ')) + '.';
+      if (wide.length) h += '<br><br>The three volumes do not agree well for: ' + wide.join(', ') + '. Repeat any reading that is far from the other two and leave it out of the mean.';
+      if (few.length) h += '<br><br>Fewer than three readings so far for: ' + few.join(', ') + '.';
       return h;
     });
 

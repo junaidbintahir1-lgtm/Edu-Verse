@@ -86,7 +86,7 @@ L.add({
       onTick: function (t, dt) { step(t, dt); },
       onEnd: function () { ui(); b.note('The clock has reached 600 s (10 minutes). Choose the description that fits what you saw and record the result.', 'gold'); }
     });
-    var cPart = b.control({ id: 'part', label: 'Part of the experiment', type: 'select', value: 1, options: [[1, 'Part 1: metals with dilute acid'], [2, 'Part 2: displacement reactions']], onChange: function (v) { part = v; if (part === 2 && cMet() === 'Al') cMet.set('Mg'); layout(); fresh(); b.note(''); } });
+    var cPart = b.control({ id: 'part', label: 'Part of the experiment', type: 'select', value: 1, options: [[1, 'Part 1: metal + acid'], [2, 'Part 2: displacement']], onChange: function (v) { part = v; if (part === 2 && cMet() === 'Al') cMet.set('Mg'); layout(); fresh(); b.note(''); } });
     var cMet = b.control({ id: 'metal', label: 'Metal', type: 'select', value: 'Mg', options: [['Mg', 'Magnesium'], ['Al', 'Aluminium'], ['Zn', 'Zinc'], ['Fe', 'Iron'], ['Cu', 'Copper']], onChange: function () { fresh(); b.note(''); } });
     var cSol = b.control({ id: 'sol', label: 'Solution', type: 'select', value: 'Cu', options: SK.map(function (s) { return [s, cap(SOL[s].name)]; }), onChange: function () { fresh(); b.note(''); } });
     var cBub = b.control({ id: 'bub', label: 'The bubbling you saw', type: 'select', value: '', options: [['', 'Choose…'], ['none', 'No bubbles'], ['slow', 'A few bubbles, forming slowly'], ['steady', 'A steady stream of bubbles'], ['rapid', 'Very rapid bubbling'], ['delay', 'No bubbles at first, then rapid bubbling']] });
@@ -135,7 +135,7 @@ L.add({
       A.label(g, part === 1 ? 'Part 1: metal + dilute hydrochloric acid' : 'Part 2: metal + solution of a metal salt', 14, 16, { color: C.ink, bold: true });
       if (part === 1) {
         var rate = rateNow(), a = run.a, s = Math.sqrt(Math.max(0, 1 - run.p)), warm = run.T - run.T0;
-        A.tube(g, TX, TY, TW, TH, { level: 0.42, liquid: warm > 4 ? 'rgba(255,170,150,' + Math.min(0.3, 0.14 + warm * 0.012).toFixed(3) + ')' : rgba(CLEAR) });
+        A.tube(g, TX, TY, TW, TH, { level: 0.42, liquid: rgba(CLEAR) });
         A.thermometer(g, TX + 14, 26, 276, { t: run.T, min: 0, max: 60 });
         if (!run.added) {
           A.block(g, CX - 2, 40, 30, 7, M.col);
@@ -377,7 +377,7 @@ L.add({
       if (eqKey && !eqOpts.length) { var p = eqKey.split('|'), o = ionic(p[0], p[1]), sh = (p[0].charCodeAt(0) + p[1].charCodeAt(1)) % 4; eqOpts = o.slice(sh).concat(o.slice(0, sh)); }
       var h = '<p class="small muted" style="margin:0">Use your results to put these in order. Hydrogen is included so that you can show which metals react with dilute acids.</p><div style="display:grid;gap:6px">';
       order.forEach(function (k, i) {
-        h += '<div style="display:flex;gap:8px;align-items:center"><span class="muted" style="width:5.2em;font-size:.76rem">' + (i === 0 ? 'most reactive' : i === order.length - 1 ? 'least reactive' : '') + '</span><b style="flex:1" data-pos="' + i + '">' + cap(MET[k].name) + '</b>' +
+        h += '<div style="display:flex;gap:8px;align-items:center"><span class="muted" style="width:6.6em;font-size:.74rem;white-space:nowrap">' + (i === 0 ? 'most reactive' : i === order.length - 1 ? 'least reactive' : '') + '</span><b style="flex:1" data-pos="' + i + '">' + cap(MET[k].name) + '</b>' +
           '<button type="button" class="btn sm" data-mv="' + i + '|-1" aria-label="Move ' + MET[k].name + ' up"' + (i === 0 ? ' disabled' : '') + '>▲</button><button type="button" class="btn sm" data-mv="' + i + '|1" aria-label="Move ' + MET[k].name + ' down"' + (i === order.length - 1 ? ' disabled' : '') + '>▼</button></div>';
       });
       h += '</div><div class="lbActions"><button type="button" class="btn sm gold" id="lb-check">Check my order</button></div>' + ordMsg;

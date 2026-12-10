@@ -324,7 +324,7 @@ var QUESTIONS = {
 L.add({
   id: 'cs-logic',
   title: 'Logic gates and truth tables',
-  papers: { o: 'Paper 2: Boolean logic', a: 'Paper 1 (logic gates and circuits) and Paper 3 (Boolean algebra, adders, flip-flops)' },
+  papers: { o: 'Paper 2: Boolean logic', a: 'Paper 1: logic circuits · Paper 3: Boolean algebra' },
   aim: { o: 'To turn a logic statement or a problem in words into a logic circuit, and to complete the truth table for the circuit.', a: 'To draw logic circuits, complete their truth tables, simplify logic expressions with Boolean algebra, and trace a half adder, a full adder and an SR flip-flop.' },
   theory: { o: 'A logic gate takes one or two binary inputs and gives one binary output. A truth table lists the output for every combination of inputs: a circuit with <b>n</b> inputs has <b>2<sup>n</sup></b> rows.', a: 'A truth table with <b>n</b> inputs has <b>2<sup>n</sup></b> rows. In Boolean algebra A.B means A AND B, A + B means A OR B and a bar means NOT. De Morgan’s laws: <span class="lbMono">' + n('A.B') + ' = ' + n('A') + ' + ' + n('B') + '</span> and <span class="lbMono">' + n('A + B') + ' = ' + n('A') + '.' + n('B') + '</span>.' },
   apparatus: ['NOT: the output is the opposite of the input', 'AND: the output is 1 only if both inputs are 1', 'OR: the output is 1 if either input is 1, or both are', 'NAND: the output is 0 only if both inputs are 1 (AND followed by NOT)', 'NOR: the output is 1 only if both inputs are 0 (OR followed by NOT)', 'XOR: the output is 1 only if the two inputs are different'],

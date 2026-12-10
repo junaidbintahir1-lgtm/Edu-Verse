@@ -178,7 +178,7 @@ L.titration = function (b, host, cfg) {
     if (streams > 0 || hold || drops.length) { b.note(TXT.tapOpen, 'gold'); return; }
     if (fl.spoiled) { b.note(TXT.washFirst, 'bad'); return; }
     if (!fl.alk || !(fl.added > 0)) { b.note(TXT.nothingYet, 'bad'); return; }
-    if (fl.added - fl.mixed > 0.004) { b.note(TXT.unmixed, 'gold'); return; }
+    if (fl.added - fl.mixed > 0.004) { if (!cSwirl()) { b.note(TXT.unmixed, 'gold'); return; } fl.mixed = fl.added; }
     var lk = look(), open = openRow();
     if (!lk.reached) { b.note(TXT.notYet(lk.name), 'bad'); return; }
     if (!open) return;

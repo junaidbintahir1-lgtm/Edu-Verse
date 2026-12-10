@@ -195,13 +195,13 @@ L.add({
         if (!R.pre.length || !R.post.length) return;
         var exo = R.rx.dH < 0, ys = R.post.map(function (p) { return p.y; });
         R.T1 = R.pre[R.pre.length - 1].y; R.T2 = exo ? Math.max.apply(null, ys) : Math.min.apply(null, ys);
-        R.dT = parseFloat((R.T2 - R.T1).toFixed(1)); R.q = R.rx.m * SHC * Math.abs(R.dT); R.dH = -(R.dT > 0 ? 1 : -1) * R.q / R.rx.n / 1000; R.ok = R.dT !== 0;
+        R.dT = parseFloat((R.T2 - R.T1).toFixed(1)); R.q = Math.round(R.rx.m * SHC * Math.abs(R.dT)); R.dH = -(R.dT > 0 ? 1 : -1) * R.q / R.rx.n / 1000; R.ok = R.dT !== 0;
         if (R.tm != null && R.cool.length >= 3) {
           var lc = b.linfit(R.cool), lp = R.pre.length >= 3 ? b.linfit(R.pre) : null, sum = 0;
           R.pre.forEach(function (p) { sum += p.y; });
           if (lc) {
             R.Ta = parseFloat((lc.m * R.tm + lc.c).toFixed(1)); R.Tb = parseFloat((lp ? lp.m * R.tm + lp.c : sum / R.pre.length).toFixed(1));
-            R.dTc = parseFloat((R.Ta - R.Tb).toFixed(1)); R.qc = R.rx.m * SHC * Math.abs(R.dTc); R.dHc = -(R.dTc > 0 ? 1 : -1) * R.qc / R.rx.n / 1000;
+            R.dTc = parseFloat((R.Ta - R.Tb).toFixed(1)); R.qc = Math.round(R.rx.m * SHC * Math.abs(R.dTc)); R.dHc = -(R.dTc > 0 ? 1 : -1) * R.qc / R.rx.n / 1000;
           }
         }
       });
@@ -215,7 +215,7 @@ L.add({
     b.conclusion(function (rows) {
       var Rs = analyse(rows), R = Rs[Rs.length - 1], h = '';
       function sg(v) { return (v > 0 ? '+' : '−') + (Math.abs(v) >= 100 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1)); }
-      function big(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, ' '); }
+      function big(v) { var s = String(Math.round(v)); return s.length > 4 ? s.replace(/\B(?=(\d{3})+$)/g, ' ') : s; }
       if (!R) return '<span class="muted">Record the temperature for a few minutes, add the second reagent, then keep recording. Your calculation of the enthalpy change appears here.</span>';
       Rs.slice(0, -1).forEach(function (P) { if (P.ok) h += '<strong>Run ' + P.n + ': ' + P.rx.short + '.</strong> ΔT = ' + sg(P.dT) + ' °C, so ΔH = <b>' + sg(P.dH) + ' ' + UH + '</b>' + (AL && P.dHc != null ? ' (<b>' + sg(P.dHc) + ' ' + UH + '</b> after the correction for heat loss)' : '') + '.<br>'; });
       h += '<strong>Run ' + R.n + ': ' + R.rx.short + '.</strong> ';
@@ -238,7 +238,7 @@ L.add({
           h += 'The line through the readings after the reaction, extrapolated back to the time of mixing (t = ' + R.tm + ' s), gives ' + R.Ta.toFixed(1) + ' °C. The line through the readings before adding gives ' + R.Tb.toFixed(1) + ' °C at that time. Corrected ΔT = <b>' + sg(R.dTc) + ' °C</b>, so q = ' + rx.m + ' × 4.18 × ' + Math.abs(R.dTc).toFixed(1) + ' = ' + big(R.qc) + ' J and ΔH = <b>' + sg(R.dHc) + ' ' + UH + '</b>.<br>';
           var mine = sg(R.dHc).slice(1), book = sg(rx.dH).slice(1);
           h += 'Percentage error = (' + (Math.abs(R.dHc) < Math.abs(rx.dH) ? book + ' − ' + mine : mine + ' − ' + book) + ') ÷ ' + book + ' × 100 = <b>' + pc.toFixed(1) + '%</b>. The thermometer reads to ±0.1 °C, so ΔT has an uncertainty of ±0.2 °C, which is ' + unc.toFixed(1) + '%. ';
-          h += pc > unc ? 'The error is larger than the uncertainty of the thermometer, so there are systematic errors as well: the heat capacity of the cup, the thermometer' + (rx.extra ? ' and the solid' : '') + ' is ignored, and the solution is assumed to have the specific heat capacity and density of water.' : 'The error is within the uncertainty of the thermometer.';
+          h += pc > unc ? 'The error is larger than the uncertainty of the thermometer, so there are systematic errors as well: the heat capacity of the cup' + (rx.extra ? ', the thermometer and the solid' : ' and the thermometer') + ' is ignored, and the solution is assumed to have the specific heat capacity and density of water.' : 'The error is within the uncertainty of the thermometer.';
         }
       }
       return h;

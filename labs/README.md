@@ -59,6 +59,7 @@ Results
   with several graphs or a `series` it is an array in graph order.
 - `b.questions([{ q, a, marks }])`: examiner questions with answers the student can reveal.
 - `b.panel(title, 'left'|'right')` returns an empty box for anything else.
+- `b.onChange = function (rows) {...}` is called whenever the table changes (a reading added, deleted or cleared).
 - `b.onReset(fn)`, `b.noise(sd)` (random error with standard deviation sd), `b.rand(lo, hi)`, `b.fmt(v, dp)`, `b.sig(v, n)`, `b.linfit(pts, throughOrigin)`.
 
 ## Rules for every experiment

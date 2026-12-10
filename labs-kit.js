@@ -70,7 +70,17 @@ L.plot = function (canvas, series, opts) {
       if (fit) { g.strokeStyle = series.length > 1 ? col : COL.teal; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X(rx[0]), Y(fit.m * rx[0] + fit.c)); g.lineTo(X(rx[1]), Y(fit.m * rx[1] + fit.c)); g.stroke(); }
     } else if (opts.fit === 'smooth' && pts.length >= 2) {
       g.strokeStyle = series.length > 1 ? col : COL.teal; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X(pts[0].x), Y(pts[0].y));
-      for (var j = 1; j < pts.length; j++) { var a = pts[j - 1], b = pts[j], mx = (X(a.x) + X(b.x)) / 2; g.bezierCurveTo(mx, Y(a.y), mx, Y(b.y), X(b.x), Y(b.y)); }
+      /* monotone cubic through the points (averaging repeats at the same x), so the curve never wiggles between readings */
+      var u = []; pts.forEach(function (p) { var l = u[u.length - 1]; if (l && Math.abs(l.x - p.x) < 1e-9) { l.s += p.y; l.n++; l.y = l.s / l.n; } else u.push({ x: p.x, y: p.y, s: p.y, n: 1 }); });
+      g.beginPath(); g.moveTo(X(u[0].x), Y(u[0].y));
+      if (u.length === 2) g.lineTo(X(u[1].x), Y(u[1].y));
+      else if (u.length > 2) {
+        var d = [], mm = [], j;
+        for (j = 0; j < u.length - 1; j++) d.push((u[j + 1].y - u[j].y) / (u[j + 1].x - u[j].x));
+        mm.push(d[0]); for (j = 1; j < u.length - 1; j++) mm.push(d[j - 1] * d[j] <= 0 ? 0 : (d[j - 1] + d[j]) / 2); mm.push(d[d.length - 1]);
+        for (j = 0; j < d.length; j++) { if (d[j] === 0) { mm[j] = 0; mm[j + 1] = 0; } else { var aa = mm[j] / d[j], bb = mm[j + 1] / d[j], q = aa * aa + bb * bb; if (q > 9) { var tt = 3 / Math.sqrt(q); mm[j] = tt * aa * d[j]; mm[j + 1] = tt * bb * d[j]; } } }
+        for (j = 0; j < u.length - 1; j++) { var hx = (u[j + 1].x - u[j].x) / 3; g.bezierCurveTo(X(u[j].x + hx), Y(u[j].y + mm[j] * hx), X(u[j + 1].x - hx), Y(u[j + 1].y - mm[j + 1] * hx), X(u[j + 1].x), Y(u[j + 1].y)); }
+      }
       g.stroke();
     }
     fits.push(fit);
