@@ -121,6 +121,33 @@ function store() { try { return JSON.parse(localStorage.getItem('ev_lab_v1') || 
 function setStore(fn) { try { var s = store(); fn(s); localStorage.setItem('ev_lab_v1', JSON.stringify(s)); } catch (e) {} }
 function email() { var u = LV && LV.user && LV.user(); return (u && u.email) || ''; }
 function passUntil() { var p = store().pass; return p && p.email === email() && p.until > Date.now() ? p.until : 0; }
+/* The plan on this account. kind: subject (one subject, permanent), month, monthplus, season, annual. '' = free. */
+var KIND = { subject: 'One subject, permanent', month: 'Monthly', monthplus: 'Monthly with experiments', season: 'Exam session', annual: 'Annual' };
+function plan() {
+  if (LV && LV.isOwner && LV.isOwner()) return { kind: 'owner' };
+  var p = store().pass, u = passUntil();
+  if (u) return { kind: KIND[p.kind] ? p.kind : 'month', until: u, subject: p.subject || '' };
+  if (LV && LV.isPro && LV.isPro()) return { kind: 'month', pro: true };
+  return { kind: '' };
+}
+var PAGE_LIMIT = 30;
+function monthKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1); }
+/* may this account put its own paper beside a lab of this subject? 'yes', 'free' (the one free paper this month) or 'no' */
+function paperRight(k) {
+  var p = plan();
+  if (p.kind === 'owner' || p.kind === 'month' || p.kind === 'monthplus' || p.kind === 'season' || p.kind === 'annual') return 'yes';
+  if (p.kind === 'subject' && p.subject === k) return 'yes';
+  return store().freeDoc === monthKey() ? 'no' : 'free';
+}
+/* how many experiments this account may still create */
+function createRoom() {
+  var p = plan(), mine = store().mine || [], edu = !!(LV && LV.isEducator && LV.isEducator());
+  if (p.kind === 'owner') return { left: 99, max: 99 };
+  if (p.kind === 'monthplus') { var m = edu ? 8 : 5; return { left: Math.max(0, m - mine.length), max: m, per: 'in total' }; }
+  if (p.kind === 'season') return { left: Math.max(0, 3 - mine.length), max: 3, per: 'in total' };
+  if (p.kind === 'annual') { var mk = monthKey(), n = mine.filter(function (x) { return x.made === mk; }).length; return { left: Math.max(0, 2 - n), max: 2, per: 'each month' }; }
+  return { left: 0, max: 0 };
+}
 L.hasPass = function () { return !!(LV && ((LV.isOwner && LV.isOwner()) || (LV.isPro && LV.isPro()) || (LV.isEducator && LV.isEducator()))) || !!passUntil(); };
 L.isEducator = function () { return !!(LV && ((LV.isEducator && LV.isEducator()) || (LV.isOwner && LV.isOwner()))); };
 function rpc(name, body) {
@@ -130,29 +157,31 @@ function rpc(name, body) {
 var passAsked = 0;
 L.loadPass = function () {
   if (Date.now() - passAsked < 60000) return; passAsked = Date.now();
-  rpc('eduverse_my_lab').then(function (r) { if (Array.isArray(r)) r = r[0]; if (r && typeof r === 'object') r = r.until || r.eduverse_my_lab; var t = r ? Date.parse(r) : 0, had = !!passUntil(); setStore(function (s) { s.pass = { until: t || 0, email: email() }; }); if (!had && t > Date.now() && EV.route.name === 'lab') { EV.toast('🧪 Your Paper Pass is active'); EV.render(); } }).catch(function () {});
+  rpc('eduverse_my_lab').then(function (r) { if (Array.isArray(r)) r = r[0]; var kd = '', sj = ''; if (r && typeof r === 'object') { kd = r.kind || ''; sj = r.subject || ''; r = r.until || r.eduverse_my_lab; } var t = r ? Date.parse(r) : 0, had = !!passUntil(); setStore(function (s) { s.pass = { until: t || 0, email: email(), kind: kd, subject: sj }; }); if (!had && t > Date.now() && EV.route.name === 'lab') { EV.toast('🧪 Your Labs plan is active'); EV.render(); } }).catch(function () {});
 };
 function passLine() {
-  var u = passUntil();
-  if (u) return 'Your Paper Pass is active until ' + new Date(u).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + '.';
-  if (L.hasPass()) return 'Working from your own papers is open on your account.';
+  var p = plan();
+  if (p.kind === 'owner') return 'Everything in Labs is open on your account.';
+  if (p.kind === 'subject') return 'You have permanent paper access for ' + ((subj(p.subject) || {}).name || 'one subject') + '.';
+  if (p.until) return 'Your Labs plan (' + KIND[p.kind] + ') is active until ' + new Date(p.until).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + '.';
+  if (p.pro) return 'Your EduVerse plan lets you put your own papers beside any lab.';
   return '';
 }
-function lockHTML(what) {
-  return '<div class="lbLock"><b>🔒 ' + esc(what) + ' needs a Paper Pass</b><span class="muted">Every lab is free. A Paper Pass lets you open your own past paper or question beside any lab, gives you the blank practical bench, lets Knovo plan the practical, and lets you create your own experiments to share by link.</span><div class="row"><a class="btn gold sm" href="#store-labs">See the Paper Pass</a><a class="btn sm" href="#lab">All labs</a></div></div>';
+function lockHTML(what, why) {
+  return '<div class="lbLock"><b>🔒 ' + esc(what) + '</b><span class="muted">' + esc(why || 'Every lab is free, and you can put one past paper beside a lab each month. A Labs plan lets you add as many papers as you like, and some plans let you create your own experiments.') + '</span><div class="row"><a class="btn gold sm" href="#store-labs">See the Labs plans</a><a class="btn sm" href="#lab">All labs</a></div></div>';
 }
 
 /* ---------- hub pages ---------- */
 function head(eyebrow, h1, sub, crumbs) {
   return '<div class="pageHead">' + (crumbs ? '<div class="lbCrumbs">' + crumbs + '</div>' : '<span class="eyebrow"><b>' + eyebrow + '</b></span>') + '<h1>' + h1 + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div>';
 }
-function crumbs(parts) { return parts.map(function (p) { return p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : '<span>' + esc(p[0]) + '</span>'; }).join('<span aria-hidden="true">›</span>'); }
+function crumbs(parts) { var up = ''; parts.forEach(function (p) { if (p[1]) up = p[1]; }); return (up ? '<a class="btn sm" href="' + up + '" style="margin-right:6px">← Back</a>' : '') + parts.map(function (p) { return p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : '<span>' + esc(p[0]) + '</span>'; }).join('<span aria-hidden="true">›</span>'); }
 function hubHome(el) {
   var pl = passLine();
   var h = '<div class="in page">' + head('🧪 Virtual practicals', 'Labs', 'Do the practical before the practical. Set up the apparatus, take your own readings, plot the graph and answer the questions examiners ask. Choose your subject to begin.') +
     '<div class="lbTiles">' + SUBJ.map(function (s) { var n = live().filter(function (c) { return c.s === s.k; }).length; return '<a class="lbTile" href="#lab-' + s.k + '"><span class="ic" aria-hidden="true">' + s.ic + '</span><b>' + esc(s.name) + '</b><span>' + n + ' labs · ' + ON.map(function (l) { return LEVELS[l]; }).join(' and ') + '</span></a>'; }).join('') + '</div>' +
-    '<div class="lbBand"><p>' + (pl ? '🧪 <b>' + esc(pl) + '</b>' : '<b>All ' + live().length + ' labs are free.</b> A Paper Pass lets you open your own past paper beside any lab and work on it with the lab tools.') + '</p>' + (pl ? '' : '<a class="btn gold sm" href="#store-labs">See the Paper Pass</a>') + '</div>';
-  h += '<h2 class="lbH">Make your own</h2><div class="lbList"><div class="lbCard"><h3>Create your own experiment</h3><p>Design a practical yourself: the aim, the method, the results table and the questions, with an EduVerse simulation attached if you like. It stays in your own list, and you can share it with a link that anyone can open for free.</p><div class="row"><span class="pill gold">' + (L.hasPass() ? 'Paper Pass · open' : '🔒 Paper Pass') + '</span></div><div class="row"><a class="btn gold sm" href="#lab-make">Create an experiment</a></div></div></div>';
+    '<div class="lbBand"><p>' + (pl ? '🧪 <b>' + esc(pl) + '</b>' : '<b>All ' + live().length + ' labs are free.</b> You can put one past paper beside a lab each month. A Labs plan removes that limit.') + '</p>' + (pl ? '' : '<a class="btn gold sm" href="#store-labs">See the Labs plans</a>') + '</div>';
+  h += '<h2 class="lbH">Make your own</h2><div class="lbList"><div class="lbCard"><h3>Create your own experiment</h3><p>Design a practical yourself: the aim, the method, the results table and the questions, with an EduVerse simulation attached if you like. It stays in your own list, and you can share it with a link that anyone can open for free.</p><div class="row"><span class="pill gold">' + (createRoom().max ? 'In your plan' : '🔒 Needs a plan with experiments') + '</span></div><div class="row"><a class="btn gold sm" href="#lab-make">Create an experiment</a></div></div></div>';
   el.innerHTML = h + '</div>';
 }
 function hubSubject(el, s) {
@@ -162,19 +191,19 @@ function hubSubject(el, s) {
 }
 var teacherCache = {};
 function hubList(el, s, lv) {
-  var pass = L.hasPass(), list = labsFor(s.k, lv);
+  var pr = paperRight(s.k), pass = pr !== 'no', list = labsFor(s.k, lv);
   function card(c) {
     var open = true;
     return '<div class="lbCard' + (open ? '' : ' lock') + '"><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p><div class="row"><a class="btn sm' + (open ? ' gold' : '') + '" href="#lab-open-' + c.id + '-' + lv + '">' + (open ? 'Open the lab' : 'Preview') + '</a></div></div>';
   }
   var h = '<div class="in page">' + head('', esc(s.name) + ' · ' + LEVELS[lv], esc(s.codes[lv]) + '. Each lab has the method, the apparatus to work with, a results table, a graph and examiner questions.', crumbs([['Labs', '#lab'], [s.name, '#lab-' + s.k], [LEVELS[lv]]])) +
     '<div class="lbList">' + list.map(card).join('') + '</div>' +
-    '<h2 class="lbH">Your own practical</h2><div class="lbList"><div class="lbCard"><h3>Work from a past paper or any question</h3><p>' + (s.k === 'cs' ? 'Open your paper beside the pseudocode editor, or paste the question, and write and test your answer.' : 'Open your paper beside a blank bench: a results table you design, a graph plotter with best-fit line and gradient, a stopwatch and notes. EduVerse suggests the matching simulation.') + '</p><div class="row"><span class="pill gold">' + (pass ? 'Paper Pass · open' : '🔒 Paper Pass') + '</span></div><div class="row"><a class="btn sm' + (pass ? ' gold' : '') + '" href="#lab-own-' + s.k + '-' + lv + '">' + (pass ? 'Start' : 'Preview') + '</a></div></div></div>' +
+    '<h2 class="lbH">Your own practical</h2><div class="lbList"><div class="lbCard"><h3>Work from a past paper or any question</h3><p>' + (s.k === 'cs' ? 'Open your paper beside the pseudocode editor, or paste the question, and write and test your answer.' : 'Open your paper beside a blank bench: a results table you design, a graph plotter with best-fit line and gradient, a stopwatch and notes. EduVerse suggests the matching simulation.') + '</p><div class="row"><span class="pill gold">' + (pr === 'yes' ? 'In your plan' : pr === 'free' ? '1 free paper this month' : '🔒 Free paper used this month') + '</span></div><div class="row"><a class="btn sm' + (pass ? ' gold' : '') + '" href="#lab-own-' + s.k + '-' + lv + '">' + (pass ? 'Start' : 'Preview') + '</a></div></div></div>' +
     '<h2 class="lbH">Your experiments</h2><div class="lbList" id="lbTeach"></div></div>';
   el.innerHTML = h;
   var ck = s.k + ':' + lv;
   var mine = (store().mine || []).filter(function (m) { return m.subject === s.k && m.level === lv; }), box = $('#lbTeach', el);
-  box.innerHTML = mine.length ? mine.map(function (m) { return '<div class="lbCard"><h3>' + esc(m.title) + '</h3><p>Made by you. Saved on this device.</p><div class="row"><a class="btn sm gold" href="#lab-t-' + esc(m.id) + '">Open</a><a class="btn sm" href="#lab-make-' + esc(m.id) + '">Edit</a><button type="button" class="btn sm teal" data-share="' + esc(m.id) + '">Copy share link</button></div></div>'; }).join('') : '<div class="lbCard"><p>You have not made an experiment for this course yet.</p><div class="row"><a class="btn sm' + (pass ? ' gold' : '') + '" href="#lab-make">' + (pass ? 'Create an experiment' : '🔒 Create an experiment') + '</a></div></div>';
+  box.innerHTML = mine.length ? mine.map(function (m) { return '<div class="lbCard"><h3>' + esc(m.title) + '</h3><p>Made by you. Saved on this device.</p><div class="row"><a class="btn sm gold" href="#lab-t-' + esc(m.id) + '">Open</a><a class="btn sm" href="#lab-make-' + esc(m.id) + '">Edit</a><button type="button" class="btn sm teal" data-share="' + esc(m.id) + '">Copy share link</button></div></div>'; }).join('') : '<div class="lbCard"><p>You have not made an experiment for this course yet.</p><div class="row"><a class="btn sm' + (createRoom().left ? ' gold' : '') + '" href="#lab-make">' + (createRoom().left ? 'Create an experiment' : '🔒 Create an experiment') + '</a></div></div>';
   box.addEventListener('click', function (e) {
     var bt = e.target.closest('[data-share]'); if (!bt) return;
     var m = (store().mine || []).filter(function (x) { return x.id === bt.dataset.share; })[0]; if (!m) return;
@@ -191,7 +220,7 @@ function unpack(t) { try { var o = JSON.parse(decodeURIComponent(escape(atob(t.r
 /* ---------- the lab page frame: title, tools, optional paper pane, then the lab ---------- */
 var docUrls = [];
 function frame(el, o) {
-  var pass = L.hasPass();
+  var pr = paperRight(o.subject), pass = pr !== 'no';
   el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs(o.crumbs) + '</div><h1>' + esc(o.title) + '</h1>' + (o.sub ? '<p class="sub">' + esc(o.sub) + '</p>' : '') +
     '<div class="lbBar">' + (o.pills || '') + '<button type="button" class="btn sm" id="lbDocBtn">📄 Put a paper beside the lab' + (pass ? '' : ' 🔒') + '</button>' + (o.method ? '<button type="button" class="btn sm" id="lbMethodBtn" aria-expanded="true">Hide the method</button>' : '') + (o.onReset ? '<button type="button" class="btn sm" id="lbResetBtn">Start again</button>' : '') + '</div></div>' +
     (o.method ? '<div class="lbBox" id="lbMethod" style="margin-bottom:14px">' + o.method + '</div>' : '') +
@@ -206,7 +235,7 @@ function frame(el, o) {
   var doc = $('#lbDoc', el), split = $('#lbSplit', el);
   function closeDoc() { doc.hidden = true; split.classList.remove('on'); }
   function openDoc() {
-    if (!pass) { doc.hidden = false; split.classList.add('on'); doc.innerHTML = '<div class="lbDocBar"><b>Paper beside the lab</b><button type="button" class="btn sm" data-x>Close</button></div><div class="lbDocBody"><div class="pad">' + lockHTML('Putting a paper beside the lab') + '</div></div>'; doc.querySelector('[data-x]').addEventListener('click', closeDoc); return; }
+    if (!pass) { doc.hidden = false; split.classList.add('on'); doc.innerHTML = '<div class="lbDocBar"><b>Paper beside the lab</b><button type="button" class="btn sm" data-x>Close</button></div><div class="lbDocBody"><div class="pad">' + lockHTML('You have used your free paper for this month', 'Free accounts can put one past paper beside a lab each month. A Labs plan lets you add as many as you like, in one subject or in all of them.') + '</div></div>'; doc.querySelector('[data-x]').addEventListener('click', closeDoc); return; }
     doc.hidden = false; split.classList.add('on');
     var sets = practicalSets(o.subject, o.level);
     doc.innerHTML = '<div class="lbDocBar"><b id="lbDocT">Your paper or question</b><button type="button" class="btn sm" data-new hidden>Change</button><button type="button" class="btn sm" data-x>Close</button></div><div class="lbDocBody" id="lbDocBody"></div>';
@@ -216,12 +245,13 @@ function frame(el, o) {
       chg.hidden = true; $('#lbDocT', doc).textContent = 'Your paper or question';
       body.innerHTML = '<div class="pad"><label class="field">Open a PDF or a photo from this device<input type="file" id="lbFile" accept="application/pdf,image/*"></label>' +
         (sets.length ? '<label class="field">Or open an EduVerse practice set<select id="lbSet"><option value="">Choose a set…</option>' + sets.map(function (x, i) { return '<option value="' + i + '">' + esc(x.topic + ' · ' + x.paper) + '</option>'; }).join('') + '</select></label>' : '') +
-        '<label class="field">Or paste or type the question<textarea id="lbPaste" placeholder="Paste the question here. It stays beside the lab while you work."></textarea></label><div class="row"><button type="button" class="btn sm gold" id="lbPasteGo">Keep this question beside the lab</button></div><p class="small muted" style="margin:0">Your file stays on this device. Nothing is uploaded.</p></div>';
+        '<label class="field">Or paste or type the question<textarea id="lbPaste" placeholder="Paste the question here. It stays beside the lab while you work."></textarea></label><div class="row"><button type="button" class="btn sm gold" id="lbPasteGo">Keep this question beside the lab</button></div><p class="small muted" style="margin:0">Your file stays on this device. Nothing is uploaded. A paper can have up to ' + PAGE_LIMIT + ' pages.' + (pr === 'free' ? ' Free accounts can add one paper a month.' : '') + '</p></div>';
       var saved = (store().docs || {})[nk]; if (saved) $('#lbPaste', body).value = saved;
-      $('#lbFile', body).addEventListener('change', function () { var f = this.files && this.files[0]; if (!f) return; var u = URL.createObjectURL(f); docUrls.push(u); show(f.name, /^image\//.test(f.type) ? '<img src="' + u + '" alt="Your question paper">' : '<iframe src="' + u + '" title="' + esc(f.name) + '"></iframe>'); });
+      $('#lbFile', body).addEventListener('change', function () { var f = this.files && this.files[0], inp = this; if (!f) return; pages(f).then(function (n) { if (n > PAGE_LIMIT) { inp.value = ''; EV.toast('That file has ' + n + ' pages. The limit is ' + PAGE_LIMIT + ' pages: open one paper at a time.'); return; } used(); var u = URL.createObjectURL(f); docUrls.push(u); show(f.name, /^image\//.test(f.type) ? '<img src="' + u + '" alt="Your question paper">' : '<iframe src="' + u + '" title="' + esc(f.name) + '"></iframe>'); }); });
       var st = $('#lbSet', body); if (st) st.addEventListener('change', function () { var x = sets[parseInt(this.value, 10)]; if (x) show(x.topic + ' · ' + x.paper, '<iframe src="' + esc(EV.pdfView(x.f)) + '" title="' + esc(x.topic) + '"></iframe>'); });
-      $('#lbPasteGo', body).addEventListener('click', function () { var t = $('#lbPaste', body).value.trim(); if (!t) { EV.toast('Paste or type a question first'); return; } setStore(function (s) { s.docs = s.docs || {}; s.docs[nk] = t.slice(0, 8000); }); showText(t); });
+      $('#lbPasteGo', body).addEventListener('click', function () { var t = $('#lbPaste', body).value.trim(); if (!t) { EV.toast('Paste or type a question first'); return; } used(); setStore(function (s) { s.docs = s.docs || {}; s.docs[nk] = t.slice(0, 8000); }); showText(t); });
     }
+    function used() { if (pr === 'free') { setStore(function (s) { s.freeDoc = monthKey(); }); EV.toast('This is your free paper for this month.'); } }
     function show(title, html) { $('#lbDocT', doc).textContent = title; chg.hidden = false; body.innerHTML = html; }
     function showText(t) {
       var sug = suggest(t, o.subject, o.level).filter(function (c) { return c.id !== o.labId; });
@@ -285,6 +315,8 @@ function runLab(el, id, lv, teacher) {
     else if (def.mount) { var un = def.mount(F.main, ctx); EV.cleanup = function () { if (typeof un === 'function') un(); freeDocs(); }; }
   }, function () { el.innerHTML = '<div class="in page"><div class="empty"><b>This lab is still being prepared</b><span>Please check back soon.</span><a class="btn gold sm" href="#lab-' + s.k + '-' + lv + '">Other ' + esc(s.name) + ' labs</a></div></div>'; });
 }
+/* number of pages in a PDF, counted from the file itself; 0 when it cannot be told (images, unusual files) */
+function pages(f) { if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return Promise.resolve(0); return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { var m = String(r.result).match(/\/Type\s*\/Page(?![s\w])/g); ok(m ? m.length : 0); }; r.onerror = function () { ok(0); }; r.readAsBinaryString(f); }); }
 function freeDocs() { docUrls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); docUrls = []; }
 
 /* ---------- a blank bench: a table the student designs, a graph plotter, a stopwatch ---------- */
@@ -323,7 +355,6 @@ L.dataBench = function (host, key, preset) {
 };
 function runOwn(el, s, lv) {
   var course = s.name + ' ' + s.codes[lv], cr = [['Labs', '#lab'], [s.name, '#lab-' + s.k], [LEVELS[lv], '#lab-' + s.k + '-' + lv], ['Your own practical']];
-  if (!L.hasPass()) { el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs(cr) + '</div><h1>Your own practical</h1><p class="sub">Open a past paper or paste any question, and work on it with the lab tools beside it.</p></div>' + lockHTML('Your own practical') + '</div>'; return; }
   if (s.k === 'cs') {
     el.innerHTML = '<div class="in page"><div class="empty"><b>Setting up the editor…</b></div></div>';
     loadDef('cs-pseudocode').then(function (def) { if (!el.isConnected) return; var F = frame(el, { crumbs: cr, title: 'Your own question', sub: 'Open your paper or paste the question, then write and test your answer.', key: 'own:cs:' + lv, subject: 'cs', level: lv, course: course, pills: '<span class="pill teal">' + esc(course) + '</span>' }); var un = def.mount(F.main, { level: lv, subject: 'cs', course: course, hasPass: true, own: true, frame: F }); EV.cleanup = function () { if (typeof un === 'function') un(); freeDocs(); }; F.openDoc(); });
@@ -359,7 +390,8 @@ function runTeacher(el, id) {
 }
 function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 30); }
 function makeForm(el, editId) {
-  if (!L.hasPass()) { el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs([['Labs', '#lab'], ['New experiment']]) + '</div><h1>Create your own experiment</h1><p class="sub">Design a practical, keep it in your own list and share it with a link. People you share it with open it for free.</p></div>' + lockHTML('Creating an experiment') + '</div>'; return; }
+  var room = createRoom(), editing = !!(editId && (store().mine || []).some(function (m) { return m.id === editId; }));
+  if (!editing && !room.left) { el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs([['Labs', '#lab'], ['New experiment']]) + '</div><h1>Create your own experiment</h1><p class="sub">Design a practical, keep it in your own list and share it with a link. People you share it with open it for free.</p></div>' + (room.max ? lockHTML('You have made all ' + room.max + ' experiments your plan allows ' + room.per, 'Delete one of your experiments to make room, or wait for next month on the annual plan.') : lockHTML('Creating experiments needs a plan that includes them', 'The monthly plan with experiments, the exam session plan and the annual plan let you create your own experiments and share them by link.')) + '</div>'; return; }
   var old = editId ? ((store().mine || []).filter(function (m) { return m.id === editId; })[0] || (teacherBodies[editId] && teacherBodies[editId].mine ? { id: editId, title: teacherBodies[editId].title, subject: teacherBodies[editId].subject, level: teacherBodies[editId].level, body: teacherBodies[editId].body, remote: 1 } : null)) : null;
   var b = (old && old.body) || {};
   function ta(id, label, val, ph, rows) { return '<label class="field">' + label + '<textarea id="' + id + '" rows="' + (rows || 4) + '" placeholder="' + esc(ph || '') + '">' + esc(val || '') + '</textarea></label>'; }
@@ -379,7 +411,7 @@ function makeForm(el, editId) {
     e.preventDefault();
     var ql = lines($('#mkQ', el).value), qs = []; for (var i = 0; i + 1 < ql.length; i += 2) qs.push({ q: ql[i].slice(0, 300), a: ql[i + 1].slice(0, 600) });
     var cols = lines($('#mkCols', el).value).slice(0, 8), vid = $('#mkV', el).value.trim();
-    var rec = { id: (old && old.id) || ('loc' + Date.now().toString(36)), title: $('#mkT', el).value.trim().slice(0, 90), subject: selS.value, level: selL.value, body: { aim: $('#mkAim', el).value.trim().slice(0, 600), apparatus: lines($('#mkApp', el).value), safety: lines($('#mkSafe', el).value), method: lines($('#mkMeth', el).value), columns: cols.length >= 2 ? cols : [], base: base.value, questions: qs.slice(0, 12), video: /^https:\/\//.test(vid) ? vid : '' } };
+    var rec = { made: (old && old.made) || monthKey(), id: (old && old.id) || ('loc' + Date.now().toString(36)), title: $('#mkT', el).value.trim().slice(0, 90), subject: selS.value, level: selL.value, body: { aim: $('#mkAim', el).value.trim().slice(0, 600), apparatus: lines($('#mkApp', el).value), safety: lines($('#mkSafe', el).value), method: lines($('#mkMeth', el).value), columns: cols.length >= 2 ? cols : [], base: base.value, questions: qs.slice(0, 12), video: /^https:\/\//.test(vid) ? vid : '' } };
     if (!rec.title) return;
     var msg = $('#mkMsg', el); msg.textContent = 'Saving…';
     (false ? rpc('eduverse_lab_save', { p_id: old && !/^loc/.test(old.id) ? old.id : null, p_subject: rec.subject, p_level: rec.level, p_title: rec.title, p_body: rec.body }) : Promise.reject({ local: true })).then(function (newId) {
@@ -417,8 +449,11 @@ V.lab = function (el, r) {
 };
 /* what the Store shows for the Lab Pass (prices in US dollars) */
 L.PLANS = [
-  { id: 'lab:40', t: 'Paper Pass · 40 days', d: 'Open your own past papers and questions beside any lab, with the blank practical bench and Knovo planning, for 40 days. One-time, no automatic renewal.', usd: 2, kind: 'Paper Pass' },
-  { id: 'lab:season', t: 'Paper Pass · Exam session', d: 'The same for 4 months (120 days), enough for one full exam session. One-time, no automatic renewal.', usd: 5, kind: 'Paper Pass' }
+  { id: 'lab:subject', t: 'Labs · One subject, permanent', d: 'Put as many of your own past papers as you like beside the labs of one subject of your choice, for good. Up to 30 pages a paper, with Knovo to help on each one.', usd: 2, kind: 'Labs plan' },
+  { id: 'lab:month', t: 'Labs · Monthly', d: 'Unlimited past papers beside the labs in every subject for one month. Up to 30 pages a paper, with Knovo to help on each one.', usd: 5, kind: 'Labs plan' },
+  { id: 'lab:monthplus', t: 'Labs · Monthly with experiments', d: 'Everything in Monthly, plus create up to 5 of your own experiments and share them by link.', usd: 7, kind: 'Labs plan' },
+  { id: 'lab:season', t: 'Labs · Exam session', d: 'Unlimited past papers in every subject for 4 months, and create up to 3 of your own experiments.', usd: 10, kind: 'Labs plan' },
+  { id: 'lab:annual', t: 'Labs · Annual', d: 'Unlimited past papers in every subject for 12 months, and create 2 of your own experiments every month.', usd: 15, kind: 'Labs plan' }
 ];
 L.VER = 1;
 })();

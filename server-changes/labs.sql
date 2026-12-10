@@ -7,42 +7,61 @@
 create table if not exists public.lab_passes (
   user_id uuid primary key references auth.users(id) on delete cascade,
   until timestamptz not null,
-  kind text not null default 'gift',
+  kind text not null default 'month',
   given_at timestamptz not null default now()
 );
 alter table public.lab_passes enable row level security;
 revoke all on public.lab_passes from anon, authenticated;
 
--- The signed-in student's Lab Pass end date (null when there is none or it has ended).
-create or replace function public.eduverse_my_lab()
-returns timestamptz language sql stable security definer set search_path = public, pg_temp as $$
-  select p.until from public.lab_passes p where p.user_id = auth.uid() and p.until > now();
+alter table public.lab_passes add column if not exists subject text not null default '';
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'lab_passes_kind_ok') then
+    update public.lab_passes set kind = 'month' where kind not in ('subject', 'month', 'monthplus', 'season', 'annual');
+    alter table public.lab_passes add constraint lab_passes_kind_ok check (kind in ('subject', 'month', 'monthplus', 'season', 'annual'));
+  end if;
+end $$;
+
+-- The signed-in student's Labs plan: { until, kind, subject }, or null when there is none or it has ended.
+drop function if exists public.eduverse_my_lab();
+create function public.eduverse_my_lab()
+returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
+  select jsonb_build_object('until', p.until, 'kind', p.kind, 'subject', p.subject)
+    from public.lab_passes p where p.user_id = auth.uid() and p.until > now();
 $$;
 revoke all on function public.eduverse_my_lab() from public, anon;
 grant execute on function public.eduverse_my_lab() to authenticated;
 
--- Give (or extend) a Lab Pass. The owner can call it from the site, or run it here in the SQL Editor:
---   select public.eduverse_owner_gift_lab('student@example.com', 40);     -- 40 days
---   select public.eduverse_owner_gift_lab('student@example.com', 120);    -- exam session
---   select public.eduverse_owner_gift_lab('student@example.com', 365);    -- annual
---   select public.eduverse_owner_gift_lab('student@example.com', 0);      -- take the pass away
-create or replace function public.eduverse_owner_gift_lab(p_email text, p_days integer)
+-- Give (or extend) a Labs plan. The owner can call it from the owner site, or run it here in the SQL Editor.
+-- Kinds: 'subject' (one subject, permanent: also give 'physics', 'chemistry', 'biology' or 'cs'),
+--        'month' ($5), 'monthplus' ($7, with experiments), 'season' ($10, 120 days), 'annual' ($15).
+--   select public.eduverse_owner_gift_lab('student@example.com', 30, 'month');
+--   select public.eduverse_owner_gift_lab('student@example.com', 30, 'monthplus');
+--   select public.eduverse_owner_gift_lab('student@example.com', 120, 'season');
+--   select public.eduverse_owner_gift_lab('student@example.com', 365, 'annual');
+--   select public.eduverse_owner_gift_lab('student@example.com', 1, 'subject', 'physics');   -- permanent
+--   select public.eduverse_owner_gift_lab('student@example.com', 0);                          -- take the plan away
+drop function if exists public.eduverse_owner_gift_lab(text, integer);
+create or replace function public.eduverse_owner_gift_lab(p_email text, p_days integer, p_kind text default 'month', p_subject text default '')
 returns text language plpgsql security definer set search_path = public, pg_temp as $$
-declare v_id uuid; v_until timestamptz;
+declare v_id uuid; v_until timestamptz; v_kind text := lower(btrim(coalesce(p_kind, 'month'))); v_sub text := lower(btrim(coalesce(p_subject, '')));
 begin
   -- From the website only the owner may do this. In the SQL Editor there is no signed-in user, and that is allowed.
   if auth.uid() is not null and not public.eduverse_is_owner() then raise exception 'Owner only'; end if;
   if p_days is null or p_days < 0 or p_days > 1100 then raise exception 'Days must be from 0 to 1100'; end if;
+  if v_kind not in ('subject', 'month', 'monthplus', 'season', 'annual') then raise exception 'Unknown plan'; end if;
+  if v_kind = 'subject' and v_sub not in ('physics', 'chemistry', 'biology', 'cs') then raise exception 'Choose the subject: physics, chemistry, biology or cs'; end if;
   select u.id into v_id from auth.users u where lower(u.email) = lower(btrim(coalesce(p_email, ''))) limit 1;
   if v_id is null then raise exception 'No account uses that email'; end if;
-  if p_days = 0 then delete from public.lab_passes where user_id = v_id; return 'Lab Pass removed'; end if;
-  select greatest(coalesce((select until from public.lab_passes where user_id = v_id), now()), now()) + make_interval(days => p_days) into v_until;
-  insert into public.lab_passes (user_id, until, kind) values (v_id, v_until, 'gift')
-    on conflict (user_id) do update set until = excluded.until, given_at = now();
-  return 'Lab Pass active until ' || to_char(v_until, 'DD Mon YYYY');
+  if p_days = 0 then delete from public.lab_passes where user_id = v_id; return 'Labs plan removed'; end if;
+  if v_kind = 'subject' then v_until := now() + interval '100 years';
+  else v_until := greatest(coalesce((select until from public.lab_passes where user_id = v_id and kind <> 'subject'), now()), now()) + make_interval(days => p_days);
+  end if;
+  insert into public.lab_passes (user_id, until, kind, subject) values (v_id, v_until, v_kind, case when v_kind = 'subject' then v_sub else '' end)
+    on conflict (user_id) do update set until = excluded.until, kind = excluded.kind, subject = excluded.subject, given_at = now();
+  return case when v_kind = 'subject' then 'Permanent access for ' || v_sub else 'Labs plan (' || v_kind || ') active until ' || to_char(v_until, 'DD Mon YYYY') end;
 end $$;
-revoke all on function public.eduverse_owner_gift_lab(text, integer) from public, anon;
-grant execute on function public.eduverse_owner_gift_lab(text, integer) to authenticated;
+revoke all on function public.eduverse_owner_gift_lab(text, integer, text, text) from public, anon;
+grant execute on function public.eduverse_owner_gift_lab(text, integer, text, text) to authenticated;
 
 -- ---------- 2. Teacher-made experiments ----------
 create table if not exists public.lab_experiments (
