@@ -147,6 +147,7 @@ function echo(b) {
     A.line(g, [[m1, my - 8], [m1, 53], [300, 53]], on || (X >= m1 && pulse >= 0) ? C.teal : C.ink);
     A.line(g, m2 > 430 ? [[m2, my - 8], [m2, 53], [430, 53]] : [[m2, my - 8], [m2, 100], [365, 100], [365, 76]], X >= m2 && pulse >= 0 ? C.teal : C.ink);
     shown = pulse < 0 ? (msRead == null ? 0 : msRead) : X < m1 ? 0 : X < m2 ? (X - m1) / (m2 - m1) * msRead : msRead;
+    if (shown == null || !isFinite(shown)) shown = 0;
     A.meter(g, 300, 30, { label: 'TIMER', value: shown.toFixed(1), unit: 'ms', w: 130 });
     A.label(g, 'start', 292, 42, { align: 'right', size: 11 }); A.label(g, 'stop', m2 > 430 ? 438 : 372, m2 > 430 ? 42 : 88, { size: 11 });
     if (pulse >= 0) { arcs(g, sx + 4, my, X - sx - 4, 0, C.teal); A.label(g, 'shown in slow motion', 624, 24, { align: 'right' }); }
