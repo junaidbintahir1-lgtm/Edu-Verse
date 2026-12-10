@@ -243,7 +243,7 @@ L.Bench = function (def, host, ctx) {
     tableEl = tableBox.querySelector('table');
     if (canRead) tableBox.querySelector('#lb-manual').addEventListener('change', function () { manual = this.checked; });
     tableBox.querySelector('#lb-clear').addEventListener('click', function () { rows = []; changed(); });
-    tableBox.querySelector('#lb-copy').addEventListener('click', function () { var t = cols.map(function (c) { return c.head; }).join('\t') + '\n' + b.rows().map(function (r) { return cols.map(function (c) { return cell(c, r); }).join('\t'); }).join('\n'); try { navigator.clipboard.writeText(t).then(function () { EV.toast('Table copied'); }); } catch (e) { EV.toast('Copy is not available in this browser'); } });
+    tableBox.querySelector('#lb-copy').addEventListener('click', function () { var t = cols.map(function (c) { return c.head; }).join('\t') + '\n' + b.rows().map(function (r) { return cols.map(function (c) { return cell(c, r); }).join('\t'); }).join('\n'); try { navigator.clipboard.writeText(t).then(function () { EV.toast('Table copied'); }, function () { EV.toast('Copy is not available in this browser'); }); } catch (e) { EV.toast('Copy is not available in this browser'); } });
     tableEl.addEventListener('click', function (e) { var x = e.target.closest('[data-del]'); if (x) { rows.splice(parseInt(x.dataset.del, 10), 1); changed(); } });
     tableEl.addEventListener('change', function (e) { var i = e.target.closest('[data-edit]'); if (i) { var p = i.dataset.edit.split('|'); rows[parseInt(p[0], 10)][p[1]] = i.value; persist(); refresh(); } });
     rows = saved(); renderTable(); return b;
