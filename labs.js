@@ -18,6 +18,8 @@ var SUBJ = L.SUBJ = [
   { k: 'cs', name: 'Computer Science', ic: '💻', codes: { o: '2210 · 0478', a: '9618' }, refs: { o: 'olevel/cs2210', a: 'alevel/cs9618' } }
 ];
 var LEVELS = { o: 'O Level & IGCSE', a: 'A Level' };
+/* The levels shown on the site. O Level labs are written but switched off for now: put 'o' back in this list to show them again. */
+var ON = ['a'];
 function subj(k) { return SUBJ.filter(function (s) { return s.k === k; })[0]; }
 
 /* Every lab. lv: 'o', 'a' or 'oa'. free: open to every account. kw: words that match a pasted question to this lab. */
@@ -102,7 +104,7 @@ var CAT = L.CAT = [
 ];
 function cat(id) { return CAT.filter(function (c) { return c.id === id; })[0]; }
 /* soon: 1 marks a lab that is planned but whose file is not finished; it is hidden everywhere until the flag is removed */
-function live() { return CAT.filter(function (c) { return !c.soon; }); }
+function live() { return CAT.filter(function (c) { return !c.soon && ON.some(function (l) { return c.lv.indexOf(l) >= 0; }); }); }
 function labsFor(k, lv) { return live().filter(function (c) { return c.s === k && c.lv.indexOf(lv) >= 0; }); }
 
 /* ---------- loading experiment files ---------- */
@@ -148,21 +150,22 @@ function crumbs(parts) { return parts.map(function (p) { return p[1] ? '<a href=
 function hubHome(el) {
   var pl = passLine();
   var h = '<div class="in page">' + head('🧪 Virtual practicals', 'Labs', 'Do the practical before the practical. Set up the apparatus, take your own readings, plot the graph and answer the questions examiners ask. Choose your subject to begin.') +
-    '<div class="lbTiles">' + SUBJ.map(function (s) { var n = live().filter(function (c) { return c.s === s.k; }).length; return '<a class="lbTile" href="#lab-' + s.k + '"><span class="ic" aria-hidden="true">' + s.ic + '</span><b>' + esc(s.name) + '</b><span>' + n + ' labs · O Level, IGCSE and A Level</span></a>'; }).join('') + '</div>' +
+    '<div class="lbTiles">' + SUBJ.map(function (s) { var n = live().filter(function (c) { return c.s === s.k; }).length; return '<a class="lbTile" href="#lab-' + s.k + '"><span class="ic" aria-hidden="true">' + s.ic + '</span><b>' + esc(s.name) + '</b><span>' + n + ' labs · ' + ON.map(function (l) { return LEVELS[l]; }).join(' and ') + '</span></a>'; }).join('') + '</div>' +
     '<div class="lbBand"><p>' + (pl ? '🧪 <b>' + esc(pl) + '</b>' : '<b>One starter lab in every subject is free.</b> A Lab Pass opens all ' + live().length + ' labs, puts your past paper beside the lab, and unlocks teacher-made experiments.') + '</p>' + (pl ? '' : '<a class="btn gold sm" href="#store-labs">See the Lab Pass</a>') + '</div>';
   if (L.isEducator()) h += '<h2 class="lbH">For educators</h2><div class="lbList"><div class="lbCard"><h3>Create an experiment for your students</h3><p>Write your own practical: the aim, the method, the results table and the questions. You can attach one of the EduVerse simulations to it.</p><div class="row"><a class="btn gold sm" href="#lab-make">Create an experiment</a></div></div></div>';
   el.innerHTML = h + '</div>';
 }
 function hubSubject(el, s) {
+  if (ON.length === 1) return hubList(el, s, ON[0]);
   el.innerHTML = '<div class="in page">' + head('', esc(s.name) + ' labs', 'Which course are you studying?', crumbs([['Labs', '#lab'], [s.name]])) +
-    '<div class="lbTiles">' + ['o', 'a'].map(function (lv) { return '<a class="lbTile" href="#lab-' + s.k + '-' + lv + '"><span class="ic" aria-hidden="true">' + (lv === 'o' ? '📘' : '📗') + '</span><b>' + LEVELS[lv] + '</b><span>' + esc(s.codes[lv]) + ' · ' + labsFor(s.k, lv).length + ' labs</span></a>'; }).join('') + '</div></div>';
+    '<div class="lbTiles">' + ON.map(function (lv) { return '<a class="lbTile" href="#lab-' + s.k + '-' + lv + '"><span class="ic" aria-hidden="true">' + (lv === 'o' ? '📘' : '📗') + '</span><b>' + LEVELS[lv] + '</b><span>' + esc(s.codes[lv]) + ' · ' + labsFor(s.k, lv).length + ' labs</span></a>'; }).join('') + '</div></div>';
 }
 var teacherCache = {};
 function hubList(el, s, lv) {
   var pass = L.hasPass(), list = labsFor(s.k, lv);
   function card(c) {
     var open = c.free || pass;
-    return '<div class="lbCard' + (open ? '' : ' lock') + '"><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p><div class="row"><span class="pill ' + (c.free ? 'ok' : 'gold') + '">' + (c.free ? 'Free' : pass ? 'Lab Pass · open' : '🔒 Lab Pass') + '</span><span class="pill">about ' + c.min + ' min</span></div><div class="row"><a class="btn sm' + (open ? ' gold' : '') + '" href="#lab-open-' + c.id + '-' + lv + '">' + (open ? 'Open the lab' : 'Preview') + '</a></div></div>';
+    return '<div class="lbCard' + (open ? '' : ' lock') + '"><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p><div class="row"><span class="pill ' + (c.free ? 'ok' : 'gold') + '">' + (c.free ? 'Free' : pass ? 'Lab Pass · open' : '🔒 Lab Pass') + '</span></div><div class="row"><a class="btn sm' + (open ? ' gold' : '') + '" href="#lab-open-' + c.id + '-' + lv + '">' + (open ? 'Open the lab' : 'Preview') + '</a></div></div>';
   }
   var h = '<div class="in page">' + head('', esc(s.name) + ' · ' + LEVELS[lv], esc(s.codes[lv]) + '. Each lab has the method, the apparatus to work with, a results table, a graph and examiner questions.', crumbs([['Labs', '#lab'], [s.name, '#lab-' + s.k], [LEVELS[lv]]])) +
     '<div class="lbList">' + list.map(card).join('') + '</div>' +
@@ -357,7 +360,7 @@ function makeForm(el, editId) {
   var b = (old && old.body) || {};
   function ta(id, label, val, ph, rows) { return '<label class="field">' + label + '<textarea id="' + id + '" rows="' + (rows || 4) + '" placeholder="' + esc(ph || '') + '">' + esc(val || '') + '</textarea></label>'; }
   el.innerHTML = '<div class="in page">' + head('', old ? 'Edit your experiment' : 'Create an experiment', 'Students see it under “From teachers” for the subject and level you choose. Write one item per line in the lists.', crumbs([['Labs', '#lab'], [old ? 'Edit experiment' : 'New experiment']])) +
-    '<form class="lbForm" id="mkF"><div class="two"><label class="field">Subject<select id="mkS">' + SUBJ.filter(function (s) { return s.k !== 'cs'; }).map(function (s) { return '<option value="' + s.k + '"' + (old && old.subject === s.k ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label><label class="field">Level<select id="mkL"><option value="o"' + (old && old.level === 'o' ? ' selected' : '') + '>O Level &amp; IGCSE</option><option value="a"' + (old && old.level === 'a' ? ' selected' : '') + '>A Level</option></select></label></div>' +
+    '<form class="lbForm" id="mkF"><div class="two"><label class="field">Subject<select id="mkS">' + SUBJ.filter(function (s) { return s.k !== 'cs'; }).map(function (s) { return '<option value="' + s.k + '"' + (old && old.subject === s.k ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label><label class="field">Level<select id="mkL">' + (ON.indexOf('o') >= 0 ? '<option value="o"' + (old && old.level === 'o' ? ' selected' : '') + '>O Level &amp; IGCSE</option>' : '') + '<option value="a"' + (old && old.level === 'a' ? ' selected' : '') + '>A Level</option></select></label></div>' +
     '<label class="field">Title<input id="mkT" maxlength="90" required value="' + esc((old && old.title) || '') + '" placeholder="Example: Finding the density of cooking oil"></label>' +
     ta('mkAim', 'Aim', b.aim, 'What the students find out', 2) + '<div class="two">' + ta('mkApp', 'Apparatus (one per line)', (b.apparatus || []).join('\n'), 'measuring cylinder\nelectronic balance') + ta('mkSafe', 'Accuracy and safety points (one per line)', (b.safety || []).join('\n'), 'Read the meniscus at eye level') + '</div>' +
     ta('mkMeth', 'Method (one step per line)', (b.method || []).join('\n'), 'Place the empty cylinder on the balance and record its mass', 6) +
@@ -399,10 +402,11 @@ V.lab = function (el, r) {
   if (LV && LV.hasSession && LV.hasSession()) L.loadPass();
   if (!a) return hubHome(el);
   if (a === 'make' || /^make-/.test(a)) return makeForm(el, a.slice(5));
+  if ((m = /^(?:open|own)-.*-(o|a)$/.exec(a)) && ON.indexOf(m[1]) < 0) return hubHome(el);
   if ((m = /^open-(.+)-(o|a)$/.exec(a))) return runLab(el, m[1], m[2]);
   if ((m = /^own-([a-z]+)-(o|a)$/.exec(a)) && subj(m[1])) return runOwn(el, subj(m[1]), m[2]);
   if ((m = /^t-(.+)$/.exec(a))) return runTeacher(el, m[1]);
-  if ((m = /^([a-z]+)-(o|a)$/.exec(a)) && subj(m[1])) return hubList(el, subj(m[1]), m[2]);
+  if ((m = /^([a-z]+)-(o|a)$/.exec(a)) && subj(m[1])) return hubList(el, subj(m[1]), ON.indexOf(m[2]) >= 0 ? m[2] : ON[0]);
   if (subj(a)) return hubSubject(el, subj(a));
   hubHome(el);
 };
