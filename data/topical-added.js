@@ -4256,9 +4256,9 @@ window.EV_TOPICAL = {
 "topic": "AS · Socialisation and identity",
 "paper": "Paper 1",
 "ptype": "Socialisation, Identity and Methods of Research",
-"marks": 60,
+"marks": 32,
 "q": 7,
-"time": "60 min",
+"time": "32 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T01-Paper-1-Socialisation-Iden-AS-Socialisation-and-identity-Practice.pdf"
 },
 {
@@ -4266,9 +4266,9 @@ window.EV_TOPICAL = {
 "topic": "AS · Methods of research",
 "paper": "Paper 1",
 "ptype": "Socialisation, Identity and Methods of Research",
-"marks": 60,
+"marks": 32,
 "q": 7,
-"time": "60 min",
+"time": "32 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T02-Paper-1-Socialisation-Iden-AS-Methods-of-research-Practice.pdf"
 },
 {
@@ -4276,9 +4276,9 @@ window.EV_TOPICAL = {
 "topic": "AS · Family theories and diversity",
 "paper": "Paper 2",
 "ptype": "The Family",
-"marks": 60,
+"marks": 32,
 "q": 7,
-"time": "60 min",
+"time": "32 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T03-Paper-2-The-Family-AS-Family-theories-and-diversity-Practice.pdf"
 },
 {
@@ -4286,9 +4286,9 @@ window.EV_TOPICAL = {
 "topic": "AS · Family roles and relationships",
 "paper": "Paper 2",
 "ptype": "The Family",
-"marks": 37,
+"marks": 31,
 "q": 7,
-"time": "40 min",
+"time": "30 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T04-Paper-2-The-Family-AS-Family-roles-and-relationships-Practice.pdf"
 },
 {
@@ -4296,9 +4296,9 @@ window.EV_TOPICAL = {
 "topic": "A2 · Education and society",
 "paper": "Paper 3",
 "ptype": "Education",
-"marks": 39,
+"marks": 27,
 "q": 7,
-"time": "40 min",
+"time": "30 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T05-Paper-3-Education-A2-Education-and-society-Practice.pdf"
 },
 {
@@ -4306,9 +4306,9 @@ window.EV_TOPICAL = {
 "topic": "A2 · Education and inequality",
 "paper": "Paper 3",
 "ptype": "Education",
-"marks": 39,
+"marks": 27,
 "q": 7,
-"time": "40 min",
+"time": "30 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T06-Paper-3-Education-A2-Education-and-inequality-Practice.pdf"
 },
 {
@@ -4346,9 +4346,9 @@ window.EV_TOPICAL = {
 "topic": "Exam technique for 9699",
 "paper": "Paper 1",
 "ptype": "Socialisation, Identity and Methods of Research",
-"marks": 69,
+"marks": 29,
 "q": 7,
-"time": "70 min",
+"time": "30 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T10-Paper-1-Socialisation-Iden-Exam-technique-for-9699-Practice.pdf"
 },
 {
@@ -4356,9 +4356,9 @@ window.EV_TOPICAL = {
 "topic": "Exam technique for 9699",
 "paper": "Paper 2",
 "ptype": "The Family",
-"marks": 69,
+"marks": 30,
 "q": 7,
-"time": "70 min",
+"time": "30 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T10-Paper-2-The-Family-Exam-technique-for-9699-Practice.pdf"
 },
 {
@@ -4366,10 +4366,20 @@ window.EV_TOPICAL = {
 "topic": "Exam technique for 9699",
 "paper": "Paper 3",
 "ptype": "Education",
-"marks": 59,
+"marks": 31,
 "q": 7,
-"time": "60 min",
+"time": "30 min",
 "f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T10-Paper-3-Education-Exam-technique-for-9699-Practice.pdf"
+},
+{
+"i": 9,
+"topic": "Exam technique for 9699",
+"paper": "Paper 4",
+"ptype": "Globalisation, Media and Religion",
+"marks": 29,
+"q": 7,
+"time": "30 min",
+"f": "topicals/alevel_soc9699/Cambridge-9699-Sociology-T10-Paper-4-Globalisation-Medi-Exam-technique-for-9699-Practice.pdf"
 }
 ],
 "alevel/ts9694": [
@@ -9202,6 +9212,16 @@ window.EV_TOPICAL = {
 "f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T01-Paper-1-Key-Terms-and-Conc-Tourism-types-and-tourists-Practice.pdf"
 },
 {
+"i": 0,
+"topic": "Tourism types and tourists",
+"paper": "Paper 2",
+"ptype": "Managing and Marketing Destinations",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T01-Paper-2-Managing-and-Marke-Tourism-types-and-tourists-Practice.pdf"
+},
+{
 "i": 1,
 "topic": "Destinations and demand",
 "paper": "Paper 1",
@@ -9232,6 +9252,26 @@ window.EV_TOPICAL = {
 "f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T03-Paper-1-Key-Terms-and-Conc-Impacts-of-tourism-Practice.pdf"
 },
 {
+"i": 2,
+"topic": "Impacts of tourism",
+"paper": "Paper 2",
+"ptype": "Managing and Marketing Destinations",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T03-Paper-2-Managing-and-Marke-Impacts-of-tourism-Practice.pdf"
+},
+{
+"i": 3,
+"topic": "Tourism organisations",
+"paper": "Paper 1",
+"ptype": "Key Terms and Concepts",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T04-Paper-1-Key-Terms-and-Conc-Tourism-organisations-Practice.pdf"
+},
+{
 "i": 3,
 "topic": "Tourism organisations",
 "paper": "Paper 2",
@@ -9240,6 +9280,16 @@ window.EV_TOPICAL = {
 "q": 7,
 "time": "30 min",
 "f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T04-Paper-2-Managing-and-Marke-Tourism-organisations-Practice.pdf"
+},
+{
+"i": 4,
+"topic": "Transport",
+"paper": "Paper 1",
+"ptype": "Key Terms and Concepts",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T05-Paper-1-Key-Terms-and-Conc-Transport-Practice.pdf"
 },
 {
 "i": 4,
@@ -9260,6 +9310,16 @@ window.EV_TOPICAL = {
 "q": 7,
 "time": "30 min",
 "f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T06-Paper-1-Key-Terms-and-Conc-Customer-service-and-skills-Practice.pdf"
+},
+{
+"i": 5,
+"topic": "Customer service and skills",
+"paper": "Paper 2",
+"ptype": "Managing and Marketing Destinations",
+"marks": 30,
+"q": 7,
+"time": "30 min",
+"f": "topicals/olevel_tt7096/Cambridge-0471-Travel-and-Tourism-T06-Paper-2-Managing-and-Marke-Customer-service-and-skills-Practice.pdf"
 },
 {
 "i": 6,
