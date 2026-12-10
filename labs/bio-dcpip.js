@@ -79,7 +79,7 @@ L.add({
     }
     function fresh() {
       n = 0; nHard = 0; done = false; want = false;
-      endG = Math.max(3, Math.round(MASS / cur.c * (1 + b.noise(0.02)) / DROP));
+      endG = Math.max(3, Math.round(MASS / cur.c * (1 + b.noise(0.03)) / DROP));
       endH = Math.round(endG * b.rand(1.1, 1.2)) + 1;
     }
     function vals(r) { return SLOTS.map(function (s) { return parseFloat(r[s]); }).filter(function (v) { return isFinite(v); }); }
@@ -247,8 +247,8 @@ L.add({
       h += '<br><b>Example:</b> ' + EV.esc(first.sample.toLowerCase()) + ' needed a mean of ' + f2(first.mean) + ' cm³, so vitamin C = (' + f2(std.mean) + ' ÷ ' + f2(first.mean) + ') × 1.0 = <b>' + f2(first.conc) + ' ' + U + '</b>.<br>';
       if (juices.length > 1) h += '<br><b>Order of vitamin C content, highest first:</b> ' + juices.map(function (r) { return EV.esc(r.sample.toLowerCase()) + ' (' + f2(r.conc) + ')'; }).join(' &gt; ') + ' ' + U + '. The juice with the most vitamin C needed the smallest volume.<br>';
       var or = juices.filter(function (r) { return r.k === 'orange'; })[0], bo = juices.filter(function (r) { return r.k === 'boiled'; })[0];
-      if (or) h += '<br>Fresh orange juice usually contains about 0.5 ' + U + ' of vitamin C (50 mg in 100 cm³). Your value is ' + f2(or.conc) + ' ' + U + '.';
-      if (or && bo) h += '<br><b>Effect of boiling:</b> the vitamin C fell from ' + f2(or.conc) + ' to ' + f2(bo.conc) + ' ' + U + ', a loss of ' + Math.round((1 - bo.conc / or.conc) * 100) + '%. Vitamin C is destroyed by heating: it is oxidised quickly at high temperatures, so boiled juice needs a much larger volume to decolourise the DCPIP.';
+      if (or) h += '<br><b>Check:</b> fresh orange juice usually contains about 0.5 ' + U + ' of vitamin C (50 mg in 100 cm³). Your value is ' + f2(or.conc) + ' ' + U + '.';
+      if (or && bo) h += '<br><br><b>Effect of boiling:</b> the vitamin C fell from ' + f2(or.conc) + ' to ' + f2(bo.conc) + ' ' + U + ', a loss of ' + Math.round((1 - bo.conc / or.conc) * 100) + '%. Vitamin C is destroyed by heating: it is oxidised quickly at high temperatures, so boiled juice needs a much larger volume to decolourise the DCPIP.';
       else if (bo || or) h += '<br>Titrate both the fresh and the boiled orange juice to see the effect of boiling.';
       if (AL) {
         h += '<br><br><b>From the calibration graph.</b> ';

@@ -70,10 +70,11 @@ L.add({
       gc.restore();
     }
     /* paint content(gc) into the screen view, out of focus by a blur circle of diameter cpx (stage pixels).
-       The picture is averaged over points spread evenly across the blur circle, which is what a lens does. */
+       The picture is averaged over points spread evenly across the blur circle, which is what a lens does.
+       It is drawn on a small canvas with a margin as wide as the blur, then the middle is copied to the stage. */
     function blurred(g, content, cpx) {
-      var full = V * 3, n = Math.max(40, Math.min(full, Math.round(full * Math.min(1, 3.5 / Math.max(cpx, 0.01))))), k = n / (V * 1.5);
-      var co = cpx * k, K = co < 0.4 ? 1 : Math.max(8, Math.min(40, Math.ceil(co * co * 1.2) + 4)), gc, g2, g3, j, rr;
+      var S = V + Math.min(cpx, 4 * V), n = Math.max(28, Math.min(2 * S, Math.round(2 * S * Math.min(1, 3.5 / Math.max(cpx, 0.01))))), k = n / S, m = (S - V) / 2 * k;
+      var co = cpx * k, K = co < 0.4 ? 1 : Math.max(8, Math.min(120, Math.ceil(co * co * 1.2) + 4)), gc, g2, g3, j, rr;
       oc.width = oc.height = oc2.width = oc2.height = oc3.width = oc3.height = n;
       gc = oc.getContext('2d'); gc.fillStyle = CARD; gc.fillRect(0, 0, n, n); gc.translate(n / 2, n / 2); gc.scale(k, k); content(gc);
       g2 = oc2.getContext('2d'); g3 = oc3.getContext('2d'); g3.fillStyle = CARD;
@@ -82,7 +83,7 @@ L.add({
         g3.fillRect(0, 0, n, n); g3.drawImage(oc, rr * Math.cos(j * 2.39996), rr * Math.sin(j * 2.39996));
         g2.globalAlpha = 1 / (j + 1); g2.drawImage(oc3, 0, 0);
       }
-      g.drawImage(oc2, n / 6, n / 6, n * 2 / 3, n * 2 / 3, VX, VY, V, V);
+      g.drawImage(oc2, m, m, n - 2 * m, n - 2 * m, VX, VY, V, V);
     }
     function holder(g, x, top) {
       A.rect(g, x - 1.5, top, 3, 322 - top, C.metal); A.rect(g, x - 8, 317, 16, 5, C.dark, C.rim, 2);

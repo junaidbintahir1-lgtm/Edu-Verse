@@ -84,7 +84,7 @@ L.add({
     /* ---------- lab clock and controls ---------- */
     var T = b.timer({ label: 'Lab clock', speed: 10, max: 600,
       onTick: function (t, dt) { step(t, dt); },
-      onEnd: function () { stopBtn.textContent = 'Restart the clock'; stopBtn.disabled = true; b.note('The clock has reached 600 s (10 minutes). Choose the description that fits what you saw and record the result.', 'gold'); }
+      onEnd: function () { ui(); b.note('The clock has reached 600 s (10 minutes). Choose the description that fits what you saw and record the result.', 'gold'); }
     });
     var cPart = b.control({ id: 'part', label: 'Part of the experiment', type: 'select', value: 1, options: [[1, 'Part 1: metals with dilute acid'], [2, 'Part 2: displacement reactions']], onChange: function (v) { part = v; if (part === 2 && cMet() === 'Al') cMet.set('Mg'); layout(); fresh(); b.note(''); } });
     var cMet = b.control({ id: 'metal', label: 'Metal', type: 'select', value: 'Mg', options: [['Mg', 'Magnesium'], ['Al', 'Aluminium'], ['Zn', 'Zinc'], ['Fe', 'Iron'], ['Cu', 'Copper']], onChange: function () { fresh(); b.note(''); } });
@@ -117,6 +117,7 @@ L.add({
       addBtn.textContent = one ? 'Add the metal and start the clock' : 'Put the metal strip into the solution';
       var al = cMet.el.querySelector('option[value="Al"]'); if (al) al.disabled = !one;
     }
+    newRun();
     function ui() {
       addBtn.disabled = !!(run && run.added);
       stopBtn.disabled = !(run && run.added) || part !== 1 || T.t() >= 600; stopBtn.textContent = T.running() || !(run && run.added) ? 'Stop the clock' : 'Restart the clock';
@@ -161,17 +162,17 @@ L.add({
         A.line(g, [[392, 308], [628, 308]], C.glass, 1.5);
         /* lighted splint test */
         if (splint) {
-          var k = splint.k, sx = 330 - 100 * Math.min(1, k / 0.45), sy = 22 + 34 * Math.min(1, k / 0.45);
+          var k = splint.k, sx = 330 - 146 * Math.min(1, k / 0.45), sy = 22 + 44 * Math.min(1, k / 0.45);
           A.line(g, [[sx + 70, sy - 24], [sx, sy]], C.wood, 3);
           var lit = !(splint.res === 'pop' && k > 0.5 && k < 0.62);
           if (lit) { g.save(); g.fillStyle = 'rgba(255,190,60,.95)'; g.beginPath(); g.ellipse(sx - 2, sy - 7, 4, 8, 0, 0, 6.2832); g.fill(); g.restore(); }
-          A.label(g, 'lighted splint', sx + 76, sy - 26, { size: 11 });
+          if (k < 0.5) A.label(g, 'lighted splint', sx + 76, sy - 26, { size: 11 });
           if (splint.res !== 'none' && k > 0.5) {
             var f = Math.min(1, (k - 0.5) / 0.12), big = splint.res === 'pop' ? 1 : 0.55;
             g.save(); g.globalAlpha = Math.max(0, 1 - (k - 0.5) / 0.45); g.strokeStyle = C.gold; g.lineWidth = 2;
             for (i = 0; i < 10; i++) { var an = i * 0.628; g.beginPath(); g.moveTo(CX + 8 * Math.cos(an), TY - 8 + 8 * Math.sin(an)); g.lineTo(CX + (10 + 20 * f * big) * Math.cos(an), TY - 8 + (10 + 20 * f * big) * Math.sin(an)); g.stroke(); }
             g.restore();
-            A.label(g, splint.res === 'pop' ? 'squeaky pop!' : 'small pop', CX + 46, TY - 30, { color: C.gold, bold: true, size: 13 });
+            A.label(g, splint.res === 'pop' ? 'squeaky pop' : 'small squeaky pop', CX + 44, TY - 28, { color: C.gold, bold: true, size: 13 });
           }
         }
       } else {
@@ -190,13 +191,13 @@ L.add({
           g.restore();
         }
         A.leader(g, 'strip of ' + M.name, 250, 86, CX + 8, Math.max(top + 30, 86), { size: 11 });
-        A.leader(g, S.name + ' solution', 250, 262, TX + TW - 3, 262, { size: 11 });
+        A.leader(g, S.name + ' solution', 250, 236, TX + TW - 3, 236, { size: 11 });
         var cn = rx && run.q > 0.6 ? rx.tn : S.cn;
-        A.label(g, 'colour of the solution: ' + cn, 250, 278, { size: 11, color: C.ink });
+        A.label(g, 'colour of the solution: ' + cn, CX, 338, { align: 'center', size: 11, color: C.ink });
         if (run.done) {
-          A.label(g, rx ? 'solid on the metal: ' + rx.dn : 'surface of the metal: no change', 250, 294, { size: 11, color: C.ink });
-          A.label(g, 'after 5 minutes', CX, 344, { align: 'center', color: C.gold, bold: true });
-        } else if (run.added) A.label(g, 'waiting…', CX, 344, { align: 'center' });
+          A.label(g, rx ? 'solid on the metal: ' + rx.dn : 'surface of the metal: no change', CX, 354, { align: 'center', size: 11, color: C.ink });
+          A.label(g, 'after 5 minutes', CX, 380, { align: 'center', color: C.gold, bold: true });
+        } else if (run.added) A.label(g, 'waiting…', CX, 380, { align: 'center' });
         /* the metal strips and the stock solutions */
         A.label(g, 'metal strips, cleaned with sandpaper', 510, 108, { align: 'center', size: 11 });
         MK.forEach(function (k, j) {
@@ -204,11 +205,11 @@ L.add({
           A.rect(g, x, 122, 10, 62, MET[k].col, 'rgba(255,255,255,.25)', 2);
           A.label(g, k, x + 5, 198, { align: 'center', size: 11, color: k === m ? C.gold : C.dim, bold: k === m });
         });
-        A.label(g, 'solutions of metal salts', 478, 246, { align: 'center', size: 11 });
+        A.label(g, 'solutions of metal salts', 478, 264, { align: 'center', size: 11 });
         SK.forEach(function (k, j) {
           var x = 336 + j * 60, on = k === run.s;
-          A.beaker(g, x, 262, 44, 56, { level: 0.72, liquid: rgba(SOL[k].col) });
-          A.label(g, SOL[k].f + '\n(aq)', x + 22, 334, { align: 'center', size: 11, color: on ? C.gold : C.dim, bold: on });
+          A.beaker(g, x, 280, 44, 56, { level: 0.72, liquid: rgba(SOL[k].col) });
+          A.label(g, SOL[k].f + '\n(aq)', x + 22, 352, { align: 'center', size: 11, color: on ? C.gold : C.dim, bold: on });
         });
       }
     });
@@ -297,7 +298,7 @@ L.add({
       p1(rows).forEach(function (r) { acid[r.m] = r.bub; });
       if (acid.Mg && acid.Zn) ev['Mg>Zn'] = 1;
       if (acid.Zn && acid.Fe) ev['Zn>Fe'] = 1;
-      if (acid.Fe || acid.Zn || acid.Mg) ev['Fe>H'] = 1;
+      if (acid.Fe) ev['Fe>H'] = 1;
       if (acid.Cu) ev['H>Cu'] = 1;
       return ev;
     }
@@ -305,7 +306,7 @@ L.add({
       var ev = evidence(rows), out = [];
       if (!ev['Mg>Zn']) out.push('magnesium and zinc');
       if (!ev['Zn>Fe']) out.push('zinc and iron');
-      if (!ev['Fe>H']) out.push('iron (or another metal) and dilute acid');
+      if (!ev['Fe>H']) out.push('iron and dilute acid');
       if (!ev['H>Cu']) out.push('copper and dilute acid');
       if (!ev['Cu>Ag']) out.push('copper and silver');
       return out;
@@ -384,7 +385,7 @@ L.add({
       if (!eqKey) h += '<p class="small muted" style="margin:0">Record a displacement reaction in Part 2 first. You are then asked for its ionic equation.</p>';
       else {
         h += '<label class="lbCtl"><span>Reaction from your table</span><select id="lb-eqsel">' + done.map(function (k) { var p = k.split('|'); return '<option value="' + k + '"' + (k === eqKey ? ' selected' : '') + '>' + cap(MET[p[0]].name) + ' + ' + SOL[p[1]].name + ' solution</option>'; }).join('') + '</select></label>' +
-          '<div style="display:grid;gap:6px">' + eqOpts.map(function (o, i) { return '<label class="lbCheck"><input type="radio" name="lb-eq" value="' + i + '"> <span class="lbMono">' + o.t + '</span></label>'; }).join('') + '</div>' +
+          '<div style="display:grid;gap:6px">' + eqOpts.map(function (o, i) { return '<label class="lbCheck"><input type="radio" name="lb-eq" value="' + i + '"> <span class="lbMono" style="overflow-wrap:anywhere">' + o.t + '</span></label>'; }).join('') + '</div>' +
           '<div class="lbActions"><button type="button" class="btn sm gold" id="lb-eqcheck">Check the equation</button></div>' + eqMsg;
       }
       ordEl.innerHTML = h;

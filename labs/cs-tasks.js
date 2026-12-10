@@ -270,7 +270,7 @@
         { name: 'Boundary: the shortest valid name', inputs: ['A Li'], expect: ['li, a.'] },
         { name: 'Erroneous: no space in the string', inputs: ['Madonna'], expect: ['error'] }
       ],
-      model: 'FUNCTION FormatName(FullName : STRING) RETURNS STRING\n    DECLARE Index : INTEGER\n    DECLARE SpaceAt : INTEGER\n    DECLARE Result : STRING\n    SpaceAt ← 0\n    FOR Index ← 1 TO LENGTH(FullName)\n        IF MID(FullName, Index, 1) = " " AND SpaceAt = 0 THEN\n            SpaceAt ← Index\n        ENDIF\n    NEXT Index\n    IF SpaceAt <= 1 OR SpaceAt = LENGTH(FullName) THEN\n        Result ← "ERROR"\n    ELSE\n        Result ← TO_UPPER(RIGHT(FullName, LENGTH(FullName) - SpaceAt)) & ", " & LEFT(FullName, 1) & "."\n    ENDIF\n    RETURN Result\nENDFUNCTION\n\nDECLARE Name : STRING\n\nINPUT Name\nOUTPUT FormatName(Name)',
+      model: 'FUNCTION FormatName(FullName : STRING) RETURNS STRING\n    DECLARE Index : INTEGER\n    DECLARE SpaceAt : INTEGER\n    DECLARE Family : STRING\n    DECLARE Result : STRING\n    SpaceAt ← 0\n    FOR Index ← 1 TO LENGTH(FullName)\n        IF MID(FullName, Index, 1) = " " AND SpaceAt = 0 THEN\n            SpaceAt ← Index\n        ENDIF\n    NEXT Index\n    IF SpaceAt <= 1 OR SpaceAt = LENGTH(FullName) THEN\n        Result ← "ERROR"\n    ELSE\n        Family ← RIGHT(FullName, LENGTH(FullName) - SpaceAt)\n        Result ← TO_UPPER(Family) & ", " & LEFT(FullName, 1) & "."\n    ENDIF\n    RETURN Result\nENDFUNCTION\n\nDECLARE Name : STRING\n\nINPUT Name\nOUTPUT FormatName(Name)',
       tip: 'RIGHT(Text, n) needs the number of characters to keep, not a start position: here that is LENGTH(FullName) - SpaceAt. Work it out on paper with a short example before you write the line.'
     },
     {

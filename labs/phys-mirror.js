@@ -43,7 +43,7 @@ L.add({
 
     /* ---------- Part 2: pins. Distances are in cm on the paper: x along the mirror, y in front of it ---------- */
     var MY = 176, SC = 20, OX = 14, Y1 = 2.5, Y2 = 11.5, MX1 = 1, MX2 = 23;
-    var obj = { x: 11.5, u: 5 }, lines = [], cur = 0, ext = false, img = null, logged = false, nPins = 0;
+    var obj = { x: 11.5, u: 5 }, lines = [], cur = 0, ext = false, img = null, logged = false, nPins = 0, nRays = 0;
     function X(x) { return OX + SC * x; }
     function Y(y) { return MY + SC * y; }
     function freshLines() { lines = [{ p1: obj.x - 3, p2: obj.x - 3, d: null }, { p1: obj.x + 3, p2: obj.x + 3, d: null }]; cur = 0; ext = false; img = null; logged = false; }
@@ -51,7 +51,7 @@ L.add({
     /* what the eye sees from behind the far pin of line k: directions in degrees, positive to the right */
     function sight(k) {
       var l = lines[k], f1 = Math.atan2(l.p1 - l.p2, Y2 - Y1) / RAD, fI = Math.atan2(obj.x - l.p2, Y2 + obj.u) / RAD, fO = Math.atan2(obj.x - l.p2, Y2 - obj.u) / RAD;
-      var want = obj.x + (l.p1 - obj.x) * (Y2 + obj.u) / (Y1 + obj.u), blocked = Math.abs(fO - fI) < 0.8;
+      var want = obj.x + (l.p1 - obj.x) * (Y2 + obj.u) / (Y1 + obj.u), blocked = Math.abs(fO - fI) < 0.35;
       return { f1: f1, fI: fI, fO: fO, blocked: blocked, ok: !blocked && Math.abs(l.p2 - want) <= 0.105 };
     }
     function moved() { lines[cur].d = null; ext = false; img = null; logged = false; }
@@ -179,16 +179,17 @@ L.add({
       A.label(g, 'mirror', bx + 14, by + 20, { size: 9 });
       g.save(); g.beginPath(); g.rect(bx + 1, by + 1, bw - 2, bh - 2); g.clip();
       if (!s.blocked) stick(off(s.fI), 30, 66, 2.4, 'rgba(240,180,41,.6)', 3);
-      stick(off(s.fO), 58, 104, 3, C.gold, 4);
-      stick(off(s.f1), 86, 132, 3.6, C.teal, 4.5);
+      stick(off(s.f1), 56, 100, 3, C.teal, 4);                                /* the near pin is the furthest real pin from the eye */
+      stick(off(s.fO), 84, 130, 3.6, C.gold, 4.5);
       stick(0, 112, bh, 5, C.ink, 5.5);
       g.restore();
       A.label(g, s.blocked ? 'The object pin hides its own image.\nView from further to one side.' : s.ok ? 'The far pin hides the near pin\nand the image: they are in line.' : 'The image of O is to the ' + (s.fI < s.f1 ? 'left' : 'right') + ' of the\nnear pin. Move the far pin.', cx, by + bh + 14, { align: 'center', size: 11, color: s.blocked ? C.bad : s.ok ? C.ok : C.gold });
       A.label(g, 'pale pin in the mirror: image of O', bx, by + bh + 58, { size: 10, color: 'rgba(240,180,41,.8)' });
       A.label(g, 'green pin: near pin', bx, by + bh + 73, { size: 10, color: C.teal });
       A.label(g, 'white pin: far pin, next to your eye', bx, by + bh + 88, { size: 10, color: C.ink });
-      A.label(g, 'Sight line 1: ' + (lines[0].d ? 'drawn' : 'not drawn yet'), bx, by + bh + 116, { size: 11, color: lines[0].d ? C.ok : C.dim });
-      A.label(g, 'Sight line 2: ' + (lines[1].d ? 'drawn' : 'not drawn yet'), bx, by + bh + 132, { size: 11, color: lines[1].d ? C.ok : C.dim });
+      A.label(g, 'gold pin: the object pin O itself', bx, by + bh + 103, { size: 10, color: C.gold });
+      A.label(g, 'Sight line 1: ' + (lines[0].d ? 'drawn' : 'not drawn yet'), bx, by + bh + 132, { size: 11, color: lines[0].d ? C.ok : C.dim });
+      A.label(g, 'Sight line 2: ' + (lines[1].d ? 'drawn' : 'not drawn yet'), bx, by + bh + 148, { size: 11, color: lines[1].d ? C.ok : C.dim });
     }
     function drawPins(g) {
       var k, l, d, col, s = sight(cur), ox = X(obj.x), oy = Y(obj.u), ex, ey, n, rx, ix, iy, nx;
@@ -308,10 +309,10 @@ L.add({
 
     /* notes that follow the table: they also work when readings are restored from an earlier visit */
     b.onChange = function (rows) {
-      var a = part1(rows), n2 = part2(rows).length, kinds = {}, lo = 90, hi = 0, n, last;
+      var a = part1(rows), n2 = part2(rows).length, kinds = {}, lo = 90, hi = 0, n, last, more = a.length > nRays;
       if (n2 > nPins && ext) { logged = true; b.note('Measurements recorded. Compare the two distances, then move the object pin and repeat.', 'ok'); }
-      nPins = n2; ui();
-      if (mode !== 'rays' || !a.length) return;
+      nPins = n2; nRays = a.length; ui();
+      if (!more) return;
       a.forEach(function (r) { var i = num(r.i); kinds[i] = (kinds[i] || 0) + 1; lo = Math.min(lo, i); hi = Math.max(hi, i); });
       n = Object.keys(kinds).length; last = a[a.length - 1];
       if (kinds[num(last.i)] > 1 && n < 5) b.note('You already have a reading at i = ' + num(last.i) + '°. A repeat is a good check, but you also need at least five different angles.', 'gold');
@@ -319,9 +320,9 @@ L.add({
       else if (n >= 5) b.note('You have readings at ' + n + ' different angles. Look at the graph, then go on to Part 2.', 'ok');
       else b.note('Reading recorded. Change the angle of incidence and take the next reading (' + n + ' of 5 angles so far).');
     };
-    b.onReset(function () { mode = 'rays'; cPart.set('rays'); inc = 30; cInc.set(30); newRay(); newObject(); nPins = 0; grab = null; b.note(''); ui(); });
+    b.onReset(function () { mode = 'rays'; cPart.set('rays'); inc = 30; cInc.set(30); newRay(); newObject(); nPins = 0; nRays = 0; grab = null; b.note(''); ui(); });
 
-    newRay(); newObject(); nPins = part2(b.rows()).length; ui();
+    newRay(); newObject(); nPins = part2(b.rows()).length; nRays = part1(b.rows()).length; ui();
   }
 });
 })();
