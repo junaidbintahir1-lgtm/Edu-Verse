@@ -26,15 +26,6 @@ Levels: **O** = O Level / IGCSE, **A** = A Level. A lab marked "O and A" must gi
 - Table: h, t1, t2, t3, mean t, t². Graph: 2h against t² (gradient = g). Conclusion: g against 9.81 m s⁻², what
   the intercept means, percentage uncertainty.
 
-### `phys-latent` (O and A): Specific latent heat
-- Two funnels of crushed melting ice over beakers on balances: one with an immersion heater on (12 V supply,
-  ammeter and voltmeter, or a joulemeter at O Level), one identical control with the heater off.
-- Lab clock; record the mass of water collected in each beaker every minute for 5 to 10 minutes.
-- Table: time, mass with heater, mass of control, extra mass melted. Graph: extra mass melted against energy
-  supplied (E = VIt), straight line through the origin, gradient = 1/L.
-- Conclusion: L against 334 J/g (3.34 × 10⁵ J/kg). Without subtracting the control the answer is too low; the
-  model must show that.
-
 ### `phys-boyle` (O and A): Boyle's law
 - A vertical tube of air trapped above oil with a volume scale, a Bourdon pressure gauge (kPa) and a foot pump.
 - The student pumps (100 to about 350 kPa), waits for the temperature to settle (reading at once gives a slightly
