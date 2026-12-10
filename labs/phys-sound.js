@@ -12,7 +12,7 @@ function temps(rows) { var o = {}; rows.forEach(function (r) { if (isFinite(pars
 L.add({
   id: 'phys-sound',
   title: 'Speed of sound',
-  papers: { o: 'Theory papers and Alternative to Practical: describing a method to find the speed of sound', a: 'Stationary waves (Paper 2) and practical skills (Papers 3 and 5)' },
+  papers: { o: 'Theory and Alternative to Practical papers', a: 'Papers 2 and 3: stationary waves in air' },
   aim: {
     o: 'Find the speed of sound in air by timing echoes from a wall, and by timing a sound between two microphones.',
     a: 'Use a resonance tube and tuning forks of known frequency to find the wavelength of sound in air, and from it the speed of sound and the end correction of the tube.'
@@ -180,7 +180,7 @@ function echo(b) {
     if (mode !== 'A' || !clapping) { rec.disabled = true; b.note('Start the clapping first, then time the claps.', 'bad'); return; }
     lastT = T; rec.disabled = !(T > 0);
     var N = cN(), est = T / tau;
-    if (Math.abs(est - N) > 0.5) b.note('Your time of ' + T.toFixed(2) + ' s is about ' + Math.round(est) + ' clap intervals, not ' + N + '. Count "0" on the clap as you start the stopwatch and stop on clap ' + N + '. Reset the stopwatch and time again.', 'bad');
+    if (Math.abs(T - N * tau) > Math.max(0.6 * tau, 0.3)) b.note('Your time of ' + T.toFixed(2) + ' s is about ' + Math.round(est) + ' clap intervals, not ' + N + '. Count "0" on the clap as you start the stopwatch and stop on clap ' + N + '. Reset the stopwatch and time again.', 'bad');
     else b.note('Timed ' + N + ' clap intervals. Record this reading, then repeat it or change the distance.', 'ok');
   } });
   (function () { var e = document.getElementById('lb-sw'); swBox = e && e.closest ? e.closest('.lbBox') : null; })();
@@ -222,7 +222,7 @@ function echo(b) {
   });
   b.questions([
     { q: 'Explain why the student times 20 clap intervals instead of the time for one echo to return.', a: 'The time for one echo is less than a second, about the same size as a person\'s reaction time, so one timing would have a very large percentage error. Over 20 intervals the same reaction time error is a much smaller fraction of the reading. Dividing by 20 then gives an accurate time for one journey to the wall and back.', marks: 2 },
-    { q: 'A student stands 80 m from a wall and claps in time with the echoes. 20 clap intervals take 9.6 s. Calculate the speed of sound.', a: 'Time for one interval = 9.6 ÷ 20 = 0.48 s. In this time the sound travels to the wall and back: 2 × 80 = 160 m. Speed = distance ÷ time = 160 ÷ 0.48 = 330 m/s (333 m/s before rounding).', marks: 3 },
+    { q: 'A student stands 80 m from a wall and claps in time with the echoes. 20 clap intervals take 9.6 s. Calculate the speed of sound.', a: 'Time for one interval = 9.6 ÷ 20 = 0.48 s. In this time the sound travels to the wall and back: 2 × 80 = 160 m. Speed = distance ÷ time = 160 ÷ 0.48 = 333 m/s, which is 330 m/s to 2 significant figures.', marks: 3 },
     { q: 'Explain why the method with two microphones and a timer gives a more accurate result, even though the distance is only a few metres.', a: 'The timer is started and stopped electronically by the microphones, so there is no human reaction time. It measures to 0.1 ms, which is precise enough for the few milliseconds that sound takes to travel a few metres.', marks: 2 },
     { q: 'Suggest why the student should stand at least 50 m from the wall, and state one other precaution.', a: 'Closer to the wall the echo returns too quickly. It cannot be told apart from the clap itself and the claps would have to be too fast to keep in time. Other precautions: measure the distance with a trundle wheel or long tape, work on a day with no wind, repeat the timing and take an average.', marks: 2 }
   ]);
@@ -274,8 +274,8 @@ function tube(b) {
     A.line(g, [[TX + TW + 2, yT], [252, yT]], C.faint, 1, [3, 4]); A.line(g, [[166, YW], [252, YW]], C.faint, 1, [3, 4]);
     if (YW - yT > 26) { A.arrow(g, 244, (yT + YW) / 2, 244, yT + 1); A.arrow(g, 244, (yT + YW) / 2, 244, YW - 1); } else A.line(g, [[244, yT], [244, YW]], C.dim);
     A.label(g, 'air column,\nlength L', 251, (yT + YW) / 2 - 7, { size: 11, color: C.ink });
-    A.label(g, 'water', 170, 400, { size: 11 }); A.label(g, 'clamp', 62, yT - 8, { size: 11 });
-    A.label(g, 'resonance tube\nwith a mm scale', 170, Math.min(505, yB - 20), { size: 11 });
+    A.label(g, 'water', 170, 470, { size: 11 }); A.label(g, 'clamp', 62, yT - 8, { size: 11 });
+    A.leader(g, 'resonance tube\nwith a mm scale', 180, 322, TX + TW, Math.min(322, yB - 5), { size: 11 });
     /* meters */
     A.meter(g, 338, 14, { label: 'SOUND LEVEL', value: db.toFixed(1), unit: 'dB', w: 136 });
     A.meter(g, 486, 14, { label: 'ROOM TEMPERATURE', value: th, unit: '°C', w: 140 });

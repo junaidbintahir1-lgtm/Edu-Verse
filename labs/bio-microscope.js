@@ -107,7 +107,7 @@ function paintCheek(g, T, cells) {
 function paintMic(g, T) {
   var s = T.s, i;
   g.strokeStyle = 'rgba(30,34,40,.5)'; g.lineWidth = Math.max(1.2, 5 * s); g.beginPath(); g.arc(T.X(500), T.Y(0), 760 * s, 0, TAU); g.stroke();
-  g.strokeStyle = '#1b1f25'; g.lineWidth = Math.max(1, 1.5 * s); g.beginPath();
+  g.strokeStyle = '#1b1f25'; g.lineWidth = Math.min(5, Math.max(1, 1.5 * s)); g.beginPath();
   for (i = 0; i <= 100; i++) { if (!(i % 10 === 0 || (i % 5 === 0 && 50 * s >= 4) || 10 * s >= 2.4)) continue; var x = T.X(i * 10); g.moveTo(x, T.Y(0)); g.lineTo(x, T.Y(0) + (i % 10 === 0 ? 92 : i % 5 === 0 ? 66 : 46) * s); }
   g.stroke();
   var fs = Math.min(34 * s, 34);
@@ -140,7 +140,7 @@ L.add({
   method: { o: ['Choose a slide. Start with the ×4 objective lens, the lowest power.', 'Turn the coarse focus slowly until the cells appear, then use the fine focus to make the image sharp. Set the light so the image is clear.', 'Change to a higher power objective lens if the cells look small. Refocus with the fine focus only, and turn up the light.', 'Drag the slide (or use the Slide buttons) until the pointer in the centre is on one whole cell. The ruler then lies along that cell with its zero at the left-hand end.', 'Read the image length in mm from the magnified ruler and record it.', 'Work out the magnification (eyepiece × objective). Calculate actual length = image length ÷ magnification, and type it into the table in mm and in µm.', 'Measure at least five cells on each slide and compare your mean with the typical size.', 'Then find the magnification of the drawing shown under the table.'], a: ['Put the stage micrometer on the stage. Focus on it with the ×4 objective lens: coarse focus first, then fine focus.', 'Drag the slide until the stage micrometer scale meets the eyepiece scale. Look along the two scales for lines that coincide (tap the view to move the second magnifier).', 'Count the eyepiece units between two coinciding lines and the length on the stage micrometer between the same lines. Enter them and calculate the value of 1 eyepiece unit in µm.', 'Repeat the calibration for the ×10 and ×40 objective lenses. Use only the fine focus at ×40.', 'Change to a slide of cells and focus. Move the slide until the pointer is on one whole cell lying along the scale.', 'Read the eyepiece scale at both ends of the cell and record the readings.', 'Convert each length to µm with your calibration for that objective lens and type it into the table.', 'Measure at least five cells on each slide. Compare your mean with the typical size and consider the uncertainty.'] },
   safety: ['Always start with the lowest power objective lens: it has the widest field of view and is furthest from the slide.', 'Never use the coarse focus with the ×40 objective lens. The lens is very close to the slide and can crack the cover slip.', 'Lower a cover slip at an angle with a mounted needle so that no air bubbles are trapped.', 'Iodine solution and methylene blue stain skin and clothes: wear eye protection and wipe up spills.', 'Take cheek cells only with a clean cotton bud, and put the used bud and slide straight into disinfectant.', 'Carry a microscope with two hands. If it has a mirror instead of a lamp, never point the mirror at the Sun.'],
   setup: function (b, ctx) {
-    var C = b.col, A = b.art, AL = b.level === 'a', INK = '#14181d', MARK = '#00695f';
+    var C = b.col, A = b.art, AL = b.level === 'a', INK = '#14181d', MARK = '#00695f', host = (ctx && ctx.frame && ctx.frame.main) || document;
     var narrow = (window.innerWidth || 1000) < 620;
     var SW = narrow ? 400 : 680, SH = narrow ? 624 : 440, cx = narrow ? 200 : 196, cy = narrow ? 214 : 222, R = 180, ZM = 5;
     var LENS = narrow ? [{ x: 16, y: 440, w: 368, h: 74 }, { x: 16, y: 540, w: 368, h: 74 }] : [{ x: 396, y: 250, w: 272, h: 76 }, { x: 396, y: 356, w: 272, h: 76 }];
@@ -149,7 +149,7 @@ L.add({
     var U = AL ? { 4: 25.3, 10: 9.7, 40: 2.46 } : { 4: 25, 10: 10, 40: 2.5 };
     var DOF = { 4: 1.4, 10: 0.42, 40: 0.09 }, BK = { 4: 3, 10: 7, 40: 22 }, LK = { 4: 1.7, 10: 1, 40: 0.42 };
     var gx0 = cx - 100, SMAX = AL ? 100 : 160;
-    var st, views, F0, PF, done, seen, warn = '', specKey = '', cal = {};
+    var st, views, F0, PF, seen, warn = '', specKey = '', cal = {};
     var spec = document.createElement('canvas'), lensC = document.createElement('canvas'), pool = [document.createElement('canvas'), document.createElement('canvas')];
     var KEY = 'ev_lab_bio_microscope';
     function loadCal() { try { cal = (JSON.parse(localStorage.getItem(KEY) || '{}') || {}).cal || {}; } catch (e) { cal = {}; } }
@@ -159,7 +159,7 @@ L.add({
       views = { onion: { x: b.rand(-2500, 2500), y: b.rand(-2500, 2500) }, cheek: { x: b.rand(-2500, 2500), y: b.rand(-2500, 2500) }, pond: { x: b.rand(-2500, 2500), y: b.rand(-2500, 2500) }, mic: { x: 500 + b.rand(250, 600) * (Math.random() < 0.5 ? -1 : 1), y: b.rand(-420, -220) } };
       F0 = { onion: b.rand(42, 60), cheek: b.rand(42, 60), pond: b.rand(42, 60), mic: b.rand(42, 60) };
       PF = { 4: 0, 10: b.rand(-0.3, 0.3), 40: b.rand(-0.3, 0.3) };
-      done = {}; seen = {}; warn = ''; specKey = '';
+      seen = {}; warn = ''; specKey = '';
     }
     fresh(); if (AL) loadCal();
     function sc() { return 2 / U[st.obj]; }                    /* stage pixels per micrometre */
@@ -331,10 +331,11 @@ L.add({
       if (!tg.ends) { b.note('The ' + (AL ? 'scale' : 'ruler') + ' leaves this cell through a side wall, so it does not measure the whole length. Move the slide up or down until it lies along the middle of the cell, from end wall to end wall.', 'bad'); return; }
       if (st.slide === 'cheek' && tg.um < 0.86 * tg.full) { b.note('The ' + (AL ? 'scale' : 'ruler') + ' does not cross the widest part of this cell. Move the slide up or down a little.', 'bad'); return; }
       var id = st.slide + '|' + st.obj + '|' + tg.cell.id;
-      if (done[id]) { b.note('You have already measured this cell with this objective lens. Choose a different cell so that your mean is from separate cells.', 'bad'); return; }
-      done[id] = 1;
-      b.record(AL ? { slide: sl.name.replace(/ /g, '\u00a0'), sk: st.slide, obj: st.obj, e1: half(e1), e2: half(e2), um: '' } : { slide: sl.name.replace(/ /g, '\u00a0'), sk: st.slide, obj: st.obj, img: half(len), mm: '', um: '' });
-      if (len < 10) b.note('Recorded, but the image of this cell covers only about ' + Math.round(len) + ' divisions, so the percentage uncertainty is large. A higher power objective lens gives a bigger image and a more precise measurement.', 'gold');
+      if (b.rows().some(function (r) { return r.cid === id; })) { b.note('You have already measured this cell with this objective lens. Choose a different cell so that your mean is from separate cells.', 'bad'); return; }
+      b.record(AL ? { slide: sl.name.replace(/ /g, '\u00a0'), sk: st.slide, cid: id, obj: st.obj, e1: half(e1), e2: half(e2), um: '' } : { slide: sl.name.replace(/ /g, '\u00a0'), sk: st.slide, cid: id, obj: st.obj, img: half(len), mm: '', um: '' });
+      var man = host.querySelector('#lb-manual');
+      if (man && man.checked) b.note('Read the ' + (AL ? 'eyepiece scale at both ends of the cell' : 'ruler at the right-hand end of the cell') + ' in the magnified views and type your reading in the box above the table.', 'gold');
+      else if (len < 10) b.note('Recorded, but the image of this cell covers only about ' + Math.round(len) + ' divisions, so the percentage uncertainty is large. A higher power objective lens gives a bigger image and a more precise measurement.', 'gold');
       else b.note(AL ? 'Recorded. Now convert the length to µm with your calibration for the ×' + st.obj + ' objective lens and type it into the table.' : 'Recorded. Now calculate the actual length (image length ÷ magnification) and type it into the table in mm and in µm.', 'ok');
     }, { gold: true, id: 'record' });
     b.action('Slide ←', function () { nudge(14, 0); }, { id: 'left' }); b.action('Slide →', function () { nudge(-14, 0); }, { id: 'right' });
@@ -397,7 +398,7 @@ L.add({
       { id: 'n', head: 'Length / epu', dp: 1, calc: function (r) { return r.e2 - r.e1; } }, { id: 'um', head: 'Actual length / µm', edit: true, placeholder: 'you calculate' }, chk];
     var cols = AL ? colsA : colsO, chkAt = cols.length - 1;
     b.table({ columns: cols, title: AL ? 'Results table (epu = eyepiece units)' : 'Results table', empty: AL ? 'No cells measured yet. Calibrate the eyepiece graticule, then put the pointer on a cell and record it.' : 'No cells measured yet. Focus the microscope, put the pointer on a cell and record it.' });
-    var host = (ctx && ctx.frame && ctx.frame.main) || document, tbl = host.querySelector('.lbTable');
+    var tbl = host.querySelector('.lbTable');
     /* the kit redraws the table only when rows are added or removed, so refresh the Check cells ourselves after typing */
     function patch() { if (!tbl) return; var rs = b.rows(), trs = tbl.querySelectorAll('tr'); rs.forEach(function (r, i) { var td = trs[i + 1] && trs[i + 1].children[chkAt]; if (td) td.textContent = verdict(r).text; }); }
     if (tbl) tbl.addEventListener('change', function (ev) {
@@ -416,7 +417,7 @@ L.add({
         if (good.length < 3) { h.push('<b>' + sl.name + '</b>: ' + good.length + ' of ' + rs.length + ' cell' + (rs.length === 1 ? '' : 's') + ' with a correct actual ' + sl.what + '. A mean needs at least three.'); return; }
         var mean = vals.reduce(function (a, v) { return a + v; }, 0) / vals.length, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
         var t = '<b>' + sl.name + '</b>: mean actual ' + sl.what + ' of ' + vals.length + ' cells = <b>' + b.sig(mean, 3) + ' µm</b> (' + b.sig(mean / 1000, 3) + ' mm), range ' + b.sig(lo, 3) + ' to ' + b.sig(hi, 3) + ' µm. ' + sl.typ + ', so your mean is ' + (mean >= sl.lo && mean <= sl.hi ? 'in good agreement.' : mean < sl.lo ? 'on the small side. Check that you measured whole cells.' : 'on the large side. Check that you measured single cells.');
-        if (AL) { var ns = good.map(function (r) { return r.n; }), mn = ns.reduce(function (a, v) { return a + v; }, 0) / ns.length; t += ' Each end is read to ±0.5 of a division, so each length is uncertain by ±1 eyepiece unit: about ±' + b.sig(100 / mn, 2) + '% for a typical cell of ' + b.sig(mn, 3) + ' units.'; }
+        if (AL) { var pu = good.reduce(function (a, r) { return a + 100 / r.n; }, 0) / good.length; t += ' Each end is read to ±0.5 of a division, so each length is uncertain by ±1 eyepiece unit. For these cells that is a percentage uncertainty of about ±' + b.sig(pu, 2) + '% on average.'; }
         if (vals.length < 5) t += ' Measure at least five cells for a more reliable mean.';
         h.push(t);
       });

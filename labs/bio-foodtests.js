@@ -151,7 +151,8 @@ L.add({
     });
 
     /* ---------- the steps ---------- */
-    function tw(ms, step, done) { var me = tb; busy = true; sync(); b.tween(ms, function (k) { if (tb === me) step(k); }, function () { if (tb !== me) return; busy = false; if (done) done(); sync(); b.redraw(); }); }
+    /* the kit drops a tween that is started from inside another tween's callback, so the callback runs on the next tick */
+    function tw(ms, step, done) { var me = tb; busy = true; sync(); b.tween(ms, function (k) { if (tb === me) step(k); }, function () { setTimeout(function () { if (tb !== me) return; busy = false; if (done) done(); sync(); b.redraw(); }, 0); }); }
     function drip(id, label, dv, col, after) { var v0 = tb.vol; active = id; tb.dropCol = col; b.note(''); tw(1100, function (k) { tb.dropK = k; tb.vol = v0 + dv * k; }, function () { tb.dropK = -1; active = ''; tb.added.push(label); after(); }); }
     function discard() { if (tb && tb.inBath) T.pause(); tb = null; busy = false; active = ''; T.reset(); b.note(''); sync(); }
     function sync() {

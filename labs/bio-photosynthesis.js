@@ -82,6 +82,7 @@ L.add({
       } else advance(lab);
       if (heat > 2 && !warned) { warned = true; b.note('The lamp is heating the water: the thermometer has risen above the temperature you set. Temperature is no longer controlled. Put the heat shield back.', 'bad'); }
       if (heat < 0.5) warned = false;
+      if (slide < 1) slide = Math.min(1, slide + dt / 0.7);
     }
 
     /* ----- controls ----- */
@@ -184,7 +185,7 @@ L.add({
     }
     function finish() {
       var was = mode, n = results.length + 1, v; mode = 'idle';
-      if (was === 'collect') { v = gas / BORE * (1 + b.noise(0.02)); results.push(v); slide = 0; b.tween(700, function (k) { slide = k; }); }
+      if (was === 'collect') { v = gas / BORE * (1 + b.noise(0.02)); results.push(v); slide = 0; }
       else {
         if (!autoRun && user === 0 && truth > 2) { b.note('You did not count any bubbles. Press "Count a bubble" (or tap the picture) each time a bubble leaves the cut stem, or tick "Count the bubbles for me".', 'bad'); sync(); return; }
         v = autoRun ? truth : user; results.push(v);
@@ -241,21 +242,22 @@ L.add({
       var by = {}, names = [];
       rows.forEach(function (r) { if (!isFinite(r.I) || !isFinite(r.rate)) return; if (!by[r.cond]) { by[r.cond] = { name: r.cond, c: parseFloat(r.c), T: parseFloat(r.T), pts: [] }; names.push(r.cond); } by[r.cond].pts.push({ I: r.I, d: r.d, y: r.rate }); });
       return names.map(function (n) {
-        var s = by[n], p = s.pts.sort(function (u, v) { return u.I - v.I; }), top = 0, k, sum = 0;
-        p.forEach(function (q) { top = Math.max(top, q.y); });
+        var s = by[n], p = s.pts.sort(function (u, v) { return u.I - v.I; }), top = 0, k, sum = 0, seen = [];
+        p.forEach(function (q) { top = Math.max(top, q.y); if (seen.indexOf(q.I) < 0) seen.push(q.I); });
         for (k = p.length; k > 0 && p[k - 1].y >= 0.87 * top; k--) sum += p[k - 1].y;
-        s.first = k; s.level = p.length - k >= 2 && p[p.length - 1].I >= 1.5 * p[k].I; s.plateau = s.level ? sum / (p.length - k) : NaN;
+        s.kinds = seen.length; s.top = top; s.first = k; s.level = top > 0 && p.length - k >= 2 && p[p.length - 1].I >= 1.5 * p[k].I; s.plateau = s.level ? sum / (p.length - k) : NaN;
         return s;
       });
     }
     function dTxt(q) { return q.d ? q.d + ' cm' : 'lamp off'; }
     b.conclusion(function (rows) {
-      var S = analyse(rows), big = S.filter(function (s) { return s.pts.length >= 4; }), h = '', dp = AL ? 1 : 0;
+      var S = analyse(rows), big = S.filter(function (s) { return s.kinds >= 4; }), h = '', dp = AL ? 1 : 0;
       if (!big.length) return '<span class="muted">Record results at four or more distances with the same solution and temperature. The lab then finds, from your own results, where light is the limiting factor and where it is not.</span>';
       big.forEach(function (s) {
         var p = s.pts, lo = p[0], hi = p[p.length - 1], f = p[s.first], below = p[s.first - 1];
         h += (h ? '<br><br>' : '') + '<strong>With ' + s.c + '% hydrogencarbonate at ' + s.T + ' °C.</strong> ';
         if (s.level && s.first > 0) h += 'From ' + lo.I.toFixed(2) + ' to about ' + below.I.toFixed(2) + ' a.u. (' + dTxt(lo) + ' to ' + dTxt(below) + ') the rate rose as the light intensity rose, so <strong>light was the limiting factor</strong>. From about ' + f.I.toFixed(1) + ' a.u. upwards (lamp at ' + dTxt(f) + ' or closer) the rate stayed close to <b>' + s.plateau.toFixed(dp) + ' ' + unit + '</b> although the light intensity rose to ' + hi.I.toFixed(1) + ' a.u. There <strong>light was not the limiting factor</strong>: ' + (AL ? 'another factor, carbon dioxide concentration or temperature, limited the rate.' : 'something else, such as the carbon dioxide concentration or the temperature, was limiting the rate.');
+        else if (!(s.top > 0)) h += 'No gas was given off in any of these runs.';
         else if (s.level) h += 'All your results are close to ' + s.plateau.toFixed(dp) + ' ' + unit + ', so light was not the limiting factor at any of these distances. Move the lamp further away to find where the rate starts to fall.';
         else h += 'The rate was still rising at your highest light intensity (' + hi.I.toFixed(1) + ' a.u., ' + dTxt(hi) + '), so light was the limiting factor over the whole range you tested. Take readings at more distances between 5 cm and 12 cm to find where the curve levels off.';
       });
@@ -265,6 +267,11 @@ L.add({
         if (v.plateau < 1.1 * u.plateau) continue;
         if (u.T === v.T && v.c > u.c) { said = true; h += '<br><br>Raising the hydrogencarbonate concentration from ' + u.c + '% to ' + v.c + '% at ' + u.T + ' °C raised the level part of the curve from ' + u.plateau.toFixed(dp) + ' to ' + v.plateau.toFixed(dp) + ' ' + unit + '. So <strong>carbon dioxide concentration was a limiting factor</strong> where the curve was level.'; }
         else if (u.c === v.c && u.T !== v.T) { said = true; h += '<br><br>Changing the temperature from ' + u.T + ' °C to ' + v.T + ' °C with ' + u.c + '% hydrogencarbonate raised the level part of the curve from ' + u.plateau.toFixed(dp) + ' to ' + v.plateau.toFixed(dp) + ' ' + unit + '. So <strong>temperature was a limiting factor</strong> where the curve was level.'; }
+      }
+      if (AL) {
+        var pc = [];
+        rows.forEach(function (r) { var v = [r.l1, r.l2, r.l3].map(parseFloat); if (v.every(isFinite) && r.ml > 0) pc.push((Math.max.apply(null, v) - Math.min.apply(null, v)) / 2 / r.ml * 100); });
+        if (pc.length) h += '<br><br>Uncertainty: half the range of your three readings ÷ the mean is between <b>' + Math.min.apply(null, pc).toFixed(0) + '%</b> and <b>' + Math.max.apply(null, pc).toFixed(0) + '%</b> of the mean. Differences smaller than this between points on the level part of the curve are not significant. The percentage is largest at low light intensity, where the gas bubble is only a few mm long.';
       }
       if (!said && lev.length) h += '<br><br>To find out which factor limits the rate where the curve is level, repeat the experiment with a different hydrogencarbonate concentration or a different temperature and compare the two curves.';
       return h;

@@ -187,7 +187,7 @@ L.add({
     var sCols = [{ id: 'si', head: 'sin i', dp: 3, calc: function (r) { return sinOf(r.i); } }, { id: 'sr', head: 'sin r', dp: 3, calc: function (r) { return sinOf(r.r); } }];
     b.table({ columns: lvA
       ? [{ id: 'blk', head: 'Block', text: true }, { id: 'i', head: 'i / °', dp: 1 }, rCol].concat(sCols, [{ id: 'obs', head: 'Observation', text: true }])
-      : [{ id: 'mat', head: 'Material', text: true }, { id: 'i', head: 'Angle of incidence i / °', dp: 0 }, rCol].concat(sCols),
+      : [{ id: 'mat', head: 'Material' }, { id: 'i', head: 'Angle of incidence i / °', dp: 0 }, rCol].concat(sCols),
       empty: 'No readings yet. Set the angle of incidence, read the angle of refraction on the protractor, then record the reading.' });
     b.graph({ title: lvA ? 'Graph of sin i against sin r (rectangular block)' : 'Graph of sin i against sin r', x: 'sr', y: 'si', xLabel: 'sin r', yLabel: 'sin i', fit: 'origin', series: 'mat', filter: function (r) { return r.shape !== 'semi'; } });
     if (lvA) b.graph({ title: 'Graph of sin r against sin i (semicircular block, light leaving the block)', x: 'si', y: 'sr', xLabel: 'sin i (in the block)', yLabel: 'sin r (in air)', fit: 'origin', series: 'mat', filter: function (r) { return r.shape === 'semi'; } });

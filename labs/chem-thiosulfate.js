@@ -230,7 +230,7 @@ L.add({
         h += AL ? ' A small rise in temperature greatly increases the fraction of particles with energy of at least the activation energy E<sub>a</sub>, as the Boltzmann distribution shows, so many more collisions are successful. The collisions are also slightly more frequent.' : ' At a higher temperature the particles have more energy and move faster. They collide more often, and many more of the collisions have enough energy (the activation energy) to react.';
         if (AL) {
           var f = fits[2];
-          if (f && f.m < 0) h += '<br><br><b>Activation energy.</b> The graph of ln(1000/t) against 1/T is a straight line with gradient ' + f.m.toFixed(2) + ' × 10³ K. Gradient = −E<sub>a</sub>/R, so E<sub>a</sub> = ' + (-f.m).toFixed(2) + ' × 10³ × 8.31 = <b>' + (-f.m * RG).toFixed(0) + ' kJ mol⁻¹</b>. Values of about 50 kJ mol⁻¹ are typical for this experiment.';
+          if (f && f.m < 0) h += '<br><br><b>Activation energy.</b> The graph of ln(1000/t) against 1/T is a straight line with gradient −' + (-f.m).toFixed(2) + ' × 10³ K. Gradient = −E<sub>a</sub>/R, so E<sub>a</sub> = ' + (-f.m).toFixed(2) + ' × 10³ × 8.31 = ' + String(Math.round(-f.m * RG * 10) * 100).replace(/(\d)(\d{3})$/, '$1 $2') + ' J mol⁻¹ = <b>' + (-f.m * RG).toFixed(0) + ' kJ mol⁻¹</b>. Values of about 50 kJ mol⁻¹ are typical for this experiment.';
           else h += '<br><br><b>Activation energy.</b> Time the reaction at three or more temperatures to get the best-fit line of ln(1000/t) against 1/T. Its gradient is −E<sub>a</sub>/R.';
         }
       }

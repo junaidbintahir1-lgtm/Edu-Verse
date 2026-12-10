@@ -103,7 +103,6 @@ L.add({
       A.zoom(g, 420, 234, { value: V, minor: 1, major: 10, unit: 'cm³', title: 'Gas syringe scale', h: 150 });
       A.label(g, 'Read the scale at the\nfront edge of the plunger.', 526, 300, { size: 10 });
     }
-    b.draw(function (g, t) { thermal(t); if (mode === 'cat') drawCatalase(g, t); else drawAmylase(g); });
 
     /* ---------- running an experiment ---------- */
     function newRun() {
@@ -170,6 +169,7 @@ L.add({
       onTick: function (t, dt) { if (!run || run.pts == null || state !== 'running') return; var S = run.c * (1 - run.x); run.x = Math.min(1, run.x + dt * VMAX * run.fac * S / (KM + S) / (60 * run.c)); run.V = Math.min(100, 60 * run.c * run.x); if (cAutoC() && t >= nextAuto - 1e-6) { nextAuto += 10; reading(); } },
       onEnd: function () { if (state !== 'running') return; if (cAutoC()) reading(); state = 'limit'; note('90 s have passed. Record the initial rate for this run.', 'gold'); sync(); } }) : null;
 
+    b.draw(function (g, t) { thermal(t); if (mode === 'cat') drawCatalase(g, t); else drawAmylase(g); });
     function show(get, on) { if (get) get.el.parentNode.style.display = on ? '' : 'none'; }
     function showMode() {
       var c = mode === 'cat', reads = main ? main.querySelectorAll('.lbRead') : [];

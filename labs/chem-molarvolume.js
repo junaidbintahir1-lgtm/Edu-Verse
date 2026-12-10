@@ -122,8 +122,8 @@ L.add({
 
       if (mode === 'syringe') {
         var x0 = 250, y = 96, k = 1.8, hx = x0 + k * V;
-        A.stand(g, 420, 44, 326, y, -14);
-        A.label(g, 'gas syringe / cm³', x0 + 90, 62, { align: 'center', size: 11 });
+        A.stand(g, 444, 80, 290, y, -14);
+        A.label(g, 'gas syringe / cm³', x0, 62, { size: 11 });
         A.line(g, [[196, by + 8], [196, y], [x0, y]], C.glass, 3);
         A.rect(g, x0, y - 17, k * 100 + 6, 34, 'rgba(200,228,255,.06)', C.glass, 3);
         for (i = 0; i <= 100; i += 5) {
@@ -133,7 +133,7 @@ L.add({
         A.rect(g, hx + 7, y - 4, 176, 8, 'rgba(200,228,255,.3)', C.glass);
         A.rect(g, hx, y - 15, 7, 30, C.metal);
         A.rect(g, hx + 183, y - 16, 5, 32, C.metal, null, 2);
-        A.label(g, 'plunger', hx + 186, y + 44, { align: 'right', size: 11 });
+        A.label(g, 'plunger', hx + 188, y - 28, { align: 'right', size: 11 });
         A.line(g, [[hx, y + 34], [532, 292]], C.faint, 1, [3, 4]);
         A.zoom(g, 532, 204, { value: V, minor: 1, major: 10, unit: 'cm³', title: 'Syringe scale', w: 100, h: 176 });
       } else {
@@ -331,7 +331,6 @@ L.add({
     b.questions(AL ? [
       { q: 'Explain why the hydrochloric acid must be in excess, and why the ribbon is cleaned with emery paper before it is weighed.', a: 'With the acid in excess, all the magnesium reacts, so the moles of hydrogen equal the moles of magnesium weighed out. The ribbon is coated with magnesium oxide. The oxide adds to the mass but reacts with the acid to give water, not hydrogen, so the volume of gas would be too small for the mass recorded.', marks: 3 },
       { q: '0.075 g of magnesium reacts completely with excess acid. Use pV = nRT to calculate the volume of hydrogen, in cm³, at 298 K and 101 kPa. (Aᵣ: Mg = 24.3; R = 8.31 J K⁻¹ mol⁻¹)', a: 'n(Mg) = 0.075 ÷ 24.3 = 3.09 × 10⁻³ mol, and n(H₂) is the same. V = nRT ÷ p = 3.09 × 10⁻³ × 8.31 × 298 ÷ 101 000 = 7.57 × 10⁻⁵ m³ = 75.7 cm³.', marks: 3 },
-      { q: 'A student uses 0.040 g of magnesium and collects 40 cm³ of gas. The uncertainty in the mass is ±0.001 g and in the volume is ±1 cm³. Calculate the total percentage uncertainty and suggest one way to reduce it.', a: 'Mass: 0.001 ÷ 0.040 × 100 = 2.5%. Volume: 1 ÷ 40 × 100 = 2.5%. Total = 5.0%. Use a larger mass of magnesium, with a larger gas syringe if needed, so the same absolute uncertainties are a smaller percentage. A balance reading to 0.0001 g also reduces the uncertainty in the mass.', marks: 3 },
       { q: '0.150 g of a Group 2 metal M reacts with excess acid and gives 90.0 cm³ of hydrogen at room conditions. Find the relative atomic mass of M and identify it. (Molar gas volume = 24.0 dm³ mol⁻¹)', a: 'n(H₂) = 90.0 ÷ 24 000 = 3.75 × 10⁻³ mol. M + 2HCl → MCl₂ + H₂, so n(M) = 3.75 × 10⁻³ mol. Aᵣ = 0.150 ÷ 3.75 × 10⁻³ = 40.0. M is calcium.', marks: 3 },
       { q: 'State three sources of error in this experiment. For each one, say whether it makes the molar volume too high or too low.', a: 'Gas escaping before the bung is fitted, or through a leaking joint: too low. Friction in the syringe, so the plunger sticks: too low. Reading the volume while the gas is still warm from the exothermic reaction: too high. An oxide layer left on the ribbon: too low.', marks: 3 }
     ] : [

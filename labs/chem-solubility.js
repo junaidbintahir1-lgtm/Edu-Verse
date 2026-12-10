@@ -87,7 +87,7 @@ L.add({
       Tb += ((burner ? 97 : ROOM) - Tb) * (1 - Math.exp(-dt / (burner ? 110 : 1800)));
       if (pos === 'bath') Tt += (Tb - Tt) * (1 - Math.exp(-dt / 25));
       else Tt += ((inCold ? COLD : ROOM) - Tt) * (1 - Math.exp(-dt / (inCold ? 150 : 450)));
-      if (clear && cap() < ms && Tt <= tsatNow - sc - (inCold ? 1 : 0)) { clear = false; form = 'specks'; firstT = Tt; stale = false; }
+      if (clear && cap() < ms && Tt <= tsatNow - sc - (inCold ? 0.5 : 0)) { clear = false; form = 'specks'; firstT = Tt; stale = false; }
       if (!clear) {
         target = Math.min(ms, cap());
         md += (target - md) * (1 - Math.exp(-dt / (target > md ? 12 : 5)));
@@ -104,15 +104,17 @@ L.add({
     b.stageSize(640, 400);
     b.draw(function (g, t) {
       var s = SALTS[salt], inBath = pos === 'bath', coldSel = cCool() === 'cold', run = T.running(), i;
-      var tx = inBath ? 157 : 392, ty = inBath ? 118 : 150, tw = 26, th = 186, r = tw / 2, cx = tx + r, armY = inBath ? 150 : 182;
+      var tx = inBath ? 152 : 387, ty = inBath ? 118 : 150, tw = 36, th = 186, r = tw / 2, cx = tx + r, armY = inBath ? 150 : 182;
       var shownT = frozen != null ? frozen : Tt, hb = Math.max(0, Math.min(1, (Tb - ROOM) / 75));
       A.line(g, [[20, 393], [620, 393]], C.faint, 1);
       A.label(g, s.name.charAt(0).toUpperCase() + s.name.slice(1) + ', ' + s.f, 20, 22, { color: C.ink, bold: true, size: 13 });
       /* water bath on a tripod and gauze, with the Bunsen burner under it */
       A.line(g, [[92, 320], [80, 392]], C.metal, 3); A.line(g, [[248, 320], [260, 392]], C.metal, 3); A.line(g, [[84, 320], [256, 320]], C.metal, 3);
       A.bunsen(g, 170, 392, { on: burner, size: 0.6 });
-      A.beaker(g, 100, 208, 140, 110, { level: 0.8, liquid: 'rgba(' + Math.round(90 + 120 * hb) + ',' + Math.round(170 - 40 * hb) + ',' + Math.round(255 - 140 * hb) + ',.26)' });
+      A.beaker(g, 100, 208, 140, 110, { level: 0.8, liquid: 'rgba(' + Math.round(90 + 60 * hb) + ',' + Math.round(170 - 10 * hb) + ',' + Math.round(255 - 50 * hb) + ',.28)' });
       if (Tb > 88) A.bubbles(g, 106, 240, 128, 72, 9, t);
+      if (Tb > 55) for (i = 0; i < 3; i++) { var wx = 118 + i * 12 + (inBath ? 0 : 40), wy = 200 - ((t * 14 + i * 17) % 30); A.line(g, [[wx, wy], [wx + 3, wy - 6], [wx - 3, wy - 12], [wx, wy - 18]], 'rgba(255,255,255,' + (0.1 + 0.25 * hb) + ')', 1.2); }
+      if (Tb > 55) A.label(g, Tb > 88 ? 'nearly boiling' : 'hot', 106, 308, { size: 10, color: C.gold });
       A.leader(g, 'water bath', 88, 262, 100, 262, { size: 11 });
       A.leader(g, 'tripod\nand gauze', 70, 346, 88, 330, { size: 11 });
       A.leader(g, 'Bunsen\nburner', 198, 358, 176, 366, { size: 11 });
@@ -132,11 +134,11 @@ L.add({
           g.fillStyle = 'rgba(255,255,255,' + Math.min(0.3, 0.07 + 0.05 * solid) + ')'; g.fillRect(tx, top, tw, ty + th - top);
           g.fillStyle = '#e4e9ee'; g.fillRect(tx, ty + th - Math.min(40, 2.5 * solid), tw, 40);
           var n = Math.round(Math.min(70, 9 + solid * 14));
-          for (i = 0; i < n; i++) { var fy = (hsh(i, 2) + t * (0.04 + 0.05 * hsh(i, 3))) % 1; A.circle(g, tx + 4 + hsh(i, 1) * (tw - 8) + Math.sin(t * 3 + i) * 1.4, top + 3 + fy * (ty + th - 6 - top), 1.5, '#ffffff'); }
+          for (i = 0; i < n; i++) { var fy = (hsh(i, 2) + t * (0.04 + 0.05 * hsh(i, 3))) % 1; A.circle(g, tx + 4 + hsh(i, 1) * (tw - 8) + Math.sin(t * 3 + i) * 1.4, top + 3 + fy * (ty + th - 6 - top), 1.7, '#ffffff'); }
         }
         g.restore();
       }
-      var thY = ty - 56, thH = 228, sx = run ? Math.sin(t * 5) * 2.5 : 0;
+      var thY = ty - 56, thH = 228, sx = run ? Math.sin(t * 5) * 5 : 0;
       A.thermometer(g, cx + sx, thY, thH, { t: shownT, min: -10, max: 110 });
       if (inBath) {
         A.leader(g, 'thermometer', 130, 84, cx - 4, 84, { size: 11 });
@@ -167,16 +169,18 @@ L.add({
     var cool = b.action('Lift the tube out to cool', function () {
       if (phase !== 'heat') return;
       if (!clear) { say('Some solid has not dissolved yet. If you cool the tube now, the solution does not hold all of the salt you weighed, so the result is wrong. Keep heating and stirring until the solution is completely clear.', 'bad'); return; }
-      pos = 'air'; burner = false; phase = 'cool'; sc = b.rand(0.2, 0.8); told = {}; ui();
+      pos = 'air'; burner = false; phase = 'cool'; sc = b.rand(0.2, 0.7); told = {}; ui();
       say('The tube is cooling. Keep stirring and watch the solution closely. Press “Record the temperature” at the moment the first crystals appear.');
     }, { id: 'cool' });
-    function push() { b.record({ salt: SALTS[salt].name, k: salt, m: ms, w: vol, T: Math.round(frozen * 2) / 2 }); }
+    function push() { b.record({ salt: SALTS[salt].f, k: salt, m: ms, w: vol, T: Math.round(frozen * 2) / 2 }); }
     var rec = b.action('Record the temperature', function () {
       if (phase === 'read') { push(); return; }
       if (phase !== 'cool') return;
       if (clear) { say('The solution is still clear: no crystals have appeared yet. Keep stirring and watching.', 'bad'); return; }
       if (stale) { say('You added water after these crystals formed, so this is not the first appearance of crystals for the new solution. Heat the tube until all the solid dissolves, then cool it again.', 'bad'); return; }
-      T.pause(); frozen = Tt + b.noise(0.1); phase = 'read'; ui(); push();
+      T.pause(); frozen = Tt + b.noise(0.1); phase = 'read'; ui();
+      say('The clock stopped when you pressed the button. Read the magnified thermometer scale and type the reading in the results table.');
+      push();
     }, { id: 'record' });
     var add = b.action('Add water from the burette', function () {
       var v = cAdd();
@@ -243,7 +247,8 @@ L.add({
       var lin = P[i].y + (P[i + 1].y - P[i].y) * (t - P[i].x) / (P[i + 1].x - P[i].x), qv = q ? q(t) : lin;
       return { lo: Math.min(lin, qv), hi: Math.max(lin, qv), best: qv };
     }
-    function g3(v) { return v >= 100 ? v.toFixed(0) : v.toFixed(1); }
+    function r1(v) { return Math.round(v * 10) / 10; }
+    function g3(v) { return r1(v).toFixed(1); }
 
     b.graph({ title: 'Solubility curve: solubility against temperature', x: 'T', y: 'S', xLabel: 'temperature / °C', yLabel: 'solubility / g per 100 g of water', fit: 'smooth', series: 'salt' });
     b.conclusion(function (rows) {
@@ -251,7 +256,7 @@ L.add({
       if (!d || d.P.length < 3) return '<span class="muted">Record the temperature at which crystals appear for three or more solutions of one salt. Your solubility curve is then described here.</span>';
       var s = SALTS[d.k], P = d.P, lo = P[0], hi = P[P.length - 1], slope = (hi.y - lo.y) / (hi.x - lo.x), dev = 0;
       d.raw.forEach(function (p) { dev += (p.y - sol(d.k, p.x)) / sol(d.k, p.x) * 100 / d.raw.length; });
-      var h = 'Your curve for ' + s.name + ' has <b>' + d.n + ' points</b>, from ' + lo.x.toFixed(1) + ' °C to ' + hi.x.toFixed(1) + ' °C. Over this range the solubility goes from <b>' + lo.y.toFixed(1) + '</b> to <b>' + hi.y.toFixed(1) + ' g per 100 g of water</b>, so the solubility of ' + s.name + ' ' +
+      var h = 'Your curve for ' + s.name + ' has <b>' + d.n + '</b> points, from ' + lo.x.toFixed(1) + ' °C to ' + hi.x.toFixed(1) + ' °C. Over this range the solubility goes from <b>' + lo.y.toFixed(1) + '</b> to <b>' + hi.y.toFixed(1) + ' g per 100 g of water</b>, so the solubility of ' + s.name + ' ' +
         (slope > 1 ? 'increases steeply as the temperature rises.' : slope > 0.12 ? 'increases steadily as the temperature rises.' : 'changes very little with temperature.');
       h += '<br>Data-book values at the same two temperatures: ' + sol(d.k, lo.x).toFixed(1) + ' and ' + sol(d.k, hi.x).toFixed(1) + ' g per 100 g of water. At the temperatures you recorded, your solubilities are on average <b>' + Math.abs(dev).toFixed(1) + '% ' + (dev >= 0 ? 'above' : 'below') + '</b> the data-book curve.';
       if (dev > 1.5) h += ' A solubility that looks too high means the temperature was read too low: crystals often appear a little below the true saturation temperature (supercooling), or the reading was taken late.';
@@ -286,9 +291,9 @@ L.add({
         shown = 'Your curve gives about <b>' + g3(e50.best) + ' g per 100 g of water</b> at 50 °C. The data-book value for ' + nm + ' is ' + g3(sol(cur.k, 50)) + ' g per 100 g of water.';
         hint = 'Find 50 °C on the temperature axis, go straight up to your curve, then across to the solubility axis.';
       } else {
-        var a = est(P, 70), c = est(P, 30), D = a.best - c.best, tol2 = Math.max(0.5, 0.06 * Math.abs(D), 0.03 * a.best);
+        var a = est(P, 70), c = est(P, 30), D = r1(a.best) - r1(c.best), tol2 = Math.max(0.5, 0.06 * Math.abs(D), 0.03 * a.best);
         ok = isFinite(v) && v >= a.lo - c.hi - tol2 && v <= a.hi - c.lo + tol2;
-        shown = 'From your curve the solubility is about ' + g3(a.best) + ' g at 70 °C and ' + g3(c.best) + ' g at 30 °C, in 100 g of water. At 30 °C the water holds ' + g3(a.best) + ' − ' + g3(c.best) + ' = <b>' + g3(D) + ' g</b> less salt, and that mass forms crystals. Data book: ' + g3(sol(cur.k, 70)) + ' − ' + g3(sol(cur.k, 30)) + ' = ' + g3(sol(cur.k, 70) - sol(cur.k, 30)) + ' g.';
+        shown = 'From your curve the solubility is about ' + g3(a.best) + ' g at 70 °C and ' + g3(c.best) + ' g at 30 °C, in 100 g of water. At 30 °C the water holds ' + g3(a.best) + ' − ' + g3(c.best) + ' = <b>' + g3(D) + ' g</b> less salt, and that mass forms crystals. Data book: ' + g3(sol(cur.k, 70)) + ' − ' + g3(sol(cur.k, 30)) + ' = ' + g3(r1(sol(cur.k, 70)) - r1(sol(cur.k, 30))) + ' g.';
         hint = 'Read the solubility at 70 °C and at 30 °C from your curve. The mass of crystals is the difference between the two readings.';
       }
       out.hidden = false;

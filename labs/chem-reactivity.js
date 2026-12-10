@@ -134,7 +134,7 @@ L.add({
       A.rect(g, TX - 5, 112, TW + 10, 12, C.dark, null, 3);
       A.label(g, part === 1 ? 'Part 1: metal + dilute hydrochloric acid' : 'Part 2: metal + solution of a metal salt', 14, 16, { color: C.ink, bold: true });
       if (part === 1) {
-        var rate = rateNow(), a = run.a, s = Math.sqrt(Math.max(0, 1 - run.p)), warm = run.T - run.T0;
+        var rate = rateNow(), a = run.a, s = run.p >= 1 ? 0 : 0.14 + 0.86 * Math.sqrt(Math.max(0, 1 - run.p)), warm = run.T - run.T0;
         A.tube(g, TX, TY, TW, TH, { level: 0.42, liquid: rgba(CLEAR) });
         A.thermometer(g, TX + 14, 26, 276, { t: run.T, min: 0, max: 60 });
         if (!run.added) {
@@ -248,7 +248,7 @@ L.add({
       var M = MET[run.m];
       if (part === 1) {
         if (T.running()) { b.note('Stop the clock first, so that the time and the thermometer reading belong together.', 'gold'); return; }
-        var t = T.t(), a = run.a, gone = run.p >= 1, pick = cBub();
+        var t = T.t(), a = run.a, gone = run.p >= 1 || (a.D > 0 && t >= a.d + a.D - 3), pick = cBub();
         if (!gone && t < 180) { b.note('You have watched for only ' + t.toFixed(0) + ' s. Some metals react slowly and some take time to start. Restart the clock and watch for at least 180 s.', 'bad'); return; }
         if (!pick) { b.note('Choose the description that fits the bubbling you saw, then record.', 'gold'); return; }
         if (pick !== a.bub) { b.note('That description does not match what happened in this tube. Think about how many bubbles there were and whether they started straight away. Set up a new tube and watch again if you are not sure.', 'bad'); return; }
@@ -259,7 +259,7 @@ L.add({
           : 'No bubbles. The copper does not change.';
         if (run.popped) obs += ' The gas burns with a squeaky pop with a lighted splint.';
         after = null;
-        if (gone && t - run.tGone > Math.max(8, 0.12 * run.tGone)) after = ['You stopped the clock about ' + (t - run.tGone).toFixed(0) + ' s after the last piece of ' + M.name + ' disappeared, so your time is too long. Watch the metal closely and stop the clock at that moment.', 'bad'];
+        if (gone && run.tGone != null && t - run.tGone > Math.max(8, 0.12 * run.tGone)) after = ['You stopped the clock about ' + (t - run.tGone).toFixed(0) + ' s after the last piece of ' + M.name + ' disappeared, so your time is too long. Watch the metal closely and stop the clock at that moment.', 'bad'];
         else if (!gone && a.D && a.D < 1000) after = ['Recorded. The ' + M.name + ' had not all reacted when you stopped the clock, so there is no time for it to disappear and the temperature may not have reached its highest value.', 'gold'];
         if (run.peak - run.T > 0.7 && !after) after = ['Recorded, but the acid had already cooled from its highest temperature when you read the thermometer. Read it as soon as the reaction ends.', 'gold'];
         b.record({ part: 1, m: run.m, metal: cap(M.name), sol: 'dilute hydrochloric acid', obs: obs, T0: r2(run.T0), T1: r2(run.T), time: gone ? Math.round(t) : null, bub: a.bub, rx: a.bub === 'none' ? '✗ no reaction' : '✓ reaction', react: a.bub === 'none' ? 0 : 1 });

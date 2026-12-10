@@ -29,7 +29,7 @@ L.titration = function (b, host, cfg) {
   var C = b.col, A = b.art, TXT = cfg.text, OV = 0.10, RATE = 0.35, CLEAR = L.titrateTools.CLEAR;
   /* stage geometry: burette, flask, magnified scale */
   var BX = 228, BY = 16, BH = 236, TX = BX + 7, TY = BY + BH, FX = 180, FY = 274, FW = 110, FH = 112, NH = FH * 0.38;
-  var ZX = 462, ZY = 56, ZW = 128, ZH = 252, ZD = 20, ZPX = (ZH - 16) / (ZD * 0.1);
+  var ZX = 452, ZY = 54, ZW = 150, ZH = 300, ZD = 16, ZPX = (ZH - 16) / (ZD * 0.1);
   var bur = { filled: false, level: 50, filling: false }, fl = null, curK = null, liveK = null, epoch = 0;
   var pend = false, busy = false, hold = false, heldPtr = false, streams = 0, drops = [], tool = null, lastT = 0, lastName = null, inUse = false, obs = null;
 
@@ -40,7 +40,7 @@ L.titration = function (b, host, cfg) {
   function locked() { return busy || pend; }
   function wake() { b.animate(true); }
   /* a tween that stops quietly if the lab was reset while it was running */
-  function tw(ms, step, done) { var ep = epoch; b.tween(ms, function (k) { if (ep === epoch) step(k); }, function () { if (ep === epoch && done) done(); }); }
+  function tw(ms, step, done) { var ep = epoch; b.tween(ms, function (k) { if (ep === epoch) step(Math.max(0, Math.min(1, k))); }, function () { if (ep === epoch && done) done(); }); }
 
   /* ---------- rows ---------- */
   function initOf(r) { return r.init != null ? r.init : r.i0; }
@@ -262,9 +262,9 @@ L.titration = function (b, host, cfg) {
     var wob = fl.added - fl.mixed > 0.003 && cSwirl() ? Math.sin(t * 17) * 2.2 : 0, liq = css(tt.rgba), cy = ZY + ZH / 2;
     A.line(g, [[8, 392], [632, 392]], C.faint, 1);
     /* on the bench: the solution to be analysed, the pipette, the indicator or acid bottle */
-    A.beaker(g, 52, 314, 62, 78, { level: 0.6, liquid: css(smp.rgba) });
-    A.label(g, smp.label, 83, 284, { align: 'center', size: 11 });
-    if (!tool || tool.kind !== 'pipette') { pipette(g, 26, 388, 0, 0); A.label(g, '25.0 cm³\npipette', 38, 214, { size: 11 }); }
+    A.beaker(g, 58, 314, 62, 78, { level: 0.6, liquid: css(smp.rgba) });
+    A.label(g, smp.label, 90, 284, { align: 'center', size: 11 });
+    if (!tool || tool.kind !== 'pipette') { pipette(g, 20, 388, 0, 0); A.label(g, '25.0 cm³\npipette', 32, 214, { size: 11 }); }
     A.rect(g, 412, 352, 26, 40, css(bot.rgba), C.glass, 4); A.rect(g, 420, 342, 10, 10, C.dark, C.glass, 2);
     A.label(g, bot.label, 446, 364, { size: 11 });
     /* stand, burette, white tile */
@@ -296,8 +296,8 @@ L.titration = function (b, host, cfg) {
       if (tt.dark) { g.rect(ZX + 1, cy, ZW - 2, ZH); g.fillStyle = css([tt.rgba[0], tt.rgba[1], tt.rgba[2], 0.6]); g.fill(); A.line(g, [[ZX + 3, cy], [ZX + ZW - 3, cy]], '#e3bcff', 1.8); }
       else { g.moveTo(ZX + 4, cy - 5); g.quadraticCurveTo(ZX + ZW / 2, cy + 5, ZX + ZW - 4, cy - 5); g.lineTo(ZX + ZW - 4, ZY + ZH); g.lineTo(ZX + 4, ZY + ZH); g.closePath(); g.fillStyle = 'rgba(120,180,255,.13)'; g.fill(); }
       g.restore();
-      A.arrow(g, ZX + ZW + 34, cy, ZX + ZW + 6, cy, C.gold); A.label(g, 'eye\nlevel', ZX + ZW + 10, cy - 28, { size: 10, color: C.gold });
-      A.label(g, cfg.zoomNote, ZX + ZW / 2, ZY + ZH + 14, { align: 'center', size: 11, color: tt.dark ? '#e3bcff' : C.teal });
+      A.arrow(g, ZX + ZW + 32, cy, ZX + ZW + 6, cy, C.gold); A.label(g, 'eye\nlevel', ZX + ZW + 9, cy - 28, { size: 10, color: C.gold });
+      A.label(g, cfg.zoomNote, ZX + ZW / 2, ZY - 25, { align: 'center', size: 11, color: tt.dark ? '#e3bcff' : C.teal });
     } else {
       A.rect(g, ZX, ZY, ZW, ZH, '#0d1117', C.rim, 8);
       A.label(g, 'Burette scale / cm³', ZX + ZW / 2, ZY - 9, { align: 'center', size: 11 });

@@ -107,7 +107,7 @@ L.add({
       leaf(g, 64, 1, 30, 1.45, lc);
       A.rect(g, XS - 12, 229, 24, 13, '#8a5a44', 'rgba(255,255,255,.25)', 3);
       A.leader(g, 'airtight\nbung', 594, 250, XS + 12, 237, { size: 11 });
-      A.leader(g, 'leafy shoot', 512, 172, XS - 30, 172, { size: 11 });
+      A.leader(g, 'leafy shoot', 500, 172, XS - 30, 172, { size: 11 });
       if (AL) A.label(g, 'total leaf area = ' + LEAF + ' cm²', 306, 132, { align: 'center', size: 11 });
       if (bag) { g.save(); g.beginPath(); g.moveTo(XS - 6, 227); g.quadraticCurveTo(XS - 60, 215, XS - 58, 170); g.lineTo(XS - 58, 58); g.quadraticCurveTo(XS - 58, 34, XS - 30, 34); g.lineTo(XS + 30, 34); g.quadraticCurveTo(XS + 58, 34, XS + 58, 58); g.lineTo(XS + 58, 170); g.quadraticCurveTo(XS + 60, 215, XS + 6, 227); g.closePath(); g.fillStyle = 'rgba(200,228,255,.09)'; g.fill(); g.strokeStyle = C.glass; g.lineWidth = 1.4; g.stroke(); g.restore(); A.label(g, 'clear plastic bag', XS + 8, 22, { align: 'center', size: 11 }); }
       if (light === 'dark') A.label(g, 'in darkness', XS + 8, bag ? 8 : 22, { align: 'center', size: 11, color: C.violet });
@@ -139,12 +139,12 @@ L.add({
     }
     var wait = b.action('Wait 5 minutes', function () {
       if (busy || running) return; var done = 0; busy = true; sync();
-      b.tween(1200, function (k) { advance((k - done) * 300); done = k; }, function () { busy = false; b.note(pos > 45 ? 'Five minutes have passed and the shoot has adjusted. The bubble has moved along the tube: open the reservoir tap to reset it.' : 'Five minutes have passed and the shoot has adjusted. Reset the bubble with the reservoir tap, then start the clock.', 'ok'); sync(); b.redraw(); });
+      b.tween(1200, function (k) { advance((k - done) * 300); done = k; }, function () { busy = false; b.note(pos > 45 ? 'Five minutes have passed and the shoot has adjusted. The bubble has moved along the tube: open the reservoir tap to reset it.' : 'Five minutes have passed and the shoot has adjusted. Reset the bubble with the reservoir tap, then start the clock.', 'ok'); sync(); });
     }, { id: 'wait' });
     var tap = b.action('Open the tap to reset the bubble', function () {
       if (busy || running) return; var from = pos, to = b.rand(13, 20), lost = endPos != null && !recorded; busy = true; tapOpen = true; startPos = null; endPos = null; recorded = false; clock.reset(); sync();
       level = level > 0.3 ? level - 0.03 : 0.85;
-      b.tween(900, function (k) { pos = from + (to - from) * k; }, function () { busy = false; tapOpen = false; b.note((lost ? 'The run that was not recorded was cleared. ' : '') + 'Water from the reservoir pushed the bubble back to the start of the scale. The tap is closed again.'); sync(); b.redraw(); });
+      b.tween(900, function (k) { pos = from + (to - from) * k; }, function () { busy = false; tapOpen = false; b.note((lost ? 'The run that was not recorded was cleared. ' : '') + 'Water from the reservoir pushed the bubble back to the start of the scale. The tap is closed again.'); sync(); });
     }, { id: 'tap' });
     var go = b.action('Start the clock', function () {
       if (busy) return;
@@ -181,7 +181,7 @@ L.add({
     function key(r) { return [r.fan, r.T, r.light, r.bag ? 1 : 0].join('|'); }
     function groups(rows) {
       var by = {}, list = [];
-      rows.forEach(function (r) { var v = rateOf(r), k = key(r); if (!isFinite(v)) return; if (!by[k]) { by[k] = { k: k, first: r.uid, name: r.cond, fan: +r.fan, T: +r.T, light: r.light, bag: +r.bag ? 1 : 0, sum: 0, n: 0 }; list.push(by[k]); } by[k].sum += v; by[k].n++; });
+      rows.forEach(function (r) { var v = rateOf(r), k = key(r); if (!isFinite(v)) return; if (!by[k]) { by[k] = { k: k, first: r.uid, name: r.cond, fan: +r.fan, T: +r.T, light: r.light, bag: +r.bag ? 1 : 0, sum: 0, dist: 0, n: 0 }; list.push(by[k]); } by[k].sum += v; by[k].dist += r.e - r.s; by[k].n++; });
       list.forEach(function (G) { G.mean = G.sum / G.n; });
       return list;
     }
@@ -210,11 +210,15 @@ L.add({
       one('Cooler air', function (x) { return !x.bag && x.fan === 0 && x.T < 20 && x.light === 'room'; }, 'raised the rate to # the control, which is not expected. Check these runs.', 'lowered the rate to # the control. Water evaporates more slowly inside the leaf and diffuses out more slowly.');
       if (notes.length) h += '<br><br>' + notes.join('<br>');
       else h += '<br><br>Now change one condition at a time (fan, plastic bag, darkness, bright light or temperature) and compare each mean rate with the control.';
+      if (AL) {
+        var far = G.reduce(function (p, q) { return q.dist / q.n > p.dist / p.n ? q : p; }), near = G.reduce(function (p, q) { return q.dist / q.n < p.dist / p.n ? q : p; });
+        if (near.dist > 0) h += '<br><br>Uncertainty: each distance comes from two scale readings (±0.5 mm each), so it is uncertain by ±1 mm. That is <b>' + (100 * far.n / far.dist).toFixed(0) + '%</b> of your largest mean distance (' + (far.dist / far.n).toFixed(0) + ' mm) ' + (far === near ? '.' : 'but <b>' + (100 * near.n / near.dist).toFixed(0) + '%</b> of your smallest (' + (near.dist / near.n).toFixed(0) + ' mm), so the slowest rates are the least certain.');
+      }
       if (few) h += '<br><br>Some conditions have fewer than three runs. Three runs let you spot an anomalous result and give a more reliable mean.';
       return h;
     });
     b.questions(AL ? [
-      { q: 'A potometer measures the rate of water uptake. Explain why this is not exactly the rate of transpiration, and why it is still a good estimate.', a: 'Not all the water taken up is lost as vapour: a little is used in photosynthesis and some stays in the cells to keep them turgid. The volume of water in the shoot may also change during the experiment. It is a good estimate because almost all (about 99%) of the water taken up is lost by transpiration.', marks: 3 },
+      { q: 'A potometer measures the rate of water uptake. Explain why this is not exactly the rate of transpiration, and why it is still a good estimate.', a: 'Not all the water taken up is lost as vapour: a little is used in photosynthesis and some stays in the cells to keep them turgid. The volume of water in the shoot may also change during the experiment. It is a good estimate because almost all of the water taken up (well over 90%) is lost by transpiration.', marks: 3 },
       { q: 'Explain why the shoot is cut and fitted under water, and why every joint is sealed with petroleum jelly.', a: 'Cutting in air would let air into the xylem vessels. An air bubble (air lock) breaks the continuous column of water, which is held together by cohesion and pulled up under tension, so water uptake would slow or stop. The joints must be airtight so that the shoot can only draw water from the capillary tube. If air leaks in, or water leaks out, the movement of the bubble no longer measures the water taken up.', marks: 4 },
       { q: 'Use water potential to explain the effect on transpiration of (a) wind, (b) high humidity, (c) a higher temperature and (d) darkness.', a: '(a) Wind removes the layer of humid air next to the leaf, so the water potential of the air stays low and the gradient from leaf to air stays steep: the rate rises. (b) Humid air has a higher water potential, so the gradient between the air spaces in the leaf and the air outside is smaller: the rate falls. (c) A higher temperature increases evaporation from the mesophyll cell walls and the kinetic energy of the water molecules, and warm air can hold more water vapour, so the gradient is steeper and diffusion is faster: the rate rises. (d) In darkness the stomata close, so the diffusion pathway is almost shut. The gradient is still there but very little water vapour can leave: the rate falls to the small loss through the cuticle.', marks: 5 },
       { q: 'In darkness the bubble moved 3 mm in 5 minutes. Each scale reading is taken to the nearest mm. Estimate the percentage uncertainty in the distance and suggest one improvement.', a: 'Each reading has an uncertainty of ±0.5 mm. The distance comes from two readings, so its uncertainty is ±1 mm. Percentage uncertainty = 1 ÷ 3 × 100 = 33%. Improve it by timing for much longer so the bubble moves further, or by using a capillary tube with a narrower bore so the bubble moves further for the same volume of water.', marks: 3 }

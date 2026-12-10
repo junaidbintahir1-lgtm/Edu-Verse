@@ -56,7 +56,7 @@ L.add({
       onTick: function (t) { advance(Math.min(t, mark)); if (phase === 'run' && t >= mark) { T.pause(); phase = 'read'; settle(); ui(); } },
       onEnd: function () { phase = 'done'; ui(); b.note('The lab clock has reached its limit of 900 s. Rinse the cup to start a new experiment.', 'gold'); }
     });
-    var cRx = b.control({ id: 'rx', label: 'Reaction', type: 'select', value: 'neut', options: [['neut', 'Neutralisation: HCl(aq) + NaOH(aq)'], ['zinc', 'Displacement: Zn(s) + CuSO₄(aq)'], ['amm', 'Dissolving NH₄NO₃(s) in water']], onChange: function () { if (!run.n) fresh(); } });
+    var cRx = b.control({ id: 'rx', label: 'Reaction', type: 'select', value: 'neut', options: [['neut', 'Neutralisation: HCl + NaOH'], ['zinc', 'Displacement: Zn + CuSO₄'], ['amm', 'Dissolving NH₄NO₃ in water']], onChange: function () { if (!run.n) fresh(); } });
     var cStir = b.control({ id: 'stir', label: 'Stir the mixture all the time', type: 'toggle', value: false });
 
     /* move the model on to lab time `to`: the reaction goes to completion with time constant tau, and the
@@ -69,7 +69,7 @@ L.add({
       }
     }
     function settle() {
-      var v = run.T0 + run.th + b.noise(AL ? 0.03 : 0.1) + (run.tm != null && !cStir() ? b.noise(0.3) : 0);
+      var v = run.T0 + run.th + b.noise(AL ? 0.03 : 0.06) + (run.tm != null && !cStir() ? b.noise(0.3) : 0);
       shown = parseFloat((Math.round(v / RES) * RES).toFixed(1));
     }
     function fresh() {
@@ -89,7 +89,7 @@ L.add({
     b.stageSize(640, 400);
     b.draw(function (g, t) {
       var rx = run.rx, key = run.key, temp = phase === 'read' ? shown : run.T0 + run.th, added = run.tm != null, x = run.x, i;
-      var vol = rx.v0 + (rx.v1 - rx.v0) * pour, ly = 358 - vol * 1.44, off = cStir() && phase === 'run' ? 5 * Math.sin(t * 9) : 0;
+      var vol = rx.v0 + (rx.v1 - rx.v0) * pour, ly = 358 - vol * 2.2, off = cStir() && phase === 'run' ? 5 * Math.sin(t * 9) : 0;
       A.label(g, run.n ? 'Run ' + run.n + ': ' + rx.short : rx.short, 20, 24, { color: C.ink, bold: true });
       if (added) A.label(g, 'second reagent added at ' + run.tm + ' s', 20, 42, { size: 11 });
       /* the second reagent, waiting on the left */
@@ -107,7 +107,7 @@ L.add({
       g.save();
       g.beginPath(); g.moveTo(212, 190); g.lineTo(232, 358); g.lineTo(308, 358); g.lineTo(328, 190); g.closePath();
       g.fillStyle = 'rgba(236,238,232,.13)'; g.fill();
-      g.fillStyle = key === 'zinc' ? 'rgba(60,140,255,' + (0.55 - 0.42 * x).toFixed(3) + ')' : 'rgba(150,205,255,.34)';
+      g.fillStyle = key === 'zinc' ? 'rgba(60,140,255,' + (0.55 - 0.42 * x).toFixed(3) + ')' : 'rgba(120,190,255,.42)';
       g.beginPath(); g.moveTo(212 + edge(ly), ly); g.lineTo(232, 358); g.lineTo(308, 358); g.lineTo(328 - edge(ly), ly); g.closePath(); g.fill();
       g.strokeStyle = C.ink; g.lineWidth = 2.4; g.beginPath(); g.moveTo(212, 190); g.lineTo(232, 358); g.lineTo(308, 358); g.lineTo(328, 190); g.stroke();
       g.restore();
@@ -115,7 +115,7 @@ L.add({
       if (added && key === 'amm') for (i = 0; i < Math.round(16 * (1 - x)); i++) A.circle(g, 241 + (i * 17 % 58), 354 - (i % 2) * 3, 2, '#f2f2ee');
       /* stirrer, thermometer and lid */
       A.line(g, [[296, 132 + off], [296, 342 + off]], C.glass, 2); A.line(g, [[286, 342 + off], [306, 342 + off]], C.glass, 2.4); A.circle(g, 296, 127 + off, 5, null, C.glass);
-      A.thermometer(g, 262, 44, 306, { t: temp, min: -100, max: 110 });
+      A.thermometer(g, 262, 44, 306, { t: temp, min: -130, max: 110 });
       A.rect(g, 203, 181, 134, 10, '#d9dcd4', 'rgba(0,0,0,.4)', 3);
       A.leader(g, 'thermometer', 352, 84, 266, 84, { size: 11 });
       A.leader(g, 'stirrer' + (cStir() ? '' : ' (not in use)'), 352, 140, 299, 140, { size: 11 });
@@ -125,7 +125,7 @@ L.add({
       A.leader(g, added ? 'reaction mixture' : rx.inCup.split(', ')[0], 352, 300, 310, 322, { size: 11 });
       if (!added && rx.inCup.indexOf(', ') > 0) A.label(g, rx.inCup.split(', ')[1], 356, 314, { size: 11 });
       /* magnified thermometer scale */
-      var top = 50 + 280 * (1 - (temp + 100) / 210);
+      var top = 50 + 280 * (1 - (temp + 130) / 240);
       A.line(g, [[266, top], [514, 190]], C.faint, 1, [3, 4]);
       A.zoom(g, 514, 90, { value: temp, minor: AL ? 0.1 : 1, major: AL ? 1 : 10, unit: '°C', title: 'Thermometer', w: 108, h: 200, color: C.bad });
     });
@@ -235,7 +235,7 @@ L.add({
         if (R.dHc == null) h += 'Take at least three readings after the reaction is over (the lab tells you when). The line through them is then extrapolated back to the time of mixing.';
         else {
           var pc = Math.abs(Math.abs(R.dHc) - Math.abs(rx.dH)) / Math.abs(rx.dH) * 100, unc = 0.2 / Math.abs(R.dTc) * 100;
-          h += 'The line through the readings after the reaction, extrapolated back to the time of mixing (t = ' + R.tm + ' s), gives ' + R.Ta.toFixed(1) + ' °C. The line through the readings before adding gives ' + R.Tb.toFixed(1) + ' °C at that time. Corrected ΔT = <b>' + sg(R.dTc) + ' °C</b>, so q = ' + rx.m + ' × 4.18 × ' + Math.abs(R.dTc).toFixed(1) + ' = ' + big(R.qc) + ' J and ΔH = <b>' + sg(R.dHc) + ' ' + UH + '</b>.<br>';
+          h += 'On the extrapolation graph both lines are drawn across the whole graph. The line through the readings after the reaction, extrapolated back to the time of mixing (t = ' + R.tm + ' s), gives ' + R.Ta.toFixed(1) + ' °C. The line through the readings before adding gives ' + R.Tb.toFixed(1) + ' °C at that time. Corrected ΔT = <b>' + sg(R.dTc) + ' °C</b>, so q = ' + rx.m + ' × 4.18 × ' + Math.abs(R.dTc).toFixed(1) + ' = ' + big(R.qc) + ' J and ΔH = <b>' + sg(R.dHc) + ' ' + UH + '</b>.<br>';
           var mine = sg(R.dHc).slice(1), book = sg(rx.dH).slice(1);
           h += 'Percentage error = (' + (Math.abs(R.dHc) < Math.abs(rx.dH) ? book + ' − ' + mine : mine + ' − ' + book) + ') ÷ ' + book + ' × 100 = <b>' + pc.toFixed(1) + '%</b>. The thermometer reads to ±0.1 °C, so ΔT has an uncertainty of ±0.2 °C, which is ' + unc.toFixed(1) + '%. ';
           h += pc > unc ? 'The error is larger than the uncertainty of the thermometer, so there are systematic errors as well: the heat capacity of the cup' + (rx.extra ? ', the thermometer and the solid' : ' and the thermometer') + ' is ignored, and the solution is assumed to have the specific heat capacity and density of water.' : 'The error is within the uncertainty of the thermometer.';

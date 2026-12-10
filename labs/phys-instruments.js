@@ -11,14 +11,14 @@ L.add({
   aim: { o: 'Learn to read a micrometer screw gauge and vernier calipers, and to correct a reading for zero error.', a: 'Read a micrometer screw gauge and vernier calipers quickly and correctly, correct for zero error, and state the percentage uncertainty in a reading.' },
   theory: { o: 'Micrometer reading = sleeve reading (to 0.5 mm) + thimble division × 0.01 mm. Vernier reading = main scale reading (in mm) + number of the vernier line that lines up × 0.1 mm. Corrected reading = scale reading − zero error.', a: 'Micrometer reading = sleeve reading (to 0.5 mm) + thimble division × 0.01 mm. Vernier reading = main scale reading + number of the vernier line that lines up × the smallest reading of the vernier. Corrected reading = scale reading − zero error. Percentage uncertainty = (absolute uncertainty ÷ reading) × 100%.' },
   apparatus: { o: ['micrometer screw gauge, 0 to 25 mm, reading to 0.01 mm', 'vernier calipers reading to 0.1 mm', 'small objects: wire, ball bearing, card, glass rod, coin, test tube, marble, wooden block'], a: ['micrometer screw gauge, 0 to 25 mm, reading to 0.01 mm', 'vernier calipers reading to 0.1 mm, and a second pair reading to 0.05 mm', 'small objects: wire, ball bearing, card, glass rod, coin, test tube, marble, wooden block'] },
-  method: { o: ['Choose the instrument and press "New object".', 'Press "Check the zero". The instrument closes with nothing in it. If it does not read zero, note the zero error and its sign: positive if the reading is above zero, negative if it is below zero.', 'Press "Close on the object". Read the main scale first (the sleeve of the micrometer, or the main scale of the calipers).', 'Then read the fine scale: the thimble division on the datum line, or the vernier line that lines up exactly with a main-scale line.', 'Add the two parts, then subtract the zero error.', 'Type the corrected reading in mm and press "Check my reading". Read the explanation, then take a new object.'], a: ['Choose the instrument and press "New object".', 'Press "Check the zero". The instrument closes with nothing in it. If it does not read zero, note the zero error and its sign.', 'Press "Close on the object". Read the main scale first, then the thimble or the vernier.', 'Add the two parts, then subtract the zero error.', 'Type the corrected reading in mm and press "Check my reading". Work out the percentage uncertainty, taking the absolute uncertainty as one smallest division.', 'Press "Same object, another place" three or more times to see how much the size varies, then use the mean.'] },
-  safety: ['Check for a zero error every time before you measure. Wipe the faces of the jaws first: dirt gives a false zero.', 'A positive zero error is subtracted from the reading. A negative zero error is added.', 'Close a micrometer with the ratchet and stop when it clicks. Tightening by the thimble squashes the object and strains the screw.', 'Look at the scale at right angles to avoid parallax error.', 'Write a micrometer reading to 0.01 mm and a vernier reading to 0.1 mm, even when the last digit is 0.', 'Measure the diameter of a wire or rod at several places, and in two directions at right angles, then take the mean.'],
+  method: { o: ['Choose the instrument and press "New object".', 'Press "Check the zero". The instrument closes with nothing in it. If it does not read zero, note the zero error and its sign: positive if the reading is above zero, negative if it is below zero.', 'Press "Close on the object". Read the main scale first (the sleeve of the micrometer, or the main scale of the calipers). Point at the magnified scale for a closer look.', 'Then read the fine scale: the thimble division on the datum line, or the vernier line that lines up exactly with a main-scale line.', 'Add the two parts, then subtract the zero error.', 'Type the corrected reading in mm and press "Check my reading". Read the explanation, then take a new object.'], a: ['Choose the instrument and press "New object".', 'Press "Check the zero". The instrument closes with nothing in it. If it does not read zero, note the zero error and its sign.', 'Press "Close on the object". Read the main scale first, then the thimble or the vernier. Point at the magnified scale for a closer look.', 'Add the two parts, then subtract the zero error.', 'Type the corrected reading in mm and press "Check my reading". Work out the percentage uncertainty, taking the absolute uncertainty as one smallest division.', 'Press "Same object, another place" three or more times to see how much the size varies, then use the mean.'] },
+  safety: ['Check for a zero error every time before you measure. Wipe the faces of the jaws first: dirt gives a false zero.', 'A positive zero error is subtracted from the reading. A negative zero error is added.', 'Close a micrometer with the ratchet and stop when it clicks. Tightening by the thimble squashes the object and strains the screw.', 'Look at the scale at right angles to avoid parallax error.', 'Write every reading to the precision of the instrument, for example 7.40 mm on a micrometer, even when the last digit is 0.', 'Measure the diameter of a wire or rod at several places, and in two directions at right angles, then take the mean.'],
   setup: function (b) {
     var C = b.col, A = b.art, esc = window.EV.esc, lvA = b.level === 'a', Z = '​';
     /* name, what is measured, smallest and largest size in mm, round (1) or flat (0) */
     var MIC = [['copper wire', 'diameter', 0.25, 1.6, 1], ['steel ball bearing', 'diameter', 3, 12, 1], ['sheet of card', 'thickness', 0.25, 1.2, 0], ['glass rod', 'diameter', 4, 9, 1], ['coin', 'thickness', 1.3, 3.2, 0], ['nylon fishing line', 'diameter', 0.2, 0.9, 1], ['microscope slide', 'thickness', 0.9, 1.3, 0]];
     var VER = [['test tube', 'external diameter', 12, 25, 1], ['metal cylinder', 'diameter', 15, 38, 1], ['wooden block', 'width', 18, 40, 0], ['glass marble', 'diameter', 12, 20, 1], ['coin', 'diameter', 17, 30, 1], ['steel bolt', 'length', 20, 40, 0], ['rubber bung', 'height', 18, 32, 0]];
-    var q = null, view = 'obj', seen = false, done = false, inp, fbEl, taskEl, chk;
+    var q = null, view = 'obj', seen = false, done = false, lens = null, inp, fbEl, taskEl, chk;
     function mm(u) { return (u / q.per).toFixed(q.dp); }
     function sgn(u) { return u === 0 ? '0' : (u > 0 ? '+' : '−') + mm(Math.abs(u)); }
     function instName() { return q.mic ? 'micrometer' : 'vernier, ' + (q.per === 10 ? '0.1' : '0.05') + ' mm'; }
@@ -43,7 +43,7 @@ L.add({
         t = 0; do { n = Math.round(b.rand(o[2], o[3]) * per); } while (mic && edgy(n + zn) && ++t < 60);
         q = { mic: mic, per: per, lc: 1 / per, dp: per === 10 ? 1 : 2, o: o, n: n, zn: zn, base: n, place: 1, oid: Date.now().toString(36) };
       }
-      view = 'obj'; seen = false; done = false;
+      view = 'obj'; seen = false; done = false; lens = null;
       if (cVern) cVern.el.parentNode.style.display = cInst() === 'mic' ? 'none' : '';
       if (inp) {
         inp.value = ''; inp.disabled = false; chk.disabled = false; fbEl.hidden = true; fbEl.innerHTML = '';
@@ -141,7 +141,7 @@ L.add({
       x = Math.max(16, X(-2.5)); A.rect(g, x, BY - 64, 660 - x, 64, '#141a22', C.rim);
       for (m = 0; m <= 160; m++) {
         x = X(m); if (x < 18) continue; if (x > 622) break; big = m % 10 === 0; col = done && m === pair ? C.gold : done && m === last ? C.teal : C.ink;
-        ln(g, x, BY, x, BY - (big ? 24 : m % 5 === 0 ? 17 : 11), col, col !== C.ink ? 2 : big ? 1.4 : 1); if (big) A.label(g, m, x, BY - 34, { align: 'center', color: C.ink, size: 11 });
+        ln(g, x, BY, x, BY - (big ? 24 : m % 5 === 0 ? 17 : 11), col, col !== C.ink ? 2 : big ? 1.4 : 1); if (big && x > 30) A.label(g, m, x, BY - 34, { align: 'center', color: C.ink, size: 11 });
       }
       A.label(g, 'main scale / mm', 612, BY - 54, { align: 'right', size: 10 });
       A.rect(g, V0 - 20, BY, per * dv * S + 40, 64, '#1f2732', C.rim);
@@ -157,14 +157,25 @@ L.add({
       A.label(g, zero ? 'Closed with nothing between the jaws (zero check)' : 'Closed on the ' + q.o[0], 20, 18, { color: C.ink, bold: true });
       A.label(g, 'reads to ' + q.lc + ' mm', 620, 18, { align: 'right', size: 11 });
       if (q.mic) micView(g, gap); else verView(g, gap);
-      A.label(g, 'The scale, magnified', 20, 170, { size: 11 });
+      A.label(g, 'The scale, magnified. Point at it or touch it for a closer look.', 20, 170, { size: 11 });
       A.rect(g, 16, 180, 608, 208, '#0b0f14', C.rim, 10);
       g.save(); g.beginPath(); g.rect(17, 181, 606, 206); g.clip(); if (q.mic) micScale(g, u); else verScale(g, u); g.restore();
+      if (lens) {
+        var k = 2.5, lw = 300, lh = 136, lx = Math.max(8, Math.min(632 - lw, lens.x - lw / 2)), ly = 27;
+        A.rect(g, lens.x - lw / k / 2, lens.y - lh / k / 2, lw / k, lh / k, null, C.gold, 3);
+        A.rect(g, lx, ly, lw, lh, '#0b0f14', C.gold, 10);
+        g.save(); g.beginPath(); g.rect(lx + 1, ly + 1, lw - 2, lh - 2); g.clip(); g.translate(lx + lw / 2 - lens.x * k, ly + lh / 2 - lens.y * k); g.scale(k, k); if (q.mic) micScale(g, u); else verScale(g, u); g.restore();
+        A.label(g, '× 2.5', lx + 10, ly + 13, { color: C.gold, size: 11, bold: true });
+      }
     });
+    /* a magnifying glass that follows the pointer over the scale */
+    b.onPointer(function (x, y, kind) { if (kind === 'up') return; lens = x > 16 && x < 624 && y > 176 && y < 392 ? { x: Math.max(76, Math.min(564, x)), y: q && !q.mic ? 282 : Math.max(208, Math.min(360, y)) } : null; b.redraw(); });
+    var cv = document.querySelector('.lbStage');
+    if (cv) { cv.style.touchAction = 'pan-y'; cv.style.cursor = 'zoom-in'; cv.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { lens = null; b.redraw(); } }); }
 
     var bNew = b.action('New object', function () { gen(false); }, { gold: true, id: 'new' });
     var bZero = b.action('Check the zero', function (bt) { view = view === 'zero' ? 'obj' : 'zero'; if (view === 'zero') seen = true; bt.textContent = view === 'zero' ? 'Close on the object' : 'Check the zero'; }, { id: 'zero' });
-    var bAgain = lvA ? b.action('Same object, another place', function () { gen(true); b.note('A wire or rod is never perfectly uniform or perfectly round. Measure it at several places, and in two directions at right angles, then use the mean.', 'gold'); }, { id: 'again' }) : null;
+    var bAgain = lvA ? b.action('Same object, another place', function () { gen(true); b.note('A real object is never perfectly uniform, and a wire or rod is never perfectly round. Measure it at several places, and a wire in two directions at right angles, then use the mean.', 'gold'); }, { id: 'again' }) : null;
 
     var P = b.panel('Your reading');
     P.innerHTML = '<p id="lb-task" style="margin:0;font-size:.9rem"></p><label class="lbCtl"><span>Size of the object, corrected for any zero error / mm</span><input class="lbIn" id="lb-ans" type="number" step="any" inputmode="decimal" autocomplete="off"></label><div class="lbActions"><button type="button" class="btn sm gold" id="lb-check">Check my reading</button></div><div class="lbNote" id="lb-fb" hidden></div>';

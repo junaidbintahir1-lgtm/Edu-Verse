@@ -52,11 +52,12 @@ L.add({
     function sight(k) {
       var l = lines[k], f1 = Math.atan2(l.p1 - l.p2, Y2 - Y1) / RAD, fI = Math.atan2(obj.x - l.p2, Y2 + obj.u) / RAD, fO = Math.atan2(obj.x - l.p2, Y2 - obj.u) / RAD;
       var want = obj.x + (l.p1 - obj.x) * (Y2 + obj.u) / (Y1 + obj.u), blocked = Math.abs(fO - fI) < 0.35;
-      return { f1: f1, fI: fI, fO: fO, blocked: blocked, ok: !blocked && Math.abs(l.p2 - want) <= 0.105 };
+      return { f1: f1, fI: fI, fO: fO, blocked: blocked, ok: !blocked && Math.abs(l.p2 - want) <= 0.075 };
     }
     function moved() { lines[cur].d = null; ext = false; img = null; logged = false; }
 
     /* ---------- controls ---------- */
+    var rdView = b.readout('Image of O, seen from behind the far pin');
     var cPart = b.control({ id: 'part', label: 'Part of the experiment', type: 'select', value: 'rays', options: [['rays', 'Part 1: angles with a ray box'], ['pins', 'Part 2: find the image with pins']], onChange: function (v) { mode = v; b.note(''); ui(); } });
     var cInc = b.control({ id: 'inc', label: 'Angle of incidence i', type: 'range', min: 10, max: 80, step: 5, value: 30, unit: '°', onChange: function (v) { inc = v; newRay(); b.note(''); } });
     var cLine = b.control({ id: 'line', label: 'Sight line', type: 'select', value: 0, options: [[0, 'First sight line (pins P1 and P2)'], [1, 'Second sight line (pins P3 and P4)']], onChange: function (v) { cur = v ? 1 : 0; ui(); } });
@@ -68,7 +69,7 @@ L.add({
       var s = sight(cur), l = lines[cur], ax, bx;
       if (s.blocked) { b.note('From here the object pin is in the way of its own image. Move both pins to one side of the object.', 'bad'); return; }
       if (!s.ok) { b.note('The pins are not in line with the image yet. Look at the view from behind the far pin and move that pin until it hides the near pin and the image of O.', 'bad'); return; }
-      ax = l.p1 + b.noise(0.03); bx = l.p2 + b.noise(0.03);                    /* a pin hole is never exactly at the centre of the pin */
+      ax = l.p1 + b.noise(0.02); bx = l.p2 + b.noise(0.02);                    /* a pin hole is never exactly at the centre of the pin */
       l.d = { ax: ax, bx: bx, s: (bx - ax) / (Y2 - Y1), mx: ax - (bx - ax) * Y1 / (Y2 - Y1) };
       ext = false; img = null; logged = false;
       if (lines[0].d && lines[1].d) b.note('Both sight lines are drawn. Take the mirror away and extend the lines behind it.', 'ok');
@@ -91,7 +92,9 @@ L.add({
 
     function show(el, on) { el.style.display = on ? '' : 'none'; }
     function ui() {
-      var pins = mode === 'pins';
+      var pins = mode === 'pins', s = sight(cur);
+      show(cInc.el.parentNode.parentNode.parentNode.querySelector('.lbReads'), pins);
+      rdView.set(ext ? 'lines extended' : s.blocked ? 'object pin in the way' : s.ok ? 'in line' : 'image to the ' + (s.fI < s.f1 ? 'left' : 'right'));
       show(cInc.el.parentNode, !pins); show(recBtn, !pins);
       show(cLine.el.parentNode, pins); show(cNear.el.parentNode, pins); show(cFar.el.parentNode, pins);
       show(sightBtn, pins); show(extBtn, pins); show(measBtn, pins); show(objBtn, pins);
@@ -214,7 +217,7 @@ L.add({
         A.line(g, [[ox, oy], [ix, iy]], C.violet, 1.2, [2, 4]);
         A.line(g, [[ix - 5, iy - 5], [ix + 5, iy + 5]], C.ink, 1.6); A.line(g, [[ix - 5, iy + 5], [ix + 5, iy - 5]], C.ink, 1.6);
         A.label(g, 'I (image)', ix - 10, iy - 2, { align: 'right', color: C.ink, bold: true, size: 11 });
-        A.circle(g, nx, MY, 2.5, C.violet); A.label(g, 'N', nx - 7, MY + 11, { align: 'right', color: C.violet, bold: true, size: 11 });
+        A.circle(g, nx, MY, 2.5, C.violet); A.label(g, 'N', nx - 7, MY - 11, { align: 'right', color: C.violet, bold: true, size: 11 });
         g.save(); g.strokeStyle = C.violet; g.lineWidth = 1; g.beginPath(); g.arc(nx, MY, 16, Math.atan2(oy - MY, ox - nx), Math.PI); g.stroke(); g.restore();
         rx = Math.max(ox, ix) + 12;
         rule(g, rx, MY, 1, 8); rule(g, rx, MY, -1, 8);
@@ -228,7 +231,7 @@ L.add({
         pin(g, X(l.p2), Y(Y2), k === cur && !ext ? C.ink : C.dim, k ? 'P4' : 'P2', k ? 9 : -9);
       }
       A.circle(g, ox, oy, 5.5, C.gold, 'rgba(255,255,255,.6)');
-      A.label(g, 'O (object pin)', ox + 10, oy + 12, { color: C.gold, bold: true, size: 11 });
+      A.label(g, 'O (object pin)', ox + (ext ? -10 : 10), oy + 12, { color: C.gold, bold: true, size: 11, align: ext ? 'right' : 'left' });
       if (!ext) {
         l = lines[cur]; n = Math.sqrt(Math.pow(l.p2 - l.p1, 2) + Math.pow(Y2 - Y1, 2));
         ex = X(l.p2) + (l.p2 - l.p1) / n * 15; ey = Y(Y2) + (Y2 - Y1) / n * 15;
@@ -237,7 +240,7 @@ L.add({
         eyeView(g, s, cur ? 'P4' : 'P2');
       } else if (img) {
         A.label(g, 'Ruler: distance from the mirror', 584, 22, { align: 'center', size: 11 });
-        A.zoom(g, 498, 52, { value: obj.u, minor: 0.1, major: 1, unit: 'cm', title: 'Object O', w: 82, h: 150, divs: 20, color: C.gold });
+        A.zoom(g, 498, 52, { value: obj.u, minor: 0.1, major: 1, unit: 'cm', title: 'Object O', w: 82, h: 150, divs: 20, color: C.gold, invert: true });
         A.zoom(g, 590, 52, { value: img.v, minor: 0.1, major: 1, unit: 'cm', title: 'Image I', w: 82, h: 150, divs: 20, color: C.teal });
         A.label(g, 'Protractor at N: angle between\nthe line OI and the mirror', 584, 226, { align: 'center', size: 11 });
         A.zoom(g, 536, 268, { value: img.ang, minor: 1, major: 10, unit: '°', title: 'Protractor', w: 96, h: 150, divs: 20, color: C.violet });
@@ -288,17 +291,17 @@ L.add({
       a.forEach(function (r) { kinds[num(r.i)] = 1; worst = Math.max(worst, Math.abs(num(r.i) - num(r.r))); });
       if (!a.length && !c.length) return '<span class="muted">Record i and r for five or more angles of incidence. The best-fit line and your conclusion then appear here.</span>';
       if (fit) {
-        h += '<b>Part 1.</b> The points lie on a straight line through the origin with gradient <b>' + fit.m.toFixed(2) + '</b> (expected 1.00). The largest difference between i and r in your readings is <b>' + worst.toFixed(0) + '°</b>' + (worst <= 1 ? ', which is no more than the 1° you can read on a protractor' : '') + '. So the angle of reflection equals the angle of incidence: this is the law of reflection.';
+        h += '<strong>Part 1.</strong> The points lie on a straight line through the origin with gradient <b>' + fit.m.toFixed(2) + '</b> (expected 1.00). The largest difference between i and r in your readings is <b>' + worst.toFixed(0) + '°</b>' + (worst <= 1 ? ', which is no more than the 1° you can read on a protractor' : '') + '. So the angle of reflection equals the angle of incidence: this is the law of reflection.';
         if (Object.keys(kinds).length < 5) h += ' Take readings at five or more different angles to be sure of the line.';
-      } else h += '<span class="muted"><b>Part 1.</b> Record i and r at two or more different angles to see the best-fit line.</span>';
+      } else h += '<span class="muted"><strong>Part 1.</strong> Record i and r at two or more different angles to see the best-fit line.</span>';
       if (c.length) {
         c.forEach(function (r) { dmax = Math.max(dmax, Math.abs(num(r.u) - num(r.v))); if (num(r.ang) != null) angs.push(num(r.ang)); });
         last = c[c.length - 1];
-        h += '<br><br><b>Part 2.</b> ' + (c.length === 1 ? 'Object distance = <b>' + num(last.u).toFixed(1) + ' cm</b> and image distance = <b>' + num(last.v).toFixed(1) + ' cm</b>: they differ by ' + dmax.toFixed(1) + ' cm.' : 'In your ' + c.length + ' sets of measurements the image distance was within <b>' + dmax.toFixed(1) + ' cm</b> of the object distance each time (the latest: ' + num(last.u).toFixed(1) + ' cm and ' + num(last.v).toFixed(1) + ' cm).');
+        h += '<br><br><strong>Part 2.</strong> ' + (c.length === 1 ? 'Object distance = <b>' + num(last.u).toFixed(1) + ' cm</b> and image distance = <b>' + num(last.v).toFixed(1) + ' cm</b>: they differ by ' + dmax.toFixed(1) + ' cm.' : 'In your ' + c.length + ' sets of measurements the image distance was within <b>' + dmax.toFixed(1) + ' cm</b> of the object distance each time (the latest: ' + num(last.u).toFixed(1) + ' cm and ' + num(last.v).toFixed(1) + ' cm).');
         h += dmax <= 0.3 ? ' Within the accuracy of the pin method, the image is as far behind the mirror as the object is in front.' : ' The image should be as far behind the mirror as the object is in front. A difference of more than about 0.3 cm suggests the pins were not lined up well: repeat with the sight lines further apart.';
         if (angs.length) h += ' The line joining O and I met the mirror at <b>' + angs.map(function (x) { return x.toFixed(0) + '°'; }).join(', ') + '</b>: it is at right angles to the mirror.';
-        h += '<br><br>The image in a plane mirror is <b>virtual</b> (the rays only appear to come from it, so it cannot be put on a screen), <b>upright</b>, the <b>same size</b> as the object, <b>laterally inverted</b> (left and right are swapped) and <b>as far behind the mirror as the object is in front</b>.';
-      } else h += '<br><br><span class="muted"><b>Part 2.</b> Find the image with pins and record the distances to complete the conclusion.</span>';
+        h += '<br><br>The image in a plane mirror is <strong>virtual</strong> (the rays only appear to come from it, so it cannot be put on a screen), <strong>upright</strong>, the <strong>same size</strong> as the object, <strong>laterally inverted</strong> (left and right are swapped) and <strong>as far behind the mirror as the object is in front</strong>.';
+      } else h += '<br><br><span class="muted"><strong>Part 2.</strong> Find the image with pins and record the distances to complete the conclusion.</span>';
       return h;
     });
     b.questions([

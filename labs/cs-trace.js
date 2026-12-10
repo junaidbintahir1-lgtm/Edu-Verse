@@ -132,9 +132,8 @@ L.add({
   method: [
     'Choose an algorithm. Read the pseudocode and the data for this run.',
     'Work through the code one line at a time. Each time a line gives a variable a value, write the new value in that variable\'s column.',
-    'Use the row labelled Start for the lines that run before the loop begins. Then move down to a new row each time a loop starts a pass. The label on each row tells you which pass it is for.',
-    'After the last pass, stay on the same row for anything that happens after the loop. Move down a row only if the box you need is already full.',
-    'Write each output in the OUTPUT column on the row where it happens, exactly as it would appear on the screen.',
+    'Use the row labelled Start for the lines that run before the loop begins. Move down to a new row each time a loop starts a pass: the label on each row shows which pass it is for.',
+    'After the last pass, stay on that row for anything that happens after the loop. Write each output in the OUTPUT column, exactly as it would appear on the screen.',
     'If a variable does not change in a pass, leave its box blank or copy the value down from above. Both are marked as correct.',
     'Press "Check my table". Correct boxes turn green; wrong or missing boxes turn red. Use "Show me row" if you are stuck on one row.'
   ],
@@ -154,11 +153,12 @@ L.add({
   }
 });
 
-var CSS = '#trGrid td{padding:4px 5px}#trGrid th{white-space:nowrap}' +
+var CSS = '#trGrid td{padding:4px}#trGrid th{white-space:nowrap}' +
+  '#trGrid .trLab,#trGrid th:first-child{position:sticky;left:0;z-index:2;background:var(--deck);border-right:1px solid var(--rim)}#trGrid th:first-child{z-index:3;background:var(--deck2)}' +
   '#trGrid .trLab{font:500 .74rem var(--body);color:var(--dim);white-space:nowrap;padding:4px 10px 4px 9px}#trGrid .trLab b{font:600 .8rem var(--mono);color:var(--ivory);margin-right:5px}' +
   '#trGrid .trLab i{font-style:normal;font-weight:700;margin-left:6px}#trGrid .trLab i.ok{color:var(--ok)}#trGrid .trLab i.bad{color:var(--bad)}' +
   '#trGrid tr.act .trLab b{color:var(--gold)}#trGrid tr.act .trLab{color:var(--ivory)}' +
-  '#trGrid .trIn{font:500 13px var(--mono);font-variant-ligatures:none;padding:6px 7px;min-width:52px}#trGrid .trIn:focus{outline:2px solid var(--gold);outline-offset:1px}' +
+  '#trGrid .trIn{font:500 13px var(--mono);font-variant-ligatures:none;padding:6px 7px;min-width:44px}#trGrid .trIn:focus{outline:2px solid var(--gold);outline-offset:1px}' +
   '#trGrid .trIn.ok{border-color:var(--ok);background:var(--oksoft)}#trGrid .trIn.bad{border-color:var(--bad);background:var(--badsoft);box-shadow:0 0 0 1px var(--bad)}' +
   '#trGrid .trIn.hint{border-color:var(--goldline);background:var(--goldsoft);color:var(--gold)}#trGrid .trIn.given{border-style:dashed;color:var(--dim)}' +
   '.trCode b{font-weight:500;color:var(--gold)}.trCode i{font-style:normal;color:var(--teal)}.trCode u{text-decoration:none;color:var(--dim)}' +
@@ -256,13 +256,13 @@ function build(host, ctx) {
 
   function draw() {
     var n = T.cols.length, w = [], h, c;
-    for (c = 0; c <= n; c++) w.push(c < n ? T.cols[c].length : 6);
+    for (c = 0; c <= n; c++) w.push(c < n ? 3 : 6);
     T.rows.forEach(function (row) { T.cols.forEach(function (nm, i) { if (row.cells[nm]) w[i] = Math.max(w[i], shown(row.cells[nm].v).length); }); if (row.out) w[n] = Math.max(w[n], row.out.v.length); });
     h = '<tr><th>Row</th>' + T.cols.map(function (nm) { return '<th>' + esc(nm) + '</th>'; }).join('') + '<th>OUTPUT</th></tr>';
     T.rows.forEach(function (row, r) {
       h += '<tr data-row="' + r + '"><td class="trLab"><b>' + (r + 1) + '</b>' + esc(row.label) + '<i></i></td>';
       for (c = 0; c <= n; c++) {
-        var nm = c < n ? T.cols[c] : 'OUTPUT', cell = c < n ? row.cells[nm] : null, wd = 'style="min-width:calc(' + Math.min(30, Math.max(4, w[c] + 1)) + 'ch + 16px)"';
+        var nm = c < n ? T.cols[c] : 'OUTPUT', cell = c < n ? row.cells[nm] : null, wd = 'style="min-width:calc(' + Math.min(30, w[c] + 1) + 'ch + 16px)"';
         if (cell && cell.given) h += '<td><input class="trIn given" readonly tabindex="-1" value="' + esc(shown(cell.v)) + '" aria-label="Row ' + (r + 1) + ', ' + esc(nm) + ', given" ' + wd + '></td>';
         else h += '<td><input class="trIn" type="text" data-r="' + r + '" data-c="' + c + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Row ' + (r + 1) + ' (' + esc(row.label) + '), ' + esc(nm) + '" ' + wd + '></td>';
       }
@@ -321,7 +321,7 @@ function build(host, ctx) {
     if (pct === 100) {
       msg.className = 'lbNote ok';
       msg.innerHTML = '<b>Score: ' + res.correct + ' of ' + res.counted + ' (100%).</b> Every box is correct.' + (hn ? ' ' + hn + ' row' + (hn === 1 ? ' was' : 's were') + ' shown to you and not marked. Try another algorithm without help.' : ' Now try the exam question under the code.');
-      if ((best[cur.id] || 0) < 100) { best[cur.id] = 100; save('best', JSON.stringify(best)); options(); }
+      if (!hn && (best[cur.id] || 0) < 100) { best[cur.id] = 100; save('best', JSON.stringify(best)); options(); }
     } else {
       var f = res.first, row = T.rows[f.r], nm = f.c < n ? T.cols[f.c] : 'OUTPUT', where = 'Row ' + (f.r + 1) + ' (' + row.label + '), ' + nm + ': ', why;
       if (f.kind === 'missing') why = f.c < n ? 'this box is empty, but line ' + f.line + ' gives ' + nm + ' a new value in this row.' : 'this box is empty, but line ' + f.line + ' outputs something in this row.';
@@ -331,7 +331,6 @@ function build(host, ctx) {
       else why = 'nothing is output in this row. Leave the box blank.';
       msg.className = 'lbNote ' + (pct >= 50 ? 'gold' : 'bad');
       msg.innerHTML = '<b>Score: ' + res.correct + ' of ' + res.counted + ' (' + pct + '%).</b> Red boxes are wrong or missing. First one to fix: ' + esc(where + why);
-      if ((best[cur.id] || 0) < pct) { best[cur.id] = pct; save('best', JSON.stringify(best)); }
     }
     var tip = q('trTip'); tip.hidden = !cur.tip; tip.textContent = cur.tip ? 'Examiner tip: ' + cur.tip : '';
   }

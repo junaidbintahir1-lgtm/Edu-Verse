@@ -34,7 +34,7 @@ L.add({
         cEq: 'Cu²⁺(aq) + 2e⁻ → Cu(s)', aEq: 'Cu(s) → Cu²⁺(aq) + 2e⁻', why: 'A copper anode is not inert. Copper atoms in the anode lose electrons and go into solution as copper(II) ions, so the anode loses mass. At the cathode the same number of copper(II) ions gain electrons and form copper, so the cathode gains the same mass. The concentration of copper(II) ions stays the same, so the blue colour does not change.' }
     };
     var lyte = 'h2so4', rods = 'carbon', I = 0.5, closed = false, heat = false, melt = 0, Q = 0, Qw = 0, vc = 0, va = 0, dep = 0, mTrue = 12.5, mBefore = null, shownMass = null, weighing = false,
-      recorded = false, pred = null, eff = { c: 1, a: 1 }, lossK = 0.3, shownI = 0, autoStop = 0, lastEq = null;
+      recorded = false, pred = null, eff = { c: 1, a: 1 }, lossK = 0.3, shownI = 0, autoStop = 0, tRun = 0, lastT = 0, wasOn = false;
     function key() { return lyte === 'cuso4' && rods === 'copper' ? 'cucu' : lyte; }
     function conducts() { return lyte !== 'pbbr2' || melt > 0.97; }
     function flowing() { return closed && conducts(); }
@@ -45,7 +45,7 @@ L.add({
     b.stageSize(640, 400);
     function rod(g, x, y, w, h, col) { A.rect(g, x - w / 2, y, w, h, col, 'rgba(255,255,255,.28)', 2); }
     function gasTube(g, x, v, liq, gasCol, right, on, n, t) {
-      var ty = 92, tb = 328, tw = 40, tx = x - tw / 2, gy = ty + 4 + Math.min(TUBE, v) * 6, ys = 262, k;
+      var ty = 92, tb = 328, tw = 40, tx = x - tw / 2, gy = ty + 4 + Math.min(TUBE, v) * 6, ys = 265.4, k;
       g.save(); g.beginPath(); g.moveTo(tx + 2, tb); g.lineTo(tx + 2, ty + 20); g.arc(x, ty + 20, tw / 2 - 2, Math.PI, 0); g.lineTo(tx + tw - 2, tb); g.closePath(); g.clip();
       if (gasCol && v > 0.05) { g.fillStyle = gasCol; g.fillRect(tx, ty, tw, gy - ty); }
       g.fillStyle = liq; g.fillRect(tx, gy, tw, ys - gy); g.restore();
@@ -57,8 +57,9 @@ L.add({
       A.label(g, 'cm³', right ? tx + tw + 5 : tx - 5, ty + 14, { size: 9, align: right ? 'left' : 'right' });
     }
     b.draw(function (g, t) {
+      if (flowing()) { if (lastT) advance(Math.min(0.1, Math.max(0, t - lastT)) * 60); lastT = t; } else lastT = 0;
       var R = RES[key()], on = flowing(), w = on ? C.teal : C.ink, yT = 44, xL = 120, xR = 500, xa = 265, xc = 375, rc = ROD[rods][2], seen = Q > 30, kind = lyte === 'pbbr2' ? 'molten' : rods === 'copper' ? 'plates' : 'tubes';
-      var blue = lyte === 'cuso4' ? 0.62 * (rods === 'copper' ? 1 : 1 - Math.min(0.72, Q / 520)) : 0, liq = lyte === 'cuso4' ? 'rgba(56,146,240,' + blue.toFixed(3) + ')' : 'rgba(170,205,240,.2)';
+      var blue = lyte === 'cuso4' ? 0.62 * (rods === 'copper' ? 1 : 1 - Math.min(0.72, Q / 520)) : 0, liq = lyte === 'cuso4' ? 'rgba(56,146,240,' + blue.toFixed(3) + ')' : 'rgba(150,200,245,.3)';
       /* circuit */
       A.line(g, [[xL, yT], [222, yT]], w); A.cell(g, 240, yT, 2); A.line(g, [[258, yT], [298, yT]], w); A.swtch(g, 310, yT, closed); A.line(g, [[322, yT], [367, yT]], w);
       A.gauge(g, 380, yT, 'A'); A.line(g, [[393, yT], [428, yT]], w); A.lamp(g, 440, yT, on); A.line(g, [[452, yT], [xR, yT]], w);
@@ -67,22 +68,22 @@ L.add({
       A.meter(g, 536, 22, { label: 'AMMETER', value: shownI.toFixed(2), unit: 'A' });
       var an = ROD[rods][1] + ' anode (+)', ca = ROD[rods][1] + ' cathode (−)';
       if (kind === 'tubes') {
-        A.line(g, [[xL, yT], [xL, 382], [xa, 382], [xa, 360]], w); A.line(g, [[xR, yT], [xR, 382], [xc, 382], [xc, 360]], w);
+        A.line(g, [[xL, yT], [xL, 376], [xa, 376], [xa, 360]], w); A.line(g, [[xR, yT], [xR, 376], [xc, 376], [xc, 360]], w);
         A.beaker(g, 205, 250, 230, 100, { level: 0.9, liquid: liq });
         var d = dep > 0.004 ? Math.min(4, 1 + dep * 12) : 0;
         if (d) A.rect(g, xc - 5 - d, 288 - d, 10 + 2 * d, 62 + d, '#d0805a', null, 2);
         rod(g, xa, 288, 10, 74, rc); rod(g, xc, 288, 10, 74, rc);
         gasTube(g, xa, va, liq, R.a === 'Cl2' ? 'rgba(196,226,96,.4)' : null, false, on, R.ea ? (R.a === 'O2' ? 5 : 8) : 0, t);
         gasTube(g, xc, vc, liq, null, true, on, R.ec ? 9 : 0, t);
-        A.label(g, an, xa - 12, 368, { align: 'right', size: 11, color: C.ink }); A.label(g, ca, xc + 12, 368, { size: 11, color: C.ink });
+        A.label(g, an, xa - 12, 364, { align: 'right', size: 11, color: C.ink }); A.label(g, ca, xc + 12, 364, { size: 11, color: C.ink });
         A.label(g, 'gas: ' + va.toFixed(1) + ' cm³', xa - 46, 112, { align: 'right', color: C.teal }); A.label(g, 'gas: ' + vc.toFixed(1) + ' cm³', xc + 46, 112, { color: C.teal });
         if (seen) {
           A.label(g, R.ea ? (R.a === 'Cl2' ? 'pale yellow-green gas' : 'colourless gas') : 'no gas', xa - 46, 128, { align: 'right', size: 11 });
           A.label(g, R.ec ? 'colourless gas' : 'no gas', xc + 46, 128, { size: 11 });
           if (d) A.leader(g, 'pink-brown solid', xc + 68, 318, xc + 8, 318, { size: 11 });
-          if (lyte === 'cuso4') A.label(g, 'blue colour fading', 320, 240, { align: 'center', size: 11 });
+          if (lyte === 'cuso4') A.label(g, 'blue colour\nfading', 320, 300, { align: 'center', size: 11 });
         }
-        A.label(g, R.lyte.replace(/ \(.*/, ''), 320, 396, { align: 'center', size: 11 });
+        A.label(g, R.lyte.replace(/ \(.*/, ''), 320, 390, { align: 'center', size: 11 });
       } else if (kind === 'plates') {
         A.line(g, [[xL, yT], [xL, 84], [xa, 84], [xa, 118]], w); A.line(g, [[xR, yT], [xR, 84], [xc, 84], [xc, 118]], w);
         A.beaker(g, 205, 200, 230, 150, { level: 0.86, liquid: liq });
@@ -105,15 +106,16 @@ L.add({
         A.line(g, [[252, 302], [388, 302]], C.metal, 3); A.line(g, [[262, 302], [246, 392]], C.metal, 2.4); A.line(g, [[378, 302], [394, 392]], C.metal, 2.4);
         A.bunsen(g, 320, 392, { on: heat, size: 1.8 + 0.08 * Math.sin(t * 12) });
         var cx = 268, cy = 226, cw = 104, ch = 74, top = cy + ch - (ch - 6) * 0.62;
-        A.rect(g, cx + 3, top, cw - 6, cy + ch - top - 3, 'rgba(236,238,240,' + (0.85 - 0.6 * melt).toFixed(3) + ')', null, 3);
-        if (melt > 0.02) A.rect(g, cx + 3, top, cw - 6, cy + ch - top - 3, 'rgba(226,196,150,' + (0.35 * melt).toFixed(3) + ')', null, 3);
-        if (Q > 2) { A.circle(g, 345, cy + ch - 9, Math.min(8, 2 + Math.sqrt(Q) / 4), '#b9c2cc', '#e8edf2'); }
+        var sl = 14 * (top - cy) / ch;
+        g.save(); g.beginPath(); g.moveTo(cx - 4 + sl, top); g.lineTo(cx + 10, cy + ch - 2); g.lineTo(cx + cw - 10, cy + ch - 2); g.lineTo(cx + cw + 4 - sl, top); g.closePath();
+        g.fillStyle = 'rgba(236,238,240,' + (0.85 - 0.6 * melt).toFixed(3) + ')'; g.fill(); if (melt > 0.02) { g.fillStyle = 'rgba(226,196,150,' + (0.35 * melt).toFixed(3) + ')'; g.fill(); } g.restore();
+        if (Q > 2) { A.circle(g, 354, cy + ch - 10, Math.min(8, 2 + Math.sqrt(Q) / 4), '#b9c2cc', '#e8edf2'); }
         rod(g, 295, 118, 10, 166, rc); rod(g, 345, 118, 10, 166, rc);
-        if (Q > 2) { var hz = Math.min(0.5, Q / 240); for (var i = 0; i < 7; i++) { var ph = on ? (i * 0.31 + t * 0.35) % 1 : (i * 0.31) % 1; A.circle(g, 283 - ((i * 29) % 26) + 6, top - 6 - ph * 78, 5 + (i % 3) * 3, 'rgba(160,72,30,' + (hz * (1 - ph * 0.8)).toFixed(3) + ')'); } if (on) A.bubbles(g, 276, top + 2, 14, 30, 4, t); }
+        if (Q > 2) { var hz = Math.min(0.5, Q / 240); for (var i = 0; i < 7; i++) { var ph = on ? (i * 0.31 + t * 0.35) % 1 : (i * 0.31) % 1; A.circle(g, 283 - ((i * 29) % 26) + 6, top - 6 - ph * 78, 5 + (i % 3) * 3, 'rgba(160,72,30,' + (hz * (1 - ph * 0.8)).toFixed(3) + ')'); } if (on) A.bubbles(g, 285, top + 2, 20, 32, 5, t); }
         g.save(); g.strokeStyle = '#d9dee5'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 6, cy); g.lineTo(cx + 8, cy + ch); g.lineTo(cx + cw - 8, cy + ch); g.lineTo(cx + cw + 6, cy); g.stroke(); g.restore();
         A.label(g, an, 283, 150, { align: 'right', size: 11, color: C.ink }); A.label(g, ca, 357, 150, { size: 11, color: C.ink });
         A.leader(g, melt > 0.97 ? 'molten lead(II) bromide' : melt > 0.03 ? 'lead(II) bromide melting' : 'solid lead(II) bromide (white)', 418, 258, 364, 268, { size: 11 });
-        A.leader(g, 'crucible', 418, 290, 370, 292, { size: 11 }); if (heat) A.label(g, 'strong heat', 350, 372, { size: 11 });
+        A.leader(g, 'crucible', 418, 290, 370, 292, { size: 11 }); if (heat) A.label(g, 'strong heat', 404, 382, { size: 11 });
         if (seen) { A.label(g, 'red-brown gas', 262, 196, { align: 'right', size: 11 }); A.leader(g, 'silvery liquid metal', 418, 318, 350, 296, { size: 11 }); }
       }
     });
@@ -130,21 +132,28 @@ L.add({
       heat = v; var m0 = melt, m1 = v ? 1 : 0;
       b.tween(2600, function (k) { if (heat !== v) return; melt = m0 + (m1 - m0) * k; sync(); }, function () { if (heat === v && v && lyte === 'pbbr2' && !closed) b.note('The lead(II) bromide has melted. Its ions are now free to move.', 'ok'); });
     } });
-    var T = b.timer({ label: 'Lab clock', speed: 60, max: 1800, onTick: function (t, dt) {
-      var R = RES[key()], q = I * dt, stick = I > 0.7 ? 1 - (I - 0.7) * lossK : 1;
-      Q += q; Qw += q;
+    /* the lab clock: 1 s of real time is 1 min in the lab. It runs only while a current flows, and it stops exactly at the chosen time. */
+    var clock = b.readout('Lab clock (1 s = 1 min)');
+    function showClock() { var sec = Math.round(tRun); clock.set(Math.floor(sec / 60) + ' min ' + (sec % 60 < 10 ? '0' : '') + (sec % 60) + ' s'); }
+    function advance(dt) {
+      var R = RES[key()], end = Math.min(1800, autoStop || 1800), last = tRun + dt >= end - 1e-6;
+      if (last) dt = Math.max(0, end - tRun);
+      var q = I * dt, stick = I > 0.7 ? 1 - (I - 0.7) * lossK : 1;
+      tRun += dt; Q += q; Qw += q;
       if (R.ec) vc = Q / (R.ec * FAR) * VM * eff.c;
       if (R.ea) va = Q / (R.ea * FAR) * VM * eff.a;
       if (R.c === 'Cu') { var dm = q / (2 * FAR) * AR * stick; dep += dm; mTrue += dm; }
+      showClock();
       if (Math.max(vc, va) >= TUBE) { vc = Math.min(vc, TUBE); va = Math.min(va, TUBE); stop('A gas tube is full, so the supply has been switched off. Record the result.'); }
-      else if (autoStop && t >= autoStop - 0.001) stop('Time is up: the supply has been switched off after ' + (autoStop / 60).toFixed(0) + ' min.');
-    }, onEnd: function () { stop('The lab clock has reached 30 min, so the supply has been switched off.'); } });
+      else if (last) stop(autoStop && autoStop < 1800 ? 'Time is up: the supply has been switched off after ' + (autoStop / 60).toFixed(0) + ' min.' : 'The lab clock has reached 30 min, so the supply has been switched off.');
+    }
     function stop(msg) { closed = false; sync(); if (msg) b.note(msg + (part2() && mBefore != null ? ' Now weigh the cathode.' : ''), 'gold'); }
     /* keeps the clock, the ammeter and the buttons in step with the state */
     function sync() {
       var on = flowing();
-      if (on && !T.running()) { shownI = I * (1 + b.noise(0.004)); T.start(); }
-      if (!on) { if (T.running()) T.pause(); shownI = 0; }
+      if (on && !wasOn) shownI = I * (1 + b.noise(0.004));
+      if (!on) shownI = 0;
+      wasOn = on; b.animate(on); showClock();
       swBtn.textContent = closed ? 'Switch off' : 'Switch on';
       cI.disable(closed || Qw > 0); cRun.disable(closed); cHeat.disable(lyte !== 'pbbr2'); pc.disable(!!pred); pa.disable(!!pred);
       recBtn.disabled = closed || recorded || Q <= 0; weighBtn.disabled = !part2() || closed;
@@ -154,13 +163,13 @@ L.add({
       closed = false; Q = 0; Qw = 0; vc = 0; va = 0; dep = 0; mBefore = null; shownMass = null; weighing = false; recorded = false; pred = null;
       mTrue = 11.6 + b.rand(0, 1.6); eff = { c: b.rand(0.975, 1), a: RES[key()].a === 'Cl2' ? b.rand(0.84, 0.92) : b.rand(0.95, 0.99) }; lossK = b.rand(0.25, 0.5);
       if (lyte !== 'pbbr2' && heat) { heat = false; melt = 0; cHeat.set(false); }
-      T.reset(); sync();
+      tRun = 0; sync();
     }
     var swBtn = b.action('Switch on', function () {
-      if (closed) { closed = false; sync(); b.note(part2() && mBefore != null ? 'Switched off after ' + (T.t() / 60).toFixed(1) + ' min. Now wash, dry and weigh the cathode.' : Q > 0 ? 'Switched off. Record the result, or switch on again to run for longer.' : ''); return; }
+      if (closed) { closed = false; sync(); b.note(part2() && mBefore != null ? 'Switched off after ' + (tRun / 60).toFixed(1) + ' min. Now wash, dry and weigh the cathode.' : Q > 0 ? 'Switched off. Record the result, or switch on again to run for longer.' : ''); return; }
       if (rods === 'copper' && lyte !== 'cuso4') { b.note('In this lab copper electrodes are used only with aqueous copper(II) sulfate. Choose inert electrodes for this electrolyte.', 'gold'); return; }
       if (!pred && (!pc() || !pa())) { b.note('Predict the product at each electrode before you switch on.', 'gold'); return; }
-      if (cRun() && T.t() >= cRun() * 60 - 0.001) { b.note('The clock has already passed ' + cRun() + ' min. Choose a longer time, or weigh the cathode to start a new timed run.', 'gold'); return; }
+      if (cRun() && tRun >= cRun() * 60 - 0.001) { b.note('The clock has already passed ' + cRun() + ' min. Choose a longer time, or weigh the cathode to start a new timed run.', 'gold'); return; }
       if (!pred) pred = { c: pc(), a: pa() };
       weighing = false; closed = true; autoStop = cRun() * 60; b.note('');
       if (!conducts()) b.note('The lamp does not light and the ammeter reads zero. Solid lead(II) bromide does not conduct: its ions are held in a lattice and cannot move. Heat it until it melts.', 'bad');
@@ -180,18 +189,18 @@ L.add({
     var weighBtn = b.action('Weigh the cathode', function () {
       var m = Math.round((mTrue + b.noise(0.0012)) * 1000) / 1000;
       weighing = true; shownMass = m;
-      if (mBefore == null || Qw <= 0) { mBefore = m; Qw = 0; T.reset(); sync(); b.note('Mass of the clean, dry cathode = ' + fmtMass(m) + ' g. Switch on to put it back and start the timed run.', 'ok'); return; }
-      var tMin = Math.round(T.t() / 6) / 10, iAv = Math.round(Qw / T.t() * 100) / 100;
+      if (mBefore == null || Qw <= 0) { mBefore = m; Qw = 0; tRun = 0; sync(); b.note('Mass of the clean, dry cathode = ' + fmtMass(m) + ' g. Switch on to put it back and start the timed run.', 'ok'); return; }
+      var tMin = Math.round(tRun / 6) / 10, iAv = Math.round(Qw / tRun * 100) / 100;
       mass.push({ I: iAv, t: tMin, m1: mBefore, m2: m }); saveMass(); drawMass();
       b.note('Mass of the cathode after ' + tMin.toFixed(1) + ' min = ' + fmtMass(m) + ' g, a gain of ' + fmtMass(m - mBefore) + ' g. This reading is in the Part 2 table. The clock is back at zero and this mass is the starting mass for the next run.', 'ok');
-      mBefore = m; Qw = 0; T.reset(); sync();
+      mBefore = m; Qw = 0; tRun = 0; sync();
     }, { id: 'weigh' });
     b.action('Set up fresh apparatus', function () { fresh(); b.note('Fresh electrolyte and clean electrodes. You can change your prediction.'); }, { id: 'fresh' });
 
     /* ---------- half-equations for the last recorded run ---------- */
     var eqBox = b.panel('Half-equations', 'left');
     function showEq(k) {
-      var R = RES[k]; lastEq = k;
+      var R = RES[k];
       eqBox.innerHTML = R ? '<p class="small" style="margin:0"><b>' + R.lyte.replace(/ \(.*/, '') + (k === 'cucu' ? ', copper electrodes' : k === 'cuso4' ? ', inert electrodes' : '') + '</b></p>' +
         '<p class="small" style="margin:0">At the cathode (−), reduction: <b class="lbMono">' + R.cEq + '</b></p><p class="small" style="margin:0">At the anode (+), oxidation: <b class="lbMono">' + R.aEq + '</b></p><p class="small muted" style="margin:0">' + R.why + '</p>'
         : '<p class="small muted" style="margin:0">Record the result of a run. The half-equation at each electrode, and the reason for each product, then appear here.</p>';

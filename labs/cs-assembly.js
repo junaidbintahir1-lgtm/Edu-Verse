@@ -10,14 +10,13 @@ var liveReset = null;
 var START = 200, LIMIT = 5000, LINE = 20.8;
 
 /* what each instruction takes: i = a number (#n, Bn, &n), a = a data address or label, j = the address or label of an instruction, r = a register */
-var SPEC = { LDM: 'i', LDD: 'a', LDI: 'a', LDX: 'a', LDR: 'ir', MOV: 'r', STO: 'a', ADD: 'ia', SUB: 'ia', INC: 'r', DEC: 'r', JMP: 'j', CMP: 'ia', CMI: 'a', JPE: 'j', JPN: 'j', IN: '', OUT: '', END: '', AND: 'ia', XOR: 'ia', OR: 'ia', LSL: 'i', LSR: 'i' };
+var SPEC = { LDM: 'i', LDD: 'a', LDI: 'a', LDX: 'a', LDR: 'i', MOV: 'r', STO: 'a', ADD: 'ia', SUB: 'ia', INC: 'r', DEC: 'r', JMP: 'j', CMP: 'ia', CMI: 'a', JPE: 'j', JPN: 'j', IN: '', OUT: '', END: '', AND: 'ia', XOR: 'ia', OR: 'ia', LSL: 'i', LSR: 'i' };
 var NEED = {
   i: function (op) { return op + ' needs a number, for example ' + op + ' #' + (op.charAt(0) === 'L' && op.charAt(1) === 'S' ? 2 : 5) + '.'; },
   a: function (op) { return op + ' needs an address or a label, for example ' + op + ' 100 or ' + op + ' TOTAL.'; },
   j: function (op) { return op + ' needs the address or the label of the instruction to jump to, for example ' + op + ' LOOP.'; },
   ia: function (op) { return op + ' needs a number (#n, Bn or &n) or an address, for example ' + op + ' #5 or ' + op + ' 100.'; },
-  r: function (op) { return op === 'MOV' ? 'MOV needs the register IX: MOV IX copies the contents of ACC into IX.' : op + ' needs a register: ' + op + ' ACC or ' + op + ' IX.'; },
-  ir: function () { return 'LDR needs a number, for example LDR #0, or LDR ACC.'; }
+  r: function (op) { return op === 'MOV' ? 'MOV needs the register IX: MOV IX copies the contents of ACC into IX.' : op + ' needs a register: ' + op + ' ACC or ' + op + ' IX.'; }
 };
 
 function bin8(v) { return ('00000000' + (v & 255).toString(2)).slice(-8); }
@@ -93,9 +92,8 @@ function assemble(code, rows) {
     if (want === '') { if (t) bad(op + ' does not take an operand. Write ' + op + ' on its own.'); return; }
     if (!t) return bad(NEED[want](op));
     if (t === 'ACC' || t === 'IX') {
-      if (want.indexOf('r') < 0) return bad(op + ' cannot use a register as its operand. ' + NEED[want](op));
+      if (want.indexOf('r') < 0) return bad(op + ' cannot use a register as its operand. ' + NEED[want](op) + (op === 'LDR' ? ' To copy ACC into IX, use MOV IX.' : ''));
       if (op === 'MOV' && t !== 'IX') return bad(NEED.r(op));
-      if (op === 'LDR' && t !== 'ACC') return bad(NEED.ir(op));
       I.arg = { k: 'reg', v: t }; return;
     }
     if (t.charAt(0) === '#' || /^B[01]+$/.test(t) || t.charAt(0) === '&') {
@@ -151,7 +149,7 @@ function step(P, m, input) {
       case 'LDD': m.acc = rd(o.v); say = 'Direct addressing: the contents of ' + nm(o.v) + ' are loaded into ACC. ACC = ' + m.acc + '.'; break;
       case 'LDI': p = rd(o.v); m.acc = rd(p); say = 'Indirect addressing: ' + nm(o.v) + ' holds ' + p + ', so the contents of address ' + p + ' are loaded into ACC. ACC = ' + m.acc + '.'; break;
       case 'LDX': p = o.v + m.ix; m.acc = rd(p); say = 'Indexed addressing: ' + o.v + ' + IX (' + m.ix + ') = address ' + p + '. Its contents are loaded into ACC. ACC = ' + m.acc + '.'; break;
-      case 'LDR': m.ix = o.k === 'reg' ? m.acc : o.v; say = o.k === 'reg' ? 'The contents of ACC (' + m.acc + ') are copied into IX.' : 'Immediate addressing: the number ' + o.v + ' is loaded into IX.'; break;
+      case 'LDR': m.ix = o.v; say = 'Immediate addressing: the number ' + o.v + ' is loaded into IX.'; break;
       case 'MOV': m.ix = m.acc; say = 'The contents of ACC (' + m.acc + ') are copied into IX.'; break;
       case 'STO':
         if (P.at[o.v]) throw 'address ' + o.v + ' holds an instruction of the program, so data cannot be stored there.';
@@ -256,7 +254,7 @@ var SET = [
   ['LDM #n', 'Immediate addressing. Load the number n into ACC.'], ['LDD address', 'Direct addressing. Load the contents of the address into ACC.'],
   ['LDI address', 'Indirect addressing. The address holds the address of the data. Load the contents of that second address into ACC.'],
   ['LDX address', 'Indexed addressing. Add the contents of IX to the address, then load the contents of the address that results into ACC.'],
-  ['LDR #n', 'Immediate addressing. Load the number n into IX.'], ['LDR ACC', 'Copy the contents of ACC into IX.'], ['MOV IX', 'Move the contents of ACC into IX.'],
+  ['LDR #n', 'Immediate addressing. Load the number n into IX.'], ['MOV IX', 'Move the contents of ACC into IX.'],
   ['STO address', 'Store the contents of ACC at the address.'],
   ['ADD address / ADD #n', 'Add the contents of the address, or the number n, to ACC.'], ['SUB address / SUB #n', 'Subtract the contents of the address, or the number n, from ACC.'],
   ['INC ACC / INC IX', 'Add 1 to the register.'], ['DEC ACC / DEC IX', 'Subtract 1 from the register.'],
@@ -301,7 +299,7 @@ function build(host) {
     '.asCell{position:relative;min-width:0;height:100%;overflow:hidden}.asCell .lbCode{position:relative}' +
     '.asBand{position:absolute;left:0;right:0;height:' + LINE + 'px;background:rgba(240,180,41,.15);border-left:3px solid var(--gold);pointer-events:none}.asBand.bad{background:rgba(255,107,107,.16);border-left-color:var(--bad)}' +
     '.lbGut span.cur{background:var(--gold);color:#1b1300;border-radius:4px;padding:0 4px;margin:0 -4px}' +
-    '.asMem td{padding:4px 6px}.lbTable.asMem input{min-width:0;width:74px;font-family:var(--mono)}.lbTable.asMem input.lab{width:104px}.lbTable.asMem input.chg{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.lbTable.asMem input.bad{border-color:var(--bad)}' +
+    '.asMem td{padding:4px 6px}.lbTable.asMem input{min-width:0;width:66px;font-family:var(--mono)}.lbTable.asMem input.lab{width:92px}.lbTable.asMem input.chg{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.lbTable.asMem input.bad{border-color:var(--bad)}' +
     '.asTr td.new{color:var(--gold);font-weight:600}.asTr tr.last td{background:rgba(240,180,41,.08)}' +
     '.lbRead i{font:400 .66rem/1.2 var(--body);color:var(--dim);font-style:normal}' +
     '.asQ{white-space:pre-wrap;margin:0;font-size:.92rem}.asSay{margin:0;font-size:.88rem}' +

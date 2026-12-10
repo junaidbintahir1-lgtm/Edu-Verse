@@ -50,7 +50,7 @@ L.add({
     /* filament: R is proportional to T^1.2 and the power is lost by radiation with a little conduction. 6.0 Ω and 24 W at 12 V (2900 K). */
     var LR0 = 6 / Math.pow(2900 / TA, 1.2), LG = 3e-4, LK = (24 - LG * (2900 - TA)) / (Math.pow(2900, 4) - Math.pow(TA, 4));
     var NVT = 0.045, IS = 0.010 / Math.exp(0.70 / NVT);     /* silicon diode: 10 mA at 0.70 V */
-    var TB = 3500, TR25 = 4700, TK = 5e-3, TTAU = 2.5;      /* NTC thermistor in still air: it loses 5 mW for each kelvin above the room */
+    var TB = 3500, TR25 = 4700, TK = 5e-3, TTAU = 1;      /* NTC thermistor in still air: it loses 5 mW for each kelvin above the room */
     var COMPS = {
       res: { name: 'resistor', label: 'fixed resistor 10 Ω', mA: false },
       lamp: { name: 'filament lamp', label: 'filament lamp 12 V, 24 W', mA: false },
@@ -79,12 +79,12 @@ L.add({
     /* the voltmeter and the milliammeter read to 0.01; the ammeter reads to 0.001 A */
     function rnd(v, dp) { var k = Math.pow(10, dp); v = Math.round(v * k) / k; return v === 0 ? 0 : v; }
     function read() { var t = truth(), m = COMPS[comp].mA; shown = { V: rnd(t.V * nz.v, 2), I: rnd(t.I * (m ? 1000 : 1) * nz.i, m ? 2 : 3) }; }
-    function measure() { nz = { v: 1 + b.noise(0.003), i: 1 + b.noise(0.004) }; read(); if (comp === 'therm') { settling = true; lastT = 0; waited = 0; b.animate(true); } }
+    function measure() { nz = { v: 1 + b.noise(0.0015), i: 1 + b.noise(0.0025) }; read(); if (comp === 'therm') { settling = true; lastT = 0; waited = 0; b.animate(true); } }
     /* the thermistor warms up or cools down over a few seconds after the p.d. is changed */
     function advance(t) {
       var dt = lastT ? Math.min(0.1, t - lastT) : 0, tr = truth(), rise = Math.abs(tr.V * tr.I) / TK; lastT = t; waited += dt;
       thT += (TA + rise - thT) * Math.min(1, dt / TTAU); read();
-      if (Math.abs(TA + rise - thT) < 0.03 || waited > 30) { settling = false; lastT = 0; b.animate(false); }
+      if (Math.abs(TA + rise - thT) < 0.08 || waited > 30) { settling = false; lastT = 0; b.animate(false); }
     }
     /* a number to n significant figures, written without an exponent */
     function sf(v, n) { var p = parseFloat(v.toPrecision(n)), d = n - 1 - Math.floor(Math.log10(Math.abs(p))); return p.toFixed(Math.max(0, d)); }
@@ -185,6 +185,8 @@ L.add({
       rows.forEach(function (r) { var K = COMPS[r.k]; if (!K) return; var V = parseFloat(r.V), I = parseFloat(K.mA ? r.mA : r.I); if (isFinite(V) && isFinite(I)) by[r.k].push({ V: V, I: I }); });
       /* readings that give a value of R, smallest p.d. first */
       function usable(list) { return list.filter(function (p) { return Math.abs(p.V) >= 0.05 && p.V * p.I > 0; }).map(function (p) { return { V: Math.abs(p.V), I: Math.abs(p.I), neg: p.V < 0 }; }).sort(function (p, q) { return p.V - q.V; }); }
+      /* use the forward readings for the worked values when there are enough of them */
+      function forward(list) { var f = list.filter(function (p) { return !p.neg; }); return f.length >= 4 ? f : list; }
       function twoWay(list) { return list.some(function (p) { return p.V < 0; }) && list.some(function (p) { return p.V > 0; }); }
       function ratio(p, mA) { return p.V.toFixed(2) + ' ÷ ' + (mA ? (p.I / 1000).toFixed(5) : p.I.toFixed(3)) + ' = <b>' + rText(p.V, p.I, mA) + ' Ω</b>'; }
       var REV = ' Now return the contact to the 0 V end, reverse the supply connections and take readings at negative p.d. to complete the characteristic.';
@@ -199,15 +201,19 @@ L.add({
         }
       }
       if (by.lamp.length) {
-        var Q = usable(by.lamp), lo = Q[0], hi = Q[Q.length - 1];
+        var Q = forward(usable(by.lamp)), lo = Q[0], hi = Q[Q.length - 1];
         if (Q.length < 4 || hi.V < 3 * lo.V) h.push('<b>Filament lamp.</b> Take five or more readings, spread from below 1 V up to the highest p.d., to see how the resistance changes.');
         else {
           s = '<b>Filament lamp.</b> The graph is a curve that bends towards the p.d. axis, so the current is not proportional to the p.d. The lamp is not an ohmic conductor. At ' + lo.V.toFixed(2) + ' V, R = ' + ratio(lo) + '. At ' + hi.V.toFixed(2) + ' V, R = ' + ratio(hi) + '. ';
           s += AL ? 'A larger current heats the filament. The ions of the metal lattice vibrate with greater amplitude, the conduction electrons collide with them more often and the resistance rises.' : 'A larger current makes the filament hotter, and the resistance of a metal rises as its temperature rises.';
           if (hi.V >= 11) s += ' Check: the lamp is marked 12 V, 24 W, so at 12 V the current is 24 ÷ 12 = 2.0 A and R = 12 ÷ 2.0 = 6.0 Ω, close to your value at the highest p.d.';
           if (AL) {
-            var same = Q.filter(function (p) { return p.neg === hi.neg; }), pv = same[same.length - 2];
-            if (pv && hi.V - pv.V >= 0.5 && hi.I - pv.I >= 0.02) s += ' Resistance is the ratio V ÷ I at a point, not 1 ÷ gradient of the curve. Between your two highest readings ΔV ÷ ΔI = ' + (hi.V - pv.V).toFixed(2) + ' ÷ ' + (hi.I - pv.I).toFixed(3) + ' = ' + sf((hi.V - pv.V) / (hi.I - pv.I), 2) + ' Ω, which is not the resistance of the lamp.';
+            var pair = null;
+            [false, true].forEach(function (neg) {
+              var side = Q.filter(function (p) { return p.neg === neg; }), top = side[side.length - 1], below = side.filter(function (p) { return top.V - p.V >= 0.5 && top.I - p.I >= 0.02; }), pv = below[below.length - 1];
+              if (pv && pv.V >= 0.5 * top.V && (!pair || top.V > pair[1].V)) pair = [pv, top];
+            });
+            if (pair) s += ' Resistance is the ratio V ÷ I at a point, not 1 ÷ gradient of the curve. Between your readings at ' + pair[0].V.toFixed(2) + ' V and ' + pair[1].V.toFixed(2) + ' V, ΔV ÷ ΔI = ' + (pair[1].V - pair[0].V).toFixed(2) + ' ÷ ' + (pair[1].I - pair[0].I).toFixed(3) + ' = ' + sf((pair[1].V - pair[0].V) / (pair[1].I - pair[0].I), 2) + ' Ω, but the resistance at ' + pair[1].V.toFixed(2) + ' V is V ÷ I = ' + rText(pair[1].V, pair[1].I) + ' Ω.';
             s += ' The voltmeter reads to ±0.01 V and the ammeter to ±0.001 A, so the percentage uncertainty in R is ' + ((0.01 / lo.V + 0.001 / lo.I) * 100).toFixed(1) + '% at your lowest reading and ' + ((0.01 / hi.V + 0.001 / hi.I) * 100).toFixed(1) + '% at your highest.';
           }
           h.push(s + (twoWay(by.lamp) ? ' The curve has the same shape when the supply is reversed.' : REV));
@@ -230,7 +236,7 @@ L.add({
         h.push(s);
       }
       if (AL && by.therm.length) {
-        var Th = usable(by.therm), tl = Th[0], th = Th[Th.length - 1];
+        var Th = forward(usable(by.therm)), tl = Th[0], th = Th[Th.length - 1];
         if (Th.length < 4 || th.V < 3 * tl.V) h.push('<b>Thermistor.</b> Take five or more steady readings, spread from about 1 V up to the highest p.d.');
         else h.push('<b>Thermistor.</b> The graph curves towards the current axis: the current rises faster than the p.d. At ' + tl.V.toFixed(2) + ' V, R = ' + ratio(tl, true) + '. At ' + th.V.toFixed(2) + ' V, R = ' + ratio(th, true) + '. The current heats the thermistor. In a semiconductor a rise in temperature frees more charge carriers, so the number density of charge carriers increases and the resistance falls.' + (twoWay(by.therm) ? ' The curve has the same shape in both directions.' : REV));
       }

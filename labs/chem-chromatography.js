@@ -190,15 +190,16 @@ L.add({
       sd = st.lid ? 0.008 : st.solvent === 'ethanol' ? 0.045 : 0.03;
       st.lanes.forEach(function (ln) { ln.comps = ln.s.dyes.map(function (d) { return { dye: d, rf: DYES[d].rf[me.solvent], f: 1 + b.noise(sd) }; }).sort(function (p, q) { return p.rf - q.rf; }); });
       b.note('');
-      b.tween(700, function (k) { if (st === me) me.slide = k; }, function () {
+      /* the kit drops a tween started inside another tween's callback, so the next step runs on the next tick */
+      b.tween(700, function (k) { if (st === me) me.slide = k; }, function () { setTimeout(function () {
         if (st !== me) return;
         if (me.depth >= BASE) {
           me.spoilt = 'wash'; b.tween(3000, function (k) { if (st === me) me.wash = k; });
           b.note('The solvent level is ' + (me.depth > BASE ? 'above' : 'level with') + ' the baseline, so the spots are dissolving straight into the solvent in the beaker and washing off the paper. The baseline must be above the solvent level. Take the paper out and start again with less solvent.', 'bad');
         } else if (!me.lid) b.note('There is no lid on the beaker. Solvent evaporates from the paper as it rises, so the front moves slowly and unevenly and the Rf values will be less reliable.' + (me.solvent === 'ethanol' ? ' Ethanol vapour is also flammable.' : ''), 'gold');
         else b.note('The solvent is soaking up the paper. Take the paper out before the solvent front reaches the top.');
-        T.start();
-      });
+        T.start(); b.redraw();
+      }, 0); });
       sync();
     }, { id: 'run' });
     var bStop = b.action('Take the paper out and mark the solvent front', function () {

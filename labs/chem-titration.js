@@ -127,7 +127,7 @@ function setup(b, host) {
     titrant: function () { return { label: acid().name + '\n' + acid().cs + ' ' + U, rgba: [150, 200, 255, 0.2], stream: 'rgba(200,228,255,.8)', dark: false }; },
     sample: function () { return { label: 'sodium hydroxide\n(unknown)', rgba: [150, 200, 255, 0.24] }; },
     bottle: function () { var k = getInd(); return { label: INDS[k].name + '\nindicator', rgba: INDS[k].bottle }; },
-    flaskLines: function (fl) { return !fl.alk ? ['(empty)'] : ['25.0 cm³ of alkali'].concat(fl.steps.ind ? ['+ ' + INDS[fl.ind].name] : []).concat(fl.added > 0 ? ['+ acid from the burette'] : []); },
+    flaskLines: function (fl) { return !fl.alk ? ['(empty)'] : ['25.0 cm³ of alkali'].concat(fl.steps.ind ? ['+ ' + INDS[fl.ind].name] : []); },
     hint: 'Read the bottom of the meniscus at eye level, to the nearest 0.05 cm³. The numbers on a burette increase downwards.',
     zoomNote: 'read the bottom of the meniscus',
     ranOut: function (fl, m) {

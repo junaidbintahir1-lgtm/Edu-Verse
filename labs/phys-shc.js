@@ -23,7 +23,7 @@ L.add({
   safety: ['The heater and the block get hot. Do not touch them, and let the block cool before you move it.', 'Never switch on an immersion heater outside the block: it overheats.', 'A few drops of oil in each hole give good thermal contact between the heater, the thermometer and the block.', 'Read the thermometer at eye level, to the nearest half division (0.5 °C).', 'Lagging and a heatproof mat reduce the energy transferred to the surroundings.', 'After switch-off the temperature still rises for a short time. Use the highest reading.'],
   setup: function (b) {
     var C = b.col, A = b.art, lvA = b.level === 'a', UNIT = lvA ? 'J kg⁻¹ K⁻¹' : 'J/(kg °C)';
-    var M = 1, CH = 8, GH = 0.6, TAU = 10, SPEED = 12, TMAX = 1800, HEAT = 600;
+    var M = 1, CH = 6, GH = 0.45, TAU = 10, SPEED = 12, TMAX = 1800, HEAT = 600;
     var st = { metal: 'al', lag: true, run: 1, on: false, started: false, ended: false, waiting: false, tm: 0, ton: 0, Tr: 21, Tb: 21, Th: 21, Tt: 21, emf: 12.3, Rh: 3.2, V: 0, I: 0, lastS: 0 }, nRows = 0, T = null;
     function fresh() {
       st.on = st.started = st.ended = st.waiting = false; st.tm = st.ton = st.lastS = 0;
@@ -31,7 +31,7 @@ L.add({
     }
     fresh();
     /* rate of energy loss per °C above room temperature, in W/°C: it scales with the surface area of the block */
-    function lossK() { return (st.lag ? 0.03 : 0.32) * Math.pow(2700 / METALS[st.metal].rho, 2 / 3); }
+    function lossK() { return (st.lag ? 0.025 : 0.32) * Math.pow(2700 / METALS[st.metal].rho, 2 / 3); }
     function elec() { var R = st.Rh * (1 + 0.00015 * (st.Th - st.Tr)), I = st.emf / (R + 0.08); return { I: I, V: I * R }; }
     function sample() { if (st.on) { var e = elec(); st.V = e.V * (1 + b.noise(0.002)); st.I = e.I * (1 + b.noise(0.003)); } else { st.V = st.I = 0; } st.lastS = st.tm; }
     function advance(dt) {
@@ -74,7 +74,7 @@ L.add({
         A.label(g, 'energy lost', xl - len - 5, by + bh * 0.5, { align: 'right', color: C.bad, size: 11 });
       }
       /* heater: it glows as it warms up */
-      var hot = Math.max(0, Math.min(1, (st.Th - st.Tr) / 70)), hc = 'rgb(' + Math.round(154 + 101 * hot) + ',' + Math.round(164 - 57 * hot) + ',' + Math.round(176 - 116 * hot) + ')';
+      var hot = Math.max(0, Math.min(1, (st.Th - st.Tr) / 100)), hc = 'rgb(' + Math.round(154 + 101 * hot) + ',' + Math.round(164 - 57 * hot) + ',' + Math.round(176 - 116 * hot) + ')';
       A.rect(g, hx - 4, capY + 14, 8, by + bh * 0.7 - capY - 14, hc, 'rgba(255,255,255,.3)', 3);
       A.rect(g, hx - 10, capY, 20, 16, C.dark, C.ink, 3);
       A.leader(g, 'immersion heater', hx - 26, capY + 26, hx - 5, capY + 28, { size: 11 });

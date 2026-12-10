@@ -231,7 +231,7 @@ L.add({
       if (phase === 'equil') {
         var n = 0, key = cOrg(), o = ORG[key], ab = soda(), i, jl = [0], jc = [0];
         b.rows().forEach(function (r) { if (+r.n > n) n = +r.n; });
-        for (i = 0; i < 12; i++) { jl.push(b.noise(0.3)); jc.push(b.noise(0.25)); }
+        for (i = 0; i < 12; i++) { jl.push(b.noise(0.2)); jc.push(b.noise(0.15)); }
         var cond = (key === 'sunflower' ? 'sunflower seeds' : key === 'larvae' ? 'larvae' : key) + ', ' + cTemp() + ' °C' + (ab ? '' : ', no soda lime');
         run = { n: n + 1, org: key, T: cTemp(), ab: ab, cond: cond, label: (n + 1) + ': ' + cond, Tc: Tt, l0: posL, c0: posC, gas: 0, el: 0,
           drift: b.noise(0.1), vary: 1 + b.noise(0.025), jl: jl, jc: jc, a0: null, k0: null, early: Math.abs(cTemp() - Tt) > 0.03, warned: false };
@@ -280,7 +280,7 @@ L.add({
     b.onReset(function () { run = null; phase = 'setup'; Tt = ROOM; lower = 1; inBath = 0; syr = 0; lastOrg = ''; posL = 9; posC = 11; mark = 0; ui(); b.note(''); });
 
     b.table({ columns: [
-      { id: 'run', head: 'Run: organisms, temperature', text: true },
+      { id: 'run', head: 'Run', text: true },
       { id: 't', head: 'Time / min', dp: 0 },
       { id: 'a', head: 'Drop position, living / mm', dp: 0, read: { tol: 1, hint: 'Each small division is 1 mm. Read the scale at the teal line, which marks the end of the drop nearer the tube.' } },
       { id: 'c', head: 'Drop position, control / mm', dp: 0, read: { tol: 1, hint: 'Each small division is 1 mm. Read the scale at the teal line, which marks the end of the drop nearer the tube.' } },
@@ -291,6 +291,9 @@ L.add({
       } }
     ], empty: 'No readings yet. Raise the water bath, wait, close the taps and record the position of both drops every minute.' });
     nRows = b.rows().length; ui();
+    /* let the long column headings wrap, so the whole table fits without scrolling sideways */
+    var tEl = document.querySelectorAll('.lbTable'); tEl = tEl[tEl.length - 1];
+    if (tEl) { tEl.classList.add('lbWrapHead'); var st = document.createElement('style'); st.textContent = '.lbTable.lbWrapHead th{white-space:normal;min-width:62px}'; tEl.parentNode.appendChild(st); }
 
     /* group the readings by condition; the gradient of corrected distance against time is the rate */
     function analyse(rows) {
