@@ -134,7 +134,7 @@ function step(P, m, input) {
   m.wait = false; m.last = null;
   if (m.done || m.err) return null;
   if (!I) { m.err = m.pc === START + P.ins.length ? 'The program ran past its last instruction. Every program must finish with END.' : 'There is no instruction at address ' + m.pc + '.'; return null; }
-  if (m.steps >= LIMIT) { m.err = 'Stopped after 5,000 steps. The program is probably in an infinite loop: check the compare and the jump that should end the loop.'; m.errLine = I.line; return null; }
+  if (m.steps >= LIMIT) { m.err = 'More than 5,000 steps have been carried out, so the tracer has stopped. The program is probably in an infinite loop: check the compare and the jump that should end the loop.'; m.errLine = I.line; return null; }
   var o = I.arg, next = m.pc + 1, chg = null, outc = '', say = '', a0 = m.acc, v, p, q;
   function nm(a) { return (P.names[a] ? P.names[a] + ' (address ' + a + ')' : 'address ' + a); }
   function rd(a) {

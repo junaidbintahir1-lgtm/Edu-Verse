@@ -32,9 +32,9 @@ L.add({
     var C = b.col, A = b.art, SKIN = '#e2b991', BACK = 4;       /* BACK: "back to rest" means within 4 beats per minute of the resting mean */
     /* resting rates, the level reached in gentle, moderate and vigorous step-ups, and the recovery time constant in minutes */
     var WHO = {
-      student: { name: 'untrained student', opt: 'Student, age 15, does little sport', rest: 74, br: 15, ex: [104, 134, 164], bx: [21, 29, 39], tau: 1.7, shirt: C.blue, hair: '#5b4636' },
-      athlete: { name: 'trained athlete', opt: 'Athlete, age 15, trains every day', rest: 58, br: 12, ex: [84, 108, 138], bx: [17, 24, 33], tau: 0.9, shirt: C.gold, hair: '#30353d' },
-      adult: { name: 'older adult', opt: 'Adult, age 60, does little exercise', rest: 76, br: 16, ex: [102, 124, 144], bx: [22, 30, 38], tau: 2.3, shirt: C.violet, hair: '#c9ced6' }
+      student: { name: 'untrained student', opt: 'Untrained student, 15', rest: 74, br: 15, ex: [104, 134, 164], bx: [21, 29, 39], tau: 1.7, shirt: C.blue, hair: '#5b4636' },
+      athlete: { name: 'trained athlete', opt: 'Trained athlete, 15', rest: 58, br: 12, ex: [84, 108, 138], bx: [17, 24, 33], tau: 0.9, shirt: C.gold, hair: '#30353d' },
+      adult: { name: 'older adult', opt: 'Older adult, 60', rest: 76, br: 16, ex: [102, 124, 144], bx: [22, 30, 38], tau: 2.3, shirt: C.violet, hair: '#c9ced6' }
     };
     var INT = { gentle: { i: 0, name: 'gentle', steps: 15, debt: 0 }, moderate: { i: 1, name: 'moderate', steps: 22, debt: 0.12 }, vigorous: { i: 2, name: 'vigorous', steps: 30, debt: 0.4 } };
     var TAU_ON = 0.7, FF = 20, FFEX = 12;
@@ -44,13 +44,13 @@ L.add({
 
     function plan() { if (run && !run.started) newRun(); }
     var cWho = b.control({ id: 'who', label: 'Volunteer', type: 'select', value: 'student', options: [['student', WHO.student.opt], ['athlete', WHO.athlete.opt], ['adult', WHO.adult.opt]], onChange: plan });
-    var cInt = b.control({ id: 'inten', label: 'Intensity of the step-ups', type: 'select', value: 'moderate', options: [['gentle', 'Gentle: 15 step-ups per minute'], ['moderate', 'Moderate: 22 step-ups per minute'], ['vigorous', 'Vigorous: 30 step-ups per minute']], onChange: plan });
+    var cInt = b.control({ id: 'inten', label: 'Step-ups', type: 'select', value: 'moderate', options: [['gentle', 'Gentle: 15 a minute'], ['moderate', 'Moderate: 22 a minute'], ['vigorous', 'Vigorous: 30 a minute']], onChange: plan });
     var cDur = b.control({ id: 'dur', label: 'Time of exercise', type: 'select', value: 2, options: [[1, '1 minute'], [2, '2 minutes'], [3, '3 minutes']], onChange: plan });
-    var cWin = b.control({ id: 'win', label: 'Count the pulse for', type: 'select', value: 15, options: [[15, '15 s (then multiply by 4)'], [30, '30 s (then multiply by 2)']], onChange: function () { ui(); } });
+    var cWin = b.control({ id: 'win', label: 'Count the pulse for', type: 'select', value: 15, options: [[15, '15 s (then × 4)'], [30, '30 s (then × 2)']], onChange: function () { ui(); } });
     var cAuto = b.control({ id: 'auto', label: 'Count the beats for me', type: 'toggle', value: false });
 
     b.table({ columns: [
-      { id: 'run', head: 'Run: volunteer, step-ups, time', text: true },
+      { id: 'run', head: 'Run', text: true },
       { id: 'stage', head: 'Stage', text: true },
       { id: 't', head: 'Time / min', dp: 2 },
       { id: 'beats', head: 'Beats counted', dp: 0 },
@@ -80,7 +80,7 @@ L.add({
       bCount.disabled = !idle(); bCount.textContent = 'Start a ' + cWin() + ' s count';
       bBeat.disabled = !(phase === 'count' && !cnt.auto);
       bRec.disabled = !(phase === 'counted' && cnt.ok);
-      bEx.disabled = !(idle() && run.stage === 'rest');
+      bEx.disabled = !(run.stage === 'rest' && phase !== 'count');
       cWho.disable(run.started); cInt.disable(run.started); cDur.disable(run.started);
       cWin.disable(phase === 'count'); cAuto.disable(phase === 'count');
     }
@@ -141,7 +141,7 @@ L.add({
       target = Math.floor(clk + 1e-6) + 1; phase = 'ff'; speed = FF; ui();
     }
     function startExercise() {
-      if (!idle() || run.stage !== 'rest') return;
+      if (phase === 'count' || run.stage !== 'rest') return;
       var k = restRows().length, it = INT[run.inten];
       if (!k) { b.note('Take the resting readings first. Without them you cannot find the increase in pulse rate or the recovery time.', 'bad'); return; }
       run.started = true; run.stage = 'ex'; cnt.ok = false;
@@ -216,16 +216,16 @@ L.add({
       A.circle(g, 554, 88, 20 + 14 * chest, 'rgba(89,168,255,.14)', C.blue); A.circle(g, 554, 88, 34, null, C.faint);
       A.label(g, 'BREATHING', 554, 146, { align: 'center', size: 11, bold: true, color: C.ink });
       A.label(g, 'one breath in and out', 554, 161, { align: 'center', size: 10 });
-      A.rect(g, 358, 178, 258, 62, '#07090c', C.rim, 8);
-      g.save(); g.beginPath(); g.rect(359, 179, 256, 60); g.clip();
-      var pts = [[358, 218]];
-      for (i = 0; i < beats.length; i++) { var x = 612 - (t - beats[i]) * 62; if (x < 340) continue; pts.push([x - 6, 218], [x - 2, 190], [x + 2, 228], [x + 6, 218]); }
-      pts.push([616, 218]); A.line(g, pts, C.bad, 1.6); g.restore();
-      A.label(g, 'pulse at the wrist, last 4 s', 364, 188, { size: 10 });
+      A.rect(g, 358, 176, 258, 62, '#07090c', C.rim, 8);
+      g.save(); g.beginPath(); g.rect(359, 177, 256, 60); g.clip();
+      var pts = [[358, 214]];
+      for (i = 0; i < beats.length; i++) { var x = 612 - (t - beats[i]) * 62; if (x < 340) continue; pts.push([x - 6, 214], [x - 2, 186], [x + 2, 226], [x + 6, 214]); }
+      pts.push([616, 214]); A.line(g, pts, C.bad, 1.6); g.restore();
+      A.label(g, 'pulse at the wrist, last 4 s', 487, 249, { size: 10, align: 'center' });
       if (t - tapT < 0.14) A.circle(g, 603, 28, 7, C.teal);
       var msg = phase === 'count' ? (cnt.auto ? 'The lab is counting the beats' : 'Tap the stage once for every beat') : phase === 'ex' ? 'Exercising: the pulse cannot be counted yet' : phase === 'ff' ? 'Waiting for the next whole minute' : phase === 'counted' ? (cnt.ok ? 'Time is up: record the reading' : 'Count again') : run.stage === 'rec' ? 'Start the count now' : 'Start a count when you are ready';
-      A.label(g, msg, 487, 262, { align: 'center', color: phase === 'count' ? C.teal : C.ink, bold: true });
-      A.label(g, phase === 'ex' || phase === 'ff' ? 'The clock is running fast' : phase === 'count' ? 'The clock is running in real time' : 'The clock is paused', 487, 284, { align: 'center', size: 11 });
+      A.label(g, msg, 487, 272, { align: 'center', color: phase === 'count' ? C.teal : C.ink, bold: true });
+      A.label(g, phase === 'ex' || phase === 'ff' ? 'The clock is running fast' : phase === 'count' ? 'The clock is running in real time' : 'The clock is paused', 487, 292, { align: 'center', size: 11 });
       /* clock and counters */
       var s = Math.round(clk * 60), mm = Math.floor(s / 60), sec = s % 60, shown = phase === 'count' || phase === 'counted';
       A.meter(g, 12, 328, { label: 'LAB CLOCK / min:s', value: mm + ':' + (sec < 10 ? '0' : '') + sec, w: 146, color: C.ink });
@@ -240,7 +240,8 @@ L.add({
     bRec = b.action('Record this reading', record, { id: 'record' });
     bEx = b.action('Start the exercise', startExercise, { id: 'exercise' });
     b.action('New run: let the volunteer rest', function () {
-      var unfinished = run.started && (run.stage !== 'rec' || !(function () { var m = restMean(), last = b.rows().filter(function (r) { return +r.n === run.n && r.st === 'rec'; }).pop(); return m != null && last && last.pulse - m <= BACK; })());
+      var m = restMean(), last = b.rows().filter(function (r) { return +r.n === run.n && r.st === 'rec'; }).pop();
+      var unfinished = run.started && !(m != null && last && last.pulse - m <= BACK);
       newRun();
       b.note((unfinished ? 'The last run was stopped before the pulse rate was back to the resting value, so its recovery time is not known. ' : '') + 'The volunteer has rested fully and the clock is back at 0. Choose the volunteer, the intensity and the time for Run ' + run.n + ', and change one variable only.', unfinished ? 'bad' : '');
     }, { id: 'new' });
@@ -301,7 +302,7 @@ L.add({
           : 'The increase was larger for ' + (P.rise > Q.rise ? nameP : nameQ) + ' (' + Math.max(P.rise, Q.rise).toFixed(1) + ' against ' + Math.min(P.rise, Q.rise).toFixed(1) + ' beats per minute). ';
         if (P.back != null && Q.back != null) s += P.back === Q.back ? 'Both took about ' + mins(P.back) + ' to recover.' : 'Recovery was faster for ' + (P.back < Q.back ? nameP : nameQ) + ' (about ' + mins(Math.min(P.back, Q.back)) + ' against ' + mins(Math.max(P.back, Q.back)) + ').';
         else s += 'Finish both runs to compare the recovery times.';
-        if (dw && P.back != null && Q.back != null && P.back !== Q.back) s += ' A fitter person has a stronger heart that pumps more blood with each beat, so the pulse rate rises less and returns to the resting value sooner.';
+        if (dw && P.back != null && Q.back != null && P.back !== Q.back && (P.back < Q.back ? P : Q).who === 'athlete') s += ' A fitter person has a stronger heart that pumps more blood with each beat, so the pulse rate rises less and returns to the resting value sooner.';
         lines.push(s);
       }
       if (lines.length) h += '<br><b>What the comparison shows.</b> ' + lines.join('<br>') + '<br>';

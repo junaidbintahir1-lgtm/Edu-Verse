@@ -292,7 +292,8 @@ function nearest(name, code) {
     var d = w.toLowerCase() === low ? 0.5 : lev(name, w);
     if (d < bd) { bd = d; best = w; }
   });
-  return best && bd <= (name.length <= 3 ? 1 : 2) ? best : null;
+  if (!best) return null;
+  return bd < 1 || (name.length >= 3 && bd <= (name.length >= 6 ? 2 : 1)) ? best : null;
 }
 function typeWord(t) { return ({ str: 'a string (text)', int: 'a whole number (int)', float: 'a decimal number (float)', list: 'a list', NoneType: 'None (no value)', bool: 'a Boolean', dict: 'a dictionary', tuple: 'a tuple' })[t] || 'a ' + t + ' value'; }
 function runtimeMsg(type, m, line, code) {
@@ -302,6 +303,7 @@ function runtimeMsg(type, m, line, code) {
     var up = n.toUpperCase(); if (own(PSEUDO, up) && n === up) return n + ' is pseudocode, not Python. ' + PSEUDO[up];
     var near = n ? nearest(n, code) : null, later = 0, re = n ? new RegExp('^\\s*(?:(?:def|class)\\s+' + n + '\\b|' + n + '\\s*=[^=]|for\\s+' + n + '\\s+in\\b)') : null;
     if (re) code.split('\n').forEach(function (s, i) { if (!later && i + 1 > line && re.test(s)) later = i + 1; });
+    if (later && near && near.toLowerCase() !== n.toLowerCase()) near = null;
     return 'Python does not know the name ' + n + '. ' + (near ? 'Did you mean ' + near + '? Names must be spelt the same way every time, including capital letters.' : later ? 'It is only created on line ' + later + ', which comes after the line that uses it. Give it a value (or define the function) before it is used.' : 'Check the spelling, and check that it is given a value before this line. If it is meant to be text, put it inside quote marks.');
   }
   if (type === 'UnboundLocalError') { x = /variable '([^']+)'/.exec(m); n = x ? x[1] : 'the variable'; return 'Inside this function, ' + n + ' is used before it has been given a value. A variable that is assigned inside a function is local to that function. Pass the value in as a parameter, or write global ' + n + ' at the top of the function to use the one from the main program.'; }

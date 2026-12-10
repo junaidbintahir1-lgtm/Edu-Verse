@@ -101,7 +101,7 @@ L.add({
       if (closed) { openSw(); sample(); return; }
       closed = true; held = 0; swBtn.textContent = 'Open the switch'; sample(); b.note(''); warn = ''; b.animate(true);
     }, { gold: true, id: 'switch' });
-    function openSw() { closed = false; held = 0; swBtn.textContent = 'Close the switch'; if (warn) { warn = ''; b.note(''); } if (par[ck].pol > 0) b.animate(true); }
+    function openSw() { closed = false; held = 0; swBtn.textContent = 'Close the switch'; warn = ''; b.note(''); if (par[ck].pol > 0) b.animate(true); }
     b.action('Record V and I', function () {
       var c = CELLS[ck], p = par[ck];
       b.record({ cell: c.name, k: ck, V: shown.V, I: c.mA ? shown.I.toFixed(6) : shown.I.toFixed(3), e0: p.E, r0: p.r });
@@ -121,6 +121,7 @@ L.add({
     b.graph({ title: 'Graph of terminal p.d. against current', x: function (r) { return parseFloat(r.I); }, y: 'V', xLabel: 'current I / A', yLabel: 'terminal p.d. V / V', fit: 'linear', series: 'cell', filter: function (r) { return r.k !== 'lemon'; } });
     b.graph({ title: 'Lemon cell: terminal p.d. against current', x: function (r) { return parseFloat(r.I) * 1000; }, y: 'V', xLabel: 'current I / mA', yLabel: 'terminal p.d. V / V', fit: 'linear', filter: function (r) { return r.k === 'lemon'; } });
 
+    function neg(v) { return b.sig(v, 3).replace('-', '−'); }
     function power(P) { return P < 0.01 ? b.sig(P * 1000, 2) + ' mW' : b.sig(P, 2) + ' W'; }
     b.conclusion(function (rows) {
       var out = [];
@@ -133,7 +134,7 @@ L.add({
         if (!f || !(f.m < 0) || !(f.c > 0)) { out.push('<strong>' + name + '.</strong> <span class="muted">Your points do not give a line that slopes downwards. Take more readings over a wider range of current.</span>'); return; }
         var E = f.c, r = -f.m, xs = pts.map(function (q) { return q.x; }), lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
         var h = '<strong>' + name + '.</strong> The best-fit line meets the V-axis at ' + f.c.toFixed(3) + ' V, so E = <b>' + E.toFixed(2) + ' V</b>. ' +
-          (c.mA ? 'Gradient = ' + b.sig(f.m / 1000, 3) + ' V mA⁻¹ = ' + b.sig(f.m, 3) + ' V A⁻¹, so r = −gradient = <b>' + b.sig(r, 2) + ' Ω</b> (' + b.sig(r / 1000, 2) + ' kΩ).' : 'Gradient = ' + b.sig(f.m, 3) + ' V A⁻¹, so r = −gradient = <b>' + b.sig(r, 2) + ' Ω</b>.') +
+          (c.mA ? 'Gradient = ' + neg(f.m / 1000) + ' V mA⁻¹ = ' + neg(f.m) + ' V A⁻¹, so r = −gradient = <b>' + b.sig(r, 2) + ' Ω</b> (' + b.sig(r / 1000, 2) + ' kΩ).' : 'Gradient = ' + neg(f.m) + ' V A⁻¹, so r = −gradient = <b>' + b.sig(r, 2) + ' Ω</b>.') +
           ' From your values, the largest power this cell can deliver to a load is E² ÷ 4r = ' + power(E * E / (4 * r)) + ', when the load resistance equals r.';
         if (hi > 0 && (hi - lo) / hi < 0.5) h += ' Your currents cover a small range. Spread the readings more widely for a more reliable gradient.';
         h += ' <span class="muted">For comparison, this cell was set up with E = ' + p.E.toFixed(2) + ' V and r = ' + b.sig(p.r, 2) + ' Ω.' + (p.dep > 0.02 ? ' It has run down since then, so its e.m.f. is now lower and its internal resistance higher.' : '') + '</span>';

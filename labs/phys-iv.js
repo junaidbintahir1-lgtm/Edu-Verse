@@ -75,8 +75,9 @@ L.add({
       for (i = 0; i < 50; i++) { V = (lo + hi) / 2; if (V + Rth * cur(V) - Vth > 0) hi = V; else lo = V; }
       V = (lo + hi) / 2; return { V: V, I: cur(V) };
     }
-    function r2(v) { v = Math.round(v * 100) / 100; return v === 0 ? 0 : v; }
-    function read() { var t = truth(); shown = { V: r2(t.V * nz.v), I: r2(t.I * (COMPS[comp].mA ? 1000 : 1) * nz.i) }; }
+    /* the voltmeter and the milliammeter read to 0.01; the ammeter reads to 0.001 A */
+    function rnd(v, dp) { var k = Math.pow(10, dp); v = Math.round(v * k) / k; return v === 0 ? 0 : v; }
+    function read() { var t = truth(), m = COMPS[comp].mA; shown = { V: rnd(t.V * nz.v, 2), I: rnd(t.I * (m ? 1000 : 1) * nz.i, m ? 2 : 3) }; }
     function measure() { nz = { v: 1 + b.noise(0.003), i: 1 + b.noise(0.004) }; read(); if (comp === 'therm') { settling = true; lastT = 0; waited = 0; b.animate(true); } }
     /* the thermistor warms up or cools down over a few seconds after the p.d. is changed */
     function advance(t) {
@@ -86,13 +87,13 @@ L.add({
     }
     /* a number to n significant figures, written without an exponent */
     function sf(v, n) { var p = parseFloat(v.toPrecision(n)), d = n - 1 - Math.floor(Math.log10(Math.abs(p))); return p.toFixed(Math.max(0, d)); }
-    function digits(v) { return String(Math.round(Math.abs(v) * 100)).length; }
+    function digits(v, dp) { return String(Math.round(Math.abs(v) * Math.pow(10, dp))).length; }
     /* R = V ÷ I to the number of significant figures that the two readings justify. I is in A, or in mA when mA is true. */
     function rText(V, I, mA) {
       if (!isFinite(V) || !isFinite(I) || V === 0) return '';
       if (I === 0) return 'very large';
       var R = V / I * (mA ? 1000 : 1); if (!(R > 0)) return '';
-      return sf(R, Math.min(3, digits(V), digits(I)));
+      return sf(R, Math.min(3, digits(V, 2), digits(I, mA ? 2 : 3)));
     }
 
     b.stageSize(640, 400);
@@ -148,7 +149,7 @@ L.add({
         if (comp === 'therm') A.line(g, [[cx - 36, cy + 16], [cx - 23, cy + 16], [cx + 21, cy - 17]], C.ink);
       }
       A.label(g, K.label, cx, 272, { align: 'center', size: 11, color: C.ink });
-      A.meter(g, 430, 10, { label: K.mA ? 'MILLIAMMETER' : 'AMMETER', value: shown.I.toFixed(2), unit: K.mA ? 'mA' : 'A', w: 104 });
+      A.meter(g, 430, 10, { label: K.mA ? 'MILLIAMMETER' : 'AMMETER', value: shown.I.toFixed(K.mA ? 2 : 3), unit: K.mA ? 'mA' : 'A', w: 104 });
       A.meter(g, 540, 10, { label: 'VOLTMETER', value: shown.V.toFixed(2), unit: 'V', w: 92 });
       if (settling) A.label(g, 'milliammeter reading still changing', 632, 72, { align: 'right', size: 11, color: C.gold });
     });
@@ -168,7 +169,7 @@ L.add({
     b.table({ columns: [
       { id: 'comp', head: 'Component', text: true },
       { id: 'V', head: 'p.d. V / V', dp: 2 },
-      { id: 'I', head: 'Current I / A', dp: 2 },
+      { id: 'I', head: 'Current I / A', dp: 3 },
       { id: 'mA', head: 'Current I / mA', dp: 2 },
       { id: 'R', head: 'Resistance R / Ω', text: true, calc: function (r) { var m = COMPS[r.k] && COMPS[r.k].mA; return rText(parseFloat(r.V), parseFloat(m ? r.mA : r.I), m); } }
     ], empty: 'No readings yet. Move the sliding contact, then record the voltmeter and ammeter readings.' });
@@ -183,7 +184,7 @@ L.add({
       /* readings that give a value of R, smallest p.d. first */
       function usable(list) { return list.filter(function (p) { return Math.abs(p.V) >= 0.05 && p.V * p.I > 0; }).map(function (p) { return { V: Math.abs(p.V), I: Math.abs(p.I), neg: p.V < 0 }; }).sort(function (p, q) { return p.V - q.V; }); }
       function twoWay(list) { return list.some(function (p) { return p.V < 0; }) && list.some(function (p) { return p.V > 0; }); }
-      function ratio(p, mA) { return p.V.toFixed(2) + ' ÷ ' + (mA ? (p.I / 1000).toFixed(5) : p.I.toFixed(2)) + ' = <b>' + rText(p.V, p.I, mA) + ' Ω</b>'; }
+      function ratio(p, mA) { return p.V.toFixed(2) + ' ÷ ' + (mA ? (p.I / 1000).toFixed(5) : p.I.toFixed(3)) + ' = <b>' + rText(p.V, p.I, mA) + ' Ω</b>'; }
       var REV = ' Now return the contact to the 0 V end, reverse the supply connections and take readings at negative p.d. to complete the characteristic.';
 
       if (by.res.length) {
@@ -204,8 +205,8 @@ L.add({
           if (hi.V >= 11) s += ' Check: the lamp is marked 12 V, 24 W, so at 12 V the current is 24 ÷ 12 = 2.0 A and R = 12 ÷ 2.0 = 6.0 Ω, close to your value at the highest p.d.';
           if (AL) {
             var same = Q.filter(function (p) { return p.neg === hi.neg; }), pv = same[same.length - 2];
-            if (pv && hi.V - pv.V >= 0.5 && hi.I - pv.I >= 0.02) s += ' Resistance is the ratio V ÷ I at a point, not 1 ÷ gradient of the curve. Between your two highest readings ΔV ÷ ΔI = ' + (hi.V - pv.V).toFixed(2) + ' ÷ ' + (hi.I - pv.I).toFixed(2) + ' = ' + sf((hi.V - pv.V) / (hi.I - pv.I), 2) + ' Ω, which is not the resistance of the lamp.';
-            s += ' Each meter reads to ±0.01, so the percentage uncertainty in R is ' + ((0.01 / lo.V + 0.01 / lo.I) * 100).toFixed(1) + '% at your lowest reading and ' + ((0.01 / hi.V + 0.01 / hi.I) * 100).toFixed(1) + '% at your highest.';
+            if (pv && hi.V - pv.V >= 0.5 && hi.I - pv.I >= 0.02) s += ' Resistance is the ratio V ÷ I at a point, not 1 ÷ gradient of the curve. Between your two highest readings ΔV ÷ ΔI = ' + (hi.V - pv.V).toFixed(2) + ' ÷ ' + (hi.I - pv.I).toFixed(3) + ' = ' + sf((hi.V - pv.V) / (hi.I - pv.I), 2) + ' Ω, which is not the resistance of the lamp.';
+            s += ' The voltmeter reads to ±0.01 V and the ammeter to ±0.001 A, so the percentage uncertainty in R is ' + ((0.01 / lo.V + 0.001 / lo.I) * 100).toFixed(1) + '% at your lowest reading and ' + ((0.01 / hi.V + 0.001 / hi.I) * 100).toFixed(1) + '% at your highest.';
           }
           h.push(s + (twoWay(by.lamp) ? ' The curve has the same shape when the supply is reversed.' : REV));
         }

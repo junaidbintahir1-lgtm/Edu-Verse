@@ -9,8 +9,8 @@ var L = window.EVLab, TAU = 6.2832;
 /* ---------- small helpers ---------- */
 function hsh(a, b, c) { var n = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return n - Math.floor(n); }
 function inside(p, x, y) { var c = false; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; } return c; }
-/* where the horizontal line through (x, y) leaves the polygon, to the left and to the right */
-function span(p, x, y) { var l = -Infinity, r = Infinity; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { if ((p[i][1] > y) !== (p[j][1] > y)) { var xi = (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]; if (xi <= x && xi > l) l = xi; if (xi > x && xi < r) r = xi; } } return [l, r]; }
+/* where the horizontal line through (x, y) leaves the polygon, to the left and to the right, and through which edges */
+function span(p, x, y) { var l = -Infinity, r = Infinity, li = -1, ri = -1; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { if ((p[i][1] > y) !== (p[j][1] > y)) { var xi = (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]; if (xi <= x && xi > l) { l = xi; li = i; } if (xi > x && xi < r) { r = xi; ri = i; } } } return [l, r, li, ri]; }
 function trace(g, T, p) { g.moveTo(T.X(p[0][0]), T.Y(p[0][1])); for (var i = 1; i < p.length; i++) g.lineTo(T.X(p[i][0]), T.Y(p[i][1])); g.closePath(); }
 function num(v) { if (v == null) return NaN; var s = String(v).replace(/,/g, '.').replace(/[^0-9.eE+\-]/g, ''); return s === '' ? NaN : parseFloat(s); }
 function near(a, b, tol) { return isFinite(a) && isFinite(b) && Math.abs(a - b) <= Math.abs(b) * tol + 1e-12; }
@@ -42,7 +42,7 @@ function tissue(o) {
 function cheekCells(x0, y0, x1, y1) {
   var G = 100, out = [], i0 = Math.floor(x0 / G) - 1, i1 = Math.floor(x1 / G) + 1, j0 = Math.floor(y0 / G) - 1, j1 = Math.floor(y1 / G) + 1;
   for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
-    if (hsh(i, j, 31) >= 0.55) continue;
+    if (hsh(i, j, 31) >= 0.5) continue;
     var mx = (i + 0.15 + 0.7 * hsh(i, j, 32)) * G, my = (j + 0.15 + 0.7 * hsh(i, j, 33)) * G, r = 26.5 + 8 * hsh(i, j, 34), a1 = TAU * hsh(i, j, 35), a2 = TAU * hsh(i, j, 36), a3 = TAU * hsh(i, j, 37), p = [];
     for (var n = 0; n < 30; n++) { var th = n / 30 * TAU, rr = r * (1 + 0.09 * Math.cos(2 * th + a1) + 0.055 * Math.cos(3 * th + a2) + 0.03 * Math.cos(5 * th + a3)); p.push([mx + rr * Math.cos(th), my + rr * Math.sin(th)]); }
     out.push({ id: i + ':' + j, i: i, j: j, cx: mx, cy: my, r: r, poly: p });
@@ -52,7 +52,7 @@ function cheekCells(x0, y0, x1, y1) {
 
 /* painters: g is a canvas context, T = { s: pixels per micrometre, X(), Y() } */
 function paintOnion(g, T, cells) {
-  var s = T.s, i, n, c, p, d = Math.max(1.2, 1.5 * s);
+  var s = T.s, i, n, c, p, d = Math.min(4, Math.max(1.2, 1.5 * s));
   g.beginPath(); for (i = 0; i < cells.length; i++) trace(g, T, cells[i].poly);
   g.fillStyle = 'rgba(228,186,86,.30)'; g.fill();
   if (s > 0.6) {                                   /* granular cytoplasm lining the wall, seen at high power */
@@ -92,7 +92,7 @@ function paintPond(g, T, cells) {
   g.strokeStyle = 'rgba(64,104,44,.9)'; g.lineWidth = Math.max(1.1, 3.2 * s); g.stroke();
 }
 function paintCheek(g, T, cells) {
-  var s = T.s, i, n, c, d = Math.max(1.1, 1.3 * s);
+  var s = T.s, i, n, c, d = Math.min(4, Math.max(1.1, 1.3 * s));
   for (i = 0; i < cells.length; i++) {
     c = cells[i];
     g.beginPath(); trace(g, T, c.poly); g.fillStyle = 'rgba(118,156,222,.30)'; g.fill();
@@ -173,7 +173,9 @@ L.add({
       if (!hit) return null;
       var sp = span(hit.poly, v.x, v.y), lo = Infinity, hi = -Infinity; if (!isFinite(sp[0]) || !isFinite(sp[1])) return null;
       for (i = 0; i < hit.poly.length; i++) { lo = Math.min(lo, hit.poly[i][0]); hi = Math.max(hi, hit.poly[i][0]); }
-      return { cell: hit, L: cx + (sp[0] - v.x) * sc(), R: cx + (sp[1] - v.x) * sc(), um: sp[1] - sp[0], full: hi - lo };
+      /* a box-shaped plant cell must be crossed from end wall to end wall, not through a side wall */
+      var ends = hit.len == null || (sp[2] === 0 && sp[3] === hit.poly.length / 2);
+      return { cell: hit, L: cx + (sp[0] - v.x) * sc(), R: cx + (sp[1] - v.x) * sc(), um: sp[1] - sp[0], full: hi - lo, ends: ends };
     }
     function render(cv, w, h, ux, uy, s) {
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -309,7 +311,9 @@ L.add({
         else b.note('The stage micrometer is in focus. Drag the slide until its scale meets the eyepiece scale.', 'ok');
         return;
       }
-      b.note(target() ? 'In focus. The pointer is on a cell: read the ' + what + ' in the magnified views, then record it.' : 'In focus. Now drag the slide until the pointer in the centre is on one cell.', 'ok');
+      var tg = target();
+      if (tg && !tg.ends) { b.note('In focus. The ' + what + ' leaves this cell through a side wall. Move the slide up or down a little so that it lies along the middle of the cell.', 'gold'); return; }
+      b.note(tg ? 'In focus. The pointer is on a cell: read the ' + what + ' in the magnified views, then record it.' : 'In focus. Now drag the slide until the pointer in the centre is on one cell.', 'ok');
     }
 
     /* ---------- taking a reading ---------- */
@@ -324,6 +328,7 @@ L.add({
       var e1 = (tg.L - gx0) / 2, e2 = (tg.R - gx0) / 2, len = (tg.R - tg.L) / 2;
       if (AL && (e1 < 0 || e2 > 100)) { b.note('The cell does not lie completely on the eyepiece scale. Move the slide so that both ends are on the scale, or use a lower power objective lens.', 'bad'); return; }
       if (!AL && len > SMAX) { b.note('The image of this cell is longer than the ruler. Use a lower power objective lens.', 'bad'); return; }
+      if (!tg.ends) { b.note('The ' + (AL ? 'scale' : 'ruler') + ' leaves this cell through a side wall, so it does not measure the whole length. Move the slide up or down until it lies along the middle of the cell, from end wall to end wall.', 'bad'); return; }
       if (st.slide === 'cheek' && tg.um < 0.86 * tg.full) { b.note('The ' + (AL ? 'scale' : 'ruler') + ' does not cross the widest part of this cell. Move the slide up or down a little.', 'bad'); return; }
       var id = st.slide + '|' + st.obj + '|' + tg.cell.id;
       if (done[id]) { b.note('You have already measured this cell with this objective lens. Choose a different cell so that your mean is from separate cells.', 'bad'); return; }
