@@ -139,7 +139,7 @@ function passLine() {
   return '';
 }
 function lockHTML(what) {
-  return '<div class="lbLock"><b>🔒 ' + esc(what) + ' needs a Paper Pass</b><span class="muted">Every lab is free. A Paper Pass lets you open your own past paper or question beside any lab, gives you the blank practical bench, and lets Knovo plan the practical from your question.</span><div class="row"><a class="btn gold sm" href="#store-labs">See the Paper Pass</a><a class="btn sm" href="#lab">All labs</a></div></div>';
+  return '<div class="lbLock"><b>🔒 ' + esc(what) + ' needs a Paper Pass</b><span class="muted">Every lab is free. A Paper Pass lets you open your own past paper or question beside any lab, gives you the blank practical bench, lets Knovo plan the practical, and lets you create your own experiments to share by link.</span><div class="row"><a class="btn gold sm" href="#store-labs">See the Paper Pass</a><a class="btn sm" href="#lab">All labs</a></div></div>';
 }
 
 /* ---------- hub pages ---------- */
@@ -152,7 +152,7 @@ function hubHome(el) {
   var h = '<div class="in page">' + head('🧪 Virtual practicals', 'Labs', 'Do the practical before the practical. Set up the apparatus, take your own readings, plot the graph and answer the questions examiners ask. Choose your subject to begin.') +
     '<div class="lbTiles">' + SUBJ.map(function (s) { var n = live().filter(function (c) { return c.s === s.k; }).length; return '<a class="lbTile" href="#lab-' + s.k + '"><span class="ic" aria-hidden="true">' + s.ic + '</span><b>' + esc(s.name) + '</b><span>' + n + ' labs · ' + ON.map(function (l) { return LEVELS[l]; }).join(' and ') + '</span></a>'; }).join('') + '</div>' +
     '<div class="lbBand"><p>' + (pl ? '🧪 <b>' + esc(pl) + '</b>' : '<b>All ' + live().length + ' labs are free.</b> A Paper Pass lets you open your own past paper beside any lab and work on it with the lab tools.') + '</p>' + (pl ? '' : '<a class="btn gold sm" href="#store-labs">See the Paper Pass</a>') + '</div>';
-  h += '<h2 class="lbH">Make your own</h2><div class="lbList"><div class="lbCard"><h3>Create your own experiment</h3><p>Design a practical yourself: the aim, the method, the results table and the questions, with an EduVerse simulation attached if you like. ' + (L.isEducator() ? 'As a verified educator you can publish it to every student.' : 'It is saved on this device for you to use.') + '</p><div class="row"><a class="btn gold sm" href="#lab-make">Create an experiment</a></div></div></div>';
+  h += '<h2 class="lbH">Make your own</h2><div class="lbList"><div class="lbCard"><h3>Create your own experiment</h3><p>Design a practical yourself: the aim, the method, the results table and the questions, with an EduVerse simulation attached if you like. It stays in your own list, and you can share it with a link that anyone can open for free.</p><div class="row"><span class="pill gold">' + (L.hasPass() ? 'Paper Pass · open' : '🔒 Paper Pass') + '</span></div><div class="row"><a class="btn gold sm" href="#lab-make">Create an experiment</a></div></div></div>';
   el.innerHTML = h + '</div>';
 }
 function hubSubject(el, s) {
@@ -170,19 +170,23 @@ function hubList(el, s, lv) {
   var h = '<div class="in page">' + head('', esc(s.name) + ' · ' + LEVELS[lv], esc(s.codes[lv]) + '. Each lab has the method, the apparatus to work with, a results table, a graph and examiner questions.', crumbs([['Labs', '#lab'], [s.name, '#lab-' + s.k], [LEVELS[lv]]])) +
     '<div class="lbList">' + list.map(card).join('') + '</div>' +
     '<h2 class="lbH">Your own practical</h2><div class="lbList"><div class="lbCard"><h3>Work from a past paper or any question</h3><p>' + (s.k === 'cs' ? 'Open your paper beside the pseudocode editor, or paste the question, and write and test your answer.' : 'Open your paper beside a blank bench: a results table you design, a graph plotter with best-fit line and gradient, a stopwatch and notes. EduVerse suggests the matching simulation.') + '</p><div class="row"><span class="pill gold">' + (pass ? 'Paper Pass · open' : '🔒 Paper Pass') + '</span></div><div class="row"><a class="btn sm' + (pass ? ' gold' : '') + '" href="#lab-own-' + s.k + '-' + lv + '">' + (pass ? 'Start' : 'Preview') + '</a></div></div></div>' +
-    '<h2 class="lbH">From teachers and you</h2><div class="lbList" id="lbTeach"><div class="lbCard"><p>Looking for experiments from teachers…</p></div></div></div>';
+    '<h2 class="lbH">Your experiments</h2><div class="lbList" id="lbTeach"></div></div>';
   el.innerHTML = h;
   var ck = s.k + ':' + lv;
-  function paintT(items, note) {
-    var box = $('#lbTeach', el); if (!box) return;
-    var mine = (store().mine || []).filter(function (m) { return m.subject === s.k && m.level === lv && !items.some(function (i) { return i.id === m.id; }); });
-    var all = mine.map(function (m) { return { id: m.id, title: m.title, teacher: 'you (saved on this device)', local: 1 }; }).concat(items);
-    box.innerHTML = all.length ? all.map(function (t) { return '<div class="lbCard"><h3>' + esc(t.title) + '</h3><p>By ' + esc(t.teacher || 'an EduVerse educator') + '</p><div class="row"><a class="btn sm gold" href="#lab-t-' + esc(t.id) + '">Open</a>' + (t.local || t.mine ? '<a class="btn sm" href="#lab-make-' + esc(t.id) + '">Edit</a>' : '') + '</div></div>'; }).join('') : '<div class="lbCard"><p>' + esc(note || 'No teacher has added an experiment for this course yet.') + ' You can create your own.</p><div class="row"><a class="btn sm gold" href="#lab-make">Create an experiment</a></div>' + '</div>';
-  }
-  if (teacherCache[ck]) paintT(teacherCache[ck]);
-  rpc('eduverse_lab_list', { p_subject: s.k, p_level: lv }).then(function (r) { teacherCache[ck] = (Array.isArray(r) ? r : []).map(function (x) { teacherBodies[x.id] = x; return x; }); paintT(teacherCache[ck]); }, function () { paintT([], ''); });
+  var mine = (store().mine || []).filter(function (m) { return m.subject === s.k && m.level === lv; }), box = $('#lbTeach', el);
+  box.innerHTML = mine.length ? mine.map(function (m) { return '<div class="lbCard"><h3>' + esc(m.title) + '</h3><p>Made by you. Saved on this device.</p><div class="row"><a class="btn sm gold" href="#lab-t-' + esc(m.id) + '">Open</a><a class="btn sm" href="#lab-make-' + esc(m.id) + '">Edit</a><button type="button" class="btn sm teal" data-share="' + esc(m.id) + '">Copy share link</button></div></div>'; }).join('') : '<div class="lbCard"><p>You have not made an experiment for this course yet.</p><div class="row"><a class="btn sm' + (pass ? ' gold' : '') + '" href="#lab-make">' + (pass ? 'Create an experiment' : '🔒 Create an experiment') + '</a></div></div>';
+  box.addEventListener('click', function (e) {
+    var bt = e.target.closest('[data-share]'); if (!bt) return;
+    var m = (store().mine || []).filter(function (x) { return x.id === bt.dataset.share; })[0]; if (!m) return;
+    var link = location.origin + location.pathname + '#lab-x-' + pack({ t: m.title, s: m.subject, l: m.level, b: m.body });
+    try { navigator.clipboard.writeText(link).then(function () { EV.toast('Link copied. Anyone with an EduVerse account can open it for free.'); }, function () { showLink(bt, link); }); } catch (x) { showLink(bt, link); }
+  });
+  function showLink(bt, link) { var i = document.createElement('input'); i.className = 'lbIn'; i.value = link; i.readOnly = true; bt.parentNode.parentNode.appendChild(i); i.select(); }
 }
 var teacherBodies = {};
+/* an experiment packed into a link, so it can be shared without a server */
+function pack(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unpack(t) { try { var o = JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))))); return o && typeof o.t === 'string' && o.b && typeof o.b === 'object' ? o : null; } catch (e) { return null; } }
 
 /* ---------- the lab page frame: title, tools, optional paper pane, then the lab ---------- */
 var docUrls = [];
@@ -355,10 +359,11 @@ function runTeacher(el, id) {
 }
 function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 30); }
 function makeForm(el, editId) {
+  if (!L.hasPass()) { el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs([['Labs', '#lab'], ['New experiment']]) + '</div><h1>Create your own experiment</h1><p class="sub">Design a practical, keep it in your own list and share it with a link. People you share it with open it for free.</p></div>' + lockHTML('Creating an experiment') + '</div>'; return; }
   var old = editId ? ((store().mine || []).filter(function (m) { return m.id === editId; })[0] || (teacherBodies[editId] && teacherBodies[editId].mine ? { id: editId, title: teacherBodies[editId].title, subject: teacherBodies[editId].subject, level: teacherBodies[editId].level, body: teacherBodies[editId].body, remote: 1 } : null)) : null;
   var b = (old && old.body) || {};
   function ta(id, label, val, ph, rows) { return '<label class="field">' + label + '<textarea id="' + id + '" rows="' + (rows || 4) + '" placeholder="' + esc(ph || '') + '">' + esc(val || '') + '</textarea></label>'; }
-  el.innerHTML = '<div class="in page">' + head('', old ? 'Edit your experiment' : 'Create an experiment', (L.isEducator() ? 'Students see it under “From teachers” for the subject and level you choose.' : 'It is saved on this device and appears in the lab list for the subject you choose.') + ' Write one item per line in the lists.', crumbs([['Labs', '#lab'], [old ? 'Edit experiment' : 'New experiment']])) +
+  el.innerHTML = '<div class="in page">' + head('', old ? 'Edit your experiment' : 'Create an experiment', 'It is saved in your own list for the subject you choose. From there you can copy a link to share it. Write one item per line in the lists.', crumbs([['Labs', '#lab'], [old ? 'Edit experiment' : 'New experiment']])) +
     '<form class="lbForm" id="mkF"><div class="two"><label class="field">Subject<select id="mkS">' + SUBJ.filter(function (s) { return s.k !== 'cs'; }).map(function (s) { return '<option value="' + s.k + '"' + (old && old.subject === s.k ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label><label class="field">Level<select id="mkL">' + (ON.indexOf('o') >= 0 ? '<option value="o"' + (old && old.level === 'o' ? ' selected' : '') + '>O Level &amp; IGCSE</option>' : '') + '<option value="a"' + (old && old.level === 'a' ? ' selected' : '') + '>A Level</option></select></label></div>' +
     '<label class="field">Title<input id="mkT" maxlength="90" required value="' + esc((old && old.title) || '') + '" placeholder="Example: Finding the density of cooking oil"></label>' +
     ta('mkAim', 'Aim', b.aim, 'What the students find out', 2) + '<div class="two">' + ta('mkApp', 'Apparatus (one per line)', (b.apparatus || []).join('\n'), 'measuring cylinder\nelectronic balance') + ta('mkSafe', 'Accuracy and safety points (one per line)', (b.safety || []).join('\n'), 'Read the meniscus at eye level') + '</div>' +
@@ -366,7 +371,7 @@ function makeForm(el, editId) {
     '<div class="two">' + ta('mkCols', 'Results table headings with units (one per line, 2 to 8)', (b.columns || []).join('\n'), 'volume / cm³\nmass / g') + '<label class="field">Use an EduVerse simulation (optional)<select id="mkBase"><option value="">No simulation: students type their own readings</option></select><span class="small muted">With a simulation, students get its apparatus with your aim, method and questions.</span></label></div>' +
     ta('mkQ', 'Questions and answers (a question on one line, its answer on the next)', (b.questions || []).map(function (q) { return q.q + '\n' + q.a; }).join('\n'), 'Why must the cylinder be dry at the start?\nWater left inside adds to the mass, so the density is too high.', 6) +
     '<label class="field">Link to your video (optional, must start with https://)<input id="mkV" maxlength="200" value="' + esc(b.video || '') + '" placeholder="https://"></label>' +
-    '<div class="row"><button class="btn gold" type="submit">' + (L.isEducator() ? 'Save and publish' : 'Save my experiment') + '</button>' + (old ? '<button class="btn bad" type="button" id="mkDel">Delete this experiment</button>' : '') + '<a class="btn" href="#lab">Cancel</a></div><p class="small muted" id="mkMsg" style="margin:0"></p></form></div>';
+    '<div class="row"><button class="btn gold" type="submit">Save my experiment</button>' + (old ? '<button class="btn bad" type="button" id="mkDel">Delete this experiment</button>' : '') + '<a class="btn" href="#lab">Cancel</a></div><p class="small muted" id="mkMsg" style="margin:0"></p></form></div>';
   var selS = $('#mkS', el), selL = $('#mkL', el), base = $('#mkBase', el);
   function fillBase() { var list = labsFor(selS.value, selL.value); base.innerHTML = '<option value="">No simulation: students type their own readings</option>' + list.map(function (c) { return '<option value="' + c.id + '"' + (b.base === c.id ? ' selected' : '') + '>' + esc(c.t) + '</option>'; }).join(''); }
   selS.addEventListener('change', fillBase); selL.addEventListener('change', fillBase); fillBase();
@@ -377,13 +382,13 @@ function makeForm(el, editId) {
     var rec = { id: (old && old.id) || ('loc' + Date.now().toString(36)), title: $('#mkT', el).value.trim().slice(0, 90), subject: selS.value, level: selL.value, body: { aim: $('#mkAim', el).value.trim().slice(0, 600), apparatus: lines($('#mkApp', el).value), safety: lines($('#mkSafe', el).value), method: lines($('#mkMeth', el).value), columns: cols.length >= 2 ? cols : [], base: base.value, questions: qs.slice(0, 12), video: /^https:\/\//.test(vid) ? vid : '' } };
     if (!rec.title) return;
     var msg = $('#mkMsg', el); msg.textContent = 'Saving…';
-    (L.isEducator() ? rpc('eduverse_lab_save', { p_id: old && !/^loc/.test(old.id) ? old.id : null, p_subject: rec.subject, p_level: rec.level, p_title: rec.title, p_body: rec.body }) : Promise.reject({ local: true })).then(function (newId) {
+    (false ? rpc('eduverse_lab_save', { p_id: old && !/^loc/.test(old.id) ? old.id : null, p_subject: rec.subject, p_level: rec.level, p_title: rec.title, p_body: rec.body }) : Promise.reject({ local: true })).then(function (newId) {
       if (Array.isArray(newId)) newId = newId[0]; if (newId && typeof newId === 'object') newId = newId.id || newId.eduverse_lab_save;
       setStore(function (s) { s.mine = (s.mine || []).filter(function (m) { return m.id !== rec.id; }); }); teacherCache = {};
       EV.toast('Published. Students can open it now.'); location.hash = '#lab-' + rec.subject + '-' + rec.level;
     }, function (er) {
       setStore(function (s) { s.mine = (s.mine || []).filter(function (m) { return m.id !== rec.id; }); s.mine.push(rec); s.mine = s.mine.slice(-40); });
-      EV.toast(er && er.local ? 'Saved. Find it under “From teachers and you”.' : er && er.setup ? 'Saved on this device. Publishing to students opens once the lab database step is done.' : 'Saved on this device. It could not be published: ' + ((er && er.message) || 'try again later'));
+      EV.toast(er && er.local ? 'Saved. Find it under “Your experiments”, where you can copy its share link.' : er && er.setup ? 'Saved on this device. Publishing to students opens once the lab database step is done.' : 'Saved on this device. It could not be published: ' + ((er && er.message) || 'try again later'));
       location.hash = '#lab-' + rec.subject + '-' + rec.level;
     });
   });
@@ -404,6 +409,7 @@ V.lab = function (el, r) {
   if ((m = /^(?:open|own)-.*-(o|a)$/.exec(a)) && ON.indexOf(m[1]) < 0) return hubHome(el);
   if ((m = /^open-(.+)-(o|a)$/.exec(a))) return runLab(el, m[1], m[2]);
   if ((m = /^own-([a-z]+)-(o|a)$/.exec(a)) && subj(m[1])) return runOwn(el, subj(m[1]), m[2]);
+  if ((m = /^x-(.+)$/.exec(a))) { var sh = unpack(m[1]); if (!sh) return hubHome(el); teacherBodies['shared'] = { id: 'shared', title: String(sh.t).slice(0, 90), subject: sh.s, level: sh.l, teacher: 'someone who shared it with you', body: sh.b, local: 1 }; return runTeacher(el, 'shared'); }
   if ((m = /^t-(.+)$/.exec(a))) return runTeacher(el, m[1]);
   if ((m = /^([a-z]+)-(o|a)$/.exec(a)) && subj(m[1])) return hubList(el, subj(m[1]), ON.indexOf(m[2]) >= 0 ? m[2] : ON[0]);
   if (subj(a)) return hubSubject(el, subj(a));
