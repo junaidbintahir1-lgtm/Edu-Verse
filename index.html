@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap">
 <link rel="stylesheet" href="lesson.css">
 <link rel="stylesheet" href="boost.css">
+<link rel="stylesheet" href="labs.css">
 <style>
 /* Layout: app shell (sticky bar + hash-routed views) on true black. One 3D moment per view.
    Palette from the two logos only: EduVerse gold + navy, Knovo teal. Gold = EduVerse actions, teal = Knovo. */
@@ -1155,6 +1156,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
       <a href="#mistakes" data-n="mistakes">Mistakes</a>
       <a href="#knovo" data-n="knovo" class="k">Knovo</a>
       <a href="#mock" data-n="mock">Mock</a>
+      <a href="#lab" data-n="lab">Labs</a>
       <a href="#store" data-n="store">Store<span class="cartN" id="cartN" hidden></span></a>
       <a href="#ranks" data-n="ranks">Ranks</a>
     </nav>
@@ -1190,6 +1192,7 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
   <a href="#dashboard" data-n="dashboard"><span class="i" aria-hidden="true">📊</span>Progress</a>
   <a href="#knovo" data-n="knovo" class="k"><span class="i" aria-hidden="true">✦</span>Knovo</a>
   <a href="#mock" data-n="mock"><span class="i" aria-hidden="true">⏱</span>Mock</a>
+  <a href="#lab" data-n="lab"><span class="i" aria-hidden="true">🧪</span>Labs</a>
   <a href="#ranks" data-n="ranks"><span class="i" aria-hidden="true">🏆</span>Ranks</a>
 </nav>
 <button class="dock" id="dock" type="button" aria-controls="sheet" aria-expanded="false"><img src="assets/knovo-logo-sm.png" alt="">Ask Knovo</button>
@@ -1254,6 +1257,8 @@ body.onSignin #signBtn,body.signedOut #signBtn{display:none} /* members-only sit
 <script src="boost.js"></script>
 <script src="squads.js"></script>
 <script src="pairview.js"></script>
+<script src="labs-kit.js"></script>
+<script src="labs.js"></script>
 <script>
 /* If the visitor arrived from an EduVerse email (confirm email / reset password), sign them in first. */
 EVLive.adoptLink().catch(function(){return null;}).then(function(r){
