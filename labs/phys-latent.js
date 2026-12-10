@@ -37,7 +37,19 @@ L.add({
     var POWER = VOLTAGE * CURRENT, ROOM_MELT = 0.012;
     var elapsed = 0, energyTrue = 0, heatedTrue = 0, controlTrue = 0;
     var shownH = 0, shownC = 0, shownE = 0, shownV = 0, shownI = 0;
+    var displayH = 0, displayC = 0;
     var started = false, lastRecord = -1, lastSample = -100;
+    var powerPos = 0, switchMotion = 0, liquidMotion = 0;
+    var draggingPower = false, powerHover = false;
+
+    function tweenLiquids() {
+      var fromH = displayH, fromC = displayC, id = ++liquidMotion;
+      b.tween(220, function (k) {
+        if (id !== liquidMotion) return;
+        displayH = fromH + (shownH - fromH) * k;
+        displayC = fromC + (shownC - fromC) * k;
+      });
+    }
 
     function sample() {
       shownH = elapsed > 0 ? Math.max(0, heatedTrue + b.noise(0.025)) : 0;
@@ -52,6 +64,25 @@ L.add({
         shownE = 0;
       }
       lastSample = elapsed;
+      tweenLiquids();
+    }
+
+    function tweenSwitch(target) {
+      var from = powerPos, id = ++switchMotion;
+      b.tween(180, function (k) {
+        if (id !== switchMotion) return;
+        powerPos = from + (target - from) * k;
+      });
+    }
+
+    function reflectSupply(animated) {
+      var on = cHeat();
+      if (animated) tweenSwitch(on ? 1 : 0);
+      else {
+        switchMotion++;
+        powerPos = on ? 1 : 0;
+      }
+      b.animate(on);
     }
 
     var cHeat = b.control({
@@ -61,15 +92,78 @@ L.add({
       value: false,
       onChange: function () {
         sample();
+        reflectSupply(true);
         if (!started) b.note(cHeat() ? 'The heater is on. Start the clock when you are ready.' : 'Switch on the heater before starting the clock.');
       }
     });
 
     b.stageSize(640, 450);
 
-    function funnel(g, cx, heated, t) {
+    function supplyBox() {
+      return { x: b.level === 'a' ? 302 : 240, y: 36, w: 120, h: 46 };
+    }
+
+    function softShadow(g, cx, cy, rx, ry) {
+      var shade = g.createRadialGradient(cx, cy, 2, cx, cy, rx);
+      shade.addColorStop(0, 'rgba(0,0,0,.42)');
+      shade.addColorStop(1, 'rgba(0,0,0,0)');
       g.save();
-      g.fillStyle = 'rgba(220,240,250,.68)';
+      g.translate(cx, cy);
+      g.scale(1, ry / rx);
+      g.fillStyle = shade;
+      g.beginPath();
+      g.arc(0, 0, rx, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+
+    function drawBench(g) {
+      var surface = g.createLinearGradient(0, 312, 0, 450);
+      surface.addColorStop(0, '#26303a');
+      surface.addColorStop(0.55, '#171e25');
+      surface.addColorStop(1, '#10151b');
+      g.fillStyle = surface;
+      g.beginPath();
+      g.moveTo(30, 316);
+      g.lineTo(610, 316);
+      g.lineTo(640, 365);
+      g.lineTo(640, 450);
+      g.lineTo(0, 450);
+      g.lineTo(0, 365);
+      g.closePath();
+      g.fill();
+      A.line(g, [[30, 316], [610, 316]], 'rgba(255,255,255,.16)', 1.2);
+      var i;
+      for (i = 0; i < 7; i++) {
+        A.line(g, [[70 + i * 83, 318], [-35 + i * 113, 450]], 'rgba(255,255,255,.025)', 1);
+      }
+      A.line(g, [[0, 386], [640, 386]], 'rgba(255,255,255,.035)', 1);
+    }
+
+    function funnel(g, cx, heated, t) {
+      var glass = g.createLinearGradient(cx - 72, 0, cx + 72, 0);
+      glass.addColorStop(0, 'rgba(170,215,240,.10)');
+      glass.addColorStop(0.28, 'rgba(235,250,255,.24)');
+      glass.addColorStop(0.55, 'rgba(180,220,240,.07)');
+      glass.addColorStop(1, 'rgba(170,215,240,.18)');
+      g.fillStyle = glass;
+      g.beginPath();
+      g.moveTo(cx - 72, 126);
+      g.lineTo(cx + 72, 126);
+      g.lineTo(cx + 19, 207);
+      g.lineTo(cx + 8, 217);
+      g.lineTo(cx + 8, 245);
+      g.lineTo(cx - 8, 245);
+      g.lineTo(cx - 8, 217);
+      g.lineTo(cx - 19, 207);
+      g.closePath();
+      g.fill();
+
+      var ice = g.createLinearGradient(0, 133, 0, 216);
+      ice.addColorStop(0, 'rgba(242,252,255,.88)');
+      ice.addColorStop(0.6, 'rgba(205,232,244,.72)');
+      ice.addColorStop(1, 'rgba(150,195,220,.52)');
+      g.fillStyle = ice;
       g.beginPath();
       g.moveTo(cx - 67, 133);
       g.lineTo(cx + 67, 133);
@@ -79,58 +173,120 @@ L.add({
       g.lineTo(cx - 17, 205);
       g.closePath();
       g.fill();
-      g.restore();
 
       A.line(g, [[cx - 72, 126], [cx + 72, 126], [cx + 19, 207], [cx + 8, 217], [cx + 8, 245]], C.glass, 2);
       A.line(g, [[cx - 72, 126], [cx - 19, 207], [cx - 8, 217], [cx - 8, 245]], C.glass, 2);
+      A.line(g, [[cx - 61, 134], [cx - 23, 195]], 'rgba(255,255,255,.45)', 2.2);
+      A.line(g, [[cx + 57, 139], [cx + 25, 190]], 'rgba(255,255,255,.18)', 1.2);
       A.label(g, 'crushed melting ice', cx, 116, { align: 'center', size: 11, color: C.ink });
 
       var i, ix, iy;
       for (i = 0; i < 9; i++) {
         ix = cx - 49 + (i * 23) % 100;
         iy = 143 + (i * 17) % 43;
-        A.line(g, [[ix - 5, iy + 3], [ix, iy - 3], [ix + 5, iy + 3]], 'rgba(255,255,255,.55)', 1);
+        A.line(g, [[ix - 5, iy + 3], [ix, iy - 3], [ix + 5, iy + 3]], 'rgba(255,255,255,.65)', 1);
       }
 
       if (heated) {
         A.spring(g, cx, 143, 207, 6, 13);
+        if (cHeat()) {
+          g.save();
+          g.shadowColor = C.gold;
+          g.shadowBlur = 11 + 5 * Math.sin(t * 4);
+          A.spring(g, cx, 143, 207, 6, 13);
+          g.restore();
+          A.circle(g, cx, 202, 3.5, 'rgba(240,180,41,.55)');
+        }
         A.leader(g, 'immersion heater', 239, 174, cx + 10, 174, { size: 11, color: C.gold });
       }
 
       if (clock && clock.running()) A.drop(g, cx, 250 + ((t * 2) % 1) * 10, C.water);
     }
 
+    function liquidSurface(g, cx, mass) {
+      var level = Math.min(0.82, mass / 35);
+      if (level <= 0.005) return;
+      var y = 340 - 69 * level;
+      var water = g.createLinearGradient(0, y - 4, 0, y + 5);
+      water.addColorStop(0, 'rgba(190,225,255,.72)');
+      water.addColorStop(1, 'rgba(70,145,225,.32)');
+      g.fillStyle = water;
+      g.strokeStyle = 'rgba(205,235,255,.72)';
+      g.lineWidth = 1;
+      g.beginPath();
+      g.ellipse(cx, y, 48, 4.5, 0, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      A.line(g, [[cx - 40, y - 1], [cx + 24, y - 1]], 'rgba(255,255,255,.34)', 1);
+    }
+
+    function drawSupply(g) {
+      var s = supplyBox();
+      if (powerHover || draggingPower) {
+        A.rect(g, s.x - 5, s.y - 5, s.w + 10, s.h + 10, null, C.gold, 10);
+      }
+      A.block(g, s.x, s.y, s.w, s.h, C.dark);
+      var sheen = g.createLinearGradient(0, s.y, 0, s.y + s.h);
+      sheen.addColorStop(0, 'rgba(255,255,255,.14)');
+      sheen.addColorStop(0.45, 'rgba(255,255,255,.025)');
+      sheen.addColorStop(1, 'rgba(0,0,0,.18)');
+      A.rect(g, s.x + 1, s.y + 1, s.w - 2, s.h - 2, sheen, null, 4);
+      A.circle(g, s.x + 13, s.y + 12, 3.5, cHeat() ? C.gold : C.dark, C.rim);
+      A.line(g, [[s.x + 20, 61], [s.x + 100, 61]], powerHover || draggingPower ? C.gold : C.metal, 4);
+      var knobX = s.x + 20 + 80 * powerPos;
+      var knob = g.createRadialGradient(knobX - 3, 55, 1, knobX, 60, 12);
+      knob.addColorStop(0, '#f4f7fa');
+      knob.addColorStop(0.45, cHeat() ? C.gold : '#b8c1ca');
+      knob.addColorStop(1, '#4b5560');
+      A.circle(g, knobX, 61, draggingPower ? 11 : 9.5, knob, powerHover ? C.gold : C.rim);
+    }
+
     b.draw(function (g, t) {
-      A.label(g, 'Heater experiment', 145, 16, { align: 'center', bold: true, color: C.ink });
+      drawBench(g);
+      A.label(g, 'Heater experiment', 145, 12, { align: 'center', bold: true, color: C.ink });
       A.label(g, 'Control: heater off', 455, 16, { align: 'center', bold: true, color: C.ink });
 
       if (b.level === 'a') {
         A.meter(g, 28, 36, { label: 'VOLTMETER', value: cHeat() ? shownV.toFixed(2) : '0.00', unit: 'V', w: 112 });
         A.meter(g, 154, 36, { label: 'AMMETER', value: cHeat() ? shownI.toFixed(2) : '0.00', unit: 'A', w: 112 });
-        A.rect(g, 302, 36, 120, 46, C.dark, C.rim, 6); A.label(g, cHeat() ? '12 V: ON' : '12 V: OFF', 362, 59, { align: 'center', bold: true, color: cHeat() ? C.gold : C.dim });
       } else {
         A.meter(g, 28, 36, { label: 'JOULEMETER', value: shownE.toFixed(0), unit: 'J', w: 160 });
-        A.rect(g, 240, 36, 120, 46, C.dark, C.rim, 6); A.label(g, cHeat() ? '12 V: ON' : '12 V: OFF', 300, 59, { align: 'center', bold: true, color: cHeat() ? C.gold : C.dim });
       }
+      drawSupply(g);
 
+      A.label(g, '12 V d.c. supply: ' + (cHeat() ? 'on' : 'off'), b.level === 'a' ? 362 : 300, 27, { align: 'center', size: 11, color: cHeat() ? C.gold : C.dim });
       A.label(g, 'Same room temperature\nfor both funnels', 525, 43, { align: 'center', size: 11 });
-      A.circle(g, 402, 47, 4, cHeat() ? C.gold : C.dark, C.rim);
       A.line(g, [[b.level === 'a' ? 342 : 280, 82], [b.level === 'a' ? 342 : 280, 101], [145, 101], [145, 143]], cHeat() ? C.gold : C.dim, 1.5);
       A.line(g, [[b.level === 'a' ? 382 : 320, 82], [b.level === 'a' ? 382 : 320, 106], [164, 106], [164, 151]], cHeat() ? C.gold : C.dim, 1.5);
 
+      softShadow(g, 145, 350, 88, 12);
+      softShadow(g, 455, 350, 88, 12);
+      softShadow(g, 145, 417, 82, 10);
+      softShadow(g, 455, 417, 82, 10);
+
       funnel(g, 145, true, t);
       funnel(g, 455, false, t);
-      A.label(g, 'no heater', 545, 170, { align: 'center', size: 11, color: C.dim });
+      A.leader(g, 'no heater', 520, 226, 465, 226, { size: 11, color: C.dim });
 
-      A.beaker(g, 90, 265, 110, 75, { level: Math.min(0.82, shownH / 35), liquid: C.water });
-      A.beaker(g, 400, 265, 110, 75, { level: Math.min(0.82, shownC / 35), liquid: C.water });
+      A.beaker(g, 90, 265, 110, 75, { level: Math.min(0.82, displayH / 35), liquid: C.water });
+      A.beaker(g, 400, 265, 110, 75, { level: Math.min(0.82, displayC / 35), liquid: C.water });
+      liquidSurface(g, 145, displayH);
+      liquidSurface(g, 455, displayC);
+      A.line(g, [[96, 272], [96, 328]], 'rgba(255,255,255,.30)', 2);
+      A.line(g, [[406, 272], [406, 328]], 'rgba(255,255,255,.30)', 2);
       A.label(g, 'water from heated ice', 145, 256, { align: 'center', size: 11 });
       A.label(g, 'water from control', 455, 256, { align: 'center', size: 11 });
 
-      A.rect(g, 82, 348, 126, 7, C.metal, C.rim, 2);
-      A.rect(g, 392, 348, 126, 7, C.metal, C.rim, 2);
-      A.meter(g, 80, 365, { label: 'HEATED BEAKER', value: shownH.toFixed(2), unit: 'g', w: 130 });
-      A.meter(g, 390, 365, { label: 'CONTROL BEAKER', value: shownC.toFixed(2), unit: 'g', w: 130 });
+      var pan = g.createLinearGradient(0, 348, 0, 355);
+      pan.addColorStop(0, '#d5dde4');
+      pan.addColorStop(0.45, '#8e9aa6');
+      pan.addColorStop(1, '#4c5863');
+      A.rect(g, 82, 348, 126, 7, pan, C.rim, 2);
+      A.rect(g, 392, 348, 126, 7, pan, C.rim, 2);
+      A.meter(g, 80, 365, { label: 'HEATED BEAKER', value: displayH.toFixed(2), unit: 'g', w: 130 });
+      A.meter(g, 390, 365, { label: 'CONTROL BEAKER', value: displayC.toFixed(2), unit: 'g', w: 130 });
+      A.line(g, [[88, 369], [202, 369]], 'rgba(255,255,255,.12)', 1);
+      A.line(g, [[398, 369], [512, 369]], 'rgba(255,255,255,.12)', 1);
       A.label(g, 'tared electronic balance', 145, 429, { align: 'center', size: 11 });
       A.label(g, 'tared electronic balance', 455, 429, { align: 'center', size: 11 });
     });
@@ -204,6 +360,52 @@ L.add({
       }
     }, { id: 'record' });
     rec.disabled = true;
+
+    function setPowerFromX(x) {
+      var s = supplyBox();
+      powerPos = Math.max(0, Math.min(1, (x - s.x - 20) / 80));
+      var on = powerPos >= 0.5;
+      if (on !== cHeat()) {
+        cHeat.set(on);
+        sample();
+        b.animate(on);
+      }
+    }
+
+    b.onPointer(function (x, y, kind) {
+      var s = supplyBox();
+      var inside = x >= s.x - 10 && x <= s.x + s.w + 10 && y >= s.y - 12 && y <= s.y + s.h + 18;
+      if (kind === 'move') {
+        var hover = inside && !started;
+        if (hover !== powerHover) {
+          powerHover = hover;
+          b.redraw();
+        }
+        return;
+      }
+      if (kind === 'down') {
+        if (!inside) return;
+        if (started) {
+          b.note('The supply is locked on while the clock is running. Use Start again before changing it.', 'gold');
+          return;
+        }
+        switchMotion++;
+        draggingPower = true;
+        powerHover = true;
+        setPowerFromX(x);
+        b.note('Drag the illuminated supply switch left for off or right for on.');
+        return;
+      }
+      if (kind === 'drag' && draggingPower) {
+        setPowerFromX(x);
+        return;
+      }
+      if (kind === 'up' && draggingPower) {
+        draggingPower = false;
+        tweenSwitch(cHeat() ? 1 : 0);
+        b.note(cHeat() ? 'Supply switched on. The immersion heater is glowing; start the clock when ready.' : 'Supply switched off. The control remains unchanged.', cHeat() ? 'ok' : 'gold');
+      }
+    });
 
     var columns = [{ id: 't', head: 'Time t / s', dp: 0 }];
     if (b.level === 'a') {
@@ -318,8 +520,14 @@ L.add({
       started = false;
       lastRecord = -1;
       lastSample = -100;
+      draggingPower = false;
+      powerHover = false;
+      liquidMotion++;
+      displayH = 0;
+      displayC = 0;
       cHeat.set(false);
       cHeat.disable(false);
+      reflectSupply(false);
       go.textContent = 'Start the clock';
       go.disabled = false;
       rec.disabled = true;
@@ -329,6 +537,7 @@ L.add({
     });
 
     sample();
+    reflectSupply(false);
   }
 });
 })();
