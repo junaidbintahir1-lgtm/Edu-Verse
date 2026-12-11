@@ -330,6 +330,9 @@ L.Bench = function (def, host, ctx) {
   b.evaluate = function (o) {
     var bx = box(right, o.title || 'Evaluate the experiment');
     o.parts.forEach(function (pt, pi) {
+      /* a fixed shuffle, so the accepted statements are not always listed first */
+      function hsh(t) { var h = 7, i; for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 9973; return h; }
+      pt = { head: pt.head, options: pt.options.slice().sort(function (x, y) { return hsh(x.t) - hsh(y.t); }) };
       var d = document.createElement('div'); d.className = 'lbEval';
       d.innerHTML = '<b>' + esc(pt.head) + '</b>' + pt.options.map(function (x, i) { return '<label class="lbCheck"><input type="checkbox" data-i="' + i + '"><span>' + esc(x.t) + '</span></label><div class="why" hidden></div>'; }).join('') + '<div class="lbActions"><button type="button" class="btn sm gold" id="lb-ev-' + pi + '">Check my choices</button></div><div class="lbNote" hidden></div>';
       d.querySelector('button').addEventListener('click', function () {
