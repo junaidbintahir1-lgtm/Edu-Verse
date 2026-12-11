@@ -224,7 +224,13 @@ L.add({
     cN = b.control({ id: 'n', label: 'Oscillations to time', type: 'select', options: [[5, '5'], [10, '10'], [20, '20']], value: 10 });
     cHelp = b.control({ id: 'helper', label: 'Count the oscillations for me', type: 'toggle', value: false });
     rel = b.action('Release the bob', function () { if (swinging) hold(); else releaseBob(); }, { gold: true, id: 'release' });
-    rec = b.action('Record this reading', function (bt) { b.record({ L: len, N: cN(), t: sw.t() }); sw.reset(); bt.disabled = true; }, { id: 'record' });
+    rec = b.action('Record this reading', function (bt) {
+      var raw = b.raw(), i, done = false, N = cN();
+      for (i = raw.length - 1; i >= 0; i--) if (raw[i].t1 != null && raw[i].t2 == null && Math.abs(raw[i].L - len) < 1e-6 && raw[i].N === N) { b.update(i, { t2: sw.t() }); done = true; break; }
+      if (done) b.note('Repeat recorded: the table now uses the mean of your two timings.', 'ok');
+      else { b.record({ L: len, N: N, t1: sw.t() }); b.note('First timing recorded. Release the bob and time it again at this length for a repeat.'); }
+      sw.reset(); bt.disabled = true;
+    }, { id: 'record' });
     rec.disabled = true;
     sw = b.stopwatch({ hint: 'Start as the bob passes the centre marker. Stop as it passes the marker again, in the same direction, at the end of your last oscillation.', onStop: function (t) { rec.disabled = !(t > 0); } });
     document.getElementById('lb-swreset').addEventListener('click', function () { rec.disabled = true; });
@@ -263,15 +269,39 @@ L.add({
     });
 
     b.table({ columns: [
-      { id: 'L', head: 'Length L / m', dp: 2 }, { id: 'N', head: 'Oscillations', dp: 0 }, { id: 't', head: 'Time t / s', dp: 2 },
+      { id: 'L', head: 'Length L / m', dp: 2 }, { id: 'N', head: 'Oscillations', dp: 0 }, { id: 't1', head: 'Time 1 / s', dp: 2, calc: function (r) { return r.t1 != null ? r.t1 : r.t; } }, { id: 't2', head: 'Time 2 / s', dp: 2 },
+      { id: 't', head: 'Mean t / s', dp: 2, calc: function (r) { return r.t2 != null ? (r.t1 + r.t2) / 2 : r.t1; } },
       { id: 'T', head: 'Period T / s', dp: 3, calc: function (r) { return r.t / r.N; } }, { id: 'T2', head: 'T² / s²', dp: 3, calc: function (r) { return Math.pow(r.t / r.N, 2); } }
-    ], empty: 'No readings yet. Release the bob, time your oscillations, then record the reading.' });
+    ], empty: 'No readings yet. Release the bob, time your oscillations, then record the reading. Time each length twice.' });
     b.graph({ title: 'Graph of T² against length', x: 'L', y: 'T2', xLabel: 'length L / m', yLabel: 'T² / s²', fit: 'linear' });
     b.conclusion(function (rows, fit) {
       if (!fit) return '<span class="muted">Record readings at three or more different lengths. The best-fit line and your value of g then appear here.</span>';
       var g = 4 * Math.PI * Math.PI / fit.m, diff = (g - G) / G * 100;
       return 'Gradient of the best-fit line = <b>' + fit.m.toFixed(2) + ' s² m⁻¹</b>, so g = 4π² ÷ gradient = <b>' + g.toFixed(2) + ' m s⁻²</b>. That is ' + Math.abs(diff).toFixed(1) + '% ' + (diff >= 0 ? 'above' : 'below') + ' the accepted 9.81 m s⁻².';
-    });
+    }, { hide: true });
+    b.work({ intro: 'Do these on paper from your own table and graph, as you would in the exam, then check.', items: [
+      { id: 'grad', q: 'Gradient of your best-fit line (use two points far apart on the line)', unit: 's² m⁻¹', dp: 2, tol: 0.05, need: 'Record readings at three or more lengths first.', answer: function (rows, fit) { return fit ? fit.m : null; }, how: 'Gradient = change in T² ÷ change in L, read from two points on the line that are more than half its length apart.' },
+      { id: 'g', q: 'Your value of g', unit: 'm s⁻²', dp: 2, tol: 0.05, need: 'Record readings at three or more lengths first.', answer: function (rows, fit) { return fit ? 4 * Math.PI * Math.PI / fit.m : null; }, how: 'The gradient equals 4π² ÷ g, so g = 4π² ÷ gradient.' },
+      { id: 'unc', q: 'Percentage uncertainty in the first time in your table, taking the uncertainty in a timing as ±0.2 s', unit: '%', dp: 1, tol: 0.06, abs: 0.1, answer: function (rows) { return rows.length && rows[0].t > 0 ? 0.2 / rows[0].t * 100 : null; }, how: 'Percentage uncertainty = (0.2 ÷ t) × 100.' }
+    ] });
+    b.evaluate({ parts: [
+      { head: 'Tick the limitations an examiner would accept', options: [
+        { t: 'It is hard to judge the exact moment the bob passes the centre marker.', ok: 1, why: 'This is the main source of uncertainty in the time.' },
+        { t: 'Human error.', ok: 0, why: 'Too vague: say what was hard to do and why.' },
+        { t: 'It is hard to measure the length to the centre of the bob.', ok: 1, why: 'The centre of the bob cannot be reached with the rule, so L is uncertain.' },
+        { t: 'The stopwatch only reads to 0.01 s.', ok: 0, why: 'The precision of the stopwatch is tiny compared with reaction time.' },
+        { t: 'Two timings at each length are not enough to spot an anomalous one.', ok: 1, why: 'More repeats are needed to identify and reject anomalies.' },
+        { t: 'The bob is too heavy.', ok: 0, why: 'The period does not depend on the mass of the bob.' }
+      ] },
+      { head: 'Tick the improvements an examiner would accept', options: [
+        { t: 'Use a fiducial marker at the centre and view it at eye level.', ok: 1, why: 'It gives a clear point at which to start and stop.' },
+        { t: 'Be more careful.', ok: 0, why: 'Too vague: name a method or a piece of apparatus.' },
+        { t: 'Time more oscillations for each length.', ok: 1, why: 'The same reaction-time uncertainty becomes a smaller percentage.' },
+        { t: 'Use a light gate at the centre connected to a timer or data logger.', ok: 1, why: 'It removes reaction time.' },
+        { t: 'Release the bob from a larger angle so it is easier to see.', ok: 0, why: 'T = 2π√(L/g) only holds for small angles.' },
+        { t: 'Hold a set square against the rule to find the level of the centre of the bob.', ok: 1, why: 'It makes the length measurement more certain.' }
+      ] }
+    ] });
     b.questions(b.level === 'a' ? [
       { q: 'Why does timing 20 oscillations give a smaller percentage uncertainty in T than timing one?', a: 'The absolute uncertainty in the timing (mostly reaction time, about 0.2 s) is the same whatever is timed. Dividing by 20 makes the uncertainty in T twenty times smaller, so the percentage uncertainty is much smaller.', marks: 2 },
       { q: 'The line does not pass exactly through the origin. Suggest a reason.', a: 'A systematic error in the length, for example measuring to the top or bottom of the bob and not to its centre, shifts every point by the same amount and gives an intercept.', marks: 2 },
