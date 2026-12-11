@@ -7,14 +7,19 @@ train a student for the practical papers: taking readings, repeats, tables, grap
 uncertainty, limitations and improvements.
 
 ## How we work
-- Do ONE lab per reply, in the order of the lists below. Give the complete file `labs/<id>.js` as a download.
-  Do not send fragments or diffs. Wait for "next" before starting the following lab.
-- You write or edit ONLY the one lab file. Never change `labs.js`, `labs-kit.js`, `labs.css`, `index.html`, `sw.js`.
-- You cannot run the site. So check your own file line by line against `labs-kit.js` before you send it.
-- End each reply with at most 8 lines: what the student drags, what is measured, the accepted value a full run
-  gives, and anything you were unsure about.
+- Do ALL the labs in this brief in one job, without stopping to ask: first every lab in Part 1, then every lab in Part 2.
+  Do not wait for "next". If you run out of room in one reply, carry on in the next reply from where you stopped.
+- Each lab is one complete file `labs/<id>.js`. No fragments, no diffs, no "rest unchanged" comments.
+- When all are done, give ONE zip called `physics-labs.zip` containing a `labs/` folder with every file.
+  If you must deliver in batches, zip each batch of about five labs and say which ids are in it.
+- You write or edit ONLY the lab files. Never change `labs.js`, `labs-kit.js`, `labs.css`, `index.html`, `sw.js`.
+- The current file of every existing physics lab is in the `labs/` folder of this pack. For Part 2, always start from
+  that file. Do not rewrite a lab from memory.
+- You cannot run the site. So check each file line by line against `labs-kit.js` before you move to the next lab.
+- Finish with one table: lab id, what the student drags, the accepted value a careful full run gives, and anything
+  you were unsure about. Claude tests every file afterwards and fixes small problems, so say honestly what is unsure.
 
-## Read first (these files come with this brief)
+## Read first (these files are in this pack)
 1. `BUILDING.md` (rules) and `README.md` (every bench function).
 2. `labs-kit.js`: the bench and the drawing helpers. Use only functions that exist there, with their exact arguments.
 3. `phys-pendulum.js`: THE STANDARD. Copy its structure: lit 3D scene, cached static background, draggable
@@ -117,7 +122,7 @@ everything to the start. 6. Nothing overlaps or leaves the stage; it still works
     and voltmeter, `b.timer` (speed 20 or lower). Record I (or V) every 5 s. Plot ln I against t; gradient = −1/RC.
     Time constant about 10.3 s. Show charge building as a glow or level on the capacitor.
 
-## PART 2: Existing labs to bring up to the standard (one per reply, send the current file first)
+## PART 2: Existing labs to bring up to the standard
 Keep the id, the science, constants, noise, table ids and control ids. Add the 3D scene, dragging, repeats where the
 real method has them, `b.work`, `b.evaluate` and `b.conclusion(fn, { hide: true })`.
 
@@ -126,4 +131,4 @@ Order: `phys-ohm`, `phys-hooke`, `phys-emf`, `phys-iv`, `phys-capacitor`, `phys-
 `phys-thermistor`, `phys-instruments`, `phys-halflife`. Then, for the two that already look good, only add the
 analysis boxes (D above): `phys-boyle`, `phys-latent`.
 
-For Part 2, I will upload the current file of each lab when you reach it. Do not write it from memory.
+`phys-pendulum` is already finished: do not change it.
