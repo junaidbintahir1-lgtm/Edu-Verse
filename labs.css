@@ -99,7 +99,7 @@
 .lbTest.pass{border-color:rgba(94,227,154,.45)}.lbTest.fail{border-color:rgba(255,107,107,.45)}
 .lbTest code,.lbBox code{font:400 .84em var(--mono);background:var(--deck2);padding:1px 5px;border-radius:4px}
 .lbPre{margin:0;font:400 13px/1.6 var(--mono);overflow-x:auto;white-space:pre;font-variant-ligatures:none}
-@media(min-width:901px){.lbBench.sci>.lbCol:first-child{position:sticky;top:74px;max-height:calc(100vh - 86px);overflow:auto;scrollbar-width:thin}}
-.lbSplit.on .lbBench.sci>.lbCol:first-child{position:static;max-height:none;overflow:visible}
 .lbBar .pill,.lbBox .pill{white-space:normal;text-align:left}
 .lbTop{min-width:0}
+.lbMethod{font-size:.9rem}
+.lbStage{box-shadow:0 18px 50px rgba(0,0,0,.45)}

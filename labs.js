@@ -222,8 +222,8 @@ var docUrls = [];
 function frame(el, o) {
   var pr = paperRight(o.subject), pass = pr !== 'no';
   el.innerHTML = '<div class="in page lbPage"><div class="lbTop"><div class="lbCrumbs">' + crumbs(o.crumbs) + '</div><h1>' + esc(o.title) + '</h1>' + (o.sub ? '<p class="sub">' + esc(o.sub) + '</p>' : '') +
-    '<div class="lbBar">' + (o.pills || '') + '<button type="button" class="btn sm" id="lbDocBtn">📄 Put a paper beside the lab' + (pass ? '' : ' 🔒') + '</button>' + (o.method ? '<button type="button" class="btn sm" id="lbMethodBtn" aria-expanded="true">Hide the method</button>' : '') + (o.onReset ? '<button type="button" class="btn sm" id="lbResetBtn">Start again</button>' : '') + '</div></div>' +
-    (o.method ? '<div class="lbBox" id="lbMethod" style="margin-bottom:14px">' + o.method + '</div>' : '') +
+    '<div class="lbBar">' + (o.pills || '') + '<button type="button" class="btn sm" id="lbDocBtn">📄 Put a paper beside the lab' + (pass ? '' : ' 🔒') + '</button>' + (o.method ? '<button type="button" class="btn sm" id="lbMethodBtn" aria-expanded="false">Show the method</button>' : '') + (o.onReset ? '<button type="button" class="btn sm" id="lbResetBtn">Start again</button>' : '') + '</div></div>' +
+    (o.method ? '<div class="lbBox" id="lbMethod" hidden style="margin-bottom:14px">' + o.method + '</div>' : '') +
     '<div class="lbSplit" id="lbSplit"><aside class="lbDoc" id="lbDoc" hidden></aside><div class="lbMain" id="lbMain"></div></div>' +
     '<div class="lbBox" style="margin-top:14px"><h3><span>My notes for this lab</span><button type="button" class="btn sm teal" id="lbAsk">✦ Ask Knovo about this lab</button></h3><textarea class="lbNotes" id="lbNotes" placeholder="Write your conclusion, sources of error and improvements here. Saved on this device."></textarea></div></div>';
   var nk = o.key, notes = $('#lbNotes', el);
