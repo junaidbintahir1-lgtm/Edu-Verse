@@ -151,7 +151,7 @@ A.drop = function (g, x, y, color) { g.save(); g.fillStyle = color || COL.water;
 /* ---------- the bench ---------- */
 L.Bench = function (def, host, ctx) {
   var b = { level: ctx.level, col: COL, art: A, fmt: fmt, sig: sig, linfit: linfit }, key = def.id + ':' + ctx.level;
-  var cols = [], rows = [], graphs = [], concl = null, conclEl = null, drawFn = null, raf = 0, anim = false, tweens = [], timers = [], sw = null, dead = false, resetFns = [], manual = false, pending = null, tableEl = null, tableBox = null, tableOpts = {};
+  var cols = [], rows = [], graphs = [], concl = null, conclEl = null, conclHide = false, conclShown = false, conclBtn = null, lastFit = null, drawFn = null, raf = 0, anim = false, tweens = [], timers = [], sw = null, dead = false, resetFns = [], manual = false, pending = null, tableEl = null, tableBox = null, tableOpts = {};
   host.innerHTML = '<div class="lbBench sci"><div class="lbCol"></div><div class="lbCol"></div></div>';
   var left = host.firstChild.children[0], right = host.firstChild.children[1];
   var stageBox = null, canvas = null, SW = 640, SH = 400, ctlEl = null, actEl = null, readEl = null, noteEl = null;
@@ -271,7 +271,8 @@ L.Bench = function (def, host, ctx) {
       var f = L.plot(G.canvas, names.map(function (n) { return { name: (G.o.seriesLabel || '') + n, pts: by[n] }; }), G.o);
       G.fits = f; fits.push(f.length === 1 ? f[0] : f);
     });
-    if (concl && conclEl) { var html = ''; try { html = concl(rs, fits.length === 1 ? fits[0] : fits) || ''; } catch (e) { html = ''; } conclEl.innerHTML = html; conclEl.hidden = !html; }
+    lastFit = fits.length === 1 ? fits[0] : fits;
+    if (concl && conclEl) { var html = '', veil = false; try { html = concl(rs, lastFit) || ''; } catch (e) { html = ''; } veil = conclHide && !conclShown && !!html && !!lastFit && lastFit.length == null; conclEl.innerHTML = html; conclEl.hidden = !html || veil; if (conclBtn) conclBtn.hidden = !veil; }
   }
   function changed() { persist(); renderTable(); refresh(); if (b.onChange) try { b.onChange(b.rows()); } catch (e) {} }
   /* record(row) adds one row. In "I will read the scales myself" mode the student types the columns marked read:{} and the lab checks them. */
@@ -300,7 +301,51 @@ L.Bench = function (def, host, ctx) {
      x and y are column ids or functions of a row. More than one graph is allowed. */
   b.graph = function (o) { var bx = box(right, o.title || 'Graph'); bx.innerHTML = '<h3><span>' + esc(o.title || 'Graph') + '</span></h3><canvas class="lbGraph" aria-label="' + esc(o.title || 'Graph') + '"></canvas>'; graphs.push({ o: o, canvas: bx.querySelector('canvas') }); refresh(); return b; };
   /* conclusion(fn): fn(rows, fit) returns the html shown under the last graph. fit is { m, c, n } or null (an array when there are several graphs or series). */
-  b.conclusion = function (fn) { concl = fn; var bx = graphs.length ? graphs[graphs.length - 1].canvas.parentNode : (tableBox || box(right, 'Result')); conclEl = document.createElement('p'); conclEl.className = 'lbResult'; bx.appendChild(conclEl); refresh(); return b; };
+  /* conclusion(fn, { hide: true }) keeps the worked result behind a "Show the worked result" button, so the student tries first (use with b.work) */
+  b.conclusion = function (fn, opt) { concl = fn; var bx = graphs.length ? graphs[graphs.length - 1].canvas.parentNode : (tableBox || box(right, 'Result')); conclEl = document.createElement('p'); conclEl.className = 'lbResult'; bx.appendChild(conclEl);
+    if (opt && opt.hide) { conclHide = true; conclBtn = document.createElement('button'); conclBtn.type = 'button'; conclBtn.className = 'btn sm'; conclBtn.id = 'lb-showres'; conclBtn.textContent = 'Show the worked result'; conclBtn.hidden = true; conclBtn.style.justifySelf = 'start'; bx.appendChild(conclBtn); conclBtn.addEventListener('click', function () { conclShown = true; refresh(); }); }
+    refresh(); return b; };
+  /* work({ title, intro, items:[{ id, q, unit, tol, abs, dp, answer(rows, fit), how }] }): "work it out yourself" boxes.
+     The student types a value; it is checked against answer(rows, fit) within tol (a fraction, default 0.05) or abs. After two wrong tries the value and the method (how) are shown. */
+  b.work = function (o) {
+    var bx = box(right, o.title || 'Work it out yourself'); if (o.intro) bx.innerHTML += '<p class="small muted" style="margin:0">' + esc(o.intro) + '</p>';
+    o.items.forEach(function (it, i) {
+      var d = document.createElement('div'); d.className = 'lbWork'; var tries = 0;
+      d.innerHTML = '<label for="lb-w-' + esc(it.id || i) + '">' + esc(it.q) + '</label><div class="f"><input type="number" step="any" id="lb-w-' + esc(it.id || i) + '"><span class="u">' + esc(it.unit || '') + '</span><button type="button" class="btn sm gold">Check</button></div><div class="lbNote" hidden></div>';
+      var inp = d.querySelector('input'), out = d.querySelector('.lbNote');
+      function say(m, k) { out.hidden = false; out.className = 'lbNote' + (k ? ' ' + k : ''); out.textContent = m; }
+      d.querySelector('button').addEventListener('click', function () {
+        var want = null, v = parseFloat(inp.value); try { want = it.answer(b.rows(), lastFit && lastFit.length == null ? lastFit : null); } catch (e) { want = null; }
+        if (want == null || !isFinite(want)) { say(it.need || 'Take your readings first, then come back to this.'); return; }
+        if (!isFinite(v)) { say('Type your value first.'); return; }
+        var ok = Math.abs(v - want) <= Math.max(Math.abs(want) * (it.tol == null ? 0.05 : it.tol), it.abs || 0);
+        if (ok) { say('Correct. The value from your readings is ' + fmt(want, it.dp) + (it.unit ? ' ' + it.unit : '') + '.', 'ok'); return; }
+        tries++; if (tries < 2) say('Not quite. ' + (it.how || 'Check your working and try once more.'), 'bad'); else say('The value from your readings is ' + fmt(want, it.dp) + (it.unit ? ' ' + it.unit : '') + '. ' + (it.how || ''), 'gold');
+      });
+      bx.appendChild(d);
+    });
+    return b;
+  };
+  /* evaluate({ title, parts:[{ head, pick, options:[{ t, ok, why }] }] }): the student ticks the statements an examiner would accept, then checks them */
+  b.evaluate = function (o) {
+    var bx = box(right, o.title || 'Evaluate the experiment');
+    o.parts.forEach(function (pt, pi) {
+      var d = document.createElement('div'); d.className = 'lbEval';
+      d.innerHTML = '<b>' + esc(pt.head) + '</b>' + pt.options.map(function (x, i) { return '<label class="lbCheck"><input type="checkbox" data-i="' + i + '"><span>' + esc(x.t) + '</span></label><div class="why" hidden></div>'; }).join('') + '<div class="lbActions"><button type="button" class="btn sm gold" id="lb-ev-' + pi + '">Check my choices</button></div><div class="lbNote" hidden></div>';
+      d.querySelector('button').addEventListener('click', function () {
+        var right = 0, total = 0, whys = d.querySelectorAll('.why');
+        [].forEach.call(d.querySelectorAll('input'), function (c, i) { var x = pt.options[i]; if (x.ok) total++; var good = !!x.ok === c.checked; if (x.ok && c.checked) right++; whys[i].hidden = false; whys[i].className = 'why ' + (x.ok ? 'ok' : 'bad'); whys[i].textContent = (x.ok ? 'Accepted. ' : 'Not accepted. ') + (x.why || ''); });
+        var wrong = [].filter.call(d.querySelectorAll('input'), function (c, i) { return c.checked && !pt.options[i].ok; }).length, n = d.querySelector('.lbNote');
+        n.hidden = false; n.className = 'lbNote ' + (right === total && !wrong ? 'ok' : 'gold'); n.textContent = 'You found ' + right + ' of the ' + total + ' an examiner would accept' + (wrong ? ', and ticked ' + wrong + ' that would not score.' : '.');
+      });
+      bx.appendChild(d);
+    });
+    return b;
+  };
+  /* update(i, patch) changes columns of row i (for example to add a repeat reading) */
+  b.update = function (i, patch) { if (!rows[i]) return false; for (var k in patch) rows[i][k] = patch[k]; changed(); return true; };
+  /* raw() gives the rows as recorded, without calculated columns */
+  b.raw = function () { return rows.slice(); };
   /* questions([{ q, a, marks }]) adds the examiner questions with answers the student can reveal */
   b.questions = function (list) { var bx = box(right, 'Questions examiners ask'); bx.innerHTML += list.map(function (x) { return '<details class="lbQ"><summary>' + esc(x.q) + (x.marks ? ' <span class="pill">' + x.marks + ' mark' + (x.marks === 1 ? '' : 's') + '</span>' : '') + '</summary><p>' + esc(x.a) + '</p></details>'; }).join(''); return b; };
   /* panel(title, side) gives an empty box to fill with your own html; side is 'left' or 'right' (default right) */

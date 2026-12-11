@@ -57,6 +57,11 @@ Results
   `x` and `y` are column ids or functions of a row. Several graphs are allowed.
 - `b.conclusion(function (rows, fit) { return html; })`: the result under the last graph. `fit` is `{ m, c, n }` or null;
   with several graphs or a `series` it is an array in graph order.
+- `b.conclusion(fn, { hide: true })`: keeps the worked result behind a button so the student tries first.
+- `b.work({ intro, items: [{ id, q, unit, dp, tol, abs, need, answer(rows, fit), how }] })`: "work it out yourself" boxes that check
+  the student's own gradient, final value or percentage uncertainty against their readings.
+- `b.evaluate({ parts: [{ head, options: [{ t, ok, why }] }] })`: the student ticks the limitations and improvements an examiner accepts.
+- `b.raw()` gives the rows as recorded; `b.update(i, patch)` changes a row (for a repeat reading).
 - `b.questions([{ q, a, marks }])`: examiner questions with answers the student can reveal.
 - `b.panel(title, 'left'|'right')` returns an empty box for anything else.
 - `b.onChange = function (rows) {...}` is called whenever the table changes (a reading added, deleted or cleared).
