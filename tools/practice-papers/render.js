@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path');
 
 /* ---------- helpers ---------- */
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<i>$1</i>').replace(/\n/g, '<br>');
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<i>$1</i>').replace(/ {2,}/g, m => '&nbsp;'.repeat(m.length)).replace(/\n/g, '<br>');
 const EVAL_WORDS = /^(evaluate|assess|justify|advise|recommend|discuss|to what extent)/i;
 
 /* ---------- levels (our own wording, modelled on the style of a levels-of-response mark scheme) ---------- */
