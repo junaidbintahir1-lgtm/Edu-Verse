@@ -9,6 +9,7 @@
    (starting on its own page), then a score sheet. Everything is original practice: it is never presented as
    a real Cambridge paper. See SCHEMA.md for the file format. */
 'use strict';
+let EXAMBODY = 'Cambridge';
 const fs = require('fs'), path = require('path');
 
 /* ---------- helpers ---------- */
@@ -199,10 +200,11 @@ function html(doc, total) {
   SHOW_AO = doc.showAO != null ? !!doc.showAO : /^business$/i.test(doc.subject);
   const ratio = doc.minsPerMark || ({ 1: 1.875, 2: 1.5, 3: 1.75, 4: 1.875 }[doc.paper] || 1.6), mins = Math.max(5, Math.round(total * ratio / 5) * 5);
   const paperName = doc.paperName || ({ 1: 'Business Concepts 1', 2: 'Business Concepts 2', 3: 'Business Decision-Making', 4: 'Business Strategy' }[doc.paper] || '');
+  EXAMBODY = /edexcel|pearson/i.test(doc.board||'') ? 'Pearson Edexcel' : 'Cambridge';
   const board = doc.board || 'Cambridge International AS & A Level', sylYears = doc.sylYears || '2026–2028', lvl = doc.levelLabel || (doc.level + ' Level');
   let h = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(fileLabel(doc))}</title><style>${CSS}</style></head><body>`;
   h += `<div class="top"><div class="eb">EduVerse · Original practice paper · ${esc(lvl)} topical</div><h1>${esc(doc.subject)} ${esc(doc.code)} · Paper ${esc(doc.paper)}<br>${esc(doc.topic)}</h1><p class="sub">${esc(paperName)} style questions on syllabus topic ${esc(doc.syl || '')}. Question paper first, mark scheme below.</p><div class="meta"><span><b>Total</b> ${total} marks</span>${doc.merged ? '<span><b>Work through</b> topic by topic</span>' : `<span><b>Suggested time</b> ${mins} minutes</span>`}<span><b>Questions</b> ${doc.sections.reduce((n, s) => n + s.questions.length, 0)}</span></div></div>`;
-  h += `<div class="box"><b>How to use this paper</b><ul><li>Answer on your own paper under timed conditions. Do not turn to the mark scheme until you have finished.</li><li>These are <b>original EduVerse practice questions</b> written to the ${esc(board)} ${esc(doc.subject)} ${esc(doc.code)} syllabus (${esc(sylYears)}). They are not real Cambridge papers, and the mark schemes follow the style of Cambridge marking rather than copying it.</li><li>Marks are shown in brackets. For levelled answers mark by level first, then choose the mark inside the level.</li></ul></div>`;
+  h += `<div class="box"><b>How to use this paper</b><ul><li>Answer on your own paper under timed conditions. Do not turn to the mark scheme until you have finished.</li><li>These are <b>original EduVerse practice questions</b> written to the ${esc(board)} ${esc(doc.subject)} ${esc(doc.code)} syllabus (${esc(sylYears)}). They are not real ${esc(EXAMBODY)} papers, and the mark schemes follow the style of ${esc(EXAMBODY)} marking rather than copying it.</li><li>Marks are shown in brackets. For levelled answers mark by level first, then choose the mark inside the level.</li></ul></div>`;
   h += '<h2 id="qp">Part A · Question paper</h2>';
   doc.sections.forEach((s, si) => {
     h += `<h3>${esc(s.title)}</h3>`;
@@ -230,7 +232,7 @@ function html(doc, total) {
   });
   h += '<div class="pb"></div><h2 id="score">Score sheet</h2><p class="small">Write your mark for each question, then add them up. Redo any question where you lost more than a third of the marks, a week later.</p><table class="score"><thead><tr><th>Question</th><th>Theme</th><th>Out of</th><th>Your mark</th></tr></thead><tbody>';
   doc.sections.forEach(s => s.questions.forEach(q => { h += `<tr><td>${esc(q.id)}</td><td>${esc(q.theme || '')}</td><td>${q.parts.reduce((n, p) => n + p.marks, 0)}</td><td></td></tr>`; }));
-  h += `<tr><th colspan="2">Total</th><th>${total}</th><th></th></tr></tbody></table><p class="foot">Original EduVerse practice material. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment. Have a subject teacher check it against the current syllabus before relying on it.</p></body></html>`;
+  h += `<tr><th colspan="2">Total</th><th>${total}</th><th></th></tr></tbody></table><p class="foot">Original EduVerse practice material. Not affiliated with or endorsed by ${EXAMBODY==='Pearson Edexcel'?'Pearson Education / Pearson Edexcel':'Cambridge University Press &amp; Assessment'}. Have a subject teacher check it against the current syllabus before relying on it.</p></body></html>`;
   return h;
 }
 
@@ -261,7 +263,7 @@ async function main() {
         path: path.join(out, name), format: 'A4', printBackground: true, outline: true, tagged: true, displayHeaderFooter: true,
         margin: { top: '16mm', bottom: '18mm', left: '16mm', right: '16mm' },
         headerTemplate: '<span></span>',
-        footerTemplate: `<div style="font:7.5pt Arial;color:#6a7385;width:100%;padding:0 16mm;display:flex;justify-content:space-between"><span>EduVerse · ${esc(fileLabel(doc))} · original practice, not a Cambridge paper</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`
+        footerTemplate: `<div style="font:7.5pt Arial;color:#6a7385;width:100%;padding:0 16mm;display:flex;justify-content:space-between"><span>EduVerse · ${esc(fileLabel(doc))} · original practice, not a ${esc(EXAMBODY)} paper</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`
       });
       await pg.close(); console.log('  built ' + name);
     }
