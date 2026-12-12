@@ -58,7 +58,7 @@ function validate(doc, file) {
     if (!Array.isArray(s.questions) || !s.questions.length) E('section ' + si + ' has no questions');
     (s.questions || []).forEach(q => {
       const where = 'Q ' + q.id;
-      if (!q.id) E('a question has no id'); else if (ids.has(q.id)) E('duplicate id ' + q.id); else ids.add(q.id);
+      if (!q.id) E('a question has no id'); else if (ids.has(q.id) && !doc.merged) E('duplicate id ' + q.id); else ids.add(q.id);
       if (!q.syl) W(where + ': no syllabus reference (syl)');
       if (!Array.isArray(q.parts) || !q.parts.length) { E(where + ': no parts'); return; }
       if (q.stimulus) {
@@ -201,7 +201,7 @@ function html(doc, total) {
   const paperName = doc.paperName || ({ 1: 'Business Concepts 1', 2: 'Business Concepts 2', 3: 'Business Decision-Making', 4: 'Business Strategy' }[doc.paper] || '');
   const board = doc.board || 'Cambridge International AS & A Level', sylYears = doc.sylYears || '2026–2028', lvl = doc.levelLabel || (doc.level + ' Level');
   let h = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(fileLabel(doc))}</title><style>${CSS}</style></head><body>`;
-  h += `<div class="top"><div class="eb">EduVerse · Original practice paper · ${esc(lvl)} topical</div><h1>${esc(doc.subject)} ${esc(doc.code)} · Paper ${esc(doc.paper)}<br>${esc(doc.topic)}</h1><p class="sub">${esc(paperName)} style questions on syllabus topic ${esc(doc.syl || '')}. Question paper first, mark scheme below.</p><div class="meta"><span><b>Total</b> ${total} marks</span><span><b>Suggested time</b> ${mins} minutes</span><span><b>Questions</b> ${doc.sections.reduce((n, s) => n + s.questions.length, 0)}</span></div></div>`;
+  h += `<div class="top"><div class="eb">EduVerse · Original practice paper · ${esc(lvl)} topical</div><h1>${esc(doc.subject)} ${esc(doc.code)} · Paper ${esc(doc.paper)}<br>${esc(doc.topic)}</h1><p class="sub">${esc(paperName)} style questions on syllabus topic ${esc(doc.syl || '')}. Question paper first, mark scheme below.</p><div class="meta"><span><b>Total</b> ${total} marks</span>${doc.merged ? '<span><b>Work through</b> topic by topic</span>' : `<span><b>Suggested time</b> ${mins} minutes</span>`}<span><b>Questions</b> ${doc.sections.reduce((n, s) => n + s.questions.length, 0)}</span></div></div>`;
   h += `<div class="box"><b>How to use this paper</b><ul><li>Answer on your own paper under timed conditions. Do not turn to the mark scheme until you have finished.</li><li>These are <b>original EduVerse practice questions</b> written to the ${esc(board)} ${esc(doc.subject)} ${esc(doc.code)} syllabus (${esc(sylYears)}). They are not real Cambridge papers, and the mark schemes follow the style of Cambridge marking rather than copying it.</li><li>Marks are shown in brackets. For levelled answers mark by level first, then choose the mark inside the level.</li></ul></div>`;
   h += '<h2 id="qp">Part A · Question paper</h2>';
   doc.sections.forEach((s, si) => {
