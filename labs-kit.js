@@ -194,7 +194,7 @@ L.Bench = function (def, host, ctx) {
   b.W = function () { return SW; }; b.H = function () { return SH; };
   /* draw(fn): fn(g, t) paints the apparatus; t is seconds since the lab opened. Called on redraw() and on every frame while animating. */
   b.draw = function (fn) { drawFn = fn; ensureStage(); b.redraw(); return b; };
-  function paint(now) { if (!drawFn || !canvas || dead) return; var g = canvas.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, SW, SH); g.lineJoin = 'round'; g.lineCap = 'round'; if (backdropOn) { if (!backdrop || backdrop.width !== SW * 2 || backdrop.height !== SH * 2 || backdropKey !== benchY) makeBackdrop(); g.drawImage(backdrop, 0, 0, SW, SH); } try { drawFn(g, (now || performance.now()) / 1000); } catch (e) { if (window.console) console.error(e); } }
+  function paint(now) { if (!drawFn || !canvas || dead) return; var g = canvas.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, SW, SH); g.lineJoin = 'round'; g.lineCap = 'round'; if (backdropOn) { if (!backdrop || backdrop.width !== SW * 2 || backdrop.height !== SH * 2 || backdropKey !== benchY) makeBackdrop(); g.drawImage(backdrop, 0, 0, SW, SH); } try { drawFn(g, (now || performance.now()) / 1000); } catch (e) { if (window.console) console.error(e); } paintSpots(g); }
   /* the lit wall and the bench drawn behind every stage. scene({ bench: y }) moves the back edge of the bench; scene(false) turns it off */
   var backdrop = null, backdropOn = true, benchY = null, backdropKey = null;
   function makeBackdrop() {
@@ -213,6 +213,29 @@ L.Bench = function (def, host, ctx) {
     }
     var v = g.createRadialGradient(SW / 2, SH * .46, Math.min(SW, SH) * .35, SW / 2, SH * .46, Math.max(SW, SH) * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.4)'); g.fillStyle = v; g.fillRect(0, 0, SW, SH);
   }
+  /* hotspot({ x, y, w, h | rect(), tip, onTap }): a part of the apparatus the student can touch. It gets a faint gold outline, glows on hover and shows its tip. */
+  var spots = [], spotHover = null, spotsWired = false;
+  function spotRect(o) { return typeof o.rect === 'function' ? o.rect() : o; }
+  function spotAt(e) { var r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * SW, y = (e.clientY - r.top) / r.height * SH, hit = null; spots.forEach(function (o) { var q = spotRect(o); if (q && !o.off && x >= q.x - 6 && x <= q.x + q.w + 6 && y >= q.y - 6 && y <= q.y + q.h + 6) hit = o; }); return hit; }
+  function paintSpots(g) {
+    spots.forEach(function (o) {
+      var q = spotRect(o); if (!q || o.off) return; var on = o === spotHover;
+      g.save(); if (on) { g.shadowColor = COL.gold; g.shadowBlur = 14; } g.setLineDash(on ? [] : [4, 5]); A.rect(g, q.x - 4, q.y - 4, q.w + 8, q.h + 8, on ? 'rgba(240,180,41,.07)' : null, on ? COL.gold : 'rgba(240,180,41,.38)', 7); g.restore();
+      if (on && o.tip) { g.save(); g.font = '600 11px Inter, sans-serif'; var tw = g.measureText(o.tip).width + 14, tx = Math.max(4, Math.min(SW - tw - 4, q.x + q.w / 2 - tw / 2)), ty = q.y - 28 < 4 ? q.y + q.h + 8 : q.y - 28; g.restore(); A.rect(g, tx, ty, tw, 20, 'rgba(8,12,16,.92)', COL.gold, 6); A.label(g, o.tip, tx + tw / 2, ty + 10.5, { align: 'center', size: 11, color: COL.gold, bold: true }); }
+    });
+  }
+  b.hotspot = function (o) {
+    ensureStage(); spots.push(o);
+    if (!spotsWired) {
+      spotsWired = true; canvas.style.touchAction = 'manipulation';
+      canvas.addEventListener('pointermove', function (e) { var h = spotAt(e); if (h !== spotHover) { spotHover = h; canvas.style.cursor = h ? 'pointer' : ''; b.redraw(); } });
+      canvas.addEventListener('pointerleave', function () { if (spotHover) { spotHover = null; b.redraw(); } });
+      canvas.addEventListener('pointerdown', function (e) { var h = spotAt(e); if (h && h.onTap) { spotHover = e.pointerType === 'mouse' ? h : null; try { h.onTap(); } catch (x) { if (window.console) console.error(x); } b.redraw(); } });
+    }
+    b.redraw(); return o;
+  };
+  /* fit(x, y, { origin, filter }): the best-fit line through the student's rows; x and y are column ids or functions of a row. Null until there are enough different x values. */
+  b.fit = function (x, y, o) { o = o || {}; var pts = [], kinds = {}; b.rows().forEach(function (r) { if (o.filter && !o.filter(r)) return; var X = typeof x === 'function' ? x(r) : parseFloat(r[x]), Y = typeof y === 'function' ? y(r) : parseFloat(r[y]); if (isFinite(X) && isFinite(Y)) { pts.push({ x: X, y: Y }); kinds[X.toFixed(6)] = 1; } }); return Object.keys(kinds).length >= (o.origin ? 2 : 3) ? linfit(pts, o.origin) : null; };
   b.scene = function (o) { if (o === false) backdropOn = false; else { backdropOn = true; if (o && o.bench !== undefined) benchY = o.bench; } b.redraw(); return b; };
   var last = 0;
   function loop(now) {

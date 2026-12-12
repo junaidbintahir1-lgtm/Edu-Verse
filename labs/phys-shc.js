@@ -220,6 +220,29 @@ L.add({
       return h;
     });
 
+    b.work({ intro: 'Use your latest run. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
+      { id: 'E', q: 'Energy supplied by the heater in your latest run', unit: 'J', dp: 0, tol: 0.03, need: 'Switch on the heater and record readings first.', answer: function (rows) { var runs = analyse(rows).filter(function (o) { return o.c; }); return runs.length ? runs[runs.length - 1].E : null; }, how: 'E = VIt, using the mean p.d., the mean current and the time the heater was on.' },
+      { id: 'c', q: 'Specific heat capacity of the metal (the block has a mass of 1.00 kg)', unit: UNIT, dp: 0, tol: 0.05, need: 'Switch on the heater and record readings first.', answer: function (rows) { var runs = analyse(rows).filter(function (o) { return o.c; }); return runs.length ? runs[runs.length - 1].c : null; }, how: 'c = E ÷ (m × Δθ), where Δθ is the highest reading minus the starting reading.' },
+      { id: 'unc', q: 'Percentage uncertainty in your temperature rise, taking each thermometer reading as ±0.5 °C', unit: '%', dp: 1, tol: 0.06, abs: 0.2, need: 'Switch on the heater and record readings first.', answer: function (rows) { var runs = analyse(rows).filter(function (o) { return o.c; }); return runs.length && runs[runs.length - 1].rise > 0 ? 1 / runs[runs.length - 1].rise * 100 : null; }, how: 'The rise is the difference of two readings, each ±0.5 °C, so it is uncertain by ±1 °C. Percentage = (1 ÷ Δθ) × 100.' }
+    ] });
+    b.evaluate({ parts: [
+      { head: 'Tick the limitations an examiner would accept', options: [
+        { t: 'Some energy is transferred to the surroundings and not to the block.', ok: 1, why: 'The measured temperature rise is too small, so c comes out too high.' },
+        { t: 'The thermometer reads the temperature at one place, not the whole block.', ok: 1, why: 'The block is not all at the same temperature while it is heated.' },
+        { t: 'Some energy heats the heater and the thermometer themselves.', ok: 1, why: 'Not all the energy supplied goes into the block.' },
+        { t: 'Human error.', ok: 0, why: 'Too vague: say which reading was hard to take and why.' },
+        { t: 'The block is made of metal.', ok: 0, why: 'Metals conduct well, which helps the block reach an even temperature.' },
+        { t: 'The ammeter is connected in series with the heater.', ok: 0, why: 'That is the correct way to connect an ammeter.' }
+      ] },
+      { head: 'Tick the improvements an examiner would accept', options: [
+        { t: 'Lag the block with insulation, including the top and the base.', ok: 1, why: 'Less energy escapes to the surroundings.' },
+        { t: 'Put a few drops of oil in the thermometer hole.', ok: 1, why: 'It gives good thermal contact with the block.' },
+        { t: 'Keep recording after switch-off and use the highest temperature reached.', ok: 1, why: 'Energy is still spreading through the block.' },
+        { t: 'Be more careful.', ok: 0, why: 'Too vague: name a method or a piece of apparatus.' },
+        { t: 'Heat for a shorter time.', ok: 0, why: 'A small temperature rise has a larger percentage uncertainty.' },
+        { t: 'Use a block with a smaller specific heat capacity.', ok: 0, why: 'That changes the quantity being measured.' }
+      ] }
+    ] });
     b.questions(lvA ? [
       { q: 'Explain why using the gradient of the straight part of the temperature–time graph is better than using one temperature rise.', a: 'The gradient uses many readings, so random errors in single readings are averaged by the best-fit line. It leaves out the curved start, where the heater and the block are still warming up. A constant (systematic) error in the thermometer, or in the starting reading, does not change the gradient.', marks: 3 },
       { q: 'For a block with no lagging the graph becomes less steep as the temperature rises. Explain why.', a: 'The rate of energy loss to the surroundings increases as the temperature difference between the block and the room increases. The net power heating the block, VI − rate of loss, therefore falls, and the rate of rise of temperature = net power ÷ (mc) falls with it.', marks: 2 },
