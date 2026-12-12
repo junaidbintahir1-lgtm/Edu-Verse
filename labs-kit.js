@@ -350,7 +350,7 @@ L.Bench = function (def, host, ctx) {
   /* work({ title, intro, items:[{ id, q, unit, tol, abs, dp, answer(rows, fit), how }] }): "work it out yourself" boxes.
      The student types a value; it is checked against answer(rows, fit) within tol (a fraction, default 0.05) or abs. After two wrong tries the value and the method (how) are shown. */
   b.work = function (o) {
-    var bx = box(right, o.title || 'Work it out yourself'); if (o.intro) bx.innerHTML += '<p class="small muted" style="margin:0">' + esc(o.intro) + '</p>';
+    var bx = box(left, o.title || 'Work it out yourself'); if (o.intro) bx.innerHTML += '<p class="small muted" style="margin:0">' + esc(o.intro) + '</p>';
     o.items.forEach(function (it, i) {
       var d = document.createElement('div'); d.className = 'lbWork'; var tries = 0;
       d.innerHTML = '<label for="lb-w-' + esc(it.id || i) + '">' + esc(it.q) + '</label><div class="f"><input type="number" step="any" id="lb-w-' + esc(it.id || i) + '"><span class="u">' + esc(it.unit || '') + '</span><button type="button" class="btn sm gold">Check</button></div><div class="lbNote" hidden></div>';
@@ -370,7 +370,7 @@ L.Bench = function (def, host, ctx) {
   };
   /* evaluate({ title, parts:[{ head, pick, options:[{ t, ok, why }] }] }): the student ticks the statements an examiner would accept, then checks them */
   b.evaluate = function (o) {
-    var bx = box(right, o.title || 'Evaluate the experiment');
+    var bx = box(left, o.title || 'Evaluate the experiment');
     o.parts.forEach(function (pt, pi) {
       /* a fixed shuffle, so the accepted statements are not always listed first */
       function hsh(t) { var h = 7, i; for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 9973; return h; }
