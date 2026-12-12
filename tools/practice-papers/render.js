@@ -14,6 +14,7 @@ const fs = require('fs'), path = require('path');
 /* ---------- helpers ---------- */
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<i>$1</i>').replace(/ {2,}/g, m => '&nbsp;'.repeat(m.length)).replace(/\n/g, '<br>');
+let SHOW_AO = true;
 const EVAL_WORDS = /^(evaluate|assess|justify|advise|recommend|discuss|to what extent)/i;
 
 /* ---------- levels (our own wording, modelled on the style of a levels-of-response mark scheme) ---------- */
@@ -41,7 +42,7 @@ const L4 = [
 function levelTable(total, evaluate) {
   const n = evaluate ? 4 : 3, b = bands(total, n), D = evaluate ? L4 : L3, ao = evaluate ? ['AO1', 'AO1 + AO2', 'AO2 + AO3', 'AO3 + AO4'] : ['AO1', 'AO1 + AO2', 'AO2 + AO3'];
   let h = '<table class="lv"><thead><tr><th>Level</th><th>Marks</th><th>What the answer shows</th></tr></thead><tbody>';
-  for (let i = n - 1; i >= 0; i--) h += `<tr><td>Level ${i + 1}<br><span class="ao">${ao[i]}</span></td><td>${b[i][0] === b[i][1] ? b[i][0] : b[i][0] + '–' + b[i][1]}</td><td>${esc(D[i])}</td></tr>`;
+  for (let i = n - 1; i >= 0; i--) h += `<tr><td>Level ${i + 1}${SHOW_AO ? `<br><span class="ao">${ao[i]}</span>` : ''}</td><td>${b[i][0] === b[i][1] ? b[i][0] : b[i][0] + '–' + b[i][1]}</td><td>${esc(D[i])}</td></tr>`;
   return h + '</tbody></table>';
 }
 
@@ -124,7 +125,7 @@ function msHTML(p) {
   }
   if (ms.ind) {
     h += '<div class="ms"><b>Indicative content</b> <span class="small">(not a checklist: reward any valid, well-developed point)</span>';
-    const sec = [['k', 'Knowledge (AO1)'], ['app', 'Application (AO2)'], ['an', 'Analysis (AO3)'], ['ev', 'Evaluation (AO4)']];
+    const sec = SHOW_AO ? [['k', 'Knowledge (AO1)'], ['app', 'Application (AO2)'], ['an', 'Analysis (AO3)'], ['ev', 'Evaluation (AO4)']] : [['k', 'Knowledge'], ['app', 'Application'], ['an', 'Analysis'], ['ev', 'Evaluation']];
     sec.forEach(([k, lab]) => { if ((ms.ind[k] || []).length) h += `<div class="ik">${lab}</div><ul>` + ms.ind[k].map(x => `<li>${fmt(x)}</li>`).join('') + '</ul>'; });
     h += '</div>';
     h += '<div class="ms"><b>Levels</b>' + levelTable(p.marks, ev) + '</div>';
@@ -195,6 +196,7 @@ table.score th{background:#e9edf5}
 `;
 function fileLabel(doc) { return `${doc.subject} ${doc.code} · Paper ${doc.paper} · ${doc.tid} ${doc.topic}`; }
 function html(doc, total) {
+  SHOW_AO = doc.showAO != null ? !!doc.showAO : /^business$/i.test(doc.subject);
   const ratio = doc.minsPerMark || ({ 1: 1.875, 2: 1.5, 3: 1.75, 4: 1.875 }[doc.paper] || 1.6), mins = Math.max(5, Math.round(total * ratio / 5) * 5);
   const paperName = doc.paperName || ({ 1: 'Business Concepts 1', 2: 'Business Concepts 2', 3: 'Business Decision-Making', 4: 'Business Strategy' }[doc.paper] || '');
   const board = doc.board || 'Cambridge International AS & A Level', sylYears = doc.sylYears || '2026–2028', lvl = doc.levelLabel || (doc.level + ' Level');
