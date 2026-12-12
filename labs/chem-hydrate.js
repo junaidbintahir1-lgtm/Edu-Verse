@@ -221,8 +221,20 @@ L.add({
       else if (last.heat < 4) html += '<br><span class="bad">The masses agree, but heating was incomplete. Stopping early leaves water in the sample and makes x too low.</span>';
       if (key === 'cu' && last.heat > 5) html += '<br><span class="bad">The sample was overheated. Copper(II) sulfate decomposed, so the extra mass loss makes x too high.</span>';
       return html;
-    });
+    }, { hide: true, when: function (rows) { return !!hyd(rows); } });
 
+    /* the student's own masses: water driven off, anhydrous salt left and the value of x */
+    function hyd(rows) {
+      var e = rows.filter(function (r) { return r.stage === 'Empty crucible + lid'; })[0], i = rows.filter(function (r) { return r.stage === 'Crucible + hydrate'; })[0], c = rows.filter(function (r) { return r.stage === 'After heating'; });
+      if (!e || !i || c.length < 2) return null;
+      var last = c[c.length - 1], q = SALTS[last.salt || saltKey] || salt, water = i.mass - last.mass, anh = last.mass - e.mass;
+      return water > 0 && anh > 0 ? { water: water, anh: anh, x: (water / WATER_M) / (anh / q.M), M: q.M } : null;
+    }
+    b.work({ intro: 'Use your own masses. Work each one out on paper first, as you would in the exam.', items: [
+      { id: 'water', q: 'Mass of water driven off (first mass with the hydrate minus your last mass after heating)', unit: 'g', dp: 3, tol: 0.02, abs: 0.003, need: 'Record the empty mass, the mass with the hydrate and two masses after heating first.', answer: function (rows) { var h = hyd(rows); return h ? h.water : null; }, how: 'Mass of water = mass of crucible + hydrate − mass of crucible + anhydrous salt.' },
+      { id: 'anh', q: 'Mass of anhydrous salt left in the crucible', unit: 'g', dp: 3, tol: 0.02, abs: 0.003, need: 'Record the empty mass, the mass with the hydrate and two masses after heating first.', answer: function (rows) { var h = hyd(rows); return h ? h.anh : null; }, how: 'Mass of anhydrous salt = last mass after heating − mass of the empty crucible and lid.' },
+      { id: 'x', q: 'Value of x, before rounding to a whole number (Mr of water = 18.0; the Mr of the anhydrous salt is shown on the bench)', unit: '', dp: 2, tol: 0.04, need: 'Record the empty mass, the mass with the hydrate and two masses after heating first.', answer: function (rows) { var h = hyd(rows); return h ? h.x : null; }, how: 'x = moles of water ÷ moles of anhydrous salt, where moles = mass ÷ Mr.' }
+    ] });
     b.evaluate({ parts: [
       { head: 'Tick the limitations an examiner would accept', options: [
         { t: 'The salt may not have lost all its water.', ok: 1, why: 'The mass after heating is then too high.' },

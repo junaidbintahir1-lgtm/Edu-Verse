@@ -186,6 +186,17 @@ L.add({
       return html;
     });
 
+    /* the steepest interval of the selected curve, as the conclusion uses */
+    function equiv(rows) {
+      var sel = rows.filter(function (r) { return r.pair === pair; }).slice().sort(function (p, q) { return p.volume - q.volume; }), best = null, i;
+      if (sel.length < 4 || sel[0].volume > 24 || sel[sel.length - 1].volume < 26) return null;
+      for (i = 0; i < sel.length - 1; i++) { var dv = sel[i + 1].volume - sel[i].volume; if (dv <= 0) continue; var sl = Math.abs(sel[i + 1].pH - sel[i].pH) / dv; if (!best || sl > best.sl) best = { sl: sl, v: (sel[i].volume + sel[i + 1].volume) / 2 }; }
+      return best ? best.v : null;
+    }
+    b.work({ intro: 'Use your pH curve for the titration selected on the bench. Work it out from your graph first, as you would in the exam.', items: [
+      { id: 'eq', q: 'Volume of titrant at the equivalence point (the middle of the steepest part of your curve)', unit: 'cm³', dp: 1, tol: 0.03, abs: 0.6, need: 'Record at least four rows, with volumes below 24 cm³ and above 26 cm³.', answer: function (rows) { return equiv(rows); }, how: 'Find the nearly vertical part of the curve and read the volume half-way up it.' },
+      { id: 'moles', q: 'Amount of titrant added at that point (the titrant is 0.100 mol dm⁻³)', unit: '× 10⁻³ mol', dp: 2, tol: 0.03, abs: 0.06, need: 'Record at least four rows, with volumes below 24 cm³ and above 26 cm³.', answer: function (rows) { var v = equiv(rows); return v == null ? null : v * 0.1; }, how: 'n = c × V = 0.100 × (volume in cm³ ÷ 1000). Give it in units of 10⁻³ mol.' }
+    ] });
     b.evaluate({ parts: [
       { head: 'Tick the limitations an examiner would accept', options: [
         { t: 'Adding the titrant in large portions misses the steep part of the curve.', ok: 1, why: 'The equivalence point cannot then be located precisely.' },
