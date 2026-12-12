@@ -497,6 +497,8 @@ L.add({
     }
     b.conclusion(function (rows) { return mode === 'dice' ? diceResult(rows) : gmResult(rows); });
 
+    /* touch the tray to throw the dice */
+    b.hotspot({ rect: function () { return mode === 'dice' ? { x: 12, y: 38, w: 424, h: 348 } : null; }, tip: 'Touch the tray to throw the dice', onTap: function () { if (!bThrow.disabled) bThrow.click(); } });
     b.work({ intro: 'Use your latest run and its graph of ln N (or ln C) against the number of throws (or the time). Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'lam', q: 'Decay constant λ: the size of the gradient of your ln graph (per throw for the dice, per second for the GM tube)', unit: '', dp: 3, tol: 0.08, need: 'Record four or more points in one run first.', answer: function (rows) { var last = rows[rows.length - 1]; if (!last) return null; var gmRun = last.mode === 'gm', f = b.fit(gmRun ? 't' : 'n', gmRun ? 'lnC' : 'lnN', { filter: function (r) { return r.mode === last.mode && r.rn === last.rn; } }); return f && f.m < 0 ? -f.m : null; }, how: 'N = N₀e^(−λt), so ln N = ln N₀ − λt. The gradient of the ln graph is −λ.' },
       { id: 'half', q: 'Half-life from your decay constant (in throws for the dice, in seconds for the GM tube)', unit: '', dp: 1, tol: 0.08, need: 'Record four or more points in one run first.', answer: function (rows) { var last = rows[rows.length - 1]; if (!last) return null; var gmRun = last.mode === 'gm', f = b.fit(gmRun ? 't' : 'n', gmRun ? 'lnC' : 'lnN', { filter: function (r) { return r.mode === last.mode && r.rn === last.rn; } }); return f && f.m < 0 ? Math.LN2 / -f.m : null; }, how: 't½ = ln 2 ÷ λ = 0.693 ÷ λ.' }

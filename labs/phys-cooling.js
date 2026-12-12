@@ -301,6 +301,9 @@ L.add({
       return h;
     });
 
+    /* touch the stop clock to start it */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); }
+    b.hotspot({ x: 250, y: 6, w: 144, h: 56, tip: 'Touch to start the clock', onTap: function () { tapBtn('start'); } });
     b.work({ intro: 'Use your latest run. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'fall', q: 'Fall in temperature of the first beaker in your latest run', unit: '°C', dp: 1, tol: 0.03, abs: 0.1, need: 'Record the temperatures at the start and again later first.', answer: function (rows) { var R = analyse(rows); R = R[R.length - 1]; return R && R.list && R.list[0] ? R.list[0].fall : null; }, how: 'Fall = first reading − last reading for that beaker.' },
       { id: 'rate', q: 'Average rate of cooling of that beaker', unit: UR, dp: 2, tol: 0.05, abs: 0.02, need: 'Record the temperatures at the start and again later first.', answer: function (rows) { var R = analyse(rows); R = R[R.length - 1]; return R && R.list && R.list[0] ? R.list[0].rate : null; }, how: 'Average rate of cooling = fall in temperature ÷ time taken.' },

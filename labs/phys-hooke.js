@@ -186,6 +186,9 @@ L.add({
     /* the kit calls this after every change to the table; it keeps the graph in step and shows no text of its own */
     b.conclusion(function (rows) { render(rows); return ''; });
 
+    /* touch the spring to hang another mass on it */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); }
+    b.hotspot({ rect: function () { return { x: 158, y: 36 + shown * 7.2 - 6, w: 56, h: 88 }; }, tip: 'Touch to add a 100 g mass', onTap: function () { tapBtn('add'); } });
     b.work({ intro: 'Use the straight part of your graph for the spring on the clamp. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'k', q: 'Spring constant k, from the gradient of the straight part', unit: 'N m⁻¹', dp: 1, tol: 0.05, need: 'Record the reading with no load and at least two more loads first.', answer: function (rows) { var f = b.fit('x', 'F', { filter: function (r) { return r.spring === cur && r.dir === 'loading' && r.m <= upto; } }); return f && f.m > 0 ? f.m * 100 : null; }, how: 'k = F ÷ x = gradient of F against x. The extension is in cm, so multiply the gradient in N cm⁻¹ by 100.' },
       { id: 'E', q: 'Elastic potential energy stored at the largest load on your straight part', unit: 'J', dp: 3, tol: 0.08, abs: 0.003, need: 'Record the reading with no load and at least two more loads first.', answer: function (rows) { var top = null; rows.forEach(function (r) { if (r.spring === cur && r.dir === 'loading' && r.m <= upto && r.x > 0 && (!top || r.m > top.m)) top = r; }); return top ? 0.5 * top.F * top.x / 100 : null; }, how: 'E = ½Fx, the area under the straight line. Change x to metres first.' },

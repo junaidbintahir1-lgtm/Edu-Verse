@@ -179,6 +179,9 @@ L.add({
       return h;
     });
 
+    /* touch the mass to pull it down and let go */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); }
+    b.hotspot({ x: 118, y: 150, w: 66, h: 130, tip: 'Touch to pull down and release', onTap: function () { tapBtn('release'); } });
     b.work({ intro: 'Use your graph of T² against mass. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'grad', q: 'Gradient of your T² against m line', unit: 's² kg⁻¹', dp: 3, tol: 0.05, need: 'Record timings for three or more different masses first.', answer: function () { var f = b.fit(function (r) { return r.m / 1000; }, 'T2'); return f && f.m > 0 ? f.m : null; }, how: 'Gradient = change in T² ÷ change in m, with m in kilograms, from two points far apart on the line.' },
       { id: 'k', q: 'Spring constant k from your gradient', unit: 'N m⁻¹', dp: 1, tol: 0.05, need: 'Record timings for three or more different masses first.', answer: function () { var f = b.fit(function (r) { return r.m / 1000; }, 'T2'); return f && f.m > 0 ? 4 * Math.PI * Math.PI / f.m : null; }, how: 'T² = (4π²/k)m, so the gradient is 4π²/k and k = 4π² ÷ gradient.' },

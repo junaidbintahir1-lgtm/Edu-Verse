@@ -220,6 +220,8 @@ L.add({
       return h;
     });
 
+    /* touch the switch to turn the heater on or off */
+    b.hotspot({ x: 96, y: 72, w: 70, h: 36, tip: 'Touch the switch', onTap: function () { if (!heatBtn.disabled) heatBtn.click(); } });
     b.work({ intro: 'Use your latest run. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'E', q: 'Energy supplied by the heater in your latest run', unit: 'J', dp: 0, tol: 0.03, need: 'Switch on the heater and record readings first.', answer: function (rows) { var runs = analyse(rows).filter(function (o) { return o.c; }); return runs.length ? runs[runs.length - 1].E : null; }, how: 'E = VIt, using the mean p.d., the mean current and the time the heater was on.' },
       { id: 'c', q: 'Specific heat capacity of the metal (the block has a mass of 1.00 kg)', unit: UNIT, dp: 0, tol: 0.05, need: 'Switch on the heater and record readings first.', answer: function (rows) { var runs = analyse(rows).filter(function (o) { return o.c; }); return runs.length ? runs[runs.length - 1].c : null; }, how: 'c = E ÷ (m × Δθ), where Δθ is the highest reading minus the starting reading.' },

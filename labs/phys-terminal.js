@@ -195,6 +195,9 @@ L.add({
 
     /* the line through the origin for the temperature used in the latest reading */
     function lastFit(rows) { if (!rows.length) return null; var T = rows[rows.length - 1].T, kinds = {}, pts = []; rows.forEach(function (q) { if (q.T === T && isFinite(q.v) && isFinite(q.r2)) { pts.push({ x: q.r2, y: q.v }); kinds[q.r] = 1; } }); var f = Object.keys(kinds).length >= 2 ? b.linfit(pts, true) : null; return f && f.m > 0 ? f : null; }
+    /* touch the ball at the top of the cylinder to drop it */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); }
+    b.hotspot({ x: 268, y: 22, w: 48, h: 44, tip: 'Touch to drop the ball', onTap: function () { tapBtn('drop'); } });
     b.work({ intro: 'Use your graph of terminal velocity against r² for the temperature you used last. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'grad', q: 'Gradient of your v against r² line', unit: 'cm s⁻¹ mm⁻²', dp: 3, tol: 0.05, need: 'Record the times for two or more ball sizes at one temperature first.', answer: function (rows) { var f = lastFit(rows); return f ? f.m : null; }, how: 'The line passes through the origin: gradient = v ÷ r², from a point far along the line.' },
       { id: 'eta', q: 'Viscosity of the glycerol from your gradient (steel 7800 kg m⁻³, glycerol 1260 kg m⁻³)', unit: 'Pa s', dp: 2, tol: 0.06, need: 'Record the times for two or more ball sizes at one temperature first.', answer: function (rows) { var f = lastFit(rows); return f ? 2 * G * (RS - RL) / (9 * f.m * 1e4) : null; }, how: 'v = 2r²g(ρs − ρl) ÷ 9η, so η = 2g(ρs − ρl) ÷ (9 × gradient). Change the gradient to m⁻¹ s⁻¹ first (× 10⁴).' },

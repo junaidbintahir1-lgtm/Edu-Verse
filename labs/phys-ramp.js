@@ -273,6 +273,9 @@ L.add({
     }
     if (!AL) b.onChange = apply;
 
+    /* touch the trolley to let it go */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); }
+    b.hotspot({ x: 84, y: 222, w: 76, h: 62, tip: 'Touch to release the trolley', onTap: function () { tapBtn('release'); } });
     b.work({ intro: 'Use your graph of acceleration against sin θ. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'grad', q: 'Gradient of your a against sin θ line', unit: 'm s⁻²', dp: 2, tol: 0.05, need: 'Record runs at three or more different heights first.', answer: function () { var f = b.fit('sin', 'a'); return f && f.m > 0 ? f.m : null; }, how: 'Gradient = change in a ÷ change in sin θ, from two points far apart on the line. In theory a = g sin θ − (friction term), so the gradient is close to g.' },
       { id: 'a1', q: 'Acceleration for the first row of your table, from u, v and t', unit: 'm s⁻²', dp: 2, tol: 0.04, need: 'Record a run first.', answer: function (rows) { var r = rows[0]; return r && isFinite(r.a) ? r.a : null; }, how: 'a = (v − u) ÷ t, where u and v are the speeds at gates A and B and t is the time between them.' },
