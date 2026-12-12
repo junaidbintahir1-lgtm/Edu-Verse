@@ -237,6 +237,9 @@ L.add({
       return h;
     });
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 118, y: 240, w: 40, h: 112, tip: 'Touch the acid to pour and start', onTap: function () { tapBtn('go'); } });
     b.work({ intro: 'Use your room-temperature runs. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'rate', q: 'Rate (1000 ÷ t) for the first row of your table', unit: UR, dp: 1, tol: 0.03, need: 'Record a run first.', answer: function (rows) { var r = rows[0]; return r && r.t > 0 ? 1000 / r.t : null; }, how: 'The same amount of sulfur hides the cross each time, so rate is proportional to 1 ÷ t. Here it is given as 1000 ÷ t.' },
       { id: 'grad', q: 'Gradient of your 1000/t against concentration line', unit: '', dp: 0, tol: 0.07, need: 'Record runs at two or more concentrations at room temperature first.', answer: function () { var f = b.fit('c', 'rate', { origin: true, filter: fairA }); return f && f.m > 0 ? f.m : null; }, how: 'The line passes through the origin: gradient = (1000/t) ÷ concentration, from a point far along the line.' },

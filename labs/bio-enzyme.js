@@ -320,6 +320,10 @@ L.add({
       drawCat();
     }
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 40, y: 90, w: 150, h: 260, tip: 'Touch to mix and start the clock', onTap: function () { tapBtn('go'); } });
+    b.hotspot({ x: 326, y: 84, w: 300, h: 262, tip: 'Touch the tile to take a sample', onTap: function () { tapBtn('sample'); } });
     b.work({ intro: 'Use the first row of your table. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'rate', q: 'Rate of reaction (1000 ÷ t) for the first timed row of your table', unit: 's⁻¹', dp: 1, tol: 0.04, abs: 0.1, need: 'Record a run in which the starch disappeared first.', answer: function (rows) { var r = rows.filter(function (q) { return parseFloat(q.t) > 0; })[0]; return r ? 1000 / parseFloat(r.t) : null; }, how: 'Rate is proportional to 1 ÷ time for the starch to disappear. Here it is given as 1000 ÷ t.' }
     ] });

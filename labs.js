@@ -337,7 +337,7 @@ function runLab(el, id, lv, teacher) {
       method: (d.aim || d.method) ? methodHTML(d) : '', onReset: function () { if (bench && bench.reset) bench.reset(); else if (def.reset) def.reset(); }
     });
     var ctx = { level: lv, subject: s.k, course: course, hasPass: true, frame: F, teacher: teacher || null };
-    if (def.setup) { bench = L.Bench(def, F.main, ctx); def.setup(bench, ctx); EV.cleanup = function () { bench.destroy(); freeDocs(); }; if (teacher && teacher.body && teacher.body.questions && teacher.body.questions.length) bench.questions(teacher.body.questions.map(function (q) { return { q: 'Your teacher asks: ' + q.q, a: q.a }; })); }
+    if (def.setup) { bench = L.Bench(def, F.main, ctx); def.setup(bench, ctx); bench.redraw(); EV.cleanup = function () { bench.destroy(); freeDocs(); }; if (teacher && teacher.body && teacher.body.questions && teacher.body.questions.length) bench.questions(teacher.body.questions.map(function (q) { return { q: 'Your teacher asks: ' + q.q, a: q.a }; })); }
     else if (def.mount) { var un = def.mount(F.main, ctx); EV.cleanup = function () { if (typeof un === 'function') un(); freeDocs(); }; }
   }, function () { el.innerHTML = '<div class="in page"><div class="empty"><b>This lab is still being prepared</b><span>Please check back soon.</span><a class="btn gold sm" href="#lab-' + s.k + '-' + lv + '">Other ' + esc(s.name) + ' labs</a></div></div>'; });
 }

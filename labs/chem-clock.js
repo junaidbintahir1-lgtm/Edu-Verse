@@ -206,6 +206,9 @@ L.add({
       return h;
     });
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 384, y: 86, w: 220, h: 254, tip: 'Touch the flask for the next step', onTap: function () { tapBtn('go'); } });
     b.work({ intro: 'Use the first row of your table. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'rate', q: 'Rate (1000 ÷ t) for the first row of your table', unit: 's⁻¹', dp: 1, tol: 0.03, need: 'Record a run first.', answer: function (rows) { var r = rows[0]; return r && r.t > 0 ? 1000 / r.t : null; }, how: 'The same small amount of iodine is formed before the blue colour appears each time, so rate is proportional to 1 ÷ t.' },
       { id: 'cI', q: 'Concentration of iodide ions in the mixture for that row', unit: 'mol dm⁻³', dp: 4, tol: 0.04, need: 'Record a run first.', answer: function (rows) { var r = rows[0]; return r && isFinite(r.cI) ? r.cI : null; }, how: 'Concentration in the mixture = stock concentration × volume used ÷ total volume.' },

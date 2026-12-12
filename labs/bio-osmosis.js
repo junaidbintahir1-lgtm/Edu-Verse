@@ -231,6 +231,11 @@ L.add({
       for (var i = 1; i <= half; i++) tb += '<tr><td>' + PSI[i][0].toFixed(2) + '</td><td>−' + (-PSI[i][1]) + '</td><td>' + (PSI[i + half] ? PSI[i + half][0].toFixed(2) : '') + '</td><td>' + (PSI[i + half] ? '−' + (-PSI[i + half][1]) : '') + '</td></tr>';
       b.panel('Conversion table: solute potential of sucrose solutions').innerHTML = tb + '</table></div><p class="small muted" style="margin:0">Approximate values at 20 °C. A solution in an open container has a pressure potential of zero, so its water potential equals its solute potential.</p>';
     }
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 14, y: 280, w: 76, h: 70, tip: 'Touch the potato to cut a cylinder', onTap: function () { tapBtn('cut'); } });
+    b.hotspot({ x: 440, y: 330, w: 160, h: 60, tip: 'Touch the balance to weigh', onTap: function () { tapBtn('weigh'); } });
+    b.hotspot({ x: 526, y: 14, w: 106, h: 44, tip: 'Touch to start the clock', onTap: function () { tapBtn('clock'); } });
     b.work({ intro: 'Use the first row of your table. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'pct', q: 'Percentage change in mass for the first row of your table (with its sign)', unit: '%', dp: 1, tol: 0.05, abs: 0.2, need: 'Record the initial and final mass of a cylinder first.', answer: function (rows) { var r = rows[0]; return r && isFinite(r.pct) ? r.pct : null; }, how: 'Percentage change = (final mass − initial mass) ÷ initial mass × 100. It is negative if the tissue lost mass.' },
       { id: 'iso', q: 'Concentration at which there would be no change in mass, from the best-fit line through your points', unit: '', dp: 2, tol: 0.1, abs: 0.03, need: 'Record cylinders at three or more concentrations first.', answer: function () { var f = b.fit('c', 'pct'); return f && f.m < 0 ? -f.c / f.m : null; }, how: 'Read where your line crosses the concentration axis (percentage change = 0). There the water potential of the solution equals that of the tissue.' },

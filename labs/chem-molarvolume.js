@@ -328,6 +328,10 @@ L.add({
       return h;
     });
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 146, y: 210, w: 104, h: 136, tip: 'Touch the flask to start the reaction', onTap: function () { tapBtn('start'); } });
+    b.hotspot({ x: 10, y: 340, w: 100, h: 52, tip: 'Touch the balance to weigh', onTap: function () { tapBtn('weigh'); } });
     b.work({ intro: 'Use your magnesium readings. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'grad', q: 'Gradient of your volume of hydrogen against mass of magnesium line', unit: 'cm³ g⁻¹', dp: 0, tol: 0.05, need: 'Record the volume for two or more masses of magnesium first.', answer: function (rows) { var G = analyse(rows).filter(function (x) { return x.metal === 'mg' && x.fit; })[0]; return G ? G.fit.m : null; }, how: 'The line passes through the origin: gradient = V ÷ m, from a point far along the line.' },
       { id: 'Vm', q: 'Molar volume of hydrogen at room conditions, from your gradient (Ar of Mg = 24.3)', unit: 'dm³ mol⁻¹', dp: 1, tol: 0.05, need: 'Record the volume for two or more masses of magnesium first.', answer: function (rows) { var G = analyse(rows).filter(function (x) { return x.metal === 'mg' && x.fit; })[0]; return G ? G.fit.m * 24.3 / 1000 : null; }, how: 'One mole of Mg gives one mole of H₂. Volume per mole = gradient × 24.3 g mol⁻¹, then divide by 1000 to change cm³ to dm³.' },

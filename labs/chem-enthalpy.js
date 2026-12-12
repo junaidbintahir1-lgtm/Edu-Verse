@@ -244,6 +244,9 @@ L.add({
       return h;
     });
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 84, y: 226, w: 50, h: 120, tip: 'Touch to add this to the cup', onTap: function () { tapBtn('add'); } });
     b.work({ intro: 'Use your latest run. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'dT', q: 'Size of the temperature change in your latest run', unit: '°C', dp: 1, tol: 0.03, abs: 0.15, need: 'Record the temperature before and after adding first.', answer: function (rows) { var R = analyse(rows).filter(function (x) { return x.ok; }).pop(); return R ? Math.abs(R.dT) : null; }, how: 'ΔT = highest (or lowest) temperature reached − temperature just before adding.' },
       { id: 'q', q: 'Energy transferred to or from the solution, q = mcΔT (c = 4.18 J g⁻¹ K⁻¹)', unit: 'J', dp: 0, tol: 0.04, need: 'Record the temperature before and after adding first.', answer: function (rows) { var R = analyse(rows).filter(function (x) { return x.ok; }).pop(); return R ? R.q : null; }, how: 'q = mcΔT, where m is the mass of solution in grams (1 cm³ of solution is taken as 1 g).' },

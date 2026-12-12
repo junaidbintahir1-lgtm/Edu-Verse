@@ -217,6 +217,10 @@ L.add({
       if (few) h += '<br><br>Some conditions have fewer than three runs. Three runs let you spot an anomalous result and give a more reliable mean.';
       return h;
     });
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 474, y: 250, w: 56, h: 40, tip: 'Touch the tap to reset the bubble', onTap: function () { tapBtn('tap'); } });
+    b.hotspot({ x: 520, y: 40, w: 100, h: 190, tip: 'Touch the shoot to start timing', onTap: function () { tapBtn('go'); } });
     b.work({ intro: 'Use the first row of your table. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'dist', q: 'Distance moved by the bubble in the first row of your table', unit: 'mm', dp: 0, tol: 0.03, abs: 1, need: 'Record a run first.', answer: function (rows) { var r = rows[0]; return r ? r.e - r.s : null; }, how: 'Distance = end reading − start reading.' },
       { id: 'rate', q: 'Rate of movement of the bubble for that row', unit: 'mm min⁻¹', dp: 1, tol: 0.05, abs: 0.2, need: 'Record a run first.', answer: function (rows) { var r = rows[0]; return r ? rateOf(r) : null; }, how: 'Rate = distance moved ÷ time taken.' },

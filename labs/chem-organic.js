@@ -360,6 +360,9 @@ L.add({
     b.onReset(function () { seq++; busy = false; cur = null; view = null; b.animate(false); b.note(''); });
     sync();
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 222, y: 70, w: 56, h: 210, tip: 'Touch the tube to carry out the test', onTap: function () { tapBtn('go'); } });
     b.evaluate({ parts: [
       { head: 'Tick the limitations an examiner would accept', options: [
         { t: 'Colour changes are judged by eye.', ok: 1, why: 'Orange to green, or a faint precipitate, can be missed.' },

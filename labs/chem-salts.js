@@ -308,6 +308,9 @@ L.add({
       if (!n) return '<span class="muted">When you have named a salt, your score appears here. Each salt is worth 2: one for the cation and one for the anion.</span>';
       return 'Score: <b>' + got + ' out of ' + (2 * n) + '</b> ions named correctly, from ' + n + ' unknown salt' + (n === 1 ? '' : 's') + '.';
     });
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 282, y: 92, w: 62, h: 236, tip: 'Touch the tube for the next step', onTap: function () { tapBtn('step'); } });
     b.evaluate({ parts: [
       { head: 'Tick the limitations an examiner would accept', options: [
         { t: 'A faint precipitate is hard to see in a dilute solution.', ok: 1, why: 'A positive result could be missed.' },

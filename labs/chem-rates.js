@@ -257,6 +257,9 @@ L.add({
       return h;
     });
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 20, y: 206, w: 76, h: 44, tip: 'Touch the marble chips to add them', onTap: function () { tapBtn('start'); } });
     b.work({ intro: 'Use your latest run. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'r0', q: 'Average rate of reaction up to the first timed reading of your latest run', unit: 'cm³ s⁻¹', dp: 2, tol: 0.05, abs: 0.02, need: 'Start a run and record the volume of gas first.', answer: function (rows) { var R = analyse(rows); R = R[R.length - 1]; return R ? R.first.V / R.first.t : null; }, how: 'Rate = volume of gas ÷ time taken, using the first reading after t = 0.' },
       { id: 'rAll', q: 'Average rate of reaction over the whole of that run, up to your last reading', unit: 'cm³ s⁻¹', dp: 2, tol: 0.05, abs: 0.02, need: 'Start a run and record the volume of gas first.', answer: function (rows) { var R = analyse(rows); R = R[R.length - 1]; return R && R.end.t > 0 ? R.end.V / R.end.t : null; }, how: 'Average rate = final volume ÷ total time. It is smaller than the rate at the start because the acid is used up.' },

@@ -584,6 +584,9 @@ L.add({
     var wkBox = b.panel('Worked examples', 'right'); wkBox.innerHTML = WORKED;
     b.conclusion(function (rows) { lastAn = analyse(rows); renderGraph(); renderChi(); renderConcl(); return ''; });
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 180, y: 18, w: 290, h: 74, tip: 'Touch to cross the parents', onTap: function () { tapBtn('breed'); } });
     b.evaluate({ parts: [
       { head: 'Tick the limitations an examiner would accept', options: [
         { t: 'The numbers of offspring are small.', ok: 1, why: 'Chance has a large effect on the ratio.' },

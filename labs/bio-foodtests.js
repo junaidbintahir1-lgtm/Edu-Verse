@@ -330,6 +330,10 @@ L.add({
     b.onChange = function () { marked = false; renderCheck(); };
     renderCheck();
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 246, y: 140, w: 58, h: 208, tip: 'Touch to put the sample in the tube', onTap: function () { tapBtn('sample'); } });
+    b.hotspot({ x: 420, y: 210, w: 170, h: 150, tip: 'Touch to put the tube in the water bath', onTap: function () { tapBtn('heat'); } });
     b.evaluate({ parts: [
       { head: 'Tick the limitations an examiner would accept', options: [
         { t: 'Colours are judged by eye.', ok: 1, why: 'Green, yellow and orange in the Benedict’s test are easy to confuse.' },

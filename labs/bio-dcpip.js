@@ -288,6 +288,9 @@ L.add({
       barsEl.innerHTML = h + '<p class="small muted" style="margin:0">Concentration of vitamin C / ' + U + '</p>';
     }
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 286, y: 30, w: 46, h: 250, tip: 'Touch the burette to add 0.2 cm³', onTap: function () { tapBtn('add02'); } });
     b.work({ intro: 'Use the first row of your table. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'mean', q: 'Mean volume for the first row of your table', unit: 'cm³', dp: 2, tol: 0.02, abs: 0.03, need: 'Record a set of volumes first.', answer: function (rows) { var r = rows[0]; return r && isFinite(r.mean) ? r.mean : null; }, how: 'Add the repeat volumes and divide by how many there are.' },
       { id: 'unc', q: 'Percentage uncertainty in that mean volume, taking each volume as ±0.10 cm³', unit: '%', dp: 1, tol: 0.06, abs: 0.2, need: 'Record a set of volumes first.', answer: function (rows) { var r = rows[0]; return r && r.mean > 0 ? 0.1 / r.mean * 100 : null; }, how: 'Percentage uncertainty = (0.10 ÷ mean volume) × 100. Small volumes have a large percentage uncertainty.' }

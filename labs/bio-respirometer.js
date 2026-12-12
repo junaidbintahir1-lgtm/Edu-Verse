@@ -369,6 +369,11 @@ L.add({
       return h;
     });
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 446, y: 44, w: 48, h: 44, tip: 'Touch to close the taps and start', onTap: function () { tapBtn('tap'); } });
+    b.hotspot({ x: 344, y: 100, w: 46, h: 66, tip: 'Touch to push the drops back', onTap: function () { tapBtn('syringe'); } });
+    b.hotspot({ x: 360, y: 400, w: 230, h: 36, tip: 'Touch to raise the water bath', onTap: function () { tapBtn('raise'); } });
     b.work({ intro: 'Use the condition you tested last. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'grad', q: 'Gradient of your corrected distance against time line for the condition you tested last', unit: 'mm min⁻¹', dp: 2, tol: 0.06, abs: 0.05, need: 'Record three or more times for one run first.', answer: function (rows) { var last = rows[rows.length - 1]; if (!last) return null; var f = b.fit('t', 'd', { filter: function (r) { return r.cond === last.cond; } }); return f ? f.m : null; }, how: 'Gradient = change in corrected distance ÷ change in time, from two points far apart on the line.' }
     ] });

@@ -303,6 +303,11 @@ L.add({
       return h;
     });
 
+    /* parts of the apparatus the student can touch: each one does the same as a button below the bench */
+    function tapBtn(id) { var el = document.getElementById('lb-' + id); if (el && !el.disabled) el.click(); else b.note('That step is not ready yet. The buttons below the bench show what to do next.'); }
+    b.hotspot({ x: 16, y: 44, w: 104, h: 74, tip: 'Touch the beetroot to cut discs', onTap: function () { tapBtn('cut'); } });
+    b.hotspot({ x: 44, y: 230, w: 330, h: 186, tip: 'Touch to put the discs in and start', onTap: function () { tapBtn('start'); } });
+    b.hotspot({ x: 402, y: 44, w: 130, h: 76, tip: 'Touch to measure a tube', onTap: function () { tapBtn('measure'); } });
     b.work({ intro: 'Use the first row of your table. Work each one out on paper from your own table and graph first, as you would in the exam.', items: [
       { id: 'mean', q: 'Mean absorbance for the first row of your table', unit: '', dp: 2, tol: 0.03, abs: 0.01, need: 'Record a set of three absorbances first.', answer: function (rows) { var r = rows[0]; return r && isFinite(r.mean) ? r.mean : null; }, how: 'Add the three absorbances and divide by three.' }
     ] });
