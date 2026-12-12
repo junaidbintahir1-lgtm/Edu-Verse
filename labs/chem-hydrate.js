@@ -223,6 +223,24 @@ L.add({
       return html;
     });
 
+    b.evaluate({ parts: [
+      { head: 'Tick the limitations an examiner would accept', options: [
+        { t: 'The salt may not have lost all its water.', ok: 1, why: 'The mass after heating is then too high.' },
+        { t: 'Strong heating may decompose the anhydrous salt.', ok: 1, why: 'The loss in mass is then more than the water.' },
+        { t: 'The hot crucible is weighed, or the salt absorbs water from the air as it cools.', ok: 1, why: 'The balance reading is affected.' },
+        { t: 'Human error.', ok: 0, why: 'Too vague: say which reading was hard to take and why.' },
+        { t: 'The crucible has a lid.', ok: 0, why: 'The lid stops solid spitting out and is weighed each time.' },
+        { t: 'Water is a product.', ok: 0, why: 'That is the purpose of the experiment.' }
+      ] },
+      { head: 'Tick the improvements an examiner would accept', options: [
+        { t: 'Heat to constant mass: heat, cool and weigh again until two masses agree.', ok: 1, why: 'It shows that all the water has gone.' },
+        { t: 'Cool the crucible in a desiccator before weighing.', ok: 1, why: 'The salt cannot take water back from the air.' },
+        { t: 'Use a larger mass of the hydrated salt.', ok: 1, why: 'The percentage uncertainty in each mass is smaller.' },
+        { t: 'Be more careful.', ok: 0, why: 'Too vague: name a method or a piece of apparatus.' },
+        { t: 'Heat as strongly as possible for as long as possible.', ok: 0, why: 'The anhydrous salt may decompose.' },
+        { t: 'Weigh the crucible while it is still hot.', ok: 0, why: 'Convection currents make the balance reading wrong.' }
+      ] }
+    ] });
     b.questions([
       { q: 'Why is heating repeated until two consecutive masses agree?', a: 'Constant mass shows that no more water is being lost. If heating stops earlier, some water remains and the calculated value of x is too low.', marks: 2 },
       { q: 'Why is the crucible cooled in a desiccator rather than in the laboratory air?', a: 'The desiccator keeps the sample dry while it cools. Anhydrous salts can absorb water vapour from air, which would increase the final mass and make x too low.', marks: 2 },
