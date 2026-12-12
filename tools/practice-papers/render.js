@@ -28,14 +28,14 @@ function bands(total, n) {
   return out;
 }
 const L3 = [
-  'Knowledge of business terms or ideas, mostly general. Statements are listed or asserted with little development and little or no link to the situation given.',
-  'Knowledge is applied to the situation given. Some reasons are developed, but the chain of reasoning may be incomplete or stop at an effect.',
+  'Knowledge of subject terms, ideas or facts, mostly general. Statements are listed or asserted with little development and little or no link to the situation given.',
+  'Knowledge is applied to the situation, data or example given. Some reasons are developed, but the chain of reasoning may be incomplete or stop at an effect.',
   'Well-developed analysis in context: a clear chain of reasoning (“because… this leads to… so…”) that answers the question set and uses evidence from the stimulus where there is one.'
 ];
 const L4 = [
-  'Knowledge of business terms or ideas, mostly general. Points are stated rather than explained and are not linked to the situation given.',
-  'Knowledge is applied to the situation given and some analysis begins, but it is partial, repetitive or one-sided.',
-  'Developed analysis in context, with clear chains of reasoning. Evaluation is limited: a comment or an unsupported conclusion.',
+  'Knowledge of subject terms, ideas or facts, mostly general. Points are stated rather than explained and are not linked to the situation given.',
+  'Knowledge is applied to the situation, data or example given and some analysis begins, but it is partial, repetitive or one-sided.',
+  'Developed analysis in context, with clear chains of reasoning or explanation. Evaluation is limited: a comment or an unsupported conclusion.',
   'Balanced, developed analysis in context followed by a justified judgement. The judgement is supported by evidence, weighs the arguments (for example by size, likelihood, time scale or importance) and answers the exact question set.'
 ];
 function levelTable(total, evaluate) {
