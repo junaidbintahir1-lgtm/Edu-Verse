@@ -25,3 +25,7 @@ Never commit the JSON or the PDFs to this public repository (paid content, priva
 ```
 Text fields allow **bold**, __italic__ and \n line breaks only. Marks are whole numbers. `evaluate:true` gives a four-level
 table (with a justified judgement at the top); otherwise a three-level table.
+
+Optional header fields for other subjects: `"board"` (default "Cambridge International AS & A Level"), `"sylYears"` (default "2026–2028"),
+`"levelLabel"` (e.g. "O Level"), `"paperName"` (e.g. "Pakistan History and Culture"), `"minsPerMark"`. `level` is optional.
+`paper` may be a string (e.g. "1 and 2") and `tid` is the file's topic code (T01…).
